@@ -1,0 +1,441 @@
+"use client";
+
+import {
+  BarChart3,
+  Building2,
+  Database,
+  LayoutDashboard,
+  MapPinned,
+  Menu,
+  PhoneCall,
+  ScrollText,
+  ShieldCheck,
+  Tags,
+  Trash2,
+  Users,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+import { LogoutButton } from "@/components/auth/logout-button";
+import { DeletionUndoBanner } from "@/components/deletion/deletion-undo";
+
+import {
+  findActiveNavigationItem,
+  type AppShellUser,
+  type NavigationGroup,
+  type NavigationIcon,
+} from "./navigation";
+
+type AppShellProps = {
+  children: ReactNode;
+  navigation: readonly NavigationGroup[];
+  user: AppShellUser;
+};
+
+const NAVIGATION_ICONS: Record<NavigationIcon, LucideIcon> = {
+  analytics: BarChart3,
+  area: MapPinned,
+  audit: ScrollText,
+  dashboard: LayoutDashboard,
+  data: Database,
+  deleted: Trash2,
+  discovery: Building2,
+  roles: ShieldCheck,
+  sales: PhoneCall,
+  type: Tags,
+  users: Users,
+};
+
+export function AppShell({ children, navigation, user }: AppShellProps) {
+  const pathname = usePathname();
+  const activeItem = findActiveNavigationItem(navigation, pathname);
+  const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileNavigationRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isMobileNavigationOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const desktopMediaQuery = window.matchMedia("(min-width: 1024px)");
+    const menuButton = menuButtonRef.current;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsMobileNavigationOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const focusableElements =
+        mobileNavigationRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+
+      if (!focusableElements?.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    }
+
+    function handleDesktopChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setIsMobileNavigationOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    desktopMediaQuery.addEventListener("change", handleDesktopChange);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      desktopMediaQuery.removeEventListener("change", handleDesktopChange);
+      menuButton?.focus();
+    };
+  }, [isMobileNavigationOpen]);
+
+  function closeMobileNavigation() {
+    setIsMobileNavigationOpen(false);
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-950">
+      <DeletionUndoBanner />
+      <a
+        className="sr-only z-[60] rounded-lg bg-white px-4 py-2 font-semibold text-slate-950 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+        href="#main-content"
+      >
+        Skip to main content
+      </a>
+
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-slate-200 bg-slate-950 lg:flex lg:flex-col">
+        <SidebarContent
+          navigation={navigation}
+          pathname={pathname}
+          user={user}
+        />
+      </aside>
+
+      {isMobileNavigationOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+            onClick={closeMobileNavigation}
+          />
+          <aside
+            aria-labelledby="mobile-navigation-title"
+            aria-modal="true"
+            className="relative flex h-full w-[min(20rem,88vw)] flex-col bg-slate-950 shadow-2xl"
+            id="mobile-navigation"
+            ref={mobileNavigationRef}
+            role="dialog"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <p
+                className="text-sm font-semibold text-white"
+                id="mobile-navigation-title"
+              >
+                Navigation
+              </p>
+              <button
+                aria-label="Close navigation"
+                className="rounded-lg p-2 text-slate-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                onClick={closeMobileNavigation}
+                ref={closeButtonRef}
+                type="button"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+            <SidebarContent
+              navigation={navigation}
+              onNavigate={() => closeMobileNavigation()}
+              pathname={pathname}
+              showAccountActions
+              user={user}
+            />
+          </aside>
+        </div>
+      ) : null}
+
+      <div className="min-h-screen lg:pl-72">
+        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+          <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+            <button
+              aria-controls="mobile-navigation"
+              aria-expanded={isMobileNavigationOpen}
+              aria-label="Open navigation"
+              className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 lg:hidden"
+              onClick={() => setIsMobileNavigationOpen(true)}
+              ref={menuButtonRef}
+              type="button"
+            >
+              <Menu aria-hidden="true" className="h-5 w-5" />
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-slate-950">
+                {activeItem?.label ?? "Application"}
+              </p>
+              <p className="hidden truncate text-xs text-slate-500 sm:block">
+                Neptrails Discovery and Sales Management System
+              </p>
+            </div>
+
+            <div className="hidden min-w-0 items-center gap-4 sm:flex">
+              <div className="hidden min-w-0 text-right xl:block">
+                <p className="max-w-48 truncate text-sm font-semibold text-slate-900">
+                  {user.name}
+                </p>
+                <p className="max-w-48 truncate text-xs text-slate-500">
+                  {user.email}
+                </p>
+              </div>
+              <Link
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                href="/change-password"
+              >
+                Change password
+              </Link>
+              <LogoutButton />
+            </div>
+          </div>
+        </header>
+
+        <div id="main-content" tabIndex={-1}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type SidebarContentProps = {
+  navigation: readonly NavigationGroup[];
+  onNavigate?: () => void;
+  pathname: string;
+  showAccountActions?: boolean;
+  user: AppShellUser;
+};
+
+function SidebarContent({
+  navigation,
+  onNavigate,
+  pathname,
+  showAccountActions = false,
+  user,
+}: SidebarContentProps) {
+  const activeItemId = findActiveNavigationItem(navigation, pathname)?.id;
+
+  return (
+    <>
+      <div className="border-b border-white/10 px-6 py-6">
+        <Link
+          className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          href="/app"
+          onClick={onNavigate}
+        >
+          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
+            Neptrails
+          </span>
+          <span className="mt-2 block text-lg font-semibold leading-6 text-white">
+            Discovery &amp; Sales
+          </span>
+          <span className="mt-1 block text-xs leading-5 text-slate-400">
+            Management System
+          </span>
+        </Link>
+      </div>
+
+      <nav
+        aria-label="Application navigation"
+        className="flex-1 space-y-7 overflow-y-auto px-4 py-6"
+      >
+        {navigation.map((group) => (
+          <div key={group.id}>
+            <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+              {group.label}
+            </p>
+            <ul className="mt-2 space-y-1">
+              {group.items.map((item) => (
+                <NavigationEntry
+                  activeItemId={activeItemId}
+                  item={item}
+                  key={item.id}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="border-t border-white/10 p-4">
+        <UserSummary user={user} />
+        {showAccountActions ? (
+          <div className="mt-4 grid gap-2 border-t border-white/10 pt-4">
+            <Link
+              className="rounded-lg border border-white/15 px-3 py-2 text-center text-sm font-semibold text-slate-100 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              href="/change-password"
+              onClick={onNavigate}
+            >
+              Change password
+            </Link>
+            <LogoutButton />
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+type NavigationEntryProps = {
+  activeItemId?: NavigationGroup["items"][number]["id"];
+  item: NavigationGroup["items"][number];
+  onNavigate?: () => void;
+};
+
+function NavigationEntry({
+  activeItemId,
+  item,
+  onNavigate,
+}: NavigationEntryProps) {
+  const Icon = NAVIGATION_ICONS[item.icon];
+  const children = item.children ?? [];
+  const isActive = isItemActive(item, activeItemId);
+
+  if (children.length > 0) {
+    return (
+      <li>
+        <div
+          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm ${
+            isActive
+              ? "bg-white/5 font-semibold text-white shadow-[inset_3px_0_0_0_#34d399]"
+              : "font-medium text-slate-300"
+          }`}
+        >
+          <Icon
+            aria-hidden="true"
+            className={`h-5 w-5 shrink-0 ${isActive ? "text-emerald-400" : "text-slate-500"}`}
+          />
+          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        </div>
+        <ul
+          aria-label={`${item.label} pages`}
+          className="ml-5 mt-1 space-y-1 border-l border-white/10 pl-3"
+        >
+          {children.map((child) => (
+            <NavigationEntry
+              activeItemId={activeItemId}
+              item={child}
+              key={child.id}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </ul>
+      </li>
+    );
+  }
+
+  if (!item.href) return null;
+
+  return (
+    <li>
+      <Link
+        aria-current={isActive ? "page" : undefined}
+        className={`group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+          isActive
+            ? "bg-emerald-500/15 font-semibold text-white"
+            : "font-medium text-slate-300 hover:bg-white/10 hover:text-white"
+        }`}
+        href={item.href}
+        onClick={onNavigate}
+      >
+        <Icon
+          aria-hidden="true"
+          className={`h-4 w-4 shrink-0 ${isActive ? "text-emerald-400" : "text-slate-500 group-hover:text-slate-300"}`}
+        />
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        {isActive ? (
+          <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-emerald-300">
+            Current
+          </span>
+        ) : null}
+      </Link>
+    </li>
+  );
+}
+
+function isItemActive(
+  item: NavigationGroup["items"][number],
+  activeItemId: NavigationGroup["items"][number]["id"] | undefined,
+): boolean {
+  return Boolean(
+    item.id === activeItemId ||
+      item.children?.some((child) => isItemActive(child, activeItemId)),
+  );
+}
+
+function UserSummary({ user }: { user: AppShellUser }) {
+  const roleNames = user.roles.map(({ name }) => name).join(", ");
+
+  return (
+    <div className="flex min-w-0 items-center gap-3">
+      <div
+        aria-hidden="true"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-sm font-bold text-emerald-300"
+      >
+        {getInitials(user.name)}
+      </div>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold text-white">{user.name}</p>
+        <p className="truncate text-xs text-slate-400">{user.email}</p>
+        <p className="mt-0.5 truncate text-xs text-slate-500">
+          {roleNames || "No active Role"}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function getInitials(name: string): string {
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+  return initials || "U";
+}
