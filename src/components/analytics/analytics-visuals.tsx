@@ -12,12 +12,12 @@ export function MetricCard({
   description: string;
 }) {
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-medium text-slate-600">{label}</p>
-      <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+    <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+      <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{label}</p>
+      <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
         {value.toLocaleString()}
       </p>
-      <p className="mt-2 text-xs leading-5 text-slate-500">{description}</p>
+      <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</p>
     </article>
   );
 }
@@ -32,9 +32,9 @@ export function AnalyticsSection({
   children: ReactNode;
 }) {
   return (
-    <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
-      <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">
+    <section className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm sm:p-6">
+      <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">{title}</h2>
+      <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600 dark:text-slate-400">
         {description}
       </p>
       <div className="mt-5">{children}</div>
@@ -59,12 +59,12 @@ export function BreakdownChart({
       {visible.map((item) => (
         <li key={item.key}>
           <div className="flex items-center justify-between gap-4 text-sm">
-            <span className="font-medium text-slate-800">{item.label}</span>
-            <span className="tabular-nums text-slate-600">
+            <span className="font-medium text-slate-800 dark:text-slate-200">{item.label}</span>
+            <span className="tabular-nums text-slate-600 dark:text-slate-400">
               {item.count.toLocaleString()}{valueSuffix}
             </span>
           </div>
-          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
               aria-hidden="true"
               className="h-full rounded-full bg-emerald-600"
@@ -79,7 +79,7 @@ export function BreakdownChart({
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center text-sm text-slate-600">
+    <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-950 px-5 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
       {message}
     </div>
   );

@@ -83,8 +83,6 @@ async function loadDiscoverySummary(
   );
   const workflowStatuses = [
     DiscoveryStatus.DISCOVERED,
-    DiscoveryStatus.VERIFIED,
-    DiscoveryStatus.PUBLISHED,
     DiscoveryStatus.INTERESTED,
     DiscoveryStatus.OWNERSHIP_TAKEN,
     DiscoveryStatus.LISTED,
@@ -353,6 +351,9 @@ function discoveryLabel(value: {
 }
 
 function formatStatus(value: string) {
+  if (value === "VERIFIED" || value === "PUBLISHED") {
+    return `${value === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
+  }
   return value
     .toLowerCase()
     .split("_")

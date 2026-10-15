@@ -112,5 +112,5 @@ test("Relation link restore preflight rejects an unavailable target record", asy
     customRelation: { findUnique: async () => ({ id: "relation", sourceTableId: TABLE_ID, targetTableId: TABLE_ID, relationType: "MANY_TO_MANY", deletedAt: null, isActive: true }) },
     customRecord: { findUnique: async ({ where }: { where: { id: string } }) => where.id === "target" ? null : { id: "source", tableId: TABLE_ID, deletedAt: null } },
   };
-  await assert.rejects(preflightRestore(tx as never, [{ id: "deletion", entityType: "CustomRelationValue", entityId: "link", displayName: "Link", deletionGroupId: null, deletedAt, purgeAfter, restoredAt: null, permanentlyDeletedAt: null }], new Date(NOW.getTime() + 1000), false), (error) => error instanceof AuthError && error.code === "RESTORE_CONFLICT");
+  await assert.rejects(preflightRestore(tx as never, [{ id: "deletion", entityType: "CustomRelationValue", entityId: "link", displayName: "Link", deletionGroupId: null, deletedAt, deletedById: "actor", purgeAfter, restoredAt: null, permanentlyDeletedAt: null }], new Date(NOW.getTime() + 1000), false), (error) => error instanceof AuthError && error.code === "RESTORE_CONFLICT");
 });

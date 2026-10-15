@@ -158,6 +158,7 @@ class FakeDeletionDatabase {
 
   constructor() {
     const transaction = {
+      contactCallExtractionRequest: { updateMany: async () => ({ count: 0 }) },
       $executeRaw: async (_query: TemplateStringsArray, ...values: unknown[]) => {
         this.lockKeys.push(String(values[0]));
         return 1;

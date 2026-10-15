@@ -90,14 +90,14 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
         title="Analytics"
       />
 
-      <form className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" onSubmit={applyRange}>
+      <form className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm" onSubmit={applyRange}>
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
-          <label><span className="text-sm font-medium text-slate-800">Date range</span><select className={inputClassName} onChange={(event) => setPreset(event.target.value as AnalyticsRangePreset)} value={preset}><option value="last7">Last 7 days</option><option value="last30">Last 30 days</option><option value="last90">Last 90 days</option><option value="thisYear">This year</option><option value="custom">Custom</option></select></label>
-          <label><span className="text-sm font-medium text-slate-800">From</span><input className={inputClassName} disabled={preset !== "custom"} onChange={(event) => setCustomFrom(event.target.value)} required={preset === "custom"} type="date" value={customFrom} /></label>
-          <label><span className="text-sm font-medium text-slate-800">To</span><input className={inputClassName} disabled={preset !== "custom"} onChange={(event) => setCustomTo(event.target.value)} required={preset === "custom"} type="date" value={customTo} /></label>
+          <label><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Date range</span><select className={inputClassName} onChange={(event) => setPreset(event.target.value as AnalyticsRangePreset)} value={preset}><option value="last7">Last 7 days</option><option value="last30">Last 30 days</option><option value="last90">Last 90 days</option><option value="thisYear">This year</option><option value="custom">Custom</option></select></label>
+          <label><span className="text-sm font-medium text-slate-800 dark:text-slate-200">From</span><input className={inputClassName} disabled={preset !== "custom"} onChange={(event) => setCustomFrom(event.target.value)} required={preset === "custom"} type="date" value={customFrom} /></label>
+          <label><span className="text-sm font-medium text-slate-800 dark:text-slate-200">To</span><input className={inputClassName} disabled={preset !== "custom"} onChange={(event) => setCustomTo(event.target.value)} required={preset === "custom"} type="date" value={customTo} /></label>
           <button className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50" disabled={isLoading} type="submit">{isLoading ? "Loading…" : "Apply"}</button>
         </div>
-        <p className="mt-3 text-xs text-slate-500">Selected period: {data.range.label}. Event boundaries use {data.range.boundarySemantics}. Current-state panels are independent of this range.</p>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Selected period: {data.range.label}. Event boundaries use {data.range.boundarySemantics}. Current-state panels are independent of this range.</p>
       </form>
       {error ? <div className="mt-6"><InlineError message={error} /></div> : null}
 
@@ -118,7 +118,7 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
           </div>
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <ChartPanel title={`Transitions by new status · ${data.range.label}`}><BreakdownChart emptyMessage="No status transitions in this period." items={data.discoveries.transitionsByNewStatus} /></ChartPanel>
-            <div><h3 className="text-sm font-semibold text-slate-900">Transition paths</h3>{data.discoveries.transitionPairs.length ? <div className="mt-3 overflow-x-auto"><table className="min-w-full text-left text-sm"><thead className="text-xs uppercase text-slate-500"><tr><th className="py-2 pr-4">From</th><th className="px-4 py-2">To</th><th className="py-2 pl-4 text-right">Count</th></tr></thead><tbody className="divide-y divide-slate-100">{data.discoveries.transitionPairs.map((item) => <tr key={`${item.previousStatus ?? "INITIAL"}:${item.newStatus}`}><td className="py-2 pr-4">{formatEnum(item.previousStatus ?? "Initial")}</td><td className="px-4 py-2">{formatEnum(item.newStatus)}</td><td className="py-2 pl-4 text-right tabular-nums">{item.count}</td></tr>)}</tbody></table></div> : <div className="mt-3"><EmptyState message="No status transition paths in this period." /></div>}</div>
+            <div><h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Transition paths</h3>{data.discoveries.transitionPairs.length ? <div className="mt-3 overflow-x-auto"><table className="min-w-full text-left text-sm"><thead className="text-xs uppercase text-slate-500 dark:text-slate-400"><tr><th className="py-2 pr-4">From</th><th className="px-4 py-2">To</th><th className="py-2 pl-4 text-right">Count</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{data.discoveries.transitionPairs.map((item) => <tr key={`${item.previousStatus ?? "INITIAL"}:${item.newStatus}`}><td className="py-2 pr-4">{formatEnum(item.previousStatus ?? "Initial")}</td><td className="px-4 py-2">{formatEnum(item.newStatus)}</td><td className="py-2 pl-4 text-right tabular-nums">{item.count}</td></tr>)}</tbody></table></div> : <div className="mt-3"><EmptyState message="No status transition paths in this period." /></div>}</div>
           </div>
         </AnalyticsSection>
       ) : null}
@@ -156,14 +156,14 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
       ) : null}
 
       <AnalyticsSection description={`Deterministic ${data.range.bucketSize} UTC buckets. The table is the accessible numeric representation of the time-series chart.`} title="Activity over time">
-        {data.timeSeries.series.length ? <div className="overflow-x-auto"><table className="min-w-full divide-y divide-slate-200 text-left text-sm"><caption className="sr-only">Operational events grouped by {data.range.bucketSize} UTC bucket</caption><thead className="text-xs uppercase tracking-wide text-slate-600"><tr><th className="py-3 pr-4">Bucket start</th>{data.timeSeries.series.map((series) => <th className="px-4 py-3 text-right" key={series.key}>{series.label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{data.timeSeries.buckets.map((bucket) => <tr key={bucket.start}><th className="py-2 pr-4 font-medium text-slate-800" scope="row">{bucket.label}</th>{data.timeSeries.series.map((series) => <td className="px-4 py-2 text-right tabular-nums text-slate-700" key={series.key}>{bucket.values[series.key] ?? 0}</td>)}</tr>)}</tbody></table></div> : <EmptyState message="No dated operational events are available for your permitted sections in this period." />}
+        {data.timeSeries.series.length ? <div className="overflow-x-auto"><table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm"><caption className="sr-only">Operational events grouped by {data.range.bucketSize} UTC bucket</caption><thead className="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-400"><tr><th className="py-3 pr-4">Bucket start</th>{data.timeSeries.series.map((series) => <th className="px-4 py-3 text-right" key={series.key}>{series.label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{data.timeSeries.buckets.map((bucket) => <tr key={bucket.start}><th className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200" scope="row">{bucket.label}</th>{data.timeSeries.series.map((series) => <td className="px-4 py-2 text-right tabular-nums text-slate-700 dark:text-slate-300" key={series.key}>{bucket.values[series.key] ?? 0}</td>)}</tr>)}</tbody></table></div> : <EmptyState message="No dated operational events are available for your permitted sections in this period." />}
       </AnalyticsSection>
     </PageContainer>
   );
 }
 
 function ChartPanel({ title, children }: { title: string; children: React.ReactNode }) {
-  return <div><h3 className="text-sm font-semibold text-slate-900">{title}</h3><div className="mt-3">{children}</div></div>;
+  return <div><h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h3><div className="mt-3">{children}</div></div>;
 }
 
 function withInactiveLabels(items: Array<CountBreakdown & { isActive: boolean | null }>): CountBreakdown[] {

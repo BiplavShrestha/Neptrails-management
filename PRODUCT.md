@@ -18,6 +18,7 @@ An internal standalone system for managing discovered tourism properties/busines
 - track Ownership Claims
 - track one current Discovery workflow state
 - preserve status history
+- show the current stage with a shared, editable question guide for all hotels at that stage (questions only, no per-hotel answers)
 - support internal Notes
 - provide safe deletion/recovery
 - provide factual operational analytics
@@ -81,7 +82,11 @@ It may store:
 
 Primary success path:
 
-DISCOVERED → VERIFIED → PUBLISHED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+DISCOVERED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+
+`VERIFIED` and `PUBLISHED` remain legacy values for existing Discovery records
+and history. New workflows skip both and start outreach from `DISCOVERED` to
+`CONTACTED`.
 
 Alternative outcomes include:
 
@@ -144,6 +149,18 @@ A Discovery can have multiple DiscoverySource records such as:
 
 Keep image information on Discovery as JSON until legacy formats and storage needs are inspected.
 
+Reviewed Sales photos are copied into private local application storage and shown
+as authenticated galleries in their existing classifications on detail pages. The
+Discovery list has no image column. A Call info link opens a property page with a
+Contact numbers section: Primary, Secondary, Third and Fourth numbers and
+information. Call info also supports private recording upload, manually supplied
+full transcripts, AI-result JSON import, explicit field confirmation and Undo.
+Optional Groq Free Plan transcription prepares a draft for human review; it does
+not automatically update contact data or run extraction. Manual entry remains.
+Discovery
+also has an automatic unique system FID and a manually set five-level onboarding
+likelihood, independent of current workflow status.
+
 ## Authentication
 
 Staff-only email/password authentication.
@@ -170,6 +187,28 @@ Recoverable deletion:
 Use only actual system data.
 
 Never fabricate visibility, conversion, booking, revenue, or traffic claims.
+
+## Marketing workspace — first release
+
+Workspace → Marketing uses existing Discovery and sales evidence for partner
+acquisition planning: current pipeline, actual stage entries, audience Type/Area,
+contact modes/outcomes, Sources, manual assessments, data gaps, rule-based actions,
+activity trends, a hypothetical scenario calculator, and an unsaved experiment brief.
+This is read-only; no marketing campaign, database field, or sales task is created.
+Separate Sales/Marketing AI agents, Controller approvals and Support remain planned
+capabilities, with their data requirements visible in the workspace. No provider
+requests, external marketing integrations, booking data or paid services are added.
+
+### Geographic targeting follow-up
+
+Area and Trail Route are primary Marketing dimensions. Sales can manually assign
+multiple routes from a shared catalogue per property, separate from Area, and see them in the main
+Discovery table. Marketing shows assignment coverage, route counts and Area × Route
+comparisons. Route data starts empty; no geographic associations are invented.
+Discovery → Trail Routes manages the catalogue with the same access policy as
+Areas. Names are shared across property records and Marketing; deactivation keeps
+existing links. Seasonality, traveler profiles and route campaign performance
+require verified datasets and remain later work.
 
 ## Out of Scope
 

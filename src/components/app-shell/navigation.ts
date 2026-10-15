@@ -25,6 +25,7 @@ export const DATA_NAVIGATION_PERMISSIONS = [
 ] as const;
 
 export const ANALYTICS_NAVIGATION_PERMISSIONS = ["ANALYTICS_VIEW"] as const;
+export const MARKETING_NAVIGATION_PERMISSIONS = ["ANALYTICS_VIEW"] as const;
 export const USERS_NAVIGATION_PERMISSIONS = ["USER_VIEW"] as const;
 export const ROLES_NAVIGATION_PERMISSIONS = ["ROLE_MANAGE"] as const;
 export const AUDIT_NAVIGATION_PERMISSIONS = ["AUDIT_VIEW"] as const;
@@ -34,6 +35,8 @@ export const DELETED_ITEMS_NAVIGATION_PERMISSIONS = [
 
 export type NavigationIcon =
   | "analytics"
+  | "marketing"
+  | "trail-route"
   | "area"
   | "audit"
   | "dashboard"
@@ -47,12 +50,14 @@ export type NavigationIcon =
 
 export type NavigationItemId =
   | "analytics"
+  | "marketing"
   | "audit"
   | "dashboard"
   | "data"
   | "deleted-items"
   | "roles"
   | "discovery"
+  | "discovery-trail-routes"
   | "discovery-areas"
   | "discovery-types"
   | "discoveries"
@@ -125,6 +130,11 @@ const NAVIGATION_DEFINITIONS: readonly NavigationGroupDefinition[] = [
             icon: "area",
             requiredAnyPermission: AREA_NAVIGATION_PERMISSIONS,
           },
+          {
+            id: "discovery-trail-routes", label: "Trail Routes",
+            href: "/app/discoveries/trail-routes", icon: "trail-route",
+            requiredAnyPermission: AREA_NAVIGATION_PERMISSIONS,
+          },
         ],
       },
       {
@@ -133,6 +143,13 @@ const NAVIGATION_DEFINITIONS: readonly NavigationGroupDefinition[] = [
         href: "/app/sales",
         icon: "sales",
         requiredAnyPermission: SALES_NAVIGATION_PERMISSIONS,
+      },
+      {
+        id: "marketing",
+        label: "Marketing",
+        href: "/app/marketing",
+        icon: "marketing",
+        requiredAnyPermission: MARKETING_NAVIGATION_PERMISSIONS,
       },
       {
         id: "data",

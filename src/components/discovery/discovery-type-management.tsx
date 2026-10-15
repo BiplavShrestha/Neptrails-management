@@ -247,7 +247,7 @@ export function DiscoveryTypeManagement({
       {notice ? (
         <p
           aria-live="polite"
-          className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300"
           role="status"
         >
           {notice}
@@ -257,13 +257,13 @@ export function DiscoveryTypeManagement({
         <div className="mt-6"><InlineError message={pageError} /></div>
       ) : null}
 
-      <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <form
-          className="grid gap-4 border-b border-slate-200 p-4 md:grid-cols-2 xl:grid-cols-[minmax(16rem,1fr)_12rem_13rem_auto] xl:items-end"
+          className="grid gap-4 border-b border-slate-200 dark:border-slate-800 p-4 md:grid-cols-2 xl:grid-cols-[minmax(16rem,1fr)_12rem_13rem_auto] xl:items-end"
           onSubmit={applySearch}
         >
           <label>
-            <span className="text-sm font-medium text-slate-800">Search Types</span>
+            <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Search Types</span>
             <input
               className={inputClassName}
               onChange={(event) => setSearchDraft(event.target.value)}
@@ -273,7 +273,7 @@ export function DiscoveryTypeManagement({
             />
           </label>
           <label>
-            <span className="text-sm font-medium text-slate-800">Status</span>
+            <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Status</span>
             <select
               className={inputClassName}
               onChange={(event) => {
@@ -288,7 +288,7 @@ export function DiscoveryTypeManagement({
             </select>
           </label>
           <label>
-            <span className="text-sm font-medium text-slate-800">Sort</span>
+            <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Sort</span>
             <select
               className={inputClassName}
               onChange={(event) => {
@@ -319,8 +319,8 @@ export function DiscoveryTypeManagement({
         </form>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+          <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+            <thead className="bg-slate-50 dark:bg-slate-950 text-xs uppercase tracking-wide text-slate-600 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-semibold" scope="col">Type</th>
                 <th className="px-4 py-3 font-semibold" scope="col">Slug</th>
@@ -329,23 +329,23 @@ export function DiscoveryTypeManagement({
                 <th className="px-4 py-3 text-right font-semibold" scope="col">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {isLoading ? (
-                <tr><td className="px-4 py-10 text-center text-slate-500" colSpan={5}>Loading Discovery Types…</td></tr>
+                <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>Loading Discovery Types…</td></tr>
               ) : types.length === 0 ? (
-                <tr><td className="px-4 py-10 text-center text-slate-500" colSpan={5}>No Discovery Types match the current filters.</td></tr>
+                <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>No Discovery Types match the current filters.</td></tr>
               ) : (
                 types.map((type) => (
                   <tr className="align-top" key={type.id}>
                     <td className="px-4 py-4">
-                      <p className="font-semibold text-slate-950">{type.name}</p>
-                      <p className="mt-1 max-w-md text-sm leading-5 text-slate-600">
+                      <p className="font-semibold text-slate-950 dark:text-slate-100">{type.name}</p>
+                      <p className="mt-1 max-w-md text-sm leading-5 text-slate-600 dark:text-slate-400">
                         {type.description || "No description"}
                       </p>
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-slate-600">{type.slug}</td>
+                    <td className="px-4 py-4 font-mono text-xs text-slate-600 dark:text-slate-400">{type.slug}</td>
                     <td className="px-4 py-4"><StatusBadge isActive={type.isActive} /></td>
-                    <td className="whitespace-nowrap px-4 py-4 text-slate-600">{formatDate(type.updatedAt)}</td>
+                    <td className="whitespace-nowrap px-4 py-4 text-slate-600 dark:text-slate-400">{formatDate(type.updatedAt)}</td>
                     <td className="px-4 py-4">
                       <div className="flex justify-end gap-2">
                         {canEdit ? (
@@ -483,24 +483,24 @@ function TypeForm({
   return (
     <form className="mt-6 space-y-5" onSubmit={submit}>
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">Name</span>
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Name</span>
         <input autoFocus className={inputClassName} defaultValue={initialValue?.name} disabled={busy} maxLength={200} name="name" required />
-        {getFieldError(error, "name") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "name")}</span> : null}
+        {getFieldError(error, "name") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "name")}</span> : null}
       </label>
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">Slug</span>
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Slug</span>
         <input autoCapitalize="none" autoCorrect="off" className={inputClassName} defaultValue={initialValue?.slug} disabled={busy} maxLength={400} name="slug" required spellCheck={false} />
-        <span className="mt-1 block text-xs text-slate-500">Use a stable value such as <span className="font-mono">tour-operator</span>.</span>
-        {getFieldError(error, "slug") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "slug")}</span> : null}
+        <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Use a stable value such as <span className="font-mono">tour-operator</span>.</span>
+        {getFieldError(error, "slug") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "slug")}</span> : null}
       </label>
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">Description <span className="font-normal text-slate-500">(optional)</span></span>
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Description <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span></span>
         <textarea className={`${inputClassName} min-h-28 resize-y`} defaultValue={initialValue?.description ?? ""} disabled={busy} maxLength={10000} name="description" />
-        {getFieldError(error, "description") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "description")}</span> : null}
+        {getFieldError(error, "description") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "description")}</span> : null}
       </label>
       {localError ? <InlineError message={localError} /> : null}
       {error ? <InlineError message={getErrorMessage(error, "Unable to save this Type.")} /> : null}
-      <div className="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+      <div className="flex flex-wrap justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5">
         <button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button>
         <button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initialValue ? "Save Changes" : "Create Type"}</button>
       </div>

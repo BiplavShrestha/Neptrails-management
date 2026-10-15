@@ -164,6 +164,19 @@ Relations use relation tables only.
 
 Server-side pagination and whitelisted filters/sorts.
 
+Discovery numeric search matches the unique system FID exactly; Phone and Source
+FID modes are explicit. PostgreSQL allocates new FIDs via a sequence and enforces
+uniqueness. Source FIDs remain preserved separately. Manual onboarding likelihood
+uses the existing Discovery edit transaction, permission check, and audit record.
+
+## Private Discovery images
+
+Keep the three existing image JSON fields. Resolve local references through a
+Discovery-scoped authenticated image route, never by a client-supplied path.
+Private originals live in `storage/sales` (or `DISCOVERY_IMAGE_ROOT`); the copy
+script validates file checksums. JPG/PNG inputs have a 64 MB limit and output
+dimensions are fixed at 320 or 1600 pixels. Sharp strips metadata for previews.
+
 ## Import
 
 Never import blindly.
@@ -235,7 +248,76 @@ Prioritize:
 - use server-side scheduler for expired cleanup
 - exact hosting/provider details remain implementation choices unless separately approved
 
+## Discovery phone directory — October 13, 2026
+
+The list image column was removed; private detail galleries remain. Call info opens
+a page whose Contact numbers section is a grouped eight-slot editor backed by
+Discovery.phoneContacts JSONB. Old phone-contacts page links redirect to call-info;
+the existing contact API stays unchanged. Source phone is preserved. The dedicated endpoint uses strict bounded validation, same-origin
+protection, existing Discovery permissions, the lifecycle advisory lock, a
+Serializable transaction and an expected-contact snapshot to prevent stale writes.
+Audit and directory updates commit together. Phone searches include all slots.
+No ContactLog, status, owner or analytics event is created by saving the directory.
+
+The October 14 grouped-contact follow-up retains the four old keys as unassigned
+contacts and adds Owner/Hotel primary/secondary slots with Info and explicit app
+flags. ownerContactName is a separate nullable Prisma column, never protected
+ownerName. Shared call contracts support optional contact candidates and explicit
+contact:index review decisions; all generated field changes use the existing
+atomic apply/Undo receipts. Old imports and raw JSON rollback stay compatible.
+See reference/grouped-contact-extraction-20261014.md for verification and limits.
+
+## Call recording review
+
+Call info now includes private audio upload/playback, transcript revisions,
+manual AI-result import, field comparison, transactional confirmation and Undo.
+Use src/lib/contact-call-contract.ts for the shared strict contract and
+src/server/calls for business rules, bounded input and private storage. The
+Discovery lifecycle lock and Serializable transactions protect mutations. Core
+call records are Prisma tables, with typed validation around JSON extraction
+payloads. Optional user-initiated Groq Free Plan transcription uses native server
+fetch and a durable Prisma attempt; no SDK dependency or background worker.
+The provider call runs outside DB transactions; admission/completion use the
+existing lifecycle lock and current authorization. Draft acceptance is atomic
+with the transcript and audit. Global DB-backed 20/minute and 2,000/rolling-day
+request caps supplement (not replace) Groq's account-wide audio quotas. The
+key must remain on Free Plan; local configuration is an attestation, not proof.
+See reference/groq-free-transcription-20261013.md for setup and limitations.
+See reference/contact-call-review-20261013.md for permissions, supported fields,
+rollbacks, storage requirements and verification results.
+
+Call recording deletion reuses the central recovery service and global Undo
+banner. ContactCall shares its Discovery lifecycle lock with transcript/review
+mutations. All read/write paths require an active call. Deletion cancels PROCESSING
+transcription attempts transactionally; a late result cannot save even after an
+immediate restore. Already-sent external audio cannot be recalled. Audio bytes and
+completed history are retained, and applied Discovery changes are not reverted.
+There is no hard-delete or automatic file-purge implementation.
+
+Groq text extraction uses src/server/calls/groq-extraction.ts (fixed provider,
+strict JSON, evidence/verbatim-value checks, safe field mapping) and extract-call.ts
+(durable admission, current permissions, transcript version, quota and completion).
+Provider I/O is outside transactions; completion atomically creates suggestions,
+links the request and audits, without calling the apply service. Corrected transcripts
+and recording/Discovery deletion invalidate pending extraction. New manual imports
+take precedence over late AI output. ContactCallExtractionRequest is an additive
+Prisma table, not a generic Media record. No Python service or SDK dependency.
+See reference/groq-information-extraction-20261014.md for limits and verification.
+
 ## Code Quality
+
+### Shared stage question guides — October 14, 2026
+
+Discovery status UI now shows current status and the shared stage call guide.
+History writes and the history API are preserved. `DiscoveryStageGuide` is global
+workflow metadata with JSON questions, optimistic version checks, parameterized
+per-stage transaction locking, current permission checks and atomic audits. Reads
+do not write default questions; the first edit persists that stage. No answers or
+hotel-specific question copies are stored. Recovery is in the guide's Deleted
+questions list (10-second Undo / 30 days); physical guide-question purge is deferred.
+No new dependencies, permission keys, seeds or runtime-generated tables.
+
+### Guidelines
 
 - strict TypeScript
 - avoid unnecessary `any`
@@ -255,3 +337,11 @@ After each task report:
 - assumptions
 - issues
 - next small task
+
+## Managed Trail Routes follow-up — completed October 14, 2026
+
+Shared catalogue, audited CRUD/activation, Area-based RBAC, stable many-to-many
+Discovery assignments, list filter/drill-down and Marketing integration delivered.
+Additive migration preserves legacy labels and all existing Discovery columns.
+Backfill/renames/inactive connections/permissions covered by isolated PostgreSQL
+integration; catalogue tests run via `npm run test:trail-routes` and `npm test`.

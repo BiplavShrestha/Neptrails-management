@@ -165,7 +165,7 @@ export function AuditViewer() {
       />
 
       <form
-        className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"
         onSubmit={applyFilters}
       >
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -286,11 +286,11 @@ export function AuditViewer() {
             </div>
           </Field>
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-          <label className="flex items-center gap-2 text-sm text-slate-600">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
             Rows
             <select
-              className="rounded-lg border border-slate-300 bg-white px-2 py-1.5"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5"
               onChange={(event) => {
                 setPage(1);
                 setPageSize(Number(event.target.value));
@@ -315,10 +315,10 @@ export function AuditViewer() {
 
       {error ? <div className="mt-6"><InlineError message={error} /></div> : null}
 
-      <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+          <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+            <thead className="bg-slate-50 dark:bg-slate-950 text-xs uppercase tracking-wide text-slate-600 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3 font-semibold">Time</th>
                 <th className="px-4 py-3 font-semibold">Action</th>
@@ -327,7 +327,7 @@ export function AuditViewer() {
                 <th className="px-4 py-3 font-semibold">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {response.auditLogs.map((entry) => (
                 <AuditRow entry={entry} key={entry.id} />
               ))}
@@ -335,11 +335,11 @@ export function AuditViewer() {
           </table>
         </div>
         {isLoading ? (
-          <p className="border-t border-slate-200 px-4 py-8 text-center text-sm text-slate-600">
+          <p className="border-t border-slate-200 dark:border-slate-800 px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
             Loading Audit entries…
           </p>
         ) : response.auditLogs.length === 0 ? (
-          <p className="border-t border-slate-200 px-4 py-8 text-center text-sm text-slate-600">
+          <p className="border-t border-slate-200 dark:border-slate-800 px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
             No Audit entries match these filters.
           </p>
         ) : null}
@@ -363,33 +363,33 @@ function AuditRow({ entry }: { entry: AuditLog }) {
 
   return (
     <tr className="align-top">
-      <td className="whitespace-nowrap px-4 py-4 text-slate-600">
+      <td className="whitespace-nowrap px-4 py-4 text-slate-600 dark:text-slate-400">
         {formatDateTime(entry.createdAt)}
       </td>
-      <td className="px-4 py-4 font-mono text-xs font-semibold text-slate-900">
+      <td className="px-4 py-4 font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
         {entry.action}
       </td>
-      <td className="px-4 py-4 text-slate-700">
-        <p className="font-medium text-slate-900">{entry.entityType}</p>
+      <td className="px-4 py-4 text-slate-700 dark:text-slate-300">
+        <p className="font-medium text-slate-900 dark:text-slate-100">{entry.entityType}</p>
         {entry.entityLabel ? <p>{entry.entityLabel}</p> : null}
         {discoveryHref ? (
-          <Link className="text-emerald-700 underline-offset-2 hover:underline" href={discoveryHref}>
+          <Link className="text-emerald-700 dark:text-emerald-300 underline-offset-2 hover:underline" href={discoveryHref}>
             {entry.entityId}
           </Link>
         ) : entry.entityId ? (
-          <p className="break-all font-mono text-xs text-slate-500">{entry.entityId}</p>
+          <p className="break-all font-mono text-xs text-slate-500 dark:text-slate-400">{entry.entityId}</p>
         ) : null}
       </td>
-      <td className="px-4 py-4 text-slate-700">
+      <td className="px-4 py-4 text-slate-700 dark:text-slate-300">
         {entry.actor ? (
-          <><p className="font-medium text-slate-900">{entry.actor.name}</p><p className="break-all text-xs">{entry.actor.email}</p></>
+          <><p className="font-medium text-slate-900 dark:text-slate-100">{entry.actor.name}</p><p className="break-all text-xs">{entry.actor.email}</p></>
         ) : (
-          <span className="text-slate-500">System or unavailable user</span>
+          <span className="text-slate-500 dark:text-slate-400">System or unavailable user</span>
         )}
       </td>
       <td className="px-4 py-4">
-        <details className="min-w-72 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <summary className="cursor-pointer font-semibold text-emerald-800">Inspect JSON</summary>
+        <details className="min-w-72 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+          <summary className="cursor-pointer font-semibold text-emerald-800 dark:text-emerald-300">Inspect JSON</summary>
           <div className="mt-3 space-y-3">
             <JsonBlock label="Old Value" value={entry.oldValue} />
             <JsonBlock label="New Value" value={entry.newValue} />
@@ -404,7 +404,7 @@ function AuditRow({ entry }: { entry: AuditLog }) {
 function JsonBlock({ label, value }: { label: string; value: SafeJson }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">{label}</p>
       <pre className="mt-1 max-h-72 max-w-xl overflow-auto rounded-lg bg-slate-950 p-3 text-xs leading-5 text-slate-100">
         {value === null ? "No data recorded" : JSON.stringify(value, null, 2)}
       </pre>
@@ -413,7 +413,7 @@ function JsonBlock({ label, value }: { label: string; value: SafeJson }) {
 }
 
 function Field({ children, label }: { children: ReactNode; label: string }) {
-  return <label className="block"><span className="text-sm font-medium text-slate-800">{label}</span>{children}</label>;
+  return <label className="block"><span className="text-sm font-medium text-slate-800 dark:text-slate-200">{label}</span>{children}</label>;
 }
 
 function setOptionalQuery(query: URLSearchParams, key: string, value: string) {

@@ -3,8 +3,6 @@
 ## Discovery Statuses
 
 - DISCOVERED
-- VERIFIED
-- PUBLISHED
 - CONTACTED
 - FOLLOW_UP
 - INTERESTED
@@ -20,26 +18,30 @@
 - INVALID
 - DUPLICATE
 
+`VERIFIED` and `PUBLISHED` are legacy database values. They remain readable for
+existing records and status history, but new workflows cannot enter either state.
+Current records already in either state can move directly to `CONTACTED`.
+
 ## Primary Success Path
 
-DISCOVERED → VERIFIED → PUBLISHED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+DISCOVERED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
 
 ## Recommended Allowed Transitions
 
 ### DISCOVERED
-- VERIFIED
+- CONTACTED
 - INVALID
 - DUPLICATE
 - REMOVAL_REQUESTED
 
-### VERIFIED
-- PUBLISHED
+### VERIFIED (legacy)
+- CONTACTED
 - DISCOVERED
 - INVALID
 - DUPLICATE
 - REMOVAL_REQUESTED
 
-### PUBLISHED
+### PUBLISHED (legacy)
 - CONTACTED
 - FOLLOW_UP
 - INVALID
@@ -136,6 +138,18 @@ The non-REMOVED transition should be selected only when business context support
 - Exceptional/backward transitions should require or strongly recommend a reason.
 - LISTED and BOOKABLE are internal manual states.
 - REMOVED is a business state, not database soft deletion.
+
+## Shared Stage Questions
+
+Call info shows the current status rather than a transition-history list.
+Status changes still append history and audit records. Each stage has a global
+question guide, shared by all hotels at that stage. Questions are prompts only;
+there are no per-hotel answers and they do not change status automatically.
+Authored initial guides appear without creating hotel data or running a seed.
+The first edit stores that stage's guide; an intentionally empty guide stays empty.
+`DISCOVERY_VIEW` reads guides; `DISCOVERY_VIEW` + `DISCOVERY_EDIT` manages them.
+Changes are transactional, audited and version-checked. Deleted questions remain
+stored, with 10-second author Undo and 30-day permission-controlled recovery.
 
 ## Legacy State Mapping
 

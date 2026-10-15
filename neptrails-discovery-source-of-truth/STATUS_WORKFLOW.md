@@ -3,8 +3,6 @@
 ## Discovery Statuses
 
 - DISCOVERED
-- VERIFIED
-- PUBLISHED
 - CONTACTED
 - FOLLOW_UP
 - INTERESTED
@@ -20,26 +18,32 @@
 - INVALID
 - DUPLICATE
 
+## Legacy Values
+
+`VERIFIED` and `PUBLISHED` are retained only for existing records and history.
+New workflows do not enter these states. Existing records in either state can
+move directly to `CONTACTED`.
+
 ## Primary Success Path
 
-DISCOVERED → VERIFIED → PUBLISHED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+DISCOVERED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
 
 ## Recommended Allowed Transitions
 
 ### DISCOVERED
-- VERIFIED
+- CONTACTED
 - INVALID
 - DUPLICATE
 - REMOVAL_REQUESTED
 
-### VERIFIED
-- PUBLISHED
+### VERIFIED (legacy)
+- CONTACTED
 - DISCOVERED
 - INVALID
 - DUPLICATE
 - REMOVAL_REQUESTED
 
-### PUBLISHED
+### PUBLISHED (legacy)
 - CONTACTED
 - FOLLOW_UP
 - INVALID

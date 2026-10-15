@@ -8,13 +8,13 @@ import {
 } from "react";
 
 export const inputClassName =
-  "mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-950 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100";
+  "mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-950 dark:text-slate-100 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-900 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800";
 export const primaryButtonClassName =
-  "rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50";
 export const secondaryButtonClassName =
-  "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50";
 export const dangerButtonClassName =
-  "rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50";
 
 type ApiErrorBody = {
   error?: {
@@ -77,8 +77,8 @@ export function StatusBadge({ isActive }: { isActive: boolean }) {
     <span
       className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${
         isActive
-          ? "bg-emerald-100 text-emerald-800"
-          : "bg-slate-200 text-slate-700"
+          ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+          : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
       }`}
     >
       {isActive ? "Active" : "Inactive"}
@@ -104,8 +104,8 @@ export function PaginationControls({
   const displayedTotalPages = Math.max(1, totalPages);
 
   return (
-    <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-slate-600">
+    <div className="flex flex-col gap-3 border-t border-slate-200 dark:border-slate-800 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-slate-600 dark:text-slate-400">
         {total === 0
           ? "No records"
           : `${total.toLocaleString()} record${total === 1 ? "" : "s"}`}
@@ -119,7 +119,7 @@ export function PaginationControls({
         >
           Previous
         </button>
-        <span className="min-w-24 text-center text-slate-700">
+        <span className="min-w-24 text-center text-slate-700 dark:text-slate-300">
           Page {page} of {displayedTotalPages}
         </span>
         <button
@@ -209,21 +209,21 @@ export function ManagementDialog({
         aria-describedby={description ? descriptionId : undefined}
         aria-labelledby={titleId}
         aria-modal="true"
-        className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-6 shadow-2xl sm:max-w-2xl sm:rounded-2xl"
+        className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl sm:max-w-2xl sm:rounded-2xl"
         ref={panelRef}
         role="dialog"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
             <h2
-              className="text-xl font-semibold tracking-tight text-slate-950"
+              className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-100"
               id={titleId}
             >
               {title}
             </h2>
             {description ? (
               <p
-                className="mt-2 text-sm leading-6 text-slate-600"
+                className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400"
                 id={descriptionId}
               >
                 {description}
@@ -232,7 +232,7 @@ export function ManagementDialog({
           </div>
           <button
             aria-label="Close dialog"
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:opacity-50"
+            className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:opacity-50"
             disabled={busy}
             onClick={onClose}
             ref={closeButtonRef}
@@ -251,7 +251,7 @@ export function InlineError({ message }: { message: string }) {
   return (
     <p
       aria-live="polite"
-      className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800"
+      className="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-800 dark:text-red-300"
       role="alert"
     >
       {message}

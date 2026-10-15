@@ -118,30 +118,30 @@ export function DiscoveryNotes({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/30 p-6 shadow-sm">
+    <section className="mt-6 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50/30 dark:bg-amber-950/30 p-6 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-950">Internal Notes</h2>
-          <p className="mt-1 text-sm text-slate-600">Visible to authorized internal staff only.</p>
+          <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Internal Notes</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Visible to authorized internal staff only.</p>
         </div>
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Add Note</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600">Loading Internal Notes…</p> : notes.length === 0 ? <p className="mt-5 rounded-xl bg-white px-4 py-6 text-center text-sm text-slate-600">No Internal Notes recorded.</p> : (
+      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Internal Notes…</p> : notes.length === 0 ? <p className="mt-5 rounded-xl bg-white dark:bg-slate-900 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Internal Notes recorded.</p> : (
         <div className="mt-5 space-y-4">
           {notes.map((note) => (
-            <article className="rounded-xl border border-amber-100 bg-white p-4" key={note.id}>
+            <article className="rounded-xl border border-amber-100 dark:border-amber-900 bg-white dark:bg-slate-900 p-4" key={note.id}>
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div><h3 className="font-semibold text-slate-950">{note.noteType || "Internal Note"}</h3><p className="mt-1 text-xs text-slate-500">Created {formatDateTime(note.createdAt)} by {note.createdBy?.name ?? "Former or unavailable user"}{note.updatedAt !== note.createdAt ? ` · Updated ${formatDateTime(note.updatedAt)} by ${note.updatedBy?.name ?? "Former or unavailable user"}` : ""}</p></div>
+                <div><h3 className="font-semibold text-slate-950 dark:text-slate-100">{note.noteType || "Internal Note"}</h3><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Created {formatDateTime(note.createdAt)} by {note.createdBy?.name ?? "Former or unavailable user"}{note.updatedAt !== note.createdAt ? ` · Updated ${formatDateTime(note.updatedAt)} by ${note.updatedBy?.name ?? "Former or unavailable user"}` : ""}</p></div>
                 <div className="flex gap-2">{canEdit ? <button className={secondaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "edit", note }); }} type="button">Edit</button> : null}{canDelete ? <button className={dangerButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "delete", note }); }} type="button">Delete</button> : null}</div>
               </div>
-              <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700">{note.content}</p>
+              <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-slate-700 dark:text-slate-300">{note.content}</p>
             </article>
           ))}
         </div>
       )}
       {dialog?.kind === "create" || dialog?.kind === "edit" ? <ManagementDialog busy={isMutating} description="This content is restricted to staff with Internal Note permission." onClose={() => { if (!isMutating) setDialog(null); }} title={dialog.kind === "edit" ? "Edit Internal Note" : "Add Internal Note"}><NoteForm busy={isMutating} error={mutationError} initial={dialog.kind === "edit" ? dialog.note : undefined} onCancel={() => setDialog(null)} onSave={save} /></ManagementDialog> : null}
-      {dialog?.kind === "delete" ? <ManagementDialog busy={isMutating} description="This immediately moves the Internal Note to Deleted Items. Its content remains recoverable for 30 days." onClose={() => { if (!isMutating) setDialog(null); }} title="Move Internal Note to Deleted Items?"><div className="mt-5"><p className="text-sm text-slate-700">Delete <strong>{dialog.note.noteType || "Internal Note"}</strong>?</p>{mutationError ? <div className="mt-4"><InlineError message={getErrorMessage(mutationError, "Unable to delete Internal Note.")} /></div> : null}<div className="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-5"><button className={secondaryButtonClassName} disabled={isMutating} onClick={() => setDialog(null)} type="button">Cancel</button><button className={dangerButtonClassName} disabled={isMutating} onClick={() => void deleteNote()} type="button">{isMutating ? "Deleting…" : "Move to Deleted Items"}</button></div></div></ManagementDialog> : null}
+      {dialog?.kind === "delete" ? <ManagementDialog busy={isMutating} description="This immediately moves the Internal Note to Deleted Items. Its content remains recoverable for 30 days." onClose={() => { if (!isMutating) setDialog(null); }} title="Move Internal Note to Deleted Items?"><div className="mt-5"><p className="text-sm text-slate-700 dark:text-slate-300">Delete <strong>{dialog.note.noteType || "Internal Note"}</strong>?</p>{mutationError ? <div className="mt-4"><InlineError message={getErrorMessage(mutationError, "Unable to delete Internal Note.")} /></div> : null}<div className="mt-6 flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5"><button className={secondaryButtonClassName} disabled={isMutating} onClick={() => setDialog(null)} type="button">Cancel</button><button className={dangerButtonClassName} disabled={isMutating} onClick={() => void deleteNote()} type="button">{isMutating ? "Deleting…" : "Move to Deleted Items"}</button></div></div></ManagementDialog> : null}
     </section>
   );
 }
@@ -151,7 +151,7 @@ function NoteForm({ busy, error, initial, onCancel, onSave }: { busy: boolean; e
   const [content, setContent] = useState(initial?.content ?? "");
   const [localError, setLocalError] = useState<string | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setLocalError(null); try { if (!content.trim()) throw new Error("Content is required."); await onSave({ noteType: noteType.trim() || null, content: content.trim() }); } catch (submitError) { setLocalError(getErrorMessage(submitError, "Enter valid Internal Note details.")); } }
-  return <form className="mt-5 space-y-4" onSubmit={submit}>{localError || error ? <InlineError message={localError ?? getErrorMessage(error, "Unable to save Internal Note.")} /> : null}<label className="block"><span className="text-sm font-medium text-slate-800">Note Type (optional)</span><input className={inputClassName} disabled={busy} maxLength={200} onChange={(event) => setNoteType(event.target.value)} value={noteType} /></label><label className="block"><span className="text-sm font-medium text-slate-800">Content</span><textarea className={`${inputClassName} min-h-40`} disabled={busy} maxLength={50_000} onChange={(event) => setContent(event.target.value)} required value={content} /></label><div className="flex justify-end gap-3 border-t border-slate-200 pt-5"><button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button><button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initial ? "Save Note" : "Add Note"}</button></div></form>;
+  return <form className="mt-5 space-y-4" onSubmit={submit}>{localError || error ? <InlineError message={localError ?? getErrorMessage(error, "Unable to save Internal Note.")} /> : null}<label className="block"><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Note Type (optional)</span><input className={inputClassName} disabled={busy} maxLength={200} onChange={(event) => setNoteType(event.target.value)} value={noteType} /></label><label className="block"><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Content</span><textarea className={`${inputClassName} min-h-40`} disabled={busy} maxLength={50_000} onChange={(event) => setContent(event.target.value)} required value={content} /></label><div className="flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5"><button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button><button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initial ? "Save Note" : "Add Note"}</button></div></form>;
 }
 
 function formatDateTime(value: string) { const date = new Date(value); return Number.isNaN(date.getTime()) ? "Unknown" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date); }

@@ -8,6 +8,14 @@ Multiple active Roles combine permissions.
 
 Inactive Roles grant nothing.
 
+Shared stage question guides use `DISCOVERY_VIEW` for reads and additionally
+`DISCOVERY_EDIT` for add/edit/delete. This is a global edit across all hotels in
+the selected stage and is labeled in the UI. The deleting editor may Undo within
+10 seconds; later restoration additionally requires `DELETED_ITEMS_RESTORE`
+and must occur within 30 days. No new permission keys or role-name bypasses were
+introduced. All guide mutations re-resolve the actor's active permissions inside
+the transaction.
+
 ## Runtime Role Administration
 
 `ROLE_MANAGE` controls Role list/detail, custom Role creation and metadata,
@@ -47,7 +55,7 @@ shared advisory lock and is not weakened by Role Administration.
 - TYPE_EDIT
 - TYPE_DISABLE
 
-### Areas
+### Areas and Trail Routes
 - AREA_VIEW
 - AREA_CREATE
 - AREA_EDIT
@@ -203,6 +211,15 @@ Does **not** receive ROLE_MANAGE by default.
 - Source view
 - Analytics view
 
+## Marketing workspace
+
+Marketing navigation/page/API require ANALYTICS_VIEW; there is no role-name
+bypass and no new permission or seeded-role grant. DISCOVERY_VIEW gates property
+insights; CONTACT_VIEW, TASK_VIEW and SOURCE_VIEW additionally gate their own
+data and derived recommendations. No staff-level analytics are exposed. Provider
+consent, field edits, Contact Logs and Tasks retain their existing workflows;
+Marketing adds no write endpoint or external-data disclosure.
+
 ## Contact Deletion
 
 `CONTACT_DELETE` exists in the catalog but is intentionally not granted to ordinary default roles.
@@ -214,3 +231,31 @@ Contact Logs are historical and should normally be preserved.
 The application must prevent removing/disabling/demoting the last active SUPER_ADMIN.
 
 The check must be concurrency-safe.
+
+## Call Review Permissions
+
+Reuse the existing catalog: DISCOVERY_VIEW + CONTACT_VIEW to read recordings,
+transcripts, extractions and review receipts. CONTACT_CREATE additionally permits
+upload, manual transcript revisions and extraction import. DISCOVERY_EDIT is also
+required for confirmed field application and revert. EXPORT_DATA gates audio
+download and the combined transcript-copy control. DELETED_ITEMS_RESTORE permits
+recovery for 30 days after the original reviewer's 10-second Undo window.
+No seeded permissions or Role assignments are changed by this feature.
+Sending a recording to Groq additionally requires EXPORT_DATA and per-request
+external-processing confirmation. Human-reviewed draft acceptance uses
+CONTACT_CREATE; viewers may read drafts but cannot cause external disclosure.
+Sending saved text for extraction has the same CONTACT_CREATE + EXPORT_DATA and
+fresh external-consent requirement. No additional role grants are introduced.
+Applying suggestions still needs DISCOVERY_EDIT; extraction alone cannot edit fields.
+
+Recording deletion additionally requires CONTACT_DELETE, plus DISCOVERY_VIEW and
+CONTACT_VIEW. No role grants change. The original deleter may Undo their own single
+recording for 10 seconds with those permissions still active; this narrow exception
+does not restore groups, Contact Logs, or another user's deletion. Later recovery
+requires DELETED_ITEMS_RESTORE within 30 days. Deleted Items browsing still requires
+DELETED_ITEMS_VIEW. Contact Logs remain append-oriented and unchanged.
+
+Trail Route administration shares AREA_VIEW/CREATE/EDIT/DISABLE. Assigning catalogue
+routes to a property requires DISCOVERY_CREATE/EDIT; safe assignment choices are
+available under existing Discovery access, like Type/Area choices. No permission
+or role seed changes. Each mutation rechecks current permissions transactionally.

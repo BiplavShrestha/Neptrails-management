@@ -12,9 +12,9 @@ const MINIMUM_PASSWORD_LENGTH = 12;
 const DEFAULT_PAGE_SIZE = 20;
 
 const inputClassName =
-  "mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-950 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-slate-100";
+  "mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-950 dark:text-slate-100 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-900 disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800";
 const secondaryButtonClassName =
-  "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-50";
 const primaryButtonClassName =
   "rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50";
 const dangerButtonClassName =
@@ -407,17 +407,17 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
   const displayedTotalPages = Math.max(1, pagination.totalPages);
 
   return (
-    <main className="bg-slate-50 px-4 py-6 text-slate-950 sm:px-6 sm:py-8 lg:px-8">
+    <main className="bg-slate-50 dark:bg-slate-950 px-4 py-6 text-slate-950 dark:text-slate-100 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
               Administration
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight">
               User Management
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
               Create internal staff accounts, assign active Roles, and manage
               account access.
             </p>
@@ -436,7 +436,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
         {notice ? (
           <div
             aria-live="polite"
-            className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300"
             role="status"
           >
             {notice}
@@ -446,20 +446,20 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
         {pageError ? (
           <div
             aria-live="polite"
-            className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            className="mt-6 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-sm text-red-800 dark:text-red-300"
             role="alert"
           >
             {pageError}
           </div>
         ) : null}
 
-        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <form
             className="grid gap-4 md:grid-cols-2 xl:grid-cols-6"
             onSubmit={applySearch}
           >
             <label className="md:col-span-2 xl:col-span-2">
-              <span className="text-sm font-medium text-slate-800">Search</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Search</span>
               <input
                 className={inputClassName}
                 maxLength={100}
@@ -471,7 +471,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
             </label>
 
             <label>
-              <span className="text-sm font-medium text-slate-800">Status</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Status</span>
               <select
                 className={inputClassName}
                 onChange={(event) => {
@@ -487,7 +487,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
             </label>
 
             <label>
-              <span className="text-sm font-medium text-slate-800">Role</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Role</span>
               <select
                 className={inputClassName}
                 disabled={isLoadingRoles}
@@ -507,7 +507,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
             </label>
 
             <label>
-              <span className="text-sm font-medium text-slate-800">Sort by</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Sort by</span>
               <select
                 className={inputClassName}
                 onChange={(event) => {
@@ -525,7 +525,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
             </label>
 
             <label>
-              <span className="text-sm font-medium text-slate-800">Order</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Order</span>
               <select
                 className={inputClassName}
                 onChange={(event) => {
@@ -554,24 +554,24 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
           </form>
 
           {roleError ? (
-            <p className="mt-4 text-sm text-amber-700" role="alert">
+            <p className="mt-4 text-sm text-amber-700 dark:text-amber-300" role="alert">
               {roleError} Role filtering and assignment may be unavailable.
             </p>
           ) : null}
         </section>
 
-        <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+        <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
             <div>
               <h2 className="font-semibold">Internal Users</h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {pagination.total} {pagination.total === 1 ? "User" : "Users"}
               </p>
             </div>
-            <label className="flex items-center gap-2 text-sm text-slate-600">
+            <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
               Rows
               <select
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
+                className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5 text-slate-900 dark:text-slate-100"
                 onChange={(event) => {
                   setPageSize(Number(event.target.value));
                   setPage(1);
@@ -586,8 +586,8 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+            <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+              <thead className="bg-slate-50 dark:bg-slate-950 text-xs uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 <tr>
                   <th className="px-5 py-3 font-semibold" scope="col">
                     User
@@ -609,16 +609,16 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {isLoading ? (
                   <tr>
-                    <td className="px-5 py-10 text-center text-slate-600" colSpan={6}>
+                    <td className="px-5 py-10 text-center text-slate-600 dark:text-slate-400" colSpan={6}>
                       Loading Users…
                     </td>
                   </tr>
                 ) : users.length === 0 ? (
                   <tr>
-                    <td className="px-5 py-10 text-center text-slate-600" colSpan={6}>
+                    <td className="px-5 py-10 text-center text-slate-600 dark:text-slate-400" colSpan={6}>
                       No Users match the current filters.
                     </td>
                   </tr>
@@ -643,17 +643,17 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
                     return (
                       <tr className="align-top" key={user.id}>
                         <td className="px-5 py-4">
-                          <p className="font-semibold text-slate-950">
+                          <p className="font-semibold text-slate-950 dark:text-slate-100">
                             {user.name}
                             {isSelf ? (
-                              <span className="ml-2 text-xs font-medium text-emerald-700">
+                              <span className="ml-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                                 You
                               </span>
                             ) : null}
                           </p>
-                          <p className="mt-1 text-slate-600">{user.email}</p>
+                          <p className="mt-1 text-slate-600 dark:text-slate-400">{user.email}</p>
                           {user.phone ? (
-                            <p className="mt-1 text-slate-500">{user.phone}</p>
+                            <p className="mt-1 text-slate-500 dark:text-slate-400">{user.phone}</p>
                           ) : null}
                         </td>
                         <td className="px-5 py-4">
@@ -662,12 +662,12 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
                         <td className="px-5 py-4">
                           <RoleBadges roles={user.roles} />
                         </td>
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="px-5 py-4 text-slate-600 dark:text-slate-400">
                           {user.mustChangePassword
                             ? "Change required"
                             : "Current"}
                         </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-slate-600">
+                        <td className="whitespace-nowrap px-5 py-4 text-slate-600 dark:text-slate-400">
                           {formatDate(user.lastLoginAt, "Never")}
                         </td>
                         <td className="px-5 py-4">
@@ -706,7 +706,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
                             <span className="text-slate-400">No actions</span>
                           )}
                           {rowIsLoading ? (
-                            <p className="mt-2 text-xs text-slate-500">
+                            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                               Loading…
                             </p>
                           ) : null}
@@ -719,8 +719,8 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-4">
-            <p className="text-sm text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 px-5 py-4">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Page {Math.min(page, displayedTotalPages)} of {displayedTotalPages}
             </p>
             <div className="flex gap-2">
@@ -915,7 +915,7 @@ function TextField({
 }: TextFieldProps) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-slate-800">{label}</span>
+      <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{label}</span>
       <input
         autoComplete={autoComplete}
         autoFocus={autoFocus}
@@ -939,7 +939,7 @@ function PasswordFields({ autoFocus, disabled }: PasswordFieldsProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
           Temporary password
         </span>
         <input
@@ -954,7 +954,7 @@ function PasswordFields({ autoFocus, disabled }: PasswordFieldsProps) {
         />
       </label>
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
           Confirm temporary password
         </span>
         <input
@@ -967,7 +967,7 @@ function PasswordFields({ autoFocus, disabled }: PasswordFieldsProps) {
           type="password"
         />
       </label>
-      <p className="text-sm text-slate-600 sm:col-span-2">
+      <p className="text-sm text-slate-600 dark:text-slate-400 sm:col-span-2">
         Use at least {MINIMUM_PASSWORD_LENGTH} characters. The password is sent
         only with this protected request and is never shown by the application.
       </p>
@@ -990,16 +990,16 @@ function RoleChecklist({
 
   return (
     <fieldset disabled={disabled}>
-      <legend className="text-sm font-medium text-slate-800">Active Roles</legend>
+      <legend className="text-sm font-medium text-slate-800 dark:text-slate-200">Active Roles</legend>
       {roles.length === 0 ? (
-        <p className="mt-2 rounded-lg bg-slate-50 px-3 py-3 text-sm text-slate-600">
+        <p className="mt-2 rounded-lg bg-slate-50 dark:bg-slate-950 px-3 py-3 text-sm text-slate-600 dark:text-slate-400">
           No assignable active Roles are available.
         </p>
       ) : (
-        <div className="mt-2 grid gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
+        <div className="mt-2 grid gap-2 rounded-lg border border-slate-200 dark:border-slate-800 p-3 sm:grid-cols-2">
           {roles.map((role) => (
             <label
-              className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-800 hover:bg-slate-50"
+              className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-950"
               key={role.id}
             >
               <input
@@ -1044,7 +1044,7 @@ function Modal({ children, description, isBusy, onClose, title }: ModalProps) {
         aria-describedby="user-dialog-description"
         aria-labelledby="user-dialog-title"
         aria-modal="true"
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl"
         role="dialog"
       >
         <div className="flex items-start justify-between gap-4">
@@ -1056,7 +1056,7 @@ function Modal({ children, description, isBusy, onClose, title }: ModalProps) {
               {title}
             </h2>
             <p
-              className="mt-2 text-sm leading-6 text-slate-600"
+              className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400"
               id="user-dialog-description"
             >
               {description}
@@ -1064,7 +1064,7 @@ function Modal({ children, description, isBusy, onClose, title }: ModalProps) {
           </div>
           <button
             aria-label="Close dialog"
-            className="rounded-lg px-2 py-1 text-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:opacity-50"
+            className="rounded-lg px-2 py-1 text-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-50"
             disabled={isBusy}
             onClick={onClose}
             type="button"
@@ -1094,7 +1094,7 @@ function FormActions({
   submittingLabel,
 }: FormActionsProps) {
   return (
-    <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+    <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5">
       <button
         className={secondaryButtonClassName}
         disabled={isBusy}
@@ -1118,7 +1118,7 @@ function DialogError({ message }: { message: string | null }) {
   return message ? (
     <p
       aria-live="polite"
-      className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+      className="rounded-lg bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300"
       role="alert"
     >
       {message}
@@ -1131,8 +1131,8 @@ function StatusBadge({ isActive }: { isActive: boolean }) {
     <span
       className={
         isActive
-          ? "inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800"
-          : "inline-flex rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700"
+          ? "inline-flex rounded-full bg-emerald-100 dark:bg-emerald-950 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300"
+          : "inline-flex rounded-full bg-slate-200 dark:bg-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-300"
       }
     >
       {isActive ? "Active" : "Inactive"}
@@ -1152,7 +1152,7 @@ function RoleBadges({ roles }: { roles: ManagedRole[] }) {
           className={
             role.isActive
               ? "rounded-full bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800"
-              : "rounded-full bg-slate-100 px-2 py-1 text-xs font-medium text-slate-500 line-through"
+              : "rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-500 dark:text-slate-400 line-through"
           }
           key={role.id}
         >
@@ -1172,7 +1172,7 @@ type RowActionButtonProps = {
 function RowActionButton({ disabled, label, onClick }: RowActionButtonProps) {
   return (
     <button
-      className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
       disabled={disabled}
       onClick={onClick}
       type="button"

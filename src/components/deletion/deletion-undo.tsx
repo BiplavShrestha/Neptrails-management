@@ -104,7 +104,7 @@ export function DeletionUndoBanner() {
               <p className="mt-1 text-sm text-slate-300">{pending?.label}</p>
             </div>
             <button
-              className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50"
+              className="rounded-lg bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-950 dark:text-slate-100 disabled:opacity-50"
               disabled={restoring}
               onClick={() => void undo()}
               type="button"

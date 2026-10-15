@@ -22,6 +22,7 @@ export const SUPPORTED_DELETION_ENTITY_TYPES = [
   "Discovery",
   "DiscoveryTask",
   "DiscoveryNote",
+  "ContactCall",
   "CustomTable",
   "CustomField",
   "CustomRecord",
@@ -85,6 +86,7 @@ type DeletionMember = {
   displayName: string | null;
   deletionGroupId: string | null;
   deletedAt: Date;
+  deletedById: string | null;
   purgeAfter: Date;
   restoredAt: Date | null;
   permanentlyDeletedAt: Date | null;
@@ -288,7 +290,9 @@ export async function restoreDeletedItem(
   deletionRecordId: string,
   now = new Date(),
 ) {
-  authorize(actor, "DELETED_ITEMS_RESTORE");
+  const immediateCallUndo = !actor.permissions.includes("DELETED_ITEMS_RESTORE");
+  if (immediateCallUndo) authorizeCallDeletion(actor);
+  else authorize(actor, "DELETED_ITEMS_RESTORE");
   return client.$transaction(
     async (transaction) => {
       const requested = await transaction.deletionRecord.findUnique({
@@ -296,6 +300,7 @@ export async function restoreDeletedItem(
         select: deletionMemberSelect,
       });
       if (!requested) throw deletionRecordNotFoundError();
+      if (immediateCallUndo) assertImmediateCallUndo(requested, actor.id, now);
 
       const initialMembers = requested.deletionGroupId
         ? await transaction.deletionRecord.findMany({
@@ -324,11 +329,15 @@ export async function restoreDeletedItem(
               select: deletionMemberSelect,
             }),
           ].filter((record): record is DeletionMember => Boolean(record));
-      await assertActorStillAuthorized(
-        transaction,
-        actor.id,
-        "DELETED_ITEMS_RESTORE",
-      );
+      if (immediateCallUndo) {
+        if (members.length !== 1) throw new AuthError("RESTORE_NOT_ALLOWED", "Undo is only available for this recording.", 403);
+        assertImmediateCallUndo(members[0]!, actor.id, now);
+        for (const permission of ["CONTACT_DELETE", "DISCOVERY_VIEW", "CONTACT_VIEW"]) {
+          await assertActorStillAuthorized(transaction, actor.id, permission);
+        }
+      } else {
+        await assertActorStillAuthorized(transaction, actor.id, "DELETED_ITEMS_RESTORE");
+      }
       if (members.some(({ entityType }) => entityType === "Discovery")) {
         await assertActorStillAuthorized(
           transaction,
@@ -485,6 +494,7 @@ const deletionMemberSelect = Prisma.validator<Prisma.DeletionRecordSelect>()({
   displayName: true,
   deletionGroupId: true,
   deletedAt: true,
+  deletedById: true,
   purgeAfter: true,
   restoredAt: true,
   permanentlyDeletedAt: true,
@@ -499,7 +509,10 @@ async function softDeleteTargets(
   groupDescription?: string | null,
 ): Promise<SoftDeleteResult[]> {
   if (targets.length === 0) throw validationError("No records were selected.");
-  for (const target of targets) authorize(actor, deletePermission(target.entityType));
+  for (const target of targets) {
+    authorize(actor, deletePermission(target.entityType));
+    if (target.entityType === "ContactCall") authorizeCallDeletion(actor);
+  }
   const purgeAfter = recoveryDeadline(now);
 
   return client.$transaction(async (transaction) => {
@@ -511,6 +524,10 @@ async function softDeleteTargets(
         actor.id,
         deletePermission(target.entityType),
       );
+      if (target.entityType === "ContactCall") {
+        await assertActorStillAuthorized(transaction, actor.id, "DISCOVERY_VIEW");
+        await assertActorStillAuthorized(transaction, actor.id, "CONTACT_VIEW");
+      }
     }
     const entities = await loadEntitiesForTargets(transaction, targets);
     await preflightDelete(transaction, targets, entities);
@@ -585,7 +602,7 @@ async function preflightDelete(
         409,
       );
     }
-    if (entity.entityType === "DiscoveryTask" || entity.entityType === "DiscoveryNote") {
+    if (entity.entityType === "DiscoveryTask" || entity.entityType === "DiscoveryNote" || entity.entityType === "ContactCall") {
       const parentIncluded = targetKeys.has(`Discovery:${entity.discoveryId}`);
       if (!parentIncluded) {
         const parent = await transaction.discovery.findFirst({
@@ -711,7 +728,7 @@ export async function preflightRestore(
       );
     }
     if (
-      (entity.entityType === "DiscoveryTask" || entity.entityType === "DiscoveryNote") &&
+      (entity.entityType === "DiscoveryTask" || entity.entityType === "DiscoveryNote" || entity.entityType === "ContactCall") &&
       !restoringDiscoveryIds.has(entity.discoveryId)
     ) {
       const parent = await transaction.discovery.findFirst({
@@ -771,7 +788,7 @@ async function loadEntitiesForTargets(
         target.entityId,
       );
       if (
-        (target.entityType === "DiscoveryTask" || target.entityType === "DiscoveryNote") &&
+        (target.entityType === "DiscoveryTask" || target.entityType === "DiscoveryNote" || target.entityType === "ContactCall") &&
         target.discoveryId !== entity.discoveryId
       ) {
         throw entityNotFoundError(target.entityType);
@@ -807,6 +824,15 @@ async function loadEntity(
   entityType: SupportedDeletionEntityType,
   entityId: string,
 ): Promise<LoadedEntity> {
+  if (entityType === "ContactCall") {
+    const row = await transaction.contactCall.findUnique({ where: { id: entityId }, select: {
+      id: true, discoveryId: true, calledAt: true, deletedAt: true, deletedById: true, purgeAfter: true, createdAt: true,
+    } });
+    if (!row) throw entityNotFoundError(entityType);
+    return { entityType, id: row.id, discoveryId: row.discoveryId,
+      displayName: `Call recording · ${row.calledAt.toLocaleString("en-GB", { timeZone: "Asia/Kathmandu" })} · Nepal`,
+      deletedAt: row.deletedAt, deletedById: row.deletedById, purgeAfter: row.purgeAfter, updatedAt: row.createdAt };
+  }
   if (entityType === "Discovery") {
     const row = await transaction.discovery.findUnique({
       where: { id: entityId },
@@ -912,7 +938,7 @@ async function acquireLocks(
   transaction: Prisma.TransactionClient,
   entities: LoadedEntity[],
 ) {
-  const discoveryIds = [...new Set(entities.filter(({ entityType }) => ["Discovery", "DiscoveryTask", "DiscoveryNote"].includes(entityType)).map(({ discoveryId }) => discoveryId))].sort();
+  const discoveryIds = [...new Set(entities.filter(({ entityType }) => ["Discovery", "DiscoveryTask", "DiscoveryNote", "ContactCall"].includes(entityType)).map(({ discoveryId }) => discoveryId))].sort();
   for (const discoveryId of discoveryIds) {
     await acquireDiscoveryLifecycleLock(transaction, discoveryId);
   }
@@ -946,6 +972,16 @@ async function softDeleteEntityRow(
   deletedAt: Date,
   purgeAfter: Date,
 ) {
+  if (entity.entityType === "ContactCall") {
+    await transaction.contactCall.update({ where: { id: entity.id }, data: { deletedAt, deletedById: actorId, purgeAfter }, select: { id: true } });
+    // Invalidate in-flight results even if this recording is immediately restored.
+    // An already-sent external request cannot be recalled; it must not save a draft.
+    await transaction.contactCallTranscription.updateMany({ where: { callId: entity.id, status: "PROCESSING" },
+      data: { status: "FAILED", errorCode: "RECORDING_DELETED", finishedAt: deletedAt } });
+    await transaction.contactCallExtractionRequest.updateMany({ where: { transcript: { callId: entity.id }, status: "PROCESSING" },
+      data: { status: "FAILED", errorCode: "RECORDING_DELETED", finishedAt: deletedAt } });
+    return;
+  }
   const data = {
     deletedAt,
     deletedById: actorId,
@@ -954,6 +990,8 @@ async function softDeleteEntityRow(
   };
   if (entity.entityType === "Discovery") {
     await transaction.discovery.update({ where: { id: entity.id }, data, select: { id: true } });
+    await transaction.contactCallExtractionRequest.updateMany({ where: { transcript: { call: { discoveryId: entity.id } }, status: "PROCESSING" },
+      data: { status: "FAILED", errorCode: "RECORDING_DELETED", finishedAt: deletedAt } });
   } else if (entity.entityType === "DiscoveryTask") {
     await transaction.discoveryTask.update({ where: { id: entity.id }, data, select: { id: true } });
   } else if (entity.entityType === "DiscoveryNote") {
@@ -975,6 +1013,10 @@ async function restoreEntityRow(
   transaction: Prisma.TransactionClient,
   entity: LoadedEntity,
 ) {
+  if (entity.entityType === "ContactCall") {
+    await transaction.contactCall.update({ where: { id: entity.id }, data: { deletedAt: null, deletedById: null, purgeAfter: null }, select: { id: true } });
+    return;
+  }
   const data = {
     deletedAt: null,
     deletedById: null,
@@ -1051,6 +1093,7 @@ function deletePermission(entityType: SupportedDeletionEntityType) {
     Discovery: "DISCOVERY_DELETE",
     DiscoveryTask: "TASK_DELETE",
     DiscoveryNote: "DISCOVERY_INTERNAL_NOTE_DELETE",
+    ContactCall: "CONTACT_DELETE",
     CustomTable: "CUSTOM_TABLE_DELETE",
     CustomField: "CUSTOM_FIELD_DELETE",
     CustomRecord: "CUSTOM_RECORD_DELETE",
@@ -1063,6 +1106,7 @@ function deletePermission(entityType: SupportedDeletionEntityType) {
 function deleteAuditAction(entityType: SupportedDeletionEntityType) {
   const actions: Record<SupportedDeletionEntityType, string> = {
     Discovery: "DISCOVERY_DELETED", DiscoveryTask: "DISCOVERY_TASK_DELETED", DiscoveryNote: "DISCOVERY_NOTE_DELETED",
+    ContactCall: "CONTACT_CALL_DELETED",
     CustomTable: "CUSTOM_TABLE_DELETED", CustomField: "CUSTOM_FIELD_DELETED", CustomRecord: "CUSTOM_RECORD_DELETED",
     CustomRelation: "CUSTOM_RELATION_DELETED", CustomRelationValue: "CUSTOM_RELATION_VALUE_DELETED",
   };
@@ -1072,6 +1116,7 @@ function deleteAuditAction(entityType: SupportedDeletionEntityType) {
 function restoreAuditAction(entityType: SupportedDeletionEntityType) {
   const actions: Record<SupportedDeletionEntityType, string> = {
     Discovery: "DISCOVERY_RESTORED", DiscoveryTask: "DISCOVERY_TASK_RESTORED", DiscoveryNote: "DISCOVERY_NOTE_RESTORED",
+    ContactCall: "CONTACT_CALL_RESTORED",
     CustomTable: "CUSTOM_TABLE_RESTORED", CustomField: "CUSTOM_FIELD_RESTORED", CustomRecord: "CUSTOM_RECORD_RESTORED",
     CustomRelation: "CUSTOM_RELATION_RESTORED", CustomRelationValue: "CUSTOM_RELATION_VALUE_RESTORED",
   };
@@ -1079,6 +1124,7 @@ function restoreAuditAction(entityType: SupportedDeletionEntityType) {
 }
 
 function entityNotFoundError(entityType: SupportedDeletionEntityType) {
+  if (entityType === "ContactCall") return new AuthError("CONTACT_CALL_NOT_FOUND", "Call recording was not found.", 404);
   if (entityType === "Discovery") {
     return new AuthError("DISCOVERY_NOT_FOUND", "Discovery was not found.", 404);
   }
@@ -1141,6 +1187,17 @@ function validationError(message: string) {
 function authorize(actor: AuthUser, permission: string) {
   assertPasswordChangeState(actor);
   assertPermission(actor, permission);
+}
+
+function authorizeCallDeletion(actor: AuthUser) {
+  for (const permission of ["DISCOVERY_VIEW", "CONTACT_VIEW", "CONTACT_DELETE"]) authorize(actor, permission);
+}
+
+function assertImmediateCallUndo(member: DeletionMember, actorId: string, now: Date) {
+  if (member.entityType !== "ContactCall" || member.deletionGroupId || member.deletedById !== actorId ||
+    now < member.deletedAt || now.getTime() >= member.deletedAt.getTime() + DELETE_UNDO_SECONDS * 1_000) {
+    throw new AuthError("NOT_AUTHORIZED", "Recording Undo is available to its deleter for 10 seconds. Later recovery requires Deleted Items restore permission.", 403);
+  }
 }
 
 async function assertActorStillAuthorized(

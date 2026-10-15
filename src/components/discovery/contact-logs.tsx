@@ -25,6 +25,7 @@ type ContactLogsProps = {
   canEdit: boolean;
   canChangeStatus: boolean;
   onStatusChanged: (status: DiscoveryStatusValue) => void;
+  refreshKey?: number;
 };
 
 type ContactPayload = {
@@ -50,6 +51,7 @@ export function ContactLogs({
   canEdit,
   canChangeStatus,
   onStatusChanged,
+  refreshKey = 0,
 }: ContactLogsProps) {
   const [contacts, setContacts] = useState<ContactLogRecord[]>([]);
   const [statusOptions, setStatusOptions] = useState<StatusOptions | null>(null);
@@ -87,6 +89,7 @@ export function ContactLogs({
           loadContacts(controller.signal),
           loadStatusOptions(controller.signal),
         ]);
+        if (!controller.signal.aborted) setError(null);
       } catch (loadError) {
         if (!controller.signal.aborted) {
           setError(getErrorMessage(loadError, "Unable to load Contact Logs."));
@@ -97,7 +100,7 @@ export function ContactLogs({
     }
     void load();
     return () => controller.abort();
-  }, [canView, loadContacts, loadStatusOptions]);
+  }, [canView, loadContacts, loadStatusOptions, refreshKey]);
 
   if (!canView) return null;
 
@@ -131,18 +134,18 @@ export function ContactLogs({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><h2 className="text-lg font-semibold text-slate-950">Contact Logs</h2><p className="mt-1 text-sm text-slate-600">Append-oriented outreach history with separate attempt and outcome fields.</p></div>
+        <div><h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Contact Logs</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Append-oriented outreach history with separate attempt and outcome fields.</p></div>
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Add Contact</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600">Loading Contact Logs…</p> : contacts.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-600">No Contact Logs recorded.</p> : <div className="mt-5 space-y-4">
-        {contacts.map((contact) => <article className="rounded-xl border border-slate-200 p-4" key={contact.id}>
-          <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold text-slate-950">{contact.contactMode}</h3><p className="mt-1 text-xs text-slate-500">{formatDateTime(contact.contactedAt)} · {contact.createdBy?.name ?? "Former or unavailable user"}</p></div>{canEdit ? <button className={secondaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "edit", contact }); }} type="button">Edit</button> : null}</div>
+      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Contact Logs…</p> : contacts.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Contact Logs recorded.</p> : <div className="mt-5 space-y-4">
+        {contacts.map((contact) => <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4" key={contact.id}>
+          <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold text-slate-950 dark:text-slate-100">{contact.contactMode}</h3><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{formatDateTime(contact.contactedAt)} · {contact.createdBy?.name ?? "Former or unavailable user"}</p></div>{canEdit ? <button className={secondaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "edit", contact }); }} type="button">Edit</button> : null}</div>
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3"><ContactValue label="Attempt State" value={contact.attemptState} /><ContactValue label="Outcome" value={contact.outcome} /><ContactValue label="Purpose" value={contact.purpose} /></dl>
-          {contact.statusHistory ? <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">Linked transition: {contact.statusHistory.previousStatus ? formatDiscoveryStatus(contact.statusHistory.previousStatus) : "Baseline"} → {formatDiscoveryStatus(contact.statusHistory.newStatus)}</p> : null}
-          {contact.details ? <div className="mt-4 border-t border-slate-100 pt-3"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Details</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-700">{contact.details}</p></div> : null}
+          {contact.statusHistory ? <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950 px-3 py-2 text-sm text-emerald-900 dark:text-emerald-200">Linked transition: {contact.statusHistory.previousStatus ? formatDiscoveryStatus(contact.statusHistory.previousStatus) : "Baseline"} → {formatDiscoveryStatus(contact.statusHistory.newStatus)}</p> : null}
+          {contact.details ? <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Details</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-slate-700 dark:text-slate-300">{contact.details}</p></div> : null}
         </article>)}
       </div>}
       {dialog ? <ManagementDialog busy={isMutating} description="Contact history is preserved. Editing cannot change a linked status-history event." onClose={() => { if (!isMutating) setDialog(null); }} title={dialog.kind === "edit" ? "Edit Contact" : "Add Contact"}><ContactForm busy={isMutating} canChangeStatus={canChangeStatus && dialog.kind === "create"} error={mutationError} initial={dialog.kind === "edit" ? dialog.contact : undefined} onCancel={() => setDialog(null)} onSave={save} statusOptions={statusOptions} /></ManagementDialog> : null}
@@ -180,13 +183,13 @@ function ContactForm({ busy, canChangeStatus, error, initial, onCancel, onSave, 
     <div className="grid gap-4 sm:grid-cols-2"><FormField label="Contact Date/Time"><input className={inputClassName} disabled={busy} onChange={(event) => setContactedAt(event.target.value)} required type="datetime-local" value={contactedAt} /></FormField><FormField label="Contact Mode"><input className={inputClassName} disabled={busy} maxLength={200} onChange={(event) => setContactMode(event.target.value)} placeholder="Phone Call, Email, Visit…" required value={contactMode} /></FormField><FormField label="Attempt State"><input className={inputClassName} disabled={busy} maxLength={500} onChange={(event) => setAttemptState(event.target.value)} placeholder="Success, No Answer, Busy…" value={attemptState} /></FormField><FormField label="Outcome"><input className={inputClassName} disabled={busy} maxLength={500} onChange={(event) => setOutcome(event.target.value)} placeholder="Interested, Follow Up…" value={outcome} /></FormField></div>
     <FormField label="Purpose"><input className={inputClassName} disabled={busy} maxLength={500} onChange={(event) => setPurpose(event.target.value)} value={purpose} /></FormField>
     <FormField label="Details"><textarea className={`${inputClassName} min-h-28`} disabled={busy} maxLength={20000} onChange={(event) => setDetails(event.target.value)} value={details} /></FormField>
-    {canChangeStatus && statusOptions?.allowedTransitions.length ? <fieldset className="rounded-xl border border-slate-200 p-4"><label className="flex items-center gap-3 text-sm font-semibold text-slate-900"><input checked={changeStatus} disabled={busy} onChange={(event) => { setChangeStatus(event.target.checked); if (event.target.checked && !status) setStatus(statusOptions.allowedTransitions[0]!.status); }} type="checkbox" />Change Discovery status with this Contact</label>{changeStatus ? <div className="mt-4 space-y-4"><FormField label="New Status"><select className={inputClassName} disabled={busy} onChange={(event) => setStatus(event.target.value as DiscoveryStatusValue)} value={status}>{statusOptions.allowedTransitions.map((option) => <option key={option.status} value={option.status}>{formatDiscoveryStatus(option.status)}{option.reasonRequired ? " — reason required" : ""}</option>)}</select></FormField><FormField label={`Reason ${selected?.reasonRequired ? "(required)" : "(optional)"}`}><textarea className={`${inputClassName} min-h-20`} disabled={busy} maxLength={10000} onChange={(event) => setReason(event.target.value)} value={reason} /></FormField></div> : null}</fieldset> : null}
-    <div className="flex justify-end gap-3 border-t border-slate-200 pt-5"><button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button><button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initial ? "Save Contact" : "Add Contact"}</button></div>
+    {canChangeStatus && statusOptions?.allowedTransitions.length ? <fieldset className="rounded-xl border border-slate-200 dark:border-slate-800 p-4"><label className="flex items-center gap-3 text-sm font-semibold text-slate-900 dark:text-slate-100"><input checked={changeStatus} disabled={busy} onChange={(event) => { setChangeStatus(event.target.checked); if (event.target.checked && !status) setStatus(statusOptions.allowedTransitions[0]!.status); }} type="checkbox" />Change Discovery status with this Contact</label>{changeStatus ? <div className="mt-4 space-y-4"><FormField label="New Status"><select className={inputClassName} disabled={busy} onChange={(event) => setStatus(event.target.value as DiscoveryStatusValue)} value={status}>{statusOptions.allowedTransitions.map((option) => <option key={option.status} value={option.status}>{formatDiscoveryStatus(option.status)}{option.reasonRequired ? " — reason required" : ""}</option>)}</select></FormField><FormField label={`Reason ${selected?.reasonRequired ? "(required)" : "(optional)"}`}><textarea className={`${inputClassName} min-h-20`} disabled={busy} maxLength={10000} onChange={(event) => setReason(event.target.value)} value={reason} /></FormField></div> : null}</fieldset> : null}
+    <div className="flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5"><button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button><button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initial ? "Save Contact" : "Add Contact"}</button></div>
   </form>;
 }
 
-function FormField({ children, label }: { children: React.ReactNode; label: string }) { return <label className="block"><span className="text-sm font-medium text-slate-800">{label}</span>{children}</label>; }
-function ContactValue({ label, value }: { label: string; value: string | null }) { return <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</dt><dd className="mt-1 text-slate-800">{value || "—"}</dd></div>; }
+function FormField({ children, label }: { children: React.ReactNode; label: string }) { return <label className="block"><span className="text-sm font-medium text-slate-800 dark:text-slate-200">{label}</span>{children}</label>; }
+function ContactValue({ label, value }: { label: string; value: string | null }) { return <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</dt><dd className="mt-1 text-slate-800 dark:text-slate-200">{value || "—"}</dd></div>; }
 function blankToNull(value: string): string | null { return value.trim() || null; }
 function formatDateTime(value: string): string { const date = new Date(value); return Number.isNaN(date.getTime()) ? "Unknown" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date); }
 function toDateTimeLocal(value: string): string { const date = new Date(value); if (Number.isNaN(date.getTime())) return ""; const offset = date.getTimezoneOffset() * 60_000; return new Date(date.getTime() - offset).toISOString().slice(0, 16); }

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import {
   ANALYTICS_NAVIGATION_PERMISSIONS,
+  MARKETING_NAVIGATION_PERMISSIONS,
   AREA_NAVIGATION_PERMISSIONS,
   AUDIT_NAVIGATION_PERMISSIONS,
   DATA_NAVIGATION_PERMISSIONS,
@@ -21,12 +22,14 @@ import type { AuthUser } from "./types";
 export type AppSection =
   | "dashboard"
   | "discoveries"
+  | "discoveryTrailRoutes"
   | "discoveryAreas"
   | "discoveryTypes"
   | "sales"
   | "data"
   | "deletedItems"
   | "analytics"
+  | "marketing"
   | "audit"
   | "users"
   | "roles"
@@ -57,6 +60,7 @@ export function canAccessAppSection(
       );
     case "discoveryTypes":
       return hasAnyPermission(user.permissions, TYPE_NAVIGATION_PERMISSIONS);
+    case "discoveryTrailRoutes":
     case "discoveryAreas":
       return hasAnyPermission(user.permissions, AREA_NAVIGATION_PERMISSIONS);
     case "sales":
@@ -73,6 +77,8 @@ export function canAccessAppSection(
         user.permissions,
         ANALYTICS_NAVIGATION_PERMISSIONS,
       );
+    case "marketing":
+      return hasAnyPermission(user.permissions, MARKETING_NAVIGATION_PERMISSIONS);
     case "audit":
       return hasAnyPermission(user.permissions, AUDIT_NAVIGATION_PERMISSIONS);
     case "users":

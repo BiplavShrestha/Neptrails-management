@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   ANALYTICS_NAVIGATION_PERMISSIONS,
+  MARKETING_NAVIGATION_PERMISSIONS,
   AREA_NAVIGATION_PERMISSIONS,
   AUDIT_NAVIGATION_PERMISSIONS,
   buildNavigation,
@@ -102,6 +103,7 @@ test("navigation visibility and protected-route access share one permission poli
       permissions: TYPE_NAVIGATION_PERMISSIONS,
       section: "discoveryTypes",
     },
+    { item: "discovery-trail-routes", permissions: AREA_NAVIGATION_PERMISSIONS, section: "discoveryTrailRoutes" },
     {
       item: "discovery-areas",
       permissions: AREA_NAVIGATION_PERMISSIONS,
@@ -116,6 +118,11 @@ test("navigation visibility and protected-route access share one permission poli
       item: "data",
       permissions: DATA_NAVIGATION_PERMISSIONS,
       section: "data",
+    },
+    {
+      item: "marketing",
+      permissions: MARKETING_NAVIGATION_PERMISSIONS,
+      section: "marketing",
     },
     {
       item: "analytics",

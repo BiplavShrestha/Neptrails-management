@@ -1,5 +1,17 @@
 # Neptrails Discovery and Sales Management System
 
+Recording rows now offer confirmed **Delete recording**, 10-second Undo and
+30-day recovery through Deleted Items. Audio/history remain stored for recovery;
+existing contact data is not reverted. See
+[recording deletion](reference/call-recording-deletion-20261014.md) for checks and limits.
+
+Call info now includes private recordings, full transcript revisions, manual
+AI-result import, confirmed field updates and conflict-aware Undo. Optional
+[Groq Free Plan transcription](reference/groq-free-transcription-20261013.md)
+creates a draft for human confirmation; extraction remains manual. See
+[call review implementation](reference/contact-call-review-20261013.md) for usage,
+permissions, tests, storage and the exact supported scope.
+
 ## Overview
 
 Neptrails Discovery and Sales Management System is a standalone internal application for managing tourism-property discovery, verification, sales follow-up, manual ownership conversion, onboarding, and internal listing/bookable workflow.
@@ -208,10 +220,76 @@ leaves ambiguous values unassigned. The 19 iPhone Notes Details and one payment
 related Details cell were withheld from general Discovery Details. The source
 document remains the reference for those original cells.
 
-The three Discovery image JSON fields contain `Photos/...` paths relative to the
-Sales folder; image files were not copied into the application or made publicly
-accessible. The current Discovery UI displays these references as JSON. Keeping
-the source `Sales` folder available is necessary to resolve the files later.
+The 583 images have been copied without modification into private, Git-ignored
+`storage/sales/Photos`. The existing three image JSON fields still contain their
+original `Photos/...` references. Authenticated Discovery detail pages show matching
+image galleries; previews require `DISCOVERY_VIEW` and are unavailable
+when the Discovery is deleted. Originals are never placed in `public/`.
+
+To provision the same private images on another local checkout:
+
+```bash
+node --import tsx scripts/copy-sales-images.ts --source /absolute/path/to/Sales/Discovery_finalpoint_list.md --dry-run
+node --import tsx scripts/copy-sales-images.ts --source /absolute/path/to/Sales/Discovery_finalpoint_list.md --apply
+```
+
+The copy verifies checksums and refuses conflicting destination files. The runtime
+defaults to `storage/sales`; `DISCOVERY_IMAGE_ROOT` may point to a private directory
+containing `Photos/`. Back up this directory separately from PostgreSQL. JPG/PNG
+originals up to 64 MB are supported (the handover includes one 48 MB PNG). Sharp,
+already used by Next.js and now a direct dependency, generates bounded WebP
+previews without EXIF. Unknown legacy JSON remains preserved but is not rendered
+as arbitrary remote URLs.
+
+The October 12, 2026 additive migration adds a unique generated system FID and
+nullable manual onboarding likelihood (1–5). Existing usable numeric FIDs are
+retained; new records always receive a new number even with a supplied Source FID.
+Search defaults to exact system FID for numbers; select Phone for phone searches.
+Likelihood starts as Not assessed and is editable from the list or Discovery form.
+After migrating and generating Prisma Client, restart the local dev server.
+
+`node --import tsx scripts/test-discovery-fid-migration.ts` is an optional Docker
+integration check. It creates a randomly named isolated test schema in the
+dedicated database, tests the migration and concurrent allocation, then removes
+only that test schema. It does not insert records into the application tables.
+
+## Property Call info
+
+The Discovery list has a Call info column for each property and no image column.
+Open Call info to maintain Primary, Secondary, Third and Fourth numbers in the
+Contact numbers section, each
+with Info (for example owner, reception or WhatsApp). The original phone remains
+visible as Source phone and prefills Primary until the directory is first saved.
+Changes require DISCOVERY_EDIT; viewing requires DISCOVERY_VIEW. Another editor’s
+newer save triggers a conflict message instead of being overwritten.
+
+The October 13, 2026 additive migration adds nullable Discovery.phoneContacts.
+Run the normal migrate-deploy/generate steps and restart the app. Existing data
+is preserved; no seed or contact-history backfill is needed.
+
+## Automatic call-information extraction
+
+After reviewing and saving a transcript, open Extracted information, confirm
+permission to send the saved text to Groq, and click **Extract information**.
+Uses the existing server-side GROQ_API_KEY and GROQ_FREE_PLAN_CONFIRMED=true;
+keep the account on Free Plan. The same flag is an attestation, not billing enforcement.
+Review suggestions and explicitly confirm chosen changes. Existing values are never
+automatically replaced. Explicit owner contact names can be reviewed for the Owner
+name column. Choose where each extracted number belongs: Owner/Hotel primary or
+secondary, or Other/unassigned. Review Info, WhatsApp, Viber and other apps before
+confirming. Same values are unchanged; missing attributes never clear data. A
+different saved number stays protected: choose an empty slot or organize the
+directory separately. The original source phone is preserved. Advanced manual
+JSON import is still available, including for transcripts above 12,000 UTF-8 bytes.
+No paid fallback, silent truncation, automatic retries or background extraction.
+Apply migrations, generate Prisma client and restart after this upgrade.
+
+Existing transcripts can use **Extract again with contact mapping**, with fresh
+external-processing consent. Previous results and applied changes stay in history.
+The old Name heading is now Detail, preserving its contents. Owner name is a
+separate contact field, not approval of ownership. See
+reference/grouped-contact-extraction-20261014.md.
+Details: [extraction report](reference/groq-information-extraction-20261014.md).
 
 ## Deletion & Recovery
 

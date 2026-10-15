@@ -30,6 +30,7 @@ export type DiscoveryRelationOption = {
 export type DiscoveryOptions = {
   types: DiscoveryRelationOption[];
   areas: DiscoveryRelationOption[];
+  trailRoutes?: DiscoveryRelationOption[];
 };
 
 export type DiscoveryLocation = {
@@ -39,9 +40,12 @@ export type DiscoveryLocation = {
 
 export type DiscoveryDetailRecord = {
   id: string;
+  fid: number;
+  onboardingLikelihood: number | null;
   finalpointFid: string | null;
   name: string | null;
   propertyName: string | null;
+  ownerContactName?: string | null;
   typeId: string | null;
   type: DiscoveryRelationOption | null;
   phone: string | null;
@@ -49,6 +53,8 @@ export type DiscoveryDetailRecord = {
   details: string | null;
   areaId: string | null;
   area: DiscoveryRelationOption | null;
+  trailRoutes?: string[];
+  assignedTrailRoutes?: DiscoveryRelationOption[];
   location: DiscoveryLocation | null;
   photos: unknown;
   discoveryListingImages: unknown;
@@ -61,6 +67,9 @@ export type DiscoveryDetailRecord = {
 };
 
 export type DiscoveryMutationPayload = {
+  trailRouteIds?: string[];
+  ownerContactName: string | null;
+  onboardingLikelihood: number | null;
   finalpointFid: string | null;
   name: string | null;
   propertyName: string | null;
@@ -235,6 +244,9 @@ export function getDiscoveryWorkflowCapabilities(
 }
 
 export function formatDiscoveryStatus(status: string): string {
+  if (status === "VERIFIED" || status === "PUBLISHED") {
+    return `${status === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
+  }
   return status
     .toLocaleLowerCase("en-US")
     .split("_")

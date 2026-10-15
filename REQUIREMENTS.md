@@ -51,6 +51,9 @@
 - DISC-005: Discovery shall support optional Area.
 - DISC-006: Discovery shall support manual ownerName/ownerPhone.
 - DISC-007: Generic edit shall not silently modify status.
+- DISC-008: A property may have multiple manually assigned catalogue Trail Routes,
+  separate from Area. Preserve existing fields, validate on the server, require
+  existing create/edit permissions, and audit route edits transactionally.
 
 ## Types
 
@@ -167,6 +170,25 @@
 - ANALYTICS-004: Staff analytics requires ANALYTICS_STAFF_VIEW.
 - ANALYTICS-005: Do not claim main NepTrails bookings/revenue/traffic.
 
+## Marketing — October 14, 2026
+
+- MKT-001: Provide a Marketing entry under Workspace, requiring ANALYTICS_VIEW.
+- MKT-002: Gate Discovery, Contact, Task and Source data by their existing view
+  permissions on the server; hidden data is not zero and produces no recommendations.
+- MKT-003: Reuse existing operational metric definitions and exclude soft-deleted parents.
+- MKT-004: Distinguish current inventory, actual dated stage history and user assumptions.
+- MKT-005: Risks/actions must show evidence and measurement criteria, without invented uplift.
+- MKT-006: What-if planning is client-local arithmetic with validated bounds, unknown
+  response rates by default, limited-history warnings, and no operational writes.
+- MKT-007: An experiment worksheet is an explicitly unsaved draft, not a campaign or approval.
+- MKT-008: No autonomous agents, campaign dispatch, external provider requests, or revenue
+  attribution are implied by this initial workspace. Document the next data requirements.
+- MKT-009: Areas and Trail Routes are primary Marketing dimensions, with current
+  assignment coverage, route/Area breakdowns and an Area × Route comparison.
+  Unknown assignments remain explicit; do not seed or infer geographic data.
+- MKT-010: A multi-route property counts once per route. Overlapping route counts
+  are not summed as unique audience size, demand, conversion, or market size.
+
 ## Security / Reliability
 
 - SEC-001: State-changing cookie-auth requests require CSRF/origin protection.
@@ -174,3 +196,53 @@
 - SEC-003: Search/filter/sort inputs shall be whitelisted.
 - REL-001: Multi-write business operations shall use transactions.
 - REL-002: Production data shall never be reset to solve migration issues.
+
+## Manual Call Review — October 13, 2026
+
+- CALL-001: Call info accepts private recordings with explicit consent confirmation.
+- CALL-002: Full conversations are saved as separate immutable transcript revisions.
+- CALL-003: Manual transcription/extraction remains available. User-initiated Groq
+  transcription and text extraction are approved only with a server key and explicit administrator
+  confirmation that its account remains on the Free Plan. No paid fallback,
+  automatic retries, billing upgrades or other AI provider calls are permitted.
+- CALL-004: Imported extraction JSON is server-validated and supported by transcript evidence.
+- CALL-005: Same values do not update Discovery; all additions/replacements require review and confirmation.
+- CALL-006: Missing AI values never clear data; source phone and FIDs are preserved.
+- CALL-007: Apply is atomic, concurrency-checked and idempotent per extraction.
+- CALL-008: Provide 10-second Undo and 30-day authorized recovery, rejecting newer edits and preserving history.
+- CALL-009: Protected workflow suggestions stay findings and use existing business services.
+- CALL-010: Audio/transcript access is permission-controlled and suppressed for deleted Discoveries.
+- CALL-011: Groq requests require CONTACT_CREATE + EXPORT_DATA, current permissions,
+  explicit external-processing consent, and audio <= 25,000,000 bytes. Persistent
+  request IDs/leases prevent duplicate submissions. Quota failures stop processing.
+- CALL-012: Groq output is a separate draft. Human confirmation creates a new
+  transcript revision with original-output provenance; stale drafts cannot overwrite
+  newer transcripts. Generation alone never changes Discovery or extracts facts.
+
+First-slice field support and limits: reference/contact-call-review-20261013.md.
+
+- CALL-013: Each recording offers permission-gated, explicitly confirmed deletion,
+  central 10-second Undo and 30-day recovery. Deleted calls and their audio/history
+  are unavailable until restored. No early hard delete or automatic file purge.
+- CALL-014: Deletion preserves approved contact-field changes and audit history;
+  pending transcription results cannot be saved after deletion, including after
+  immediate Undo. No existing Contact Logs or source Discovery data are deleted.
+- CALL-015: A user-initiated Extract information button sends only the latest saved
+  transcript to Groq after explicit consent and CONTACT_CREATE + EXPORT_DATA checks.
+  Validated suggestions feed the existing review; generation never applies changes.
+- CALL-016: Automatic field proposals cover propertyName, address, details and
+  explicitly identified ownerContactName with verbatim values/evidence. Phone
+  candidates require human destination mapping to grouped contacts. Missing app
+  attributes stay unknown/unchanged. Protected ownership never changes through
+  extraction. Legacy manual imports and review receipts remain compatible.
+- CALL-017: Durable requests prevent duplicate submissions; quota failures stop,
+  corrections/deletions cancel pending output, and late results cannot replace a
+  newer manual extraction. Initial automatic limit: 12,000 UTF-8 transcript bytes,
+  5 requests/minute and 100/rolling day, no silent truncation or paid fallback.
+
+## Managed Trail Routes
+
+- Reuse Area view/create/edit/disable permissions for geographic catalogue management.
+- Stable shared route IDs connect to properties; rename propagation is automatic.
+- Preserve original labels, existing inactive links and deleted-parent history.
+- Catalogue names/slugs are unique; no runtime DDL, inferred routes or hard deletion.

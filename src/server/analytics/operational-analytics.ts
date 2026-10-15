@@ -677,6 +677,9 @@ function sortBreakdown<T extends CountBreakdown>(rows: T[]): T[] {
 }
 
 function formatEnumLabel(value: string) {
+  if (value === "VERIFIED" || value === "PUBLISHED") {
+    return `${value === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
+  }
   return value
     .toLowerCase()
     .split("_")

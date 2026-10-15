@@ -13,6 +13,10 @@ import { AuthError } from "@/server/auth/errors";
 import { authUserSelect, toAuthUser } from "@/server/auth/permissions";
 import type { AuthUser } from "@/server/auth/types";
 import { acquireDiscoveryLifecycleLock } from "@/server/deletion/lifecycle-lock";
+import { changedPhoneSlots, countPhoneContacts, phoneContactsUpdateSchema, readPhoneContacts, type DiscoveryPhoneContactsResponse, type PhoneContactsUpdate } from "@/lib/discovery-phone-contacts";
+import { discoverySearchWhere, type DiscoverySearchMode } from "./discovery-search";
+import { DISCOVERY_FIELD_LABELS } from "@/lib/discovery-fields";
+import { trailRouteIdsSchema } from "@/lib/trail-routes";
 
 import {
   readDiscoveryLocations,
@@ -37,16 +41,22 @@ const relationSummarySelect = {
 
 const discoveryCoreSelect = Prisma.validator<Prisma.DiscoverySelect>()({
   id: true,
+  fid: true,
+  onboardingLikelihood: true,
   finalpointFid: true,
   name: true,
   propertyName: true,
+  ownerContactName: true,
   typeId: true,
   type: { select: relationSummarySelect },
   phone: true,
+  phoneContacts: true,
   address: true,
   details: true,
   areaId: true,
   area: { select: relationSummarySelect },
+  trailRoutes: true,
+  trailRouteLinks: { select: { trailRoute: { select: relationSummarySelect } }, orderBy: { trailRoute: { name: "asc" } } },
   photos: true,
   discoveryListingImages: true,
   informationImages: true,
@@ -81,8 +91,13 @@ export type ManagedDiscoverySummary = Omit<
   | "informationImages"
   | "ownerName"
   | "ownerPhone"
+  | "phoneContacts"
+  | "trailRouteLinks"
 > & {
+  assignedTrailRoutes: DiscoveryRelationSummary[];
   hasLocation: boolean;
+  primaryPhone: string | null;
+  phoneContactCount: number;
   images: {
     photos: DiscoveryImageSummary;
     discoveryListingImages: DiscoveryImageSummary;
@@ -90,7 +105,8 @@ export type ManagedDiscoverySummary = Omit<
   };
 };
 
-export type ManagedDiscoveryDetail = DiscoveryRecord & {
+export type ManagedDiscoveryDetail = Omit<DiscoveryRecord, "trailRouteLinks"> & {
+  assignedTrailRoutes: DiscoveryRelationSummary[];
   location: DiscoveryLocation | null;
 };
 
@@ -98,10 +114,13 @@ export type DiscoveryListInput = {
   page?: number;
   pageSize?: number;
   search?: string;
+  searchMode?: DiscoverySearchMode;
+  onboardingLikelihood?: number;
   typeId?: string;
   areaId?: string;
+  trailRouteId?: string;
   status?: DiscoveryStatus;
-  sortBy?: "propertyName" | "name" | "createdAt" | "updatedAt" | "status";
+  sortBy?: "propertyName" | "name" | "createdAt" | "updatedAt" | "status" | "fid" | "onboardingLikelihood";
   sortOrder?: "asc" | "desc";
 };
 
@@ -118,14 +137,17 @@ export type DiscoveryListResult = {
 export type DiscoveryImageInput = unknown[] | null;
 
 export type CreateDiscoveryInput = {
+  onboardingLikelihood?: number | null;
   finalpointFid?: string | null;
   name?: string | null;
   propertyName?: string | null;
+  ownerContactName?: string | null;
   typeId?: string | null;
   phone?: string | null;
   address?: string | null;
   details?: string | null;
   areaId?: string | null;
+  trailRouteIds?: string[];
   location?: DiscoveryLocation | null;
   photos?: DiscoveryImageInput;
   discoveryListingImages?: DiscoveryImageInput;
@@ -137,6 +159,7 @@ export type UpdateDiscoveryInput = CreateDiscoveryInput;
 export type DiscoveryAssignmentOptions = {
   types: DiscoveryRelationSummary[];
   areas: DiscoveryRelationSummary[];
+  trailRoutes: DiscoveryRelationSummary[];
 };
 
 export async function listDiscoveries(
@@ -151,23 +174,14 @@ export async function listDiscoveries(
     normalizePositiveInteger(input.pageSize, DEFAULT_PAGE_SIZE),
     100,
   );
-  const search = input.search?.trim().slice(0, 500);
   const where: Prisma.DiscoveryWhereInput = {
     deletedAt: null,
     ...(input.typeId ? { typeId: input.typeId } : {}),
     ...(input.areaId ? { areaId: input.areaId } : {}),
+    ...(input.trailRouteId ? { trailRouteLinks: { some: { trailRouteId: input.trailRouteId } } } : {}),
     ...(input.status ? { status: input.status } : {}),
-    ...(search
-      ? {
-          OR: [
-            { propertyName: { contains: search, mode: "insensitive" } },
-            { name: { contains: search, mode: "insensitive" } },
-            { phone: { contains: search, mode: "insensitive" } },
-            { address: { contains: search, mode: "insensitive" } },
-            { finalpointFid: { contains: search, mode: "insensitive" } },
-          ],
-        }
-      : {}),
+    ...(input.onboardingLikelihood ? { onboardingLikelihood: input.onboardingLikelihood } : {}),
+    ...discoverySearchWhere(input.search, input.searchMode),
   };
 
   const [records, total] = await Promise.all([
@@ -213,12 +227,51 @@ export async function getDiscovery(
   return loadDiscoveryDetail(client, discoveryId);
 }
 
+export async function getDiscoveryPhoneContacts(client: PrismaClient, actor: AuthUser, discoveryId: string): Promise<DiscoveryPhoneContactsResponse> {
+  return toPhoneContactsResponse(await getDiscovery(client, actor, discoveryId));
+}
+
+export async function updateDiscoveryPhoneContacts(client: PrismaClient, actor: AuthUser, discoveryId: string, input: PhoneContactsUpdate): Promise<DiscoveryPhoneContactsResponse> {
+  authorize(actor, "DISCOVERY_EDIT");
+  const parsed = phoneContactsUpdateSchema.safeParse(input);
+  if (!parsed.success) throw validationError("Enter valid grouped contacts. Numbers may have up to 100 characters and information up to 500. App details require a number.");
+  const { contacts, expectedContacts } = parsed.data;
+  return runSerializableTransaction(client, async (transaction) => {
+    await acquireDiscoveryLifecycleLock(transaction, discoveryId);
+    await assertActorStillAuthorized(transaction, actor.id, "DISCOVERY_EDIT");
+    const existing = await loadDiscoveryDetail(transaction, discoveryId);
+    const previous = readPhoneContacts(existing.phoneContacts, existing.phone);
+    if (changedPhoneSlots(previous, expectedContacts).length) {
+      throw new AuthError("DISCOVERY_CONTACTS_CHANGED", "These contacts changed since you opened the page. Reload the saved contacts before saving again.", 409);
+    }
+    const changedSlots = changedPhoneSlots(previous, contacts);
+    if (!changedSlots.length) return toPhoneContactsResponse(existing);
+    await transaction.discovery.update({ where: { id: discoveryId }, data: { phoneContacts: contacts, updatedById: actor.id }, select: { id: true } });
+    await transaction.auditLog.create({ data: {
+      actorId: actor.id, action: "DISCOVERY_PHONE_CONTACTS_UPDATED", entityType: "Discovery", entityId: discoveryId,
+      entityLabel: getDiscoveryLabel(existing),
+      oldValue: { filledSlots: countPhoneContacts(previous) },
+      newValue: { filledSlots: countPhoneContacts(contacts) },
+      metadata: { source: "discovery-phone-contacts", changedSlots },
+    }, select: { id: true } });
+    return toPhoneContactsResponse(await loadDiscoveryDetail(transaction, discoveryId));
+  });
+}
+
+function toPhoneContactsResponse(discovery: ManagedDiscoveryDetail): DiscoveryPhoneContactsResponse {
+  return {
+    discovery: { id: discovery.id, fid: discovery.fid, name: discovery.name, propertyName: discovery.propertyName, ownerContactName: discovery.ownerContactName, sourcePhone: discovery.phone, status: discovery.status },
+    contacts: readPhoneContacts(discovery.phoneContacts, discovery.phone),
+    usingSourcePhone: discovery.phoneContacts == null && Boolean(discovery.phone),
+  };
+}
+
 export async function getDiscoveryAssignmentOptions(
   client: PrismaClient,
   actor: AuthUser,
 ): Promise<DiscoveryAssignmentOptions> {
   authorizeAnyDiscoveryAccess(actor);
-  const [types, areas] = await Promise.all([
+  const [types, areas, trailRoutes] = await Promise.all([
     client.discoveryType.findMany({
       select: relationSummarySelect,
       orderBy: [{ name: "asc" }, { id: "asc" }],
@@ -227,8 +280,9 @@ export async function getDiscoveryAssignmentOptions(
       select: relationSummarySelect,
       orderBy: [{ name: "asc" }, { id: "asc" }],
     }),
+    client.discoveryTrailRoute.findMany({ select: relationSummarySelect, orderBy: [{ name: "asc" }, { id: "asc" }] }),
   ]);
-  return { types, areas };
+  return { types, areas, trailRoutes };
 }
 
 export async function createDiscovery(
@@ -251,16 +305,20 @@ export async function createDiscovery(
       normalized.areaId,
     );
 
+    await validateTrailRouteAssignments(transaction, normalized.trailRouteIds ?? [], []);
     const created = await transaction.discovery.create({
       data: {
+        onboardingLikelihood: normalized.onboardingLikelihood,
         finalpointFid: normalized.finalpointFid,
         name: normalized.name,
         propertyName: normalized.propertyName,
+        ownerContactName: normalized.ownerContactName,
         typeId: normalized.typeId,
         phone: normalized.phone,
         address: normalized.address,
         details: normalized.details,
         areaId: normalized.areaId,
+
         ...(normalized.photos !== undefined
           ? { photos: toNullableJsonInput(normalized.photos) }
           : {}),
@@ -291,6 +349,7 @@ export async function createDiscovery(
         normalized.location,
       );
     }
+    await replaceTrailRouteAssignments(transaction, created.id, normalized.trailRouteIds);
     const discovery = await loadDiscoveryDetail(transaction, created.id);
     await transaction.auditLog.create({
       data: {
@@ -335,11 +394,17 @@ export async function updateDiscovery(
       areaChanged ? normalized.areaId : undefined,
     );
 
+    if (normalized.trailRouteIds !== undefined) {
+      await validateTrailRouteAssignments(transaction, normalized.trailRouteIds, existing.assignedTrailRoutes.map((route) => route.id));
+      await replaceTrailRouteAssignments(transaction, existing.id, normalized.trailRouteIds);
+    }
     const data: Prisma.DiscoveryUncheckedUpdateInput = {
+      ...(hasOwn(input, "onboardingLikelihood") ? { onboardingLikelihood: normalized.onboardingLikelihood } : {}),
       ...(hasOwn(input, "finalpointFid")
         ? { finalpointFid: normalized.finalpointFid }
         : {}),
       ...(hasOwn(input, "name") ? { name: normalized.name } : {}),
+      ...(hasOwn(input, "ownerContactName") ? { ownerContactName: normalized.ownerContactName } : {}),
       ...(hasOwn(input, "propertyName")
         ? { propertyName: normalized.propertyName }
         : {}),
@@ -348,6 +413,7 @@ export async function updateDiscovery(
       ...(hasOwn(input, "address") ? { address: normalized.address } : {}),
       ...(hasOwn(input, "details") ? { details: normalized.details } : {}),
       ...(hasOwn(input, "areaId") ? { areaId: normalized.areaId } : {}),
+
       ...(hasOwn(input, "photos")
         ? { photos: toNullableJsonInput(normalized.photos) }
         : {}),
@@ -408,14 +474,29 @@ function normalizeDiscoveryInput(
   partial = false,
 ): NormalizedDiscoveryInput {
   const output: NormalizedDiscoveryInput = {};
+  if (hasOwn(input, "fid")) throw validationError("FID is assigned automatically and cannot be edited.");
+  if (hasOwn(input, "onboardingLikelihood")) {
+    const value = input.onboardingLikelihood;
+    if (value !== null && (!Number.isInteger(value) || value! < 1 || value! > 5)) {
+      throw validationError("Onboarding likelihood must be a level from 1 to 5, or null.");
+    }
+    output.onboardingLikelihood = value;
+  }
   copyText(input, output, "finalpointFid", 500, "finalpoint_fid", partial);
-  copyText(input, output, "name", 500, "Name", partial);
-  copyText(input, output, "propertyName", 500, "Property Name", partial);
+  copyText(input, output, "name", 500, DISCOVERY_FIELD_LABELS.name, partial);
+  copyText(input, output, "propertyName", 500, DISCOVERY_FIELD_LABELS.propertyName, partial);
+  copyText(input, output, "ownerContactName", 500, DISCOVERY_FIELD_LABELS.ownerContactName, partial);
   copyText(input, output, "phone", 100, "Phone", partial);
-  copyText(input, output, "address", 2_000, "Address", partial);
-  copyText(input, output, "details", 50_000, "Details", partial);
+  copyText(input, output, "address", 2_000, DISCOVERY_FIELD_LABELS.address, partial);
+  copyText(input, output, "details", 50_000, DISCOVERY_FIELD_LABELS.details, partial);
   if (hasOwn(input, "typeId") || !partial) output.typeId = input.typeId ?? null;
   if (hasOwn(input, "areaId") || !partial) output.areaId = input.areaId ?? null;
+  if (hasOwn(input, "trailRoutes")) throw validationError("Select existing Trail Routes using trailRouteIds.");
+  if (hasOwn(input, "trailRouteIds")) {
+    const routes = trailRouteIdsSchema.safeParse(input.trailRouteIds);
+    if (!routes.success) throw validationError("Select up to 20 existing Trail Routes.");
+    output.trailRouteIds = routes.data;
+  }
   if (hasOwn(input, "location")) {
     output.location = input.location
       ? validateDiscoveryLocation(input.location)
@@ -512,6 +593,21 @@ function assertBoundedJson(value: unknown, depth: number): void {
   throw validationError("Image JSON contains an unsupported value.");
 }
 
+async function validateTrailRouteAssignments(transaction: Prisma.TransactionClient, ids: string[], existingIds: string[]) {
+  if (!ids.length) return;
+  const routes = await transaction.discoveryTrailRoute.findMany({ where: { id: { in: ids } }, select: { id: true, isActive: true } });
+  if (routes.length !== ids.length) throw validationError("One or more Trail Routes were not found.");
+  if (routes.some((route) => !route.isActive && !existingIds.includes(route.id))) {
+    throw validationError("Select active Trail Routes. Existing inactive assignments may be kept or removed.");
+  }
+}
+
+async function replaceTrailRouteAssignments(transaction: Prisma.TransactionClient, discoveryId: string, ids: string[] | undefined) {
+  if (ids === undefined) return; // Omitted PATCH preserves concurrent/current assignments.
+  await transaction.discoveryTrailRouteAssignment.deleteMany({ where: { discoveryId, trailRouteId: { notIn: ids } } });
+  if (ids.length) await transaction.discoveryTrailRouteAssignment.createMany({ data: ids.map((trailRouteId) => ({ discoveryId, trailRouteId })), skipDuplicates: true });
+}
+
 async function validateNewAssignments(
   transaction: Prisma.TransactionClient,
   typeId: string | null | undefined,
@@ -575,24 +671,34 @@ async function loadDiscoveryDetail(
     );
   }
   const locations = await readDiscoveryLocations(client, [record.id]);
-  return { ...record, location: locations.get(record.id) ?? null };
+  const { trailRouteLinks, ...fields } = record;
+  const assignedTrailRoutes = trailRouteLinks.map((link) => link.trailRoute);
+  return { ...fields, assignedTrailRoutes, trailRoutes: assignedTrailRoutes.map((route) => route.name), location: locations.get(record.id) ?? null };
 }
 
 function toDiscoverySummary(
   record: DiscoveryRecord,
   location: DiscoveryLocation | null,
 ): ManagedDiscoverySummary {
+  const contacts = readPhoneContacts(record.phoneContacts, record.phone);
   return {
     id: record.id,
+    fid: record.fid,
+    onboardingLikelihood: record.onboardingLikelihood,
+    primaryPhone: contacts.hotelPrimary.number || contacts.ownerPrimary.number || contacts.primary.number || null,
+    phoneContactCount: countPhoneContacts(contacts),
     finalpointFid: record.finalpointFid,
     name: record.name,
     propertyName: record.propertyName,
+    ownerContactName: record.ownerContactName,
     typeId: record.typeId,
     type: record.type,
     phone: record.phone,
     address: record.address,
     areaId: record.areaId,
     area: record.area,
+    trailRoutes: record.trailRouteLinks.map((link) => link.trailRoute.name),
+    assignedTrailRoutes: record.trailRouteLinks.map((link) => link.trailRoute),
     status: record.status,
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
@@ -614,6 +720,8 @@ function imageSummary(value: Prisma.JsonValue | null): DiscoveryImageSummary {
 
 function toDiscoveryAuditValue(discovery: ManagedDiscoveryDetail) {
   return {
+    fid: discovery.fid,
+    onboardingLikelihood: discovery.onboardingLikelihood,
     finalpointFid: discovery.finalpointFid,
     name: discovery.name,
     propertyName: discovery.propertyName,
@@ -621,6 +729,8 @@ function toDiscoveryAuditValue(discovery: ManagedDiscoveryDetail) {
     phone: discovery.phone,
     address: discovery.address,
     areaId: discovery.areaId,
+    trailRoutes: discovery.trailRoutes,
+    trailRouteIds: discovery.assignedTrailRoutes.map((route) => route.id),
     status: discovery.status,
     hasDetails: Boolean(discovery.details),
     hasLocation: discovery.location !== null,
@@ -636,7 +746,7 @@ function suppliedFields(input: CreateDiscoveryInput): string[] {
   return Object.keys(input).sort();
 }
 
-function getDiscoveryLabel(discovery: DiscoveryRecord): string {
+function getDiscoveryLabel(discovery: Pick<DiscoveryRecord, "propertyName" | "name" | "finalpointFid" | "id">): string {
   return (
     discovery.propertyName ||
     discovery.name ||
@@ -658,6 +768,10 @@ function getDiscoveryOrderBy(
   sortOrder: NonNullable<DiscoveryListInput["sortOrder"]>,
 ): Prisma.DiscoveryOrderByWithRelationInput {
   switch (sortBy) {
+    case "fid":
+      return { fid: sortOrder };
+    case "onboardingLikelihood":
+      return { onboardingLikelihood: { sort: sortOrder, nulls: "last" } };
     case "propertyName":
       return { propertyName: sortOrder };
     case "name":

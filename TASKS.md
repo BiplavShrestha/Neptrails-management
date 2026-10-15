@@ -13,7 +13,96 @@ authentication and Super Admin bootstrap, User and Role administration,
 permission-aware application shell, Discovery and sales workflows, audit and
 recoverable deletion, analytics, and metadata-backed Custom Data with CSV
 import/export. Task 17 completes Role Administration and the final security
-review. No additional implementation task is currently planned.
+review.
+
+### Completed follow-up — October 14, 2026: shared stage questions
+
+Current-status-only display with shared, stage-specific question guides. Add,
+edit and recoverable delete affect all hotels at the selected stage. No per-hotel
+answers. Includes permission checks, same-origin protection, optimistic locking,
+audit and isolated regression tests. See reference/shared-stage-questions-20261014.md.
+
+### Completed follow-up — October 12, 2026
+
+- Private Sales image copies, authenticated previews, list thumbnails and galleries.
+- Unique generated system FID, with original Source FID preserved separately.
+- Exact FID search and explicit phone/source-ID search modes.
+- Manual five-level onboarding likelihood with list/form editing, filters and audit.
+- Additive migration tested in an isolated schema, including concurrent allocation.
+
+### Completed follow-up — October 13, 2026
+
+- Removed the Discovery list photo column; detail galleries remain.
+- Added a Call info column/page with a Contact numbers section containing four
+  phone slots with Number and Info. Old Contacts page URLs redirect to Call info.
+- Source phone preserved; directory editing uses Discovery permissions and audit.
+- Conflict detection prevents stale edits from overwriting newer contact details.
+- Added nullable JSONB column through an additive migration, without backfill.
+
+### Completed follow-up — October 13, 2026: call review
+
+Private call uploads and playback, full transcript revisions, manually supplied
+AI-result JSON, evidence-backed comparison, explicit batch confirmation,
+10-second Undo and 30-day conflict-aware recovery are implemented in Call info.
+Scope, tests and remaining workflow suggestions are documented in
+reference/contact-call-review-20261013.md. User-initiated Groq Free Plan
+transcription is implemented (see reference/groq-free-transcription-20261013.md);
+the first real call test awaits local key setup. Automatic extraction,
+direct task/contact suggestion approval, the Sales Command Center and separate
+Marketing/Support workspaces remain later tasks.
+
+### Completed follow-up — October 14, 2026: recording deletion
+
+Call info now offers permission-gated Delete recording with confirmation, central
+10-second Undo, and 30-day administrator recovery. Audio and history are retained
+but inaccessible while deleted; approved Discovery changes remain unchanged.
+Deletion invalidates pending transcription results even after immediate restore.
+The additive migration was applied locally after backup; tests and production
+build passed. See reference/call-recording-deletion-20261014.md.
+Automatic extraction remains the next separate slice, not part of this change.
+
+### Completed follow-up — October 14, 2026: Groq information extraction
+
+The Extract information button now replaces the manual chat/JSON copy-paste step
+for short saved transcripts. Uses Groq Free Plan attestation and fresh consent,
+durable requests, strict schema/evidence checks and current authorization. Only
+validated suggestions are stored; existing comparison/confirmation/Undo applies.
+A live fictional test exposed guessed person-name/phone-slot mappings, so code now
+keeps these as findings for manual mapping. Business name/address/details are the
+first automatic field proposals. The manual import contract remains available.
+Migration applied after backup; source-data checksums unchanged. See
+reference/groq-information-extraction-20261014.md. Next: an explicit contact-slot
+mapping UI for extracted phone findings, then longer-call chunking with review.
+
+### Completed follow-up — October 14, 2026: grouped contact extraction
+
+Detail replaces only the Name heading, and Owner name uses separate contact identity.
+Call info groups Owner/Hotel primary/secondary and Other contacts, preserving old
+numbers/Info and offering WhatsApp, Viber and named Other apps. Extracted contact
+candidates require explicit destinations, comparisons and confirmation; existing
+batch Undo remains. Re-extraction with fresh consent supports earlier transcripts.
+See reference/grouped-contact-extraction-20261014.md. Next: staff acceptance on a
+consented representative call; Marketing/Support remain separate later work.
+
+### Completed follow-up — October 14, 2026: Marketing foundation
+
+The first Marketing workspace is now under Workspace. It includes real sales
+metrics, audience/channel charts, data quality and rule-based actions, actual
+stage-history counts, an activity trend, a scenario calculator and unsaved
+experiment briefs. All reads respect current permissions; no source data changes,
+provider calls or new schema. See reference/marketing-workspace-20261014.md.
+The earlier Marketing deferral is superseded by this first slice. Separate AI
+agents, durable campaign/Controller approvals and Support are still later work.
+
+### Completed follow-up — October 14, 2026: Areas and multiple Trail Routes
+
+Marketing now highlights Area/Trail Route assignment coverage and has a dedicated
+geographic view with Area and route charts plus Area × Route counts. Discovery's
+main property/sales table, detail and create/edit form support multiple manual
+route names. The additive migration preserves existing source data and starts
+with no route assignments. See reference/marketing-geography-20261014.md for
+validation, migration, checks and current limits. Next: confirm a small real
+Area/route dataset with Sales and enter it through the existing property editor.
 
 ### Deferred / Out of Scope
 
@@ -211,3 +300,13 @@ Stop when:
 - requirements conflict
 - source data contradicts assumptions
 - implementation would require main NepTrails integration
+
+## Completed follow-up — Managed Trail Routes (October 14, 2026)
+
+- Discovery → Trail Routes catalogue, create/edit/activation with Area permissions.
+- Multiple managed route connections in property forms/list/detail; route filtering.
+- Stable route names and IDs used by Marketing coverage and Area × Route reporting.
+- Additive, data-preserving migration; no fake route seeds or main NepTrails access.
+
+Route geometry/boundary editing, inferred assignments and seasonal datasets remain
+outside this follow-up. See reference/managed-trail-routes-20261014.md for validation.

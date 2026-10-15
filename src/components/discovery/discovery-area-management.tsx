@@ -300,15 +300,15 @@ export function DiscoveryAreaManagement({
       />
 
       {notice ? (
-        <p aria-live="polite" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{notice}</p>
+        <p aria-live="polite" className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300" role="status">{notice}</p>
       ) : null}
       {pageError ? <div className="mt-6"><InlineError message={pageError} /></div> : null}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-slate-300 bg-white p-1" role="group" aria-label="Area view">
+        <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 p-1" role="group" aria-label="Area view">
           <button
             aria-pressed={view === "list"}
-            className={`rounded-md px-3 py-2 text-sm font-semibold ${view === "list" ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-50"}`}
+            className={`rounded-md px-3 py-2 text-sm font-semibold ${view === "list" ? "bg-slate-900 text-white" : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-950"}`}
             onClick={() => setView("list")}
             type="button"
           >
@@ -316,25 +316,25 @@ export function DiscoveryAreaManagement({
           </button>
           <button
             aria-pressed={view === "tree"}
-            className={`rounded-md px-3 py-2 text-sm font-semibold ${view === "tree" ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-50"}`}
+            className={`rounded-md px-3 py-2 text-sm font-semibold ${view === "tree" ? "bg-slate-900 text-white" : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-950"}`}
             onClick={() => setView("tree")}
             type="button"
           >
             Hierarchy
           </button>
         </div>
-        <p className="text-sm text-slate-600">Boundary editing is deferred to a later GIS task.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Boundary editing is deferred to a later GIS task.</p>
       </div>
 
       {view === "list" ? (
-        <section className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <form className="grid gap-4 border-b border-slate-200 p-4 md:grid-cols-2 xl:grid-cols-3" onSubmit={applySearch}>
+        <section className="mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <form className="grid gap-4 border-b border-slate-200 dark:border-slate-800 p-4 md:grid-cols-2 xl:grid-cols-3" onSubmit={applySearch}>
             <label>
-              <span className="text-sm font-medium text-slate-800">Search Areas</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Search Areas</span>
               <input className={inputClassName} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Search by name" type="search" value={searchDraft} />
             </label>
             <label>
-              <span className="text-sm font-medium text-slate-800">Status</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Status</span>
               <select className={inputClassName} onChange={(event) => { setStatus(event.target.value); setPage(1); }} value={status}>
                 <option value="all">All statuses</option>
                 <option value="active">Active</option>
@@ -342,14 +342,14 @@ export function DiscoveryAreaManagement({
               </select>
             </label>
             <label>
-              <span className="text-sm font-medium text-slate-800">Area type</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Area type</span>
               <select className={inputClassName} onChange={(event) => { setAreaType(event.target.value); setPage(1); }} value={areaType}>
                 <option value="">All Area types</option>
                 {areaTypes.map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
             </label>
             <label>
-              <span className="text-sm font-medium text-slate-800">Parent</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Parent</span>
               <select className={inputClassName} onChange={(event) => { setParentFilter(event.target.value); setPage(1); }} value={parentFilter}>
                 <option value="all">All parents</option>
                 <option value="root">Root Areas only</option>
@@ -359,7 +359,7 @@ export function DiscoveryAreaManagement({
               </select>
             </label>
             <label>
-              <span className="text-sm font-medium text-slate-800">Sort</span>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Sort</span>
               <select className={inputClassName} onChange={(event) => { setSort(event.target.value); setPage(1); }} value={sort}>
                 <option value="name:asc">Name A–Z</option>
                 <option value="name:desc">Name Z–A</option>
@@ -376,8 +376,8 @@ export function DiscoveryAreaManagement({
           </form>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+            <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
+              <thead className="bg-slate-50 dark:bg-slate-950 text-xs uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-3 font-semibold" scope="col">Area</th>
                   <th className="px-4 py-3 font-semibold" scope="col">Type / Parent</th>
@@ -386,29 +386,29 @@ export function DiscoveryAreaManagement({
                   <th className="px-4 py-3 text-right font-semibold" scope="col">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {isLoading ? (
-                  <tr><td className="px-4 py-10 text-center text-slate-500" colSpan={5}>Loading Discovery Areas…</td></tr>
+                  <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>Loading Discovery Areas…</td></tr>
                 ) : areas.length === 0 ? (
-                  <tr><td className="px-4 py-10 text-center text-slate-500" colSpan={5}>No Discovery Areas match the current filters.</td></tr>
+                  <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>No Discovery Areas match the current filters.</td></tr>
                 ) : areas.map((area) => (
                   <tr className="align-top" key={area.id}>
                     <td className="px-4 py-4">
-                      <p className="font-semibold text-slate-950">{area.name}</p>
-                      <p className="mt-1 font-mono text-xs text-slate-500">{area.slug}</p>
-                      {area.description ? <p className="mt-2 max-w-md text-sm leading-5 text-slate-600">{area.description}</p> : null}
+                      <p className="font-semibold text-slate-950 dark:text-slate-100">{area.name}</p>
+                      <p className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">{area.slug}</p>
+                      {area.description ? <p className="mt-2 max-w-md text-sm leading-5 text-slate-600 dark:text-slate-400">{area.description}</p> : null}
                     </td>
-                    <td className="px-4 py-4 text-slate-700">
+                    <td className="px-4 py-4 text-slate-700 dark:text-slate-300">
                       <p>{area.areaType || "No Area type"}</p>
-                      <p className="mt-1 text-xs text-slate-500">Parent: {area.parent?.name ?? "Root"}</p>
+                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Parent: {area.parent?.name ?? "Root"}</p>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-4 text-slate-600">
+                    <td className="whitespace-nowrap px-4 py-4 text-slate-600 dark:text-slate-400">
                       {area.location ? <span>{formatCoordinate(area.location.latitude)}, {formatCoordinate(area.location.longitude)}</span> : "Not set"}
-                      {area.hasBoundary ? <span className="mt-1 block text-xs font-medium text-emerald-700">Boundary stored</span> : null}
+                      {area.hasBoundary ? <span className="mt-1 block text-xs font-medium text-emerald-700 dark:text-emerald-300">Boundary stored</span> : null}
                     </td>
                     <td className="px-4 py-4">
                       <StatusBadge isActive={area.isActive} />
-                      <span className="mt-2 block whitespace-nowrap text-xs text-slate-500">Updated {formatDate(area.updatedAt)}</span>
+                      <span className="mt-2 block whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">Updated {formatDate(area.updatedAt)}</span>
                     </td>
                     <td className="px-4 py-4"><AreaActions area={area} canDisable={canDisable} canEdit={canEdit} onEdit={openEdit} onToggle={openToggle} /></td>
                   </tr>
@@ -419,28 +419,28 @@ export function DiscoveryAreaManagement({
           <PaginationControls disabled={isLoading} onPageChange={setPage} page={pagination.page} total={pagination.total} totalPages={pagination.totalPages} />
         </section>
       ) : (
-        <section className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="area-hierarchy-title">
-          <div className="border-b border-slate-200 pb-4">
-            <h2 className="text-lg font-semibold text-slate-950" id="area-hierarchy-title">Area hierarchy</h2>
-            <p className="mt-1 text-sm text-slate-600">Root Areas and their descendants are shown in stable hierarchy order.</p>
+        <section className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm sm:p-6" aria-labelledby="area-hierarchy-title">
+          <div className="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100" id="area-hierarchy-title">Area hierarchy</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Root Areas and their descendants are shown in stable hierarchy order.</p>
           </div>
           {treeError ? <div className="mt-4"><InlineError message={treeError} /></div> : null}
           {isTreeLoading ? (
-            <p className="py-10 text-center text-sm text-slate-500">Loading Area hierarchy…</p>
+            <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">Loading Area hierarchy…</p>
           ) : flatTree.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">No Discovery Areas have been created.</p>
+            <p className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">No Discovery Areas have been created.</p>
           ) : (
             <ul className="mt-4 space-y-2">
               {flatTree.map(({ area, depth }) => (
-                <li className="rounded-xl border border-slate-200 bg-slate-50 p-3" key={area.id} style={{ marginLeft: `${Math.min(depth, 8) * 1.25}rem` }}>
+                <li className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3" key={area.id} style={{ marginLeft: `${Math.min(depth, 8) * 1.25}rem` }}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span aria-hidden="true" className="text-slate-400">{depth > 0 ? "↳" : "●"}</span>
-                        <p className="font-semibold text-slate-950">{area.name}</p>
+                        <p className="font-semibold text-slate-950 dark:text-slate-100">{area.name}</p>
                         <StatusBadge isActive={area.isActive} />
                       </div>
-                      <p className="mt-1 pl-6 text-xs text-slate-500">{area.areaType || "No Area type"} · {area.slug}</p>
+                      <p className="mt-1 pl-6 text-xs text-slate-500 dark:text-slate-400">{area.areaType || "No Area type"} · {area.slug}</p>
                     </div>
                     <AreaActions area={area} canDisable={canDisable} canEdit={canEdit} onEdit={openEdit} onToggle={openToggle} />
                   </div>
@@ -578,54 +578,54 @@ function AreaForm({ busy, error, initialValue, onCancel, onSubmit, tree }: AreaF
     <form className="mt-6 space-y-5" onSubmit={submit}>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm font-medium text-slate-800">Name</span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Name</span>
           <input autoFocus className={inputClassName} defaultValue={initialValue?.name} disabled={busy} maxLength={200} name="name" required />
-          {getFieldError(error, "name") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "name")}</span> : null}
+          {getFieldError(error, "name") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "name")}</span> : null}
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-slate-800">Slug</span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Slug</span>
           <input autoCapitalize="none" autoCorrect="off" className={inputClassName} defaultValue={initialValue?.slug} disabled={busy} maxLength={400} name="slug" required spellCheck={false} />
-          {getFieldError(error, "slug") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "slug")}</span> : null}
+          {getFieldError(error, "slug") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "slug")}</span> : null}
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-slate-800">Area type <span className="font-normal text-slate-500">(optional)</span></span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Area type <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span></span>
           <input className={inputClassName} defaultValue={initialValue?.areaType ?? ""} disabled={busy} list="known-area-types" maxLength={100} name="areaType" placeholder="Province, District, City…" />
           <datalist id="known-area-types">{[...new Set(flattenAreaTree(tree).map(({ area }) => area.areaType).filter(Boolean))].map((value) => <option key={value!} value={value!} />)}</datalist>
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-slate-800">Parent Area <span className="font-normal text-slate-500">(optional)</span></span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Parent Area <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span></span>
           <select className={inputClassName} defaultValue={initialValue?.parentId ?? ""} disabled={busy} name="parentId">
             <option value="">No parent (root Area)</option>
             {currentParentIsUnavailable && initialValue?.parent ? <option value={initialValue.parent.id}>{initialValue.parent.name} (current, inactive or unavailable)</option> : null}
             {candidates.map(({ area, depth }) => <option key={area.id} value={area.id}>{indentLabel(area.name, depth)}</option>)}
           </select>
-          <span className="mt-1 block text-xs text-slate-500">The current Area, its descendants, and inactive candidates are excluded.</span>
-          {getFieldError(error, "parentId") ? <span className="mt-1 block text-sm text-red-700">{getFieldError(error, "parentId")}</span> : null}
+          <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">The current Area, its descendants, and inactive candidates are excluded.</span>
+          {getFieldError(error, "parentId") ? <span className="mt-1 block text-sm text-red-700 dark:text-red-300">{getFieldError(error, "parentId")}</span> : null}
         </label>
       </div>
       <label className="block">
-        <span className="text-sm font-medium text-slate-800">Description <span className="font-normal text-slate-500">(optional)</span></span>
+        <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Description <span className="font-normal text-slate-500 dark:text-slate-400">(optional)</span></span>
         <textarea className={`${inputClassName} min-h-24 resize-y`} defaultValue={initialValue?.description ?? ""} disabled={busy} maxLength={10000} name="description" />
       </label>
 
-      <fieldset className="rounded-xl border border-slate-200 p-4">
-        <legend className="px-1 text-sm font-semibold text-slate-900">Representative point</legend>
+      <fieldset className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+        <legend className="px-1 text-sm font-semibold text-slate-900 dark:text-slate-100">Representative point</legend>
         <label className="flex items-start gap-3">
-          <input checked={hasLocation} className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" disabled={busy} onChange={(event) => setHasLocation(event.target.checked)} type="checkbox" />
-          <span><span className="block text-sm font-medium text-slate-800">Store latitude and longitude</span><span className="mt-1 block text-xs leading-5 text-slate-500">This is a representative point only. No map provider is used.</span></span>
+          <input checked={hasLocation} className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-emerald-700 dark:text-emerald-300 focus:ring-emerald-600" disabled={busy} onChange={(event) => setHasLocation(event.target.checked)} type="checkbox" />
+          <span><span className="block text-sm font-medium text-slate-800 dark:text-slate-200">Store latitude and longitude</span><span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">This is a representative point only. No map provider is used.</span></span>
         </label>
         {hasLocation ? (
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label><span className="text-sm font-medium text-slate-800">Latitude</span><input className={inputClassName} disabled={busy} max="90" min="-90" onChange={(event) => setLatitude(event.target.value)} placeholder="27.7172" required step="any" type="number" value={latitude} /></label>
-            <label><span className="text-sm font-medium text-slate-800">Longitude</span><input className={inputClassName} disabled={busy} max="180" min="-180" onChange={(event) => setLongitude(event.target.value)} placeholder="85.3240" required step="any" type="number" value={longitude} /></label>
+            <label><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Latitude</span><input className={inputClassName} disabled={busy} max="90" min="-90" onChange={(event) => setLatitude(event.target.value)} placeholder="27.7172" required step="any" type="number" value={latitude} /></label>
+            <label><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Longitude</span><input className={inputClassName} disabled={busy} max="180" min="-180" onChange={(event) => setLongitude(event.target.value)} placeholder="85.3240" required step="any" type="number" value={longitude} /></label>
           </div>
         ) : null}
-        {initialValue?.hasBoundary ? <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">This Area has a stored boundary. This form does not modify it.</p> : null}
+        {initialValue?.hasBoundary ? <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-300">This Area has a stored boundary. This form does not modify it.</p> : null}
       </fieldset>
 
       {localError ? <InlineError message={localError} /> : null}
       {error ? <InlineError message={getErrorMessage(error, "Unable to save this Area.")} /> : null}
-      <div className="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+      <div className="flex flex-wrap justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-5">
         <button className={secondaryButtonClassName} disabled={busy} onClick={onCancel} type="button">Cancel</button>
         <button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : initialValue ? "Save Changes" : "Create Area"}</button>
       </div>

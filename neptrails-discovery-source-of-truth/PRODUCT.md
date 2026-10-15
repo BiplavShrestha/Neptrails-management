@@ -81,7 +81,10 @@ It may store:
 
 Primary success path:
 
-DISCOVERED → VERIFIED → PUBLISHED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+`VERIFIED` and `PUBLISHED` are legacy values preserved for existing records and
+history. New workflows skip both.
+
+DISCOVERED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
 
 Alternative outcomes include:
 

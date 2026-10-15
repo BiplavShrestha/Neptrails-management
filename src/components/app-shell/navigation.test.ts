@@ -61,6 +61,7 @@ test("Type and Area navigation use their exact view permissions", () => {
   assert.deepEqual(visibleItemIds([...AREA_NAVIGATION_PERMISSIONS]), [
     "dashboard",
     "discovery-areas",
+    "discovery-trail-routes",
   ]);
   assert.equal(
     visibleItemIds([...TYPE_NAVIGATION_PERMISSIONS]).includes("discovery-areas"),
@@ -158,7 +159,7 @@ test("multiple permissions combine navigation without role-name shortcuts", () =
       "AUDIT_VIEW",
       "DELETED_ITEMS_VIEW",
     ]),
-    ["dashboard", "discoveries", "sales", "data", "analytics", "users", "audit", "deleted-items"],
+    ["dashboard", "discoveries", "sales", "marketing", "data", "analytics", "users", "audit", "deleted-items"],
   );
 });
 
@@ -199,6 +200,7 @@ test("only permissions from active Roles drive navigation", () => {
   assert.deepEqual(visibleItemIds(effectiveUser.permissions), [
     "dashboard",
     "discoveries",
+    "marketing",
     "analytics",
   ]);
   assert.deepEqual(effectiveUser.roles, [
@@ -294,4 +296,10 @@ test("active item resolution identifies the permitted parent section", () => {
     findActiveNavigationItem(navigation, "/app/analytics"),
     null,
   );
+});
+
+test("Trail Routes use Area view permission and have their own active navigation item", () => {
+  assert.ok(!visibleItemIds(["AREA_EDIT", "DISCOVERY_VIEW"]).includes("discovery-trail-routes"));
+  const nav = buildNavigation(["DISCOVERY_VIEW", "AREA_VIEW"]);
+  assert.equal(findActiveNavigationItem(nav, "/app/discoveries/trail-routes")?.id, "discovery-trail-routes");
 });

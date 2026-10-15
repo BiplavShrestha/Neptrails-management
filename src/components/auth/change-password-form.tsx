@@ -94,14 +94,14 @@ export function ChangePasswordForm() {
         name="confirmPassword"
       />
 
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
         Your new password must be at least {MINIMUM_PASSWORD_LENGTH} characters.
       </p>
 
       {errorMessage ? (
         <p
           aria-live="polite"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="rounded-lg bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300"
           role="alert"
         >
           {errorMessage}
@@ -136,12 +136,12 @@ function PasswordField({
 }: PasswordFieldProps) {
   return (
     <div>
-      <label className="block text-sm font-medium text-slate-800" htmlFor={name}>
+      <label className="block text-sm font-medium text-slate-800 dark:text-slate-200" htmlFor={name}>
         {label}
       </label>
       <input
         autoComplete={autoComplete}
-        className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2.5 text-base outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-900"
         disabled={disabled}
         id={name}
         minLength={minLength}

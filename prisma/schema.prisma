@@ -81,8 +81,16 @@ model User {
   discoveriesUpdated Discovery[] @relation("DiscoveryUpdatedBy")
   discoveriesDeleted Discovery[] @relation("DiscoveryDeletedBy")
 
-  discoverySourcesCreated DiscoverySource[] @relation("DiscoverySourceCreatedBy")
-  contactLogsCreated      ContactLog[]      @relation("ContactLogCreatedBy")
+  discoverySourcesCreated     DiscoverySource[]              @relation("DiscoverySourceCreatedBy")
+  contactLogsCreated          ContactLog[]                   @relation("ContactLogCreatedBy")
+  callsCreated                ContactCall[]                  @relation("CallCreatedBy")
+  callsDeleted                ContactCall[]                  @relation("CallDeletedBy")
+  callTranscriptsCreated      ContactCallTranscript[]
+  callTranscriptionsRequested ContactCallTranscription[]
+  callExtractionsCreated      ContactCallExtraction[]
+  callExtractionsRequested    ContactCallExtractionRequest[]
+  callChangesApplied          ContactCallChangeSet[]         @relation("CallChangeAppliedBy")
+  callChangesReverted         ContactCallChangeSet[]         @relation("CallChangeRevertedBy")
 
   tasksAssigned DiscoveryTask[] @relation("DiscoveryTaskAssignedTo")
   tasksCreated  DiscoveryTask[] @relation("DiscoveryTaskCreatedBy")
@@ -220,6 +228,32 @@ model DiscoveryType {
   @@index([isActive])
 }
 
+// Shared route metadata. AREA_* permissions govern this geographic catalogue.
+model DiscoveryTrailRoute {
+  id          String                          @id @default(uuid()) @db.Uuid
+  name        String
+  nameKey     String                          @unique
+  slug        String                          @unique
+  description String?                         @db.Text
+  isActive    Boolean                         @default(true)
+  createdAt   DateTime                        @default(now())
+  updatedAt   DateTime                        @updatedAt
+  discoveries DiscoveryTrailRouteAssignment[]
+
+  @@index([name])
+  @@index([isActive])
+}
+
+model DiscoveryTrailRouteAssignment {
+  discoveryId  String              @db.Uuid
+  trailRouteId String              @db.Uuid
+  discovery    Discovery           @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  trailRoute   DiscoveryTrailRoute @relation(fields: [trailRouteId], references: [id], onDelete: Restrict)
+
+  @@id([discoveryId, trailRouteId])
+  @@index([trailRouteId])
+}
+
 model DiscoveryArea {
   id          String  @id @default(uuid()) @db.Uuid
   name        String
@@ -247,20 +281,28 @@ model DiscoveryArea {
 }
 
 model Discovery {
-  id            String  @id @default(uuid()) @db.Uuid
-  finalpointFid String? @map("finalpoint_fid")
-  name          String?
-  propertyName  String?
+  id                   String  @id @default(uuid()) @db.Uuid
+  fid                  Int     @unique @default(autoincrement())
+  finalpointFid        String? @map("finalpoint_fid")
+  onboardingLikelihood Int?
+  name                 String?
+  propertyName         String?
+  ownerContactName     String?
 
   typeId String?        @db.Uuid
   type   DiscoveryType? @relation(fields: [typeId], references: [id], onDelete: Restrict)
 
-  phone   String?
-  address String?
-  details String? @db.Text
+  phone         String?
+  phoneContacts Json?
+  address       String?
+  details       String? @db.Text
 
   areaId String?        @db.Uuid
   area   DiscoveryArea? @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  // Preserved legacy labels; current assignments use trailRouteLinks.
+  trailRoutes     String[]                        @default([])
+  trailRouteLinks DiscoveryTrailRouteAssignment[]
 
   locationCoordinate Unsupported("geography(Point, 4326)")?
 
@@ -293,6 +335,7 @@ model Discovery {
   verifications DiscoveryVerification[]
   claims        DiscoveryClaim[]
   notes         DiscoveryNote[]
+  calls         ContactCall[]
 
   @@index([finalpointFid])
   @@index([propertyName])
@@ -304,6 +347,132 @@ model Discovery {
   @@index([purgeAfter])
   @@index([areaId, typeId])
   @@index([areaId, typeId, status])
+}
+
+// Private business recordings, not a generic Media library. Transcripts and
+// extraction results are immutable revisions; Discovery deletion hides them.
+model ContactCall {
+  id             String                     @id @default(uuid()) @db.Uuid
+  discoveryId    String                     @db.Uuid
+  discovery      Discovery                  @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  calledAt       DateTime
+  contactName    String?
+  direction      String
+  storageKey     String                     @unique
+  audioMime      String
+  audioBytes     Int
+  audioSha256    String
+  consentNote    String
+  consentAt      DateTime
+  createdById    String                     @db.Uuid
+  createdBy      User                       @relation("CallCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt      DateTime                   @default(now())
+  deletedAt      DateTime?
+  deletedById    String?                    @db.Uuid
+  deletedBy      User?                      @relation("CallDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+  purgeAfter     DateTime?
+  transcripts    ContactCallTranscript[]
+  transcriptions ContactCallTranscription[]
+
+  @@index([discoveryId, calledAt])
+  @@index([deletedAt])
+}
+
+model ContactCallTranscript {
+  id                  String                         @id @default(uuid()) @db.Uuid
+  callId              String                         @db.Uuid
+  call                ContactCall                    @relation(fields: [callId], references: [id], onDelete: Restrict)
+  version             Int
+  text                String                         @db.Text
+  language            String
+  method              String                         @default("MANUAL_AI")
+  createdById         String                         @db.Uuid
+  createdBy           User                           @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt           DateTime                       @default(now())
+  extractions         ContactCallExtraction[]
+  sourceTranscription ContactCallTranscription?
+  extractionRequests  ContactCallExtractionRequest[]
+
+  @@unique([callId, version])
+}
+
+// A durable, user-initiated Groq attempt. Drafts never update Discovery fields.
+model ContactCallTranscription {
+  id                   String                 @id @db.Uuid
+  callId               String                 @db.Uuid
+  call                 ContactCall            @relation(fields: [callId], references: [id], onDelete: Restrict)
+  baseVersion          Int
+  requestedLanguage    String
+  model                String
+  status               String
+  text                 String?                @db.Text
+  language             String?
+  errorCode            String?
+  retryAt              DateTime?
+  createdAt            DateTime               @default(now())
+  expiresAt            DateTime
+  finishedAt           DateTime?
+  createdById          String                 @db.Uuid
+  createdBy            User                   @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  acceptedTranscriptId String?                @unique @db.Uuid
+  acceptedTranscript   ContactCallTranscript? @relation(fields: [acceptedTranscriptId], references: [id], onDelete: Restrict)
+
+  @@index([callId, createdAt])
+}
+
+model ContactCallExtraction {
+  id            String                        @id @default(uuid()) @db.Uuid
+  transcriptId  String                        @db.Uuid
+  transcript    ContactCallTranscript         @relation(fields: [transcriptId], references: [id], onDelete: Restrict)
+  result        Json
+  createdById   String                        @db.Uuid
+  createdBy     User                          @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt     DateTime                      @default(now())
+  changeSet     ContactCallChangeSet?
+  sourceRequest ContactCallExtractionRequest?
+
+  @@index([transcriptId, createdAt])
+}
+
+// Durable admission/idempotency for user-requested extraction, never field application.
+model ContactCallExtractionRequest {
+  id           String                 @id @db.Uuid
+  transcriptId String                 @db.Uuid
+  transcript   ContactCallTranscript  @relation(fields: [transcriptId], references: [id], onDelete: Restrict)
+  model        String
+  status       String
+  errorCode    String?
+  retryAt      DateTime?
+  createdAt    DateTime               @default(now())
+  expiresAt    DateTime
+  finishedAt   DateTime?
+  createdById  String                 @db.Uuid
+  createdBy    User                   @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  extractionId String?                @unique @db.Uuid
+  extraction   ContactCallExtraction? @relation(fields: [extractionId], references: [id], onDelete: Restrict)
+
+  @@index([transcriptId, createdAt])
+  @@index([createdAt])
+}
+
+model ContactCallChangeSet {
+  id                    String                @id @default(uuid()) @db.Uuid
+  extractionId          String                @unique @db.Uuid
+  extraction            ContactCallExtraction @relation(fields: [extractionId], references: [id], onDelete: Restrict)
+  decisions             Json
+  changes               Json
+  beforePhoneContacts   Json?
+  afterDiscoveryVersion DateTime
+  appliedById           String                @db.Uuid
+  appliedBy             User                  @relation("CallChangeAppliedBy", fields: [appliedById], references: [id], onDelete: Restrict)
+  appliedAt             DateTime              @default(now())
+  undoUntil             DateTime
+  recoveryUntil         DateTime
+  revertedById          String?               @db.Uuid
+  revertedBy            User?                 @relation("CallChangeRevertedBy", fields: [revertedById], references: [id], onDelete: Restrict)
+  revertedAt            DateTime?
+
+  @@index([appliedAt])
 }
 
 model DiscoverySource {
@@ -395,6 +564,15 @@ model DiscoveryTask {
   @@index([purgeAfter])
   @@index([assignedToId, status])
   @@index([status, dueAt])
+}
+
+// One shared call guide per workflow stage; no per-hotel answers.
+// Removed questions stay in the JSON with recovery timestamps (no hard delete).
+model DiscoveryStageGuide {
+  status    DiscoveryStatus @id
+  questions Json
+  version   Int             @default(1)
+  updatedAt DateTime        @updatedAt
 }
 
 model DiscoveryStatusHistory {

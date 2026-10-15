@@ -2,6 +2,7 @@ import { DiscoveryStatus } from "@prisma/client";
 import { z } from "zod";
 
 import { AuthError } from "@/server/auth/errors";
+import { trailRouteIdsSchema } from "@/lib/trail-routes";
 
 const optionalText = (maximum: number) =>
   z.string().max(maximum).nullable().optional();
@@ -17,14 +18,17 @@ const location = z
   .optional();
 
 const editableDiscoveryFields = {
+  onboardingLikelihood: z.number().int().min(1).max(5).nullable().optional(),
   finalpointFid: optionalText(500),
   name: optionalText(500),
   propertyName: optionalText(500),
+  ownerContactName: optionalText(500),
   typeId: optionalUuid,
   phone: optionalText(100),
   address: optionalText(2_000),
   details: optionalText(50_000),
   areaId: optionalUuid,
+  trailRouteIds: trailRouteIdsSchema.optional(),
   location,
   photos: imageJson,
   discoveryListingImages: imageJson,
@@ -36,11 +40,14 @@ export const discoveryListQuerySchema = z
     page: z.coerce.number().int().min(1).max(100_000).default(1),
     pageSize: z.coerce.number().int().min(1).max(100).default(20),
     search: emptyAsUndefined(z.string().max(500).optional()),
+    searchMode: z.enum(["auto", "fid", "phone", "text", "sourceFid"]).default("auto"),
+    onboardingLikelihood: emptyAsUndefined(z.coerce.number().int().min(1).max(5).optional()),
     typeId: emptyAsUndefined(z.string().uuid().optional()),
     areaId: emptyAsUndefined(z.string().uuid().optional()),
+    trailRouteId: emptyAsUndefined(z.string().uuid().optional()),
     status: emptyAsUndefined(z.enum(DiscoveryStatus).optional()),
     sortBy: z
-      .enum(["propertyName", "name", "createdAt", "updatedAt", "status"])
+      .enum(["propertyName", "name", "createdAt", "updatedAt", "status", "fid", "onboardingLikelihood"])
       .default("updatedAt"),
     sortOrder: z.enum(["asc", "desc"]).default("desc"),
   })

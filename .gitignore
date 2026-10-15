@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # deployment
 .vercel
+
+# Private local Discovery photos (never public or committed)
+/storage/

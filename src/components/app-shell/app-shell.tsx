@@ -6,6 +6,8 @@ import {
   Database,
   LayoutDashboard,
   MapPinned,
+  Route,
+  Megaphone,
   Menu,
   PhoneCall,
   ScrollText,
@@ -26,6 +28,8 @@ import {
 } from "react";
 
 import { LogoutButton } from "@/components/auth/logout-button";
+import { NeptrailsLogo } from "@/components/brand/neptrails-logo";
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { DeletionUndoBanner } from "@/components/deletion/deletion-undo";
 
 import {
@@ -43,7 +47,9 @@ type AppShellProps = {
 
 const NAVIGATION_ICONS: Record<NavigationIcon, LucideIcon> = {
   analytics: BarChart3,
+  marketing: Megaphone,
   area: MapPinned,
+  "trail-route": Route,
   audit: ScrollText,
   dashboard: LayoutDashboard,
   data: Database,
@@ -128,16 +134,16 @@ export function AppShell({ children, navigation, user }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-slate-100">
       <DeletionUndoBanner />
       <a
-        className="sr-only z-[60] rounded-lg bg-white px-4 py-2 font-semibold text-slate-950 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+        className="sr-only z-[60] rounded-lg bg-white dark:bg-slate-900 px-4 py-2 font-semibold text-slate-950 dark:text-slate-100 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
         href="#main-content"
       >
         Skip to main content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-slate-200 bg-slate-950 lg:flex lg:flex-col">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 lg:flex lg:flex-col">
         <SidebarContent
           navigation={navigation}
           pathname={pathname}
@@ -155,21 +161,21 @@ export function AppShell({ children, navigation, user }: AppShellProps) {
           <aside
             aria-labelledby="mobile-navigation-title"
             aria-modal="true"
-            className="relative flex h-full w-[min(20rem,88vw)] flex-col bg-slate-950 shadow-2xl"
+            className="relative flex h-full w-[min(20rem,88vw)] flex-col bg-white dark:bg-slate-950 shadow-2xl"
             id="mobile-navigation"
             ref={mobileNavigationRef}
             role="dialog"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 px-5 py-4">
               <p
-                className="text-sm font-semibold text-white"
+                className="text-sm font-semibold text-slate-900 dark:text-white"
                 id="mobile-navigation-title"
               >
                 Navigation
               </p>
               <button
                 aria-label="Close navigation"
-                className="rounded-lg p-2 text-slate-300 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="rounded-lg p-2 text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 onClick={closeMobileNavigation}
                 ref={closeButtonRef}
                 type="button"
@@ -189,13 +195,13 @@ export function AppShell({ children, navigation, user }: AppShellProps) {
       ) : null}
 
       <div className="min-h-screen lg:pl-72">
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
           <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               aria-controls="mobile-navigation"
               aria-expanded={isMobileNavigationOpen}
               aria-label="Open navigation"
-              className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 lg:hidden"
+              className="rounded-lg border border-slate-200 dark:border-slate-800 p-2 text-slate-700 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:hidden"
               onClick={() => setIsMobileNavigationOpen(true)}
               ref={menuButtonRef}
               type="button"
@@ -204,25 +210,26 @@ export function AppShell({ children, navigation, user }: AppShellProps) {
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-950">
+              <p className="truncate text-sm font-semibold text-slate-950 dark:text-slate-100">
                 {activeItem?.label ?? "Application"}
               </p>
-              <p className="hidden truncate text-xs text-slate-500 sm:block">
+              <p className="hidden truncate text-xs text-slate-500 dark:text-slate-400 sm:block">
                 Neptrails Discovery and Sales Management System
               </p>
             </div>
 
+            <ThemeSwitcher />
             <div className="hidden min-w-0 items-center gap-4 sm:flex">
               <div className="hidden min-w-0 text-right xl:block">
-                <p className="max-w-48 truncate text-sm font-semibold text-slate-900">
+                <p className="max-w-48 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {user.name}
                 </p>
-                <p className="max-w-48 truncate text-xs text-slate-500">
+                <p className="max-w-48 truncate text-xs text-slate-500 dark:text-slate-400">
                   {user.email}
                 </p>
               </div>
               <Link
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
                 href="/change-password"
               >
                 Change password
@@ -259,19 +266,17 @@ function SidebarContent({
 
   return (
     <>
-      <div className="border-b border-white/10 px-6 py-6">
+      <div className="border-b border-slate-200 dark:border-white/10 px-6 py-6">
         <Link
           className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           href="/app"
           onClick={onNavigate}
         >
-          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
-            Neptrails
-          </span>
-          <span className="mt-2 block text-lg font-semibold leading-6 text-white">
+          <NeptrailsLogo />
+          <span className="mt-2 block text-lg font-semibold leading-6 text-slate-900 dark:text-white">
             Discovery &amp; Sales
           </span>
-          <span className="mt-1 block text-xs leading-5 text-slate-400">
+          <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">
             Management System
           </span>
         </Link>
@@ -283,7 +288,7 @@ function SidebarContent({
       >
         {navigation.map((group) => (
           <div key={group.id}>
-            <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+            <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
               {group.label}
             </p>
             <ul className="mt-2 space-y-1">
@@ -300,12 +305,12 @@ function SidebarContent({
         ))}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-slate-200 dark:border-white/10 p-4">
         <UserSummary user={user} />
         {showAccountActions ? (
-          <div className="mt-4 grid gap-2 border-t border-white/10 pt-4">
+          <div className="mt-4 grid gap-2 border-t border-slate-200 dark:border-white/10 pt-4">
             <Link
-              className="rounded-lg border border-white/15 px-3 py-2 text-center text-sm font-semibold text-slate-100 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="rounded-lg border border-slate-300 dark:border-white/15 px-3 py-2 text-center text-sm font-semibold text-slate-800 dark:text-slate-100 transition hover:bg-slate-100 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               href="/change-password"
               onClick={onNavigate}
             >
@@ -340,19 +345,19 @@ function NavigationEntry({
         <div
           className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm ${
             isActive
-              ? "bg-white/5 font-semibold text-white shadow-[inset_3px_0_0_0_#34d399]"
-              : "font-medium text-slate-300"
+              ? "bg-slate-100 dark:bg-white/5 font-semibold text-slate-900 dark:text-white shadow-[inset_3px_0_0_0_#34d399]"
+              : "font-medium text-slate-600 dark:text-slate-300"
           }`}
         >
           <Icon
             aria-hidden="true"
-            className={`h-5 w-5 shrink-0 ${isActive ? "text-emerald-400" : "text-slate-500"}`}
+            className={`h-5 w-5 shrink-0 ${isActive ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"}`}
           />
           <span className="min-w-0 flex-1 truncate">{item.label}</span>
         </div>
         <ul
           aria-label={`${item.label} pages`}
-          className="ml-5 mt-1 space-y-1 border-l border-white/10 pl-3"
+          className="ml-5 mt-1 space-y-1 border-l border-slate-200 dark:border-white/10 pl-3"
         >
           {children.map((child) => (
             <NavigationEntry
@@ -375,19 +380,19 @@ function NavigationEntry({
         aria-current={isActive ? "page" : undefined}
         className={`group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
           isActive
-            ? "bg-emerald-500/15 font-semibold text-white"
-            : "font-medium text-slate-300 hover:bg-white/10 hover:text-white"
+            ? "bg-emerald-500/15 font-semibold text-slate-900 dark:text-white"
+            : "font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white"
         }`}
         href={item.href}
         onClick={onNavigate}
       >
         <Icon
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 ${isActive ? "text-emerald-400" : "text-slate-500 group-hover:text-slate-300"}`}
+          className={`h-4 w-4 shrink-0 ${isActive ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300"}`}
         />
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
         {isActive ? (
-          <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-emerald-300">
+          <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
             Current
           </span>
         ) : null}
@@ -413,14 +418,14 @@ function UserSummary({ user }: { user: AppShellUser }) {
     <div className="flex min-w-0 items-center gap-3">
       <div
         aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-sm font-bold text-emerald-300"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-sm font-bold text-emerald-700 dark:text-emerald-300"
       >
         {getInitials(user.name)}
       </div>
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-        <p className="truncate text-xs text-slate-400">{user.email}</p>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
+        <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{user.name}</p>
+        <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
+        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
           {roleNames || "No active Role"}
         </p>
       </div>
