@@ -134,7 +134,7 @@ function parseCells(line: string, sourceRow: number): string[] {
   return cells;
 }
 
-function decodeEntities(value: string): string {
+export function decodeEntities(value: string): string {
   const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
   return value.replace(/&(?:#(x[0-9a-f]+|\d+)|(amp|lt|gt|quot|apos|nbsp));/gi, (match, numeric: string | undefined, name: string | undefined) => {
     if (name) return named[name.toLowerCase()] ?? match;
@@ -175,7 +175,7 @@ function parseImages(value: string, sourceRow: number, photoExists: (relativePat
   return paths;
 }
 
-function classifyType(rawType: string | null): string | null {
+export function classifyType(rawType: string | null): string | null {
   const type = rawType?.toLowerCase() ?? "";
   if (type.includes("homestay")) return "Homestay";
   if (type.includes("resort")) return "Resort";

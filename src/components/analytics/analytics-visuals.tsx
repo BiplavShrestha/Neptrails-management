@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 import type { CountBreakdown } from "@/server/analytics/analytics-types";
 
@@ -6,19 +7,36 @@ export function MetricCard({
   label,
   value,
   description,
+  href,
 }: {
   label: string;
   value: number;
   description: string;
+  href?: string;
 }) {
-  return (
-    <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+  const className = "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm";
+  const content = (
+    <>
       <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{label}</p>
       <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-100">
         {value.toLocaleString()}
       </p>
       <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{description}</p>
-    </article>
+    </>
+  );
+
+  if (!href) return <article className={className}>{content}</article>;
+
+  return (
+    <Link
+      className={`${className} block transition hover:-translate-y-0.5 hover:border-emerald-300 dark:hover:border-emerald-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900`}
+      href={href}
+    >
+      {content}
+      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+        View list <span aria-hidden="true">→</span>
+      </span>
+    </Link>
   );
 }
 

@@ -1,7 +1,8 @@
+import { ACTIVE_DISCOVERY_STATUSES, formatWorkflowStatus } from "./discovery-workflow";
 import type { CountBreakdown, OperationalAnalytics } from "@/server/analytics/analytics-types";
 
-export const MARKETING_STAGES = ["DISCOVERED", "CONTACTED", "INTERESTED", "OWNERSHIP_REQUESTED", "OWNERSHIP_TAKEN", "ONBOARDING", "LISTED", "BOOKABLE"] as const;
-export const MARKETING_PROSPECT_STATUSES = ["DISCOVERED", "CONTACTED", "FOLLOW_UP", "INTERESTED"] as const;
+export const MARKETING_STAGES = ACTIVE_DISCOVERY_STATUSES;
+export const MARKETING_PROSPECT_STATUSES = ["DISCOVERED", "VERIFICATION_CONTACT", "OWNERSHIP_CLAIM"] as const;
 export const DAY_MS = 86_400_000;
 
 export type MarketingSignals = {
@@ -31,9 +32,9 @@ export function buildMarketingInsights({ analytics: a, signals: s }: MarketingDa
     if (count != null && count > 0) insights.push({ ...item, evidence });
   };
   add(a.tasks?.overdue, { key: "overdue", priority: "High", title: "Close the follow-up gap", action: "Review overdue tasks with Sales before increasing outreach volume.", measure: "Overdue task count; completed follow-ups." }, `${a.tasks?.overdue} pending tasks are past their due time.`);
-  add(s.warmWithoutTask, { key: "warm", priority: "High", title: "Give interested partners a next step", action: "Ask Sales to review Interested / Follow-Up properties and assign an appropriate next task.", measure: "Interested / Follow-Up properties without a pending task." }, `${s.warmWithoutTask} Interested / Follow-Up properties have no active pending task.`);
+  add(s.warmWithoutTask, { key: "warm", priority: "High", title: "Give high-likelihood partners a next step", action: "Ask Sales to review High-likelihood properties and assign an appropriate next task.", measure: "High-likelihood properties without a pending task." }, `${s.warmWithoutTask} High-likelihood properties have no active pending task.`);
   add(s.quality.missingPhone, { key: "phone", priority: "High", title: "Complete contact information", action: "Review the contact directory and confirm numbers before considering outreach. A saved number is not marketing consent.", measure: "Properties without a recorded directory number." }, `${s.quality.missingPhone} of ${a.discoveries.active} properties have no recorded directory number.`);
-  add(s.missingOutcomes, { key: "outcomes", priority: "Medium", title: "Record what happened in each conversation", action: "Use consistent Contact Log outcomes so Marketing can compare messages and objections. Do not infer outcomes from a transcript draft.", measure: "Contact Logs with an explicit outcome in the selected period." }, `${s.missingOutcomes} Contact Logs in this period have no outcome.`);
+  add(s.missingOutcomes, { key: "outcomes", priority: "Medium", title: "Record what happened in each conversation", action: "Use consistent Contact Log feedback so Marketing can compare messages and objections. Do not infer outcomes from a transcript draft.", measure: "Contact Logs with an explicit feedback in the selected period." }, `${s.missingOutcomes} Contact Logs in this period have no feedback.`);
   add(s.withoutSource, { key: "sources", priority: "Medium", title: "Track where partners were discovered", action: "Record the verified discovery source. Introduce campaign IDs later before claiming channel conversion or ROI.", measure: "Properties with at least one Source record." }, `${s.withoutSource} properties have no Source record.`);
   add(s.quality.missingArea + s.quality.missingType, { key: "segments", priority: "Medium", title: "Improve audience segmentation", action: "Assign verified Type and Area values before tailoring messages by property category or location.", measure: "Unassigned Type and Area counts, measured separately." }, `${s.quality.missingArea} missing Area; ${s.quality.missingType} missing Type. The same property can appear in both counts.`);
   add(s.quality.missingTrailRoutes, { key: "routes", priority: "Medium", title: "Build trail-route coverage", action: "Confirm relevant trail routes with Sales and save each route on the property. Use Areas & Trail Routes to review coverage; do not infer routes from the address.", measure: "Properties with at least one recorded route; missing-route count." }, `${s.quality.missingTrailRoutes} of ${a.discoveries.active} properties have no trail route assigned. This means unknown, not that the property is off-trail.`);
@@ -65,7 +66,4 @@ export function calculateMarketingScenario(
   };
 }
 
-export function formatMarketingStatus(status: string) {
-  const label = status.toLowerCase().replaceAll("_", " ");
-  return label.charAt(0).toUpperCase() + label.slice(1) + (["VERIFIED", "PUBLISHED"].includes(status) ? " (legacy)" : "");
-}
+export const formatMarketingStatus = formatWorkflowStatus;

@@ -37,6 +37,7 @@ export async function POST(request: Request, context: RouteContext) {
     const result = await createContactLog(prisma, actor, discoveryId, {
       contactedAt: parsed.data.contactedAt,
       contactMode: parsed.data.contactMode,
+      contactNumber: parsed.data.contactNumber,
       attemptState: parsed.data.attemptState,
       outcome: parsed.data.outcome,
       purpose: parsed.data.purpose,

@@ -12,7 +12,7 @@ function conflict(message: string) { return new AuthError("CONTACT_CALL_CONFLICT
 export async function transcribeCall(client: PrismaClient, actor: AuthUser, discoveryId: string, callId: string, input: unknown, fetcher: typeof fetch = fetch) {
   authorizeCalls(actor, "CONTACT_CREATE", "EXPORT_DATA");
   const parsed = transcribeInputSchema.safeParse(input);
-  if (!parsed.success) throw new AuthError("VALIDATION_ERROR", "Confirm external audio processing and select a valid language and transcript version.", 400);
+  if (!parsed.success) throw new AuthError("VALIDATION_ERROR", "Confirm external audio processing, select Nepali or English, and supply a valid transcript version.", 400);
   const data = parsed.data;
   const config = groqTranscriptionConfig();
   if (!config.enabled) throw new AuthError("CONTACT_CALL_TRANSCRIPTION_UNAVAILABLE", config.reason, 503);
@@ -69,7 +69,7 @@ export async function transcribeCall(client: PrismaClient, actor: AuthUser, disc
     await mutation(client, actor, discoveryId, ["CONTACT_CREATE", "EXPORT_DATA"], async (tx) => {
       await requireCall(tx, discoveryId, callId);
       const updated = await tx.contactCallTranscription.updateMany({ where: { id: data.requestId, status: "PROCESSING", expiresAt: { gt: new Date() } }, data: {
-        status: "SUCCEEDED", text: result.text, language: result.language || (data.language === "auto" ? "Auto-detected" : data.language), finishedAt: new Date(),
+        status: "SUCCEEDED", text: result.text, language: result.language || data.language, finishedAt: new Date(),
       } });
       if (updated.count !== 1) throw conflict("The request expired. Reload before deciding whether to retry.");
       await tx.auditLog.create({ data: { actorId: actor.id, action: "CONTACT_CALL_TRANSCRIPTION_COMPLETED", entityType: "ContactCall", entityId: callId, metadata: { discoveryId, requestId: data.requestId } } });

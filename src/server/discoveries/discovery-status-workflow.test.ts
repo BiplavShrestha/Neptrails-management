@@ -1,3 +1,4 @@
+import { CURRENT_DISCOVERY_STATUSES, isCurrentDiscoveryStatus } from "@/lib/discovery-workflow";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -70,6 +71,11 @@ class FakeStatusDatabase {
         },
       },
       discoveryStatusHistory: {
+        findFirst: async ({ where }: { where: { discoveryId: string } }) => {
+          const latest = this.history.filter((row) => row.discoveryId === where.discoveryId)
+            .sort((left, right) => right.changedAt.getTime() - left.changedAt.getTime() || right.id.localeCompare(left.id))[0];
+          return latest ? this.enrich(latest) : null;
+        },
         findMany: async () => {
           this.events.push("list-history");
           const ordered = [...this.history].sort((left, right) => right.changedAt.getTime() - left.changedAt.getTime() || right.id.localeCompare(left.id));
@@ -153,24 +159,24 @@ async function expectAuthError(promise: Promise<unknown>, code: AuthError["code"
   await assert.rejects(promise, (error: unknown) => error instanceof AuthError && error.code === code);
 }
 
-test("the centralized transition map skips verification and publication states", () => {
-  assert.deepEqual(DISCOVERY_STATUS_TRANSITIONS, {
-    DISCOVERED: ["CONTACTED", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"], VERIFIED: ["CONTACTED", "DISCOVERED", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"], PUBLISHED: ["CONTACTED", "FOLLOW_UP", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"], CONTACTED: ["FOLLOW_UP", "INTERESTED", "NOT_INTERESTED", "UNREACHABLE", "REMOVAL_REQUESTED"], FOLLOW_UP: ["CONTACTED", "FOLLOW_UP", "INTERESTED", "NOT_INTERESTED", "UNREACHABLE", "REMOVAL_REQUESTED"], INTERESTED: ["FOLLOW_UP", "OWNERSHIP_REQUESTED", "NOT_INTERESTED", "REMOVAL_REQUESTED"], OWNERSHIP_REQUESTED: ["OWNERSHIP_TAKEN", "INTERESTED", "FOLLOW_UP", "NOT_INTERESTED", "REMOVAL_REQUESTED"], OWNERSHIP_TAKEN: ["ONBOARDING", "FOLLOW_UP", "REMOVAL_REQUESTED"], ONBOARDING: ["LISTED", "FOLLOW_UP", "REMOVAL_REQUESTED"], LISTED: ["BOOKABLE", "ONBOARDING", "REMOVAL_REQUESTED"], BOOKABLE: ["LISTED", "REMOVAL_REQUESTED"], NOT_INTERESTED: ["CONTACTED", "FOLLOW_UP", "INTERESTED", "REMOVAL_REQUESTED"], UNREACHABLE: ["CONTACTED", "FOLLOW_UP", "REMOVAL_REQUESTED"], REMOVAL_REQUESTED: ["REMOVED", "CONTACTED", "INTERESTED", "OWNERSHIP_TAKEN", "ONBOARDING", "LISTED", "BOOKABLE"], REMOVED: ["DISCOVERED"], INVALID: ["DISCOVERED"], DUPLICATE: ["DISCOVERED"],
-  });
+test("the centralized transition map offers current states and blocks legacy entries", () => {
+  for (const status of Object.values(DiscoveryStatus)) {
+    assert.deepEqual(DISCOVERY_STATUS_TRANSITIONS[status], isCurrentDiscoveryStatus(status) ? [...CURRENT_DISCOVERY_STATUSES] : []);
+  }
 });
 
 test("status viewing and changing enforce dedicated permissions", async () => {
   const database = new FakeStatusDatabase();
   await expectAuthError(getDiscoveryStatusOptions(database.client, actor([]), DISCOVERY_ID), "NOT_AUTHORIZED");
   await expectAuthError(listDiscoveryStatusHistory(database.client, actor([]), DISCOVERY_ID), "NOT_AUTHORIZED");
-  await expectAuthError(changeDiscoveryStatus(database.client, actor(["DISCOVERY_VIEW"]), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED }), "NOT_AUTHORIZED");
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(["DISCOVERY_VIEW"]), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT }), "NOT_AUTHORIZED");
 });
 
 test("the complete primary forward path updates status, appends history, and audits", async () => {
   const database = new FakeStatusDatabase();
-  const path = [DiscoveryStatus.CONTACTED, DiscoveryStatus.INTERESTED, DiscoveryStatus.OWNERSHIP_REQUESTED, DiscoveryStatus.OWNERSHIP_TAKEN, DiscoveryStatus.ONBOARDING, DiscoveryStatus.LISTED, DiscoveryStatus.BOOKABLE];
+  const path = [DiscoveryStatus.MAKING_BOOKABLE, DiscoveryStatus.DISCOVERED, DiscoveryStatus.OWNERSHIP_CLAIM, DiscoveryStatus.VERIFICATION_CONTACT];
   for (const targetStatus of path) await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus });
-  assert.equal(database.status, DiscoveryStatus.BOOKABLE); assert.equal(database.updatedById, ACTOR_ID);
+  assert.equal(database.status, DiscoveryStatus.VERIFICATION_CONTACT); assert.equal(database.updatedById, ACTOR_ID);
   assert.equal(database.history.length, path.length); assert.equal(database.audits.length, path.length);
   assert.equal(database.history.every((row) => row.contactLog === null), true);
   assert.deepEqual(Object.keys(database.lastDiscoveryUpdateData!).sort(), ["status", "updatedById"]);
@@ -178,11 +184,13 @@ test("the complete primary forward path updates status, appends history, and aud
   assert.equal(database.audits.every((audit) => audit.action === "DISCOVERY_STATUS_CHANGED"), true);
 });
 
-test("same-status changes and FOLLOW_UP repetition create no synthetic history", async () => {
+test("same-status selections create no synthetic history", async () => {
   const database = new FakeStatusDatabase();
-  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.DISCOVERED }), "STATUS_UNCHANGED");
-  database.status = DiscoveryStatus.FOLLOW_UP;
-  await assert.rejects(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.FOLLOW_UP }), (error: unknown) => error instanceof AuthError && error.code === "STATUS_UNCHANGED" && /Contact Log or Follow-Up Task/.test(error.message));
+  for (const status of CURRENT_DISCOVERY_STATUSES) {
+    database.status = status;
+    const result = await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: status });
+    assert.equal(result.history, null);
+  }
   assert.equal(database.history.length, 0); assert.equal(database.audits.length, 0);
 });
 
@@ -192,35 +200,33 @@ test("invalid transitions are rejected without writes", async () => {
   assert.equal(database.status, DiscoveryStatus.DISCOVERED); assert.equal(database.history.length, 0);
 });
 
-test("exceptional, negative, recovery, and backward transitions require reasons", async () => {
-  assert.equal(isStatusReasonRequired(DiscoveryStatus.DISCOVERED, DiscoveryStatus.INVALID), true);
-  assert.equal(isStatusReasonRequired(DiscoveryStatus.VERIFIED, DiscoveryStatus.DISCOVERED), true);
-  assert.equal(isStatusReasonRequired(DiscoveryStatus.LISTED, DiscoveryStatus.ONBOARDING), true);
-  assert.equal(isStatusReasonRequired(DiscoveryStatus.REMOVED, DiscoveryStatus.DISCOVERED), true);
-  assert.equal(isStatusReasonRequired(DiscoveryStatus.DISCOVERED, DiscoveryStatus.CONTACTED), false);
-  const database = new FakeStatusDatabase();
-  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.INVALID, reason: "   " }), "STATUS_REASON_REQUIRED");
-  const result = await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.INVALID, reason: " Incorrect source data " });
-  assert.equal(result.history.reason, "Incorrect source data");
+test("all current transitions allow optional reasons, including rejection and reopening", async () => {
+  for (const from of CURRENT_DISCOVERY_STATUSES) for (const to of CURRENT_DISCOVERY_STATUSES) {
+    assert.equal(isStatusReasonRequired(from, to), false);
+    const database = new FakeStatusDatabase(); database.status = from;
+    await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: to });
+    assert.equal(database.status, to);
+    assert.equal(database.history.length, from === to ? 0 : 1);
+  }
 });
 
 test("optional reasons are trimmed and attributed safely", async () => {
   const database = new FakeStatusDatabase();
-  const result = await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED, reason: " Field evidence checked " });
-  assert.equal(result.history.previousStatus, DiscoveryStatus.DISCOVERED); assert.equal(result.history.newStatus, DiscoveryStatus.CONTACTED);
-  assert.equal(result.history.reason, "Field evidence checked"); assert.deepEqual(result.history.changedBy, { id: ACTOR_ID, name: "Workflow Manager" });
+  const result = await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT, reason: " Field evidence checked " });
+  assert.equal(result.history?.previousStatus, DiscoveryStatus.DISCOVERED); assert.equal(result.history?.newStatus, DiscoveryStatus.VERIFICATION_CONTACT);
+  assert.equal(result.history?.reason, "Field evidence checked"); assert.deepEqual(result.history?.changedBy, { id: ACTOR_ID, name: "Workflow Manager" });
   assert.equal((database.audits[0]!.metadata as { reasonPresent: boolean }).reasonPresent, true);
 });
 
 test("status, history, and audit roll back atomically on failure", async () => {
   const database = new FakeStatusDatabase(); database.failAudit = true;
-  await assert.rejects(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED }), /Simulated audit failure/);
+  await assert.rejects(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT }), /Simulated audit failure/);
   assert.equal(database.status, DiscoveryStatus.DISCOVERED); assert.equal(database.history.length, 0); assert.equal(database.audits.length, 0);
 });
 
 test("status mutations recheck the actor after acquiring the workflow lock", async () => {
   const database = new FakeStatusDatabase(); database.actorPermissions = ["DISCOVERY_VIEW"];
-  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED }), "NOT_AUTHORIZED");
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT }), "NOT_AUTHORIZED");
   assert.match(database.events[0]!, /^lock:discovery-status:/);
   assert.equal(database.status, DiscoveryStatus.DISCOVERED); assert.equal(database.history.length, 0);
 });
@@ -229,32 +235,32 @@ test("deleted Discoveries reject status options, history, and changes", async ()
   const database = new FakeStatusDatabase(); database.deleted = true;
   await expectAuthError(getDiscoveryStatusOptions(database.client, actor(), DISCOVERY_ID), "DISCOVERY_NOT_FOUND");
   await expectAuthError(listDiscoveryStatusHistory(database.client, actor(), DISCOVERY_ID), "DISCOVERY_NOT_FOUND");
-  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED }), "DISCOVERY_NOT_FOUND");
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT }), "DISCOVERY_NOT_FOUND");
 });
 
 test("status history is append-only, newest-first, and projects safe changedBy fields", async () => {
   const database = new FakeStatusDatabase();
-  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.CONTACTED });
-  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.INTERESTED });
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT });
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.OWNERSHIP_CLAIM });
   const history = await listDiscoveryStatusHistory(database.client, actor(), DISCOVERY_ID);
-  assert.equal(history[0]!.newStatus, DiscoveryStatus.INTERESTED); assert.equal(history[1]!.newStatus, DiscoveryStatus.CONTACTED);
+  assert.equal(history[0]!.newStatus, DiscoveryStatus.OWNERSHIP_CLAIM); assert.equal(history[1]!.newStatus, DiscoveryStatus.VERIFICATION_CONTACT);
   assert.deepEqual(Object.keys(history[0]!.changedBy!).sort(), ["id", "name"]);
   assert.equal("contactLog" in history[0]!, false);
   assert.equal("update" in statusHistoryRoute, false); assert.equal("DELETE" in statusHistoryRoute, false); assert.equal("PATCH" in statusHistoryRoute, false);
 });
 
-test("allowed options derive from the central map and omit meaningless FOLLOW_UP repetition", async () => {
-  const database = new FakeStatusDatabase(); database.status = DiscoveryStatus.FOLLOW_UP;
-  const expected = getAllowedStatusTransitions(DiscoveryStatus.FOLLOW_UP);
+test("allowed options include every current workflow state", async () => {
+  const database = new FakeStatusDatabase();
+  const expected = getAllowedStatusTransitions(DiscoveryStatus.DISCOVERED);
   const options = await getDiscoveryStatusOptions(database.client, actor(), DISCOVERY_ID);
   assert.deepEqual(options.allowedTransitions, expected);
-  assert.equal(options.allowedTransitions.some(({ status }) => status === DiscoveryStatus.FOLLOW_UP), false);
+  assert.deepEqual(options.allowedTransitions.map(({ status }) => status), [...CURRENT_DISCOVERY_STATUSES]);
 });
 
 test("per-Discovery locking prevents concurrent stale last-write-wins transitions", async () => {
-  const database = new FakeStatusDatabase(); database.status = DiscoveryStatus.CONTACTED;
+  const database = new FakeStatusDatabase(); database.status = DiscoveryStatus.VERIFICATION_CONTACT;
   const results = await Promise.allSettled([
-    changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.INTERESTED }),
+    changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.OWNERSHIP_CLAIM }),
     changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.UNREACHABLE, reason: "No response after repeated attempts" }),
   ]);
   assert.equal(results.filter(({ status }) => status === "fulfilled").length, 1);
@@ -265,12 +271,63 @@ test("per-Discovery locking prevents concurrent stale last-write-wins transition
 });
 
 test("status API validation and generic Discovery PATCH preserve workflow boundaries", () => {
-  assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "BOOKABLE" }).success, true);
+  assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "BOOKABLE" }).success, false);
   assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "UNKNOWN" }).success, false);
+  assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "DISCOVERED", previousHistoryId: DISCOVERY_ID, reason: "Correcting the last change" }).success, true);
+  assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "DISCOVERED", previousHistoryId: "not-a-history-id" }).success, false);
   assert.equal(changeDiscoveryStatusRequestSchema.safeParse({ status: "VERIFIED", ownerName: "Bypass" }).success, false);
   assert.equal(updateDiscoveryRequestSchema.safeParse({ status: "VERIFIED" }).success, false);
   assert.equal(updateDiscoveryRequestSchema.safeParse({ ownerName: "Bypass" }).success, false);
   assert.equal(updateDiscoveryRequestSchema.safeParse({ ownerPhone: "Bypass" }).success, false);
+});
+
+test("returning to the previous recorded status allows an optional reason and appends history and audit", async () => {
+  const database = new FakeStatusDatabase();
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT });
+  const previous = (await getDiscoveryStatusOptions(database.client, actor(), DISCOVERY_ID)).previousTransition!;
+  assert.deepEqual(previous, { status: "DISCOVERED", historyId: "history-1", reasonRequired: false });
+  const input = { targetStatus: previous.status, previousHistoryId: previous.historyId };
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(["DISCOVERY_VIEW"]), DISCOVERY_ID, { ...input, reason: "Correction" }), "NOT_AUTHORIZED");
+  const result = await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { ...input, reason: " Contacted by mistake " });
+  assert.equal(result.status, "DISCOVERED");
+  assert.equal(result.history?.reason, "Contacted by mistake");
+  assert.equal(database.history.length, 2); assert.equal(database.audits.length, 2);
+  assert.equal(database.history[0].newStatus, "VERIFICATION_CONTACT");
+  assert.equal((database.audits[1].metadata as { returnFromHistoryId: string }).returnFromHistoryId, previous.historyId);
+});
+
+test("a return cannot select an arbitrary target or reuse history after the status cycles back", async () => {
+  const database = new FakeStatusDatabase();
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT });
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: "OWNERSHIP_CLAIM", previousHistoryId: "history-1", reason: "Wrong target" }), "STATUS_TRANSITION_NOT_ALLOWED");
+  const input = { targetStatus: DiscoveryStatus.DISCOVERED, previousHistoryId: "history-1", reason: "Correction" };
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, input);
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT });
+  await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, input), "STATUS_HISTORY_CHANGED");
+  assert.equal(database.status, "VERIFICATION_CONTACT"); assert.equal(database.history.length, 3);
+});
+
+test("missing history and retired previous statuses cannot offer a return", async () => {
+  const database = new FakeStatusDatabase();
+  assert.equal((await getDiscoveryStatusOptions(database.client, actor(), DISCOVERY_ID)).previousTransition, null);
+  for (const legacy of [DiscoveryStatus.VERIFIED, DiscoveryStatus.PUBLISHED, DiscoveryStatus.REMOVED]) {
+    database.status = legacy;
+    await expectAuthError(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT }), "STATUS_TRANSITION_NOT_ALLOWED");
+    assert.deepEqual((await getDiscoveryStatusOptions(database.client, actor(), DISCOVERY_ID)).allowedTransitions, []);
+  }
+});
+
+test("a failed return rolls back and simultaneous returns cannot both apply", async () => {
+  const database = new FakeStatusDatabase();
+  await changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, { targetStatus: DiscoveryStatus.VERIFICATION_CONTACT });
+  const input = { targetStatus: DiscoveryStatus.DISCOVERED, previousHistoryId: "history-1", reason: "Correction" };
+  database.failAudit = true;
+  await assert.rejects(changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, input), /Simulated audit failure/);
+  assert.equal(database.status, "VERIFICATION_CONTACT"); assert.equal(database.history.length, 1); assert.equal(database.audits.length, 1);
+  database.failAudit = false;
+  const results = await Promise.allSettled([changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, input), changeDiscoveryStatus(database.client, actor(), DISCOVERY_ID, input)]);
+  assert.equal(results.filter((result) => result.status === "fulfilled").length, 1);
+  assert.equal(database.history.length, 2); assert.equal(database.audits.length, 2);
 });
 
 test("status mutation route rejects cross-origin requests before authentication", async () => {

@@ -58,6 +58,13 @@ type AreaResponse = {
   area: DiscoveryAreaSummary;
 };
 
+type BackfillOverview = {
+  eligibleCount: number;
+  enabled: boolean;
+  geocodingEnabled: boolean;
+  run: null | { id: string; status: "RUNNING" | "PAUSED" | "COMPLETED" | "FAILED"; totalEligible: number; scannedCount: number; queuedCount: number; processedCount: number; failedCount: number; failureCode: string | null };
+};
+
 type AreaPayload = {
   name?: string;
   slug?: string;
@@ -70,6 +77,7 @@ type AreaPayload = {
 type DialogState =
   | { kind: "create" }
   | { kind: "edit" | "toggle"; area: DiscoveryAreaSummary }
+  | { kind: "admin"; area: DiscoveryAreaSummary; action: "approve" | "correction_required" | "archive" | "restore" | "merge" | "link_identity" }
   | null;
 
 type DiscoveryAreaManagementProps = {
@@ -83,6 +91,7 @@ export function DiscoveryAreaManagement({
   const canCreate = permissionSet.has("AREA_CREATE");
   const canEdit = permissionSet.has("AREA_EDIT");
   const canDisable = permissionSet.has("AREA_DISABLE");
+  const canAdmin = permissionSet.has("AREA_ADMIN");
 
   const [areas, setAreas] = useState<DiscoveryAreaSummary[]>([]);
   const [tree, setTree] = useState<DiscoveryAreaTreeNode[]>([]);
@@ -97,6 +106,7 @@ export function DiscoveryAreaManagement({
   const [searchDraft, setSearchDraft] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
+  const [reviewFilter, setReviewFilter] = useState("all");
   const [areaType, setAreaType] = useState("");
   const [parentFilter, setParentFilter] = useState("all");
   const [sort, setSort] = useState("name:asc");
@@ -109,6 +119,17 @@ export function DiscoveryAreaManagement({
   const [dialog, setDialog] = useState<DialogState>(null);
   const [dialogError, setDialogError] = useState<unknown>(null);
   const [isMutating, setIsMutating] = useState(false);
+  const [adminReason, setAdminReason] = useState("");
+  const [mergeTargetId, setMergeTargetId] = useState("");
+  const [osmType, setOsmType] = useState<"NODE" | "WAY" | "RELATION">("WAY");
+  const [osmId, setOsmId] = useState("");
+  const [osmContext, setOsmContext] = useState("");
+  const [backfillOverview, setBackfillOverview] = useState<BackfillOverview | null>(null);
+  const [backfillAction, setBackfillAction] = useState<"start" | "pause" | "resume" | null>(null);
+  const [backfillConfirmation, setBackfillConfirmation] = useState("");
+  const [backfillReason, setBackfillReason] = useState("");
+  const [backfillError, setBackfillError] = useState<unknown>(null);
+  const [backfillBusy, setBackfillBusy] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -117,12 +138,16 @@ export function DiscoveryAreaManagement({
       page: String(page),
       pageSize: String(PAGE_SIZE),
       status,
+      archived: reviewFilter === "archived" ? "true" : "false",
       sortBy,
       sortOrder,
     });
     if (search) query.set("search", search);
     if (areaType) query.set("areaType", areaType);
     if (parentFilter !== "all") query.set("parentId", parentFilter);
+    if (reviewFilter === "pending") query.set("reviewStatus", "PENDING_REVIEW");
+    if (reviewFilter === "approved") query.set("reviewStatus", "APPROVED");
+    if (reviewFilter === "correction") query.set("reviewStatus", "CORRECTION_REQUIRED");
 
     async function loadAreas() {
       setIsLoading(true);
@@ -150,7 +175,7 @@ export function DiscoveryAreaManagement({
 
     void loadAreas();
     return () => controller.abort();
-  }, [areaType, page, parentFilter, refreshKey, search, sort, status]);
+  }, [areaType, page, parentFilter, refreshKey, reviewFilter, search, sort, status]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -178,6 +203,21 @@ export function DiscoveryAreaManagement({
   }, [refreshKey]);
 
   const flatTree = useMemo(() => flattenAreaTree(tree), [tree]);
+  useEffect(() => {
+    if (!canAdmin) return;
+    let active = true;
+    const loadBackfill = async () => {
+      try {
+        const response = await requestJson<BackfillOverview>("/api/discovery-areas/backfill", { cache: "no-store" });
+        if (active) setBackfillOverview(response);
+      } catch (error) {
+        if (active) setBackfillError(error);
+      }
+    };
+    void loadBackfill();
+    const timer = window.setInterval(() => void loadBackfill(), backfillOverview?.run?.status === "RUNNING" ? 5_000 : 30_000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [backfillOverview?.run?.status, canAdmin, refreshKey]);
   const areaTypes = useMemo(
     () =>
       [...new Set(flatTree.map(({ area }) => area.areaType).filter(Boolean))]
@@ -202,6 +242,7 @@ export function DiscoveryAreaManagement({
     setSearchDraft("");
     setSearch("");
     setStatus("all");
+    setReviewFilter("all");
     setAreaType("");
     setParentFilter("all");
     setSort("name:asc");
@@ -277,6 +318,79 @@ export function DiscoveryAreaManagement({
     setDialog({ kind: "toggle", area });
   }
 
+  function openAdmin(area: DiscoveryAreaSummary, action: Extract<DialogState, { kind: "admin" }>["action"]) {
+    setDialogError(null);
+    setAdminReason("");
+    setMergeTargetId("");
+    setOsmType((area.osmType as "NODE" | "WAY" | "RELATION") ?? "WAY");
+    setOsmId(area.osmId ?? "");
+    setOsmContext(area.geographicContext ?? "");
+    setDialog({ kind: "admin", area, action });
+  }
+
+  async function runAdminAction() {
+    if (dialog?.kind !== "admin") return;
+    setIsMutating(true);
+    setDialogError(null);
+    try {
+      const { area, action } = dialog;
+      let path = "";
+      let body: Record<string, string> = {};
+      if (action === "approve" || action === "correction_required") {
+        path = `/api/discovery-areas/${encodeURIComponent(area.id)}/review`;
+        body = { decision: action, reason: adminReason };
+      } else if (action === "merge") {
+        path = `/api/discovery-areas/${encodeURIComponent(area.id)}/merge`;
+        body = { targetAreaId: mergeTargetId, reason: adminReason };
+      } else if (action === "link_identity") {
+        path = `/api/discovery-areas/${encodeURIComponent(area.id)}/osm-identity`;
+        body = { osmType, osmId, geographicContext: osmContext, reason: adminReason };
+      } else {
+        path = `/api/discovery-areas/${encodeURIComponent(area.id)}/${action}`;
+        body = { reason: adminReason };
+      }
+      const result = await requestJson(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const success = action === "approve" ? `Approved ${area.name}.`
+        : action === "correction_required" ? `Flagged ${area.name} for correction.`
+          : action === "merge" ? `Merged ${area.name}.`
+            : action === "archive" ? `Archived ${area.name}.`
+              : `Restored ${area.name}; existing Discovery assignments were preserved.`;
+      void result;
+      finishMutation(success);
+    } catch (error) {
+      setDialogError(error);
+    } finally {
+      setIsMutating(false);
+    }
+  }
+
+  async function runBackfillAction() {
+    if (!backfillAction || !backfillOverview) return;
+    setBackfillBusy(true);
+    setBackfillError(null);
+    try {
+      const body = backfillAction === "start"
+        ? { action: "start", expectedCount: backfillOverview.eligibleCount, confirmation: backfillConfirmation }
+        : { action: backfillAction, reason: backfillReason };
+      await requestJson("/api/discovery-areas/backfill", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      setBackfillAction(null);
+      setBackfillConfirmation(""); setBackfillReason("");
+      const response = await requestJson<BackfillOverview>("/api/discovery-areas/backfill", { cache: "no-store" });
+      setBackfillOverview(response);
+      setNotice(backfillAction === "start" ? "One-time Area backfill started. The worker will apply global request limits." : backfillAction === "pause" ? "Area backfill paused." : "Area backfill resumed.");
+    } catch (error) {
+      setBackfillError(error);
+    } finally {
+      setBackfillBusy(false);
+    }
+  }
+
   return (
     <PageContainer>
       <PageHeader
@@ -303,6 +417,23 @@ export function DiscoveryAreaManagement({
         <p aria-live="polite" className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300" role="status">{notice}</p>
       ) : null}
       {pageError ? <div className="mt-6"><InlineError message={pageError} /></div> : null}
+      {canAdmin ? <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900" aria-labelledby="area-backfill-title">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="font-semibold text-slate-950 dark:text-slate-100" id="area-backfill-title">Existing Discovery Area backfill</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">One-time, resumable, rate-limited processing. It never starts automatically.</p>
+            {backfillOverview ? <p className="mt-2 text-sm text-slate-800 dark:text-slate-200">Eligible with coordinates: <strong>{backfillOverview.eligibleCount}</strong>{backfillOverview.run ? ` · ${formatBackfillStatus(backfillOverview.run.status)} · scanned ${backfillOverview.run.scannedCount}/${backfillOverview.run.totalEligible} · queued ${backfillOverview.run.queuedCount} · processed ${backfillOverview.run.processedCount} · failed ${backfillOverview.run.failedCount}` : " · not started"}</p> : null}
+            {backfillOverview && (!backfillOverview.enabled || !backfillOverview.geocodingEnabled) ? <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">Set the backfill and Nominatim environment gates before starting. Public Nominatim also requires the separate policy confirmation gate.</p> : null}
+            {backfillOverview?.run?.failureCode ? <p className="mt-1 text-xs text-rose-700 dark:text-rose-300">Paused reason: {backfillOverview.run.failureCode}</p> : null}
+            {backfillError ? <p className="mt-2 text-sm text-rose-700 dark:text-rose-300">{getErrorMessage(backfillError, "Unable to load or update backfill state.")}</p> : null}
+          </div>
+          <div className="flex gap-2">
+            {!backfillOverview?.run ? <button className={primaryButtonClassName} disabled={!backfillOverview?.eligibleCount || !backfillOverview.enabled || !backfillOverview.geocodingEnabled} onClick={() => { setBackfillAction("start"); setBackfillError(null); }} type="button">Review and start</button> : null}
+            {backfillOverview?.run?.status === "RUNNING" ? <button className={secondaryButtonClassName} onClick={() => { setBackfillAction("pause"); setBackfillError(null); }} type="button">Pause</button> : null}
+            {backfillOverview?.run?.status === "PAUSED" ? <button className={primaryButtonClassName} onClick={() => { setBackfillAction("resume"); setBackfillError(null); }} type="button">Resume</button> : null}
+          </div>
+        </div>
+      </section> : null}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 p-1" role="group" aria-label="Area view">
@@ -339,6 +470,16 @@ export function DiscoveryAreaManagement({
                 <option value="all">All statuses</option>
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
+              </select>
+            </label>
+            <label>
+              <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Review</span>
+              <select className={inputClassName} onChange={(event) => { setReviewFilter(event.target.value); setPage(1); }} value={reviewFilter}>
+                <option value="all">All current Areas</option>
+                <option value="pending">Pending review</option>
+                <option value="approved">Approved</option>
+                <option value="correction">Correction required</option>
+                <option value="archived">Archived</option>
               </select>
             </label>
             <label>
@@ -396,6 +537,8 @@ export function DiscoveryAreaManagement({
                     <td className="px-4 py-4">
                       <p className="font-semibold text-slate-950 dark:text-slate-100">{area.name}</p>
                       <p className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">{area.slug}</p>
+                      {area.nameNe ? <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{area.nameNe}</p> : null}
+                      {area.geographicContext ? <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{area.geographicContext}</p> : null}
                       {area.description ? <p className="mt-2 max-w-md text-sm leading-5 text-slate-600 dark:text-slate-400">{area.description}</p> : null}
                     </td>
                     <td className="px-4 py-4 text-slate-700 dark:text-slate-300">
@@ -408,9 +551,10 @@ export function DiscoveryAreaManagement({
                     </td>
                     <td className="px-4 py-4">
                       <StatusBadge isActive={area.isActive} />
+                      <span className="mt-2 block text-xs font-medium text-slate-600 dark:text-slate-400">{formatReviewStatus(area.reviewStatus)}</span>
                       <span className="mt-2 block whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">Updated {formatDate(area.updatedAt)}</span>
                     </td>
-                    <td className="px-4 py-4"><AreaActions area={area} canDisable={canDisable} canEdit={canEdit} onEdit={openEdit} onToggle={openToggle} /></td>
+                    <td className="px-4 py-4"><AreaActions area={area} canAdmin={canAdmin} canDisable={canDisable} canEdit={canEdit} onAdmin={openAdmin} onEdit={openEdit} onToggle={openToggle} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -442,7 +586,7 @@ export function DiscoveryAreaManagement({
                       </div>
                       <p className="mt-1 pl-6 text-xs text-slate-500 dark:text-slate-400">{area.areaType || "No Area type"} · {area.slug}</p>
                     </div>
-                    <AreaActions area={area} canDisable={canDisable} canEdit={canEdit} onEdit={openEdit} onToggle={openToggle} />
+                    <AreaActions area={area} canAdmin={canAdmin} canDisable={canDisable} canEdit={canEdit} onAdmin={openAdmin} onEdit={openEdit} onToggle={openToggle} />
                   </div>
                 </li>
               ))}
@@ -487,26 +631,107 @@ export function DiscoveryAreaManagement({
           </div>
         </ManagementDialog>
       ) : null}
+      {dialog?.kind === "admin" ? (
+        <ManagementDialog
+          busy={isMutating}
+          description={adminActionDescription(dialog.action)}
+          onClose={closeDialog}
+          title={`${adminActionTitle(dialog.action)} ${dialog.area.name}`}
+        >
+          <div className="mt-5 space-y-4">
+            {dialog.action === "merge" ? <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">Merge into
+              <select className={inputClassName} disabled={isMutating} onChange={(event) => setMergeTargetId(event.target.value)} value={mergeTargetId}>
+                <option value="">Choose a target Area</option>
+                {flatTree.map(({ area }) => area.id !== dialog.area.id && area.isActive && !area.archivedAt ? <option key={area.id} value={area.id}>{area.name}{area.geographicContext ? ` · ${area.geographicContext}` : ""}</option> : null)}
+              </select>
+            </label> : null}
+            {dialog.action === "link_identity" ? <div className="grid gap-3 sm:grid-cols-2"><label className="text-sm font-medium text-slate-800 dark:text-slate-200">OSM object type<select className={inputClassName} onChange={(event) => setOsmType(event.target.value as "NODE" | "WAY" | "RELATION")} value={osmType}><option value="NODE">Node</option><option value="WAY">Way</option><option value="RELATION">Relation</option></select></label><label className="text-sm font-medium text-slate-800 dark:text-slate-200">OSM object ID<input className={inputClassName} inputMode="numeric" onChange={(event) => setOsmId(event.target.value)} value={osmId} /></label><label className="text-sm font-medium text-slate-800 dark:text-slate-200 sm:col-span-2">Geographic context (optional)<input className={inputClassName} maxLength={500} onChange={(event) => setOsmContext(event.target.value)} value={osmContext} /></label></div> : null}
+            {dialog.action !== "approve" ? <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">{dialog.action === "correction_required" ? "Correction reason" : "Reason"}
+              <textarea className={inputClassName} disabled={isMutating} maxLength={2_000} onChange={(event) => setAdminReason(event.target.value)} rows={3} value={adminReason} />
+            </label> : null}
+            {dialogError ? <InlineError message={getErrorMessage(dialogError, "Unable to complete Area action.")} /> : null}
+            <div className="flex justify-end gap-2"><button className={secondaryButtonClassName} disabled={isMutating} onClick={closeDialog} type="button">Cancel</button><button className={dialog.action === "archive" ? dangerButtonClassName : primaryButtonClassName} disabled={isMutating || (dialog.action !== "approve" && !adminReason.trim()) || (dialog.action === "merge" && !mergeTargetId) || (dialog.action === "link_identity" && !/^[1-9]\d{0,18}$/.test(osmId))} onClick={() => void runAdminAction()} type="button">{isMutating ? "Saving…" : adminActionTitle(dialog.action)}</button></div>
+          </div>
+        </ManagementDialog>
+      ) : null}
+      {backfillAction ? <ManagementDialog
+        busy={backfillBusy}
+        description={backfillAction === "start" ? "Review the current eligible count and confirm the one-time request explicitly. Each public-service request is globally paced to four per minute and no more than one per second." : "Record why the one-time backfill is being paused or resumed."}
+        onClose={() => { if (!backfillBusy) { setBackfillAction(null); setBackfillError(null); } }}
+        title={backfillAction === "start" ? "Start one-time Area backfill?" : `${backfillAction === "pause" ? "Pause" : "Resume"} Area backfill`}
+      >
+        <div className="mt-5 space-y-4">
+          {backfillAction === "start" ? <><p className="text-sm text-slate-700 dark:text-slate-300">Current eligible count: <strong>{backfillOverview?.eligibleCount ?? 0}</strong>. No coordinates will be sent until the worker processes the queued requests.</p><label className="block text-sm font-medium text-slate-800 dark:text-slate-200">Type <code>START ONE-TIME AREA BACKFILL</code><input className={inputClassName} disabled={backfillBusy} onChange={(event) => setBackfillConfirmation(event.target.value)} value={backfillConfirmation} /></label></> : <label className="block text-sm font-medium text-slate-800 dark:text-slate-200">Reason<textarea className={inputClassName} disabled={backfillBusy} maxLength={2_000} onChange={(event) => setBackfillReason(event.target.value)} rows={3} value={backfillReason} /></label>}
+          {backfillError ? <InlineError message={getErrorMessage(backfillError, "Unable to update the one-time backfill.")} /> : null}
+          <div className="flex justify-end gap-2"><button className={secondaryButtonClassName} disabled={backfillBusy} onClick={() => setBackfillAction(null)} type="button">Cancel</button><button className={primaryButtonClassName} disabled={backfillBusy || (backfillAction === "start" ? backfillConfirmation !== "START ONE-TIME AREA BACKFILL" : !backfillReason.trim())} onClick={() => void runBackfillAction()} type="button">{backfillBusy ? "Saving…" : backfillAction === "start" ? "Start one-time backfill" : backfillAction === "pause" ? "Pause backfill" : "Resume backfill"}</button></div>
+        </div>
+      </ManagementDialog> : null}
     </PageContainer>
   );
 }
 
 type AreaActionsProps = {
   area: DiscoveryAreaSummary;
+  canAdmin: boolean;
   canDisable: boolean;
   canEdit: boolean;
+  onAdmin: (area: DiscoveryAreaSummary, action: "approve" | "correction_required" | "archive" | "restore" | "merge" | "link_identity") => void;
   onEdit: (area: DiscoveryAreaSummary) => void;
   onToggle: (area: DiscoveryAreaSummary) => void;
 };
 
-function AreaActions({ area, canDisable, canEdit, onEdit, onToggle }: AreaActionsProps) {
+function AreaActions({ area, canAdmin, canDisable, canEdit, onAdmin, onEdit, onToggle }: AreaActionsProps) {
   return (
-    <div className="flex justify-end gap-2">
+    <div className="flex flex-wrap justify-end gap-2">
       {canEdit ? <button className={secondaryButtonClassName} onClick={() => onEdit(area)} type="button">Edit</button> : null}
       {canDisable ? <button className={area.isActive ? dangerButtonClassName : secondaryButtonClassName} onClick={() => onToggle(area)} type="button">{area.isActive ? "Deactivate" : "Activate"}</button> : null}
-      {!canEdit && !canDisable ? <span className="text-slate-400">—</span> : null}
+      {canAdmin && !area.archivedAt && (area.reviewStatus === "PENDING_REVIEW" || area.reviewStatus === "CORRECTION_REQUIRED") ? <><button className={primaryButtonClassName} onClick={() => onAdmin(area, "approve")} type="button">Approve</button><button className={secondaryButtonClassName} onClick={() => onAdmin(area, "correction_required")} type="button">Needs correction</button></> : null}
+      {canAdmin && !area.archivedAt ? <><button className={secondaryButtonClassName} onClick={() => onAdmin(area, "link_identity")} type="button">Link OSM ID</button><button className={secondaryButtonClassName} onClick={() => onAdmin(area, "merge")} type="button">Merge</button><button className={dangerButtonClassName} onClick={() => onAdmin(area, "archive")} type="button">Archive</button></> : null}
+      {canAdmin && area.archivedAt && !area.mergedIntoId ? <button className={secondaryButtonClassName} onClick={() => onAdmin(area, "restore")} type="button">Restore</button> : null}
+      {!canEdit && !canDisable && !canAdmin ? <span className="text-slate-400">—</span> : null}
     </div>
   );
+}
+
+function formatReviewStatus(status: string | undefined): string {
+  switch (status) {
+    case "PENDING_REVIEW": return "Pending review";
+    case "CORRECTION_REQUIRED": return "Correction required";
+    case "ARCHIVED": return "Archived";
+    case "APPROVED": return "Approved";
+    default: return "Legacy Area";
+  }
+}
+
+function formatBackfillStatus(status: BackfillOverview["run"] extends infer R ? R extends { status: infer S } ? S : never : never): string {
+  switch (status) {
+    case "RUNNING": return "Running";
+    case "PAUSED": return "Paused";
+    case "COMPLETED": return "Completed";
+    case "FAILED": return "Failed";
+  }
+}
+
+function adminActionTitle(action: Extract<DialogState, { kind: "admin" }>["action"]): string {
+  switch (action) {
+    case "approve": return "Approve";
+    case "correction_required": return "Flag for correction";
+    case "archive": return "Archive";
+    case "restore": return "Restore";
+    case "merge": return "Merge Area";
+    case "link_identity": return "Link OSM identity";
+  }
+}
+
+function adminActionDescription(action: Extract<DialogState, { kind: "admin" }>["action"]): string {
+  switch (action) {
+    case "approve": return "Approve this Area for the shared searchable catalogue.";
+    case "correction_required": return "Record why this manual Area needs correction. It remains available while the correction is handled.";
+    case "archive": return "Archived Areas are excluded from selection. Existing Discovery references stay visible and are flagged for reassignment.";
+    case "restore": return "Restore this Area to the catalogue. Existing Discovery assignments will not be reversed.";
+    case "merge": return "Transfer Discovery references and children to the target Area, then archive this Area with its identity and audit history preserved.";
+    case "link_identity": return "Link this Area to an exact OSM object identity. Duplicate confirmed identities are blocked.";
+  }
 }
 
 type AreaFormProps = {

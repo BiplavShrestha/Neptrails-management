@@ -1,3 +1,4 @@
+import { ACTIVE_DISCOVERY_STATUSES, ACTIVE_DISCOVERY_WHERE, CURRENT_DISCOVERY_WHERE, formatWorkflowStatus, isCurrentDiscoveryStatus } from "@/lib/discovery-workflow";
 import {
   DiscoveryStatus,
   DiscoveryTaskStatus,
@@ -13,6 +14,11 @@ import type {
   StatusBreakdown,
 } from "./analytics-types";
 import { calculatePercentage } from "./operational-analytics";
+import {
+  isCanonicalContactValue,
+  NO_ANSWER_ATTEMPT_STATE,
+  WRONG_NUMBER_OUTCOME,
+} from "@/lib/contact-outcomes";
 
 const RECENT_LIMIT_PER_DOMAIN = 4;
 const RECENT_LIMIT = 10;
@@ -22,6 +28,7 @@ export async function getDashboardData(
   client: PrismaClient,
   actor: AuthUser,
   now = new Date(),
+  options: { includeRecentActivity?: boolean; includeUpcoming?: boolean } = {},
 ): Promise<DashboardData> {
   assertPasswordChangeState(actor);
   const canViewDiscoveries = actor.permissions.includes("DISCOVERY_VIEW");
@@ -37,9 +44,12 @@ export async function getDashboardData(
     ? loadDiscoverySummary(client, canViewContacts, canViewAnalytics)
     : Promise.resolve(null);
   const taskPromise = canViewTasks
-    ? loadTaskSummary(client, now)
+    ? loadTaskSummary(client, now, options.includeUpcoming !== false)
     : Promise.resolve(null);
-  const activityPromise = canViewAnalytics
+  const contactPromise = canViewContacts
+    ? loadContactSummary(client)
+    : Promise.resolve(null);
+  const activityPromise = canViewAnalytics && options.includeRecentActivity !== false
     ? loadRecentActivity(client, {
         discoveries: canViewDiscoveries,
         contacts: canViewContacts,
@@ -47,17 +57,58 @@ export async function getDashboardData(
         claims: canViewClaims,
       })
     : Promise.resolve(null);
-  const [discoverySummary, taskSummary, recentActivity] = await Promise.all([
+  const [discoverySummary, contactSummary, taskSummary, recentActivity] = await Promise.all([
     discoveryPromise,
+    contactPromise,
     taskPromise,
     activityPromise,
   ]);
   return {
     generatedAt: now.toISOString(),
     discoverySummary,
+    contactSummary,
     taskSummary,
     recentActivity,
   };
+}
+
+async function loadContactSummary(client: PrismaClient) {
+  const rows = await client.contactLog.findMany({
+    where: { discovery: ACTIVE_DISCOVERY_WHERE },
+    distinct: ["discoveryId"],
+    orderBy: [
+      { discoveryId: "asc" },
+      { contactedAt: "desc" },
+      { createdAt: "desc" },
+      { id: "asc" },
+    ],
+    select: {
+      discoveryId: true,
+      contactedAt: true,
+      createdAt: true,
+      id: true,
+      attemptState: true,
+      outcome: true,
+      contactNumberKey: true,
+    },
+  });
+  const noAnswer = rows.filter(({ attemptState }) =>
+    isCanonicalContactValue(attemptState, NO_ANSWER_ATTEMPT_STATE),
+  );
+  const wrongNumber = rows.filter(({ outcome }) =>
+    isCanonicalContactValue(outcome, WRONG_NUMBER_OUTCOME),
+  );
+
+  return {
+    noAnswerAttempts: noAnswer.length,
+    noAnswerNumbers: uniqueTrackedNumbers(noAnswer),
+    wrongNumberAttempts: wrongNumber.length,
+    wrongNumberNumbers: uniqueTrackedNumbers(wrongNumber),
+  };
+}
+
+function uniqueTrackedNumbers(rows: Array<{ contactNumberKey: string | null }>) {
+  return new Set(rows.flatMap(({ contactNumberKey }) => contactNumberKey ? [contactNumberKey] : [])).size;
 }
 
 async function loadDiscoverySummary(
@@ -66,28 +117,22 @@ async function loadDiscoverySummary(
   includeWorkflowSnapshot: boolean,
 ) {
   const [activeDiscoveries, statusGroups, everContacted] = await Promise.all([
-    client.discovery.count({ where: { deletedAt: null } }),
+    client.discovery.count({ where: { ...ACTIVE_DISCOVERY_WHERE } }),
     client.discovery.groupBy({
       by: ["status"],
-      where: { deletedAt: null },
+      where: { ...CURRENT_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
     includeContacts
       ? client.discovery.count({
-          where: { deletedAt: null, contactLogs: { some: {} } },
+          where: { ...ACTIVE_DISCOVERY_WHERE, contactLogs: { some: {} } },
         })
       : null,
   ]);
   const statusCount = new Map(
     statusGroups.map(({ status, _count }) => [status, _count._all]),
   );
-  const workflowStatuses = [
-    DiscoveryStatus.DISCOVERED,
-    DiscoveryStatus.INTERESTED,
-    DiscoveryStatus.OWNERSHIP_TAKEN,
-    DiscoveryStatus.LISTED,
-    DiscoveryStatus.BOOKABLE,
-  ];
+  const workflowStatuses = ACTIVE_DISCOVERY_STATUSES;
   const workflowSnapshot: StatusBreakdown[] | null = includeWorkflowSnapshot
     ? workflowStatuses.map((status) => ({
         key: status,
@@ -103,18 +148,19 @@ async function loadDiscoverySummary(
   return {
     activeDiscoveries,
     everContacted,
-    interested: statusCount.get(DiscoveryStatus.INTERESTED) ?? 0,
-    ownershipTaken: statusCount.get(DiscoveryStatus.OWNERSHIP_TAKEN) ?? 0,
-    listed: statusCount.get(DiscoveryStatus.LISTED) ?? 0,
-    bookable: statusCount.get(DiscoveryStatus.BOOKABLE) ?? 0,
+    discovery: statusCount.get(DiscoveryStatus.DISCOVERED) ?? 0,
+    verificationContact: statusCount.get(DiscoveryStatus.VERIFICATION_CONTACT) ?? 0,
+    ownershipClaim: statusCount.get(DiscoveryStatus.OWNERSHIP_CLAIM) ?? 0,
+    makingBookable: statusCount.get(DiscoveryStatus.MAKING_BOOKABLE) ?? 0,
+    rejected: statusCount.get(DiscoveryStatus.REJECTED) ?? 0,
     workflowSnapshot,
   };
 }
 
-async function loadTaskSummary(client: PrismaClient, now: Date) {
+async function loadTaskSummary(client: PrismaClient, now: Date, includeUpcoming: boolean) {
   const activeTask = {
     deletedAt: null,
-    discovery: { deletedAt: null },
+    discovery: ACTIVE_DISCOVERY_WHERE,
   } as const;
   const [pending, overdue, upcoming] = await Promise.all([
     client.discoveryTask.count({
@@ -127,7 +173,7 @@ async function loadTaskSummary(client: PrismaClient, now: Date) {
         dueAt: { lt: now },
       },
     }),
-    client.discoveryTask.findMany({
+    includeUpcoming ? client.discoveryTask.findMany({
       where: {
         ...activeTask,
         status: DiscoveryTaskStatus.PENDING,
@@ -146,7 +192,7 @@ async function loadTaskSummary(client: PrismaClient, now: Date) {
       },
       orderBy: [{ dueAt: "asc" }, { id: "asc" }],
       take: UPCOMING_LIMIT,
-    }),
+    }) : Promise.resolve([]),
   ]);
   return {
     pending,
@@ -184,7 +230,7 @@ async function loadRecentActivity(
     queries.push(
       client.discovery
         .findMany({
-          where: { deletedAt: null },
+          where: { ...ACTIVE_DISCOVERY_WHERE },
           select: {
             id: true,
             propertyName: true,
@@ -208,7 +254,7 @@ async function loadRecentActivity(
         ),
       client.discoveryStatusHistory
         .findMany({
-          where: { discovery: { deletedAt: null } },
+          where: { discovery: ACTIVE_DISCOVERY_WHERE },
           select: {
             id: true,
             discoveryId: true,
@@ -238,7 +284,7 @@ async function loadRecentActivity(
     queries.push(
       client.contactLog
         .findMany({
-          where: { discovery: { deletedAt: null } },
+          where: { discovery: ACTIVE_DISCOVERY_WHERE },
           select: {
             id: true,
             discoveryId: true,
@@ -269,7 +315,7 @@ async function loadRecentActivity(
         .findMany({
           where: {
             deletedAt: null,
-            discovery: { deletedAt: null },
+            discovery: ACTIVE_DISCOVERY_WHERE,
             status: DiscoveryTaskStatus.COMPLETED,
             completedAt: { not: null },
           },
@@ -307,7 +353,7 @@ async function loadRecentActivity(
     queries.push(
       client.discoveryClaim
         .findMany({
-          where: { discovery: { deletedAt: null } },
+          where: { discovery: ACTIVE_DISCOVERY_WHERE },
           select: {
             id: true,
             discoveryId: true,
@@ -351,6 +397,7 @@ function discoveryLabel(value: {
 }
 
 function formatStatus(value: string) {
+  if (isCurrentDiscoveryStatus(value)) return formatWorkflowStatus(value);
   if (value === "VERIFIED" || value === "PUBLISHED") {
     return `${value === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
   }

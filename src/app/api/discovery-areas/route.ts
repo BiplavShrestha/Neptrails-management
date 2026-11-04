@@ -25,6 +25,8 @@ const listQuerySchema = z.object({
   search: z.string().max(200).optional(),
   areaType: z.string().max(100).optional(),
   status: z.enum(["all", "active", "inactive"]).default("all"),
+  archived: z.enum(["all", "true", "false"]).default("all"),
+  reviewStatus: z.enum(["PENDING_REVIEW", "APPROVED", "CORRECTION_REQUIRED", "ARCHIVED"]).optional(),
   parentId: z.preprocess(
     (value) => {
       if (value === "root") return null;
@@ -70,6 +72,8 @@ export async function GET(request: Request) {
       pageSize: parsed.data.pageSize,
       search: parsed.data.search,
       areaType: parsed.data.areaType,
+      archived: parsed.data.archived === "all" ? undefined : parsed.data.archived === "true",
+      reviewStatus: parsed.data.reviewStatus,
       isActive:
         parsed.data.status === "all"
           ? undefined

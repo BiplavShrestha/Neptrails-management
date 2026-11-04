@@ -87,7 +87,7 @@ export async function testCallDeletion(db: PrismaClient, actor: AuthUser, discov
   try {
     process.env.GROQ_API_KEY = "synthetic-deletion-test-key"; process.env.GROQ_FREE_PLAN_CONFIRMED = "true";
     await db.contactCallTranscription.updateMany({ data: { createdAt: new Date(0), retryAt: null } });
-    const transcriptionInput = { requestId: randomUUID(), expectedVersion: historyBefore.transcripts[0].version, language: "auto", externalProcessingConfirmed: true };
+    const transcriptionInput = { requestId: randomUUID(), expectedVersion: historyBefore.transcripts[0].version, language: "ne", externalProcessingConfirmed: true };
     await assert.rejects(transcribeCall(db, actor, discoveryId, callId, transcriptionInput, async () => {
       const removed = await softDeleteEntity(db, actor, target);
       await restoreDeletedItem(db, actor, removed.deletionRecordId);

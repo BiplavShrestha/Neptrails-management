@@ -1,6 +1,6 @@
+import { ACTIVE_DISCOVERY_STATUSES, ACTIVE_DISCOVERY_WHERE, formatWorkflowStatus, isCurrentDiscoveryStatus } from "@/lib/discovery-workflow";
 import {
   DiscoveryClaimStatus,
-  DiscoveryStatus,
   DiscoveryTaskStatus,
   VerificationResult,
   type PrismaClient,
@@ -175,41 +175,41 @@ async function loadDiscoveryAnalytics(
     transitionGroups,
     transitionPairGroups,
   ] = await Promise.all([
-    client.discovery.count({ where: { deletedAt: null } }),
+    client.discovery.count({ where: { ...ACTIVE_DISCOVERY_WHERE } }),
     client.discovery.count({
-      where: { deletedAt: null, createdAt: eventRange },
+      where: { ...ACTIVE_DISCOVERY_WHERE, createdAt: eventRange },
     }),
     includeContactMetrics
       ? client.discovery.count({
-          where: { deletedAt: null, contactLogs: { some: {} } },
+          where: { ...ACTIVE_DISCOVERY_WHERE, contactLogs: { some: {} } },
         })
       : Promise.resolve(null),
     client.discovery.groupBy({
       by: ["status"],
-      where: { deletedAt: null },
+      where: { ...ACTIVE_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
     client.discovery.groupBy({
       by: ["typeId"],
-      where: { deletedAt: null },
+      where: { ...ACTIVE_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
     client.discovery.groupBy({
       by: ["areaId"],
-      where: { deletedAt: null },
+      where: { ...ACTIVE_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
     client.discoveryStatusHistory.count({
-      where: { changedAt: eventRange, discovery: { deletedAt: null } },
+      where: { changedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
     }),
     client.discoveryStatusHistory.groupBy({
       by: ["newStatus"],
-      where: { changedAt: eventRange, discovery: { deletedAt: null } },
+      where: { changedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
     client.discoveryStatusHistory.groupBy({
       by: ["previousStatus", "newStatus"],
-      where: { changedAt: eventRange, discovery: { deletedAt: null } },
+      where: { changedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
       _count: { _all: true },
     }),
   ]);
@@ -240,7 +240,7 @@ async function loadDiscoveryAnalytics(
     active,
     createdInRange,
     everContacted,
-    statusBreakdown: Object.values(DiscoveryStatus).map((status) => ({
+    statusBreakdown: ACTIVE_DISCOVERY_STATUSES.map((status) => ({
       key: status,
       label: formatEnumLabel(status),
       status,
@@ -298,13 +298,13 @@ async function loadContactAnalytics(
   client: PrismaClient,
   eventRange: { gte: Date; lt: Date },
 ) {
-  const where = { contactedAt: eventRange, discovery: { deletedAt: null } };
+  const where = { contactedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE };
   const [totalLogs, uniqueDiscoveries, modes, attempts, outcomes] =
     await Promise.all([
       client.contactLog.count({ where }),
       client.discovery.count({
         where: {
-          deletedAt: null,
+          ...ACTIVE_DISCOVERY_WHERE,
           contactLogs: { some: { contactedAt: eventRange } },
         },
       }),
@@ -340,7 +340,7 @@ async function loadTaskAnalytics(
 ) {
   const activeWhere = {
     deletedAt: null,
-    discovery: { deletedAt: null },
+    discovery: ACTIVE_DISCOVERY_WHERE,
   };
   const [groups, overdue, createdInRange, completedInRange] = await Promise.all([
     client.discoveryTask.groupBy({
@@ -388,7 +388,7 @@ async function loadClaimAnalytics(
   client: PrismaClient,
   eventRange: { gte: Date; lt: Date },
 ) {
-  const activeParent = { discovery: { deletedAt: null } };
+  const activeParent = { discovery: ACTIVE_DISCOVERY_WHERE };
   const [groups, requestedInRange, approvedInRange, rejectedInRange] =
     await Promise.all([
       client.discoveryClaim.groupBy({
@@ -435,7 +435,7 @@ async function loadVerificationAnalytics(
   client: PrismaClient,
   eventRange: { gte: Date; lt: Date },
 ) {
-  const where = { verifiedAt: eventRange, discovery: { deletedAt: null } };
+  const where = { verifiedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE };
   const [totalInRange, groups] = await Promise.all([
     client.discoveryVerification.count({ where }),
     client.discoveryVerification.groupBy({
@@ -461,7 +461,7 @@ async function loadVerificationAnalytics(
 async function loadSourceAnalytics(client: PrismaClient) {
   const groups = await client.discoverySource.groupBy({
     by: ["sourceType"],
-    where: { discovery: { deletedAt: null } },
+    where: { discovery: ACTIVE_DISCOVERY_WHERE },
     _count: { _all: true },
   });
   const sourceTypes = sortBreakdown(
@@ -494,7 +494,7 @@ async function loadTimeSeriesEvents(
     queries.push(
       client.discovery
         .findMany({
-          where: { deletedAt: null, createdAt: eventRange },
+          where: { ...ACTIVE_DISCOVERY_WHERE, createdAt: eventRange },
           select: { createdAt: true },
         })
         .then((rows) =>
@@ -505,7 +505,7 @@ async function loadTimeSeriesEvents(
         ),
       client.discoveryStatusHistory
         .findMany({
-          where: { changedAt: eventRange, discovery: { deletedAt: null } },
+          where: { changedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
           select: { changedAt: true },
         })
         .then((rows) =>
@@ -520,7 +520,7 @@ async function loadTimeSeriesEvents(
     queries.push(
       client.contactLog
         .findMany({
-          where: { contactedAt: eventRange, discovery: { deletedAt: null } },
+          where: { contactedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
           select: { contactedAt: true },
         })
         .then((rows) =>
@@ -537,7 +537,7 @@ async function loadTimeSeriesEvents(
         .findMany({
           where: {
             deletedAt: null,
-            discovery: { deletedAt: null },
+            discovery: ACTIVE_DISCOVERY_WHERE,
             status: DiscoveryTaskStatus.COMPLETED,
             completedAt: eventRange,
           },
@@ -556,7 +556,7 @@ async function loadTimeSeriesEvents(
     queries.push(
       client.discoveryClaim
         .findMany({
-          where: { requestedAt: eventRange, discovery: { deletedAt: null } },
+          where: { requestedAt: eventRange, discovery: ACTIVE_DISCOVERY_WHERE },
           select: { requestedAt: true },
         })
         .then((rows) =>
@@ -677,6 +677,7 @@ function sortBreakdown<T extends CountBreakdown>(rows: T[]): T[] {
 }
 
 function formatEnumLabel(value: string) {
+  if (isCurrentDiscoveryStatus(value)) return formatWorkflowStatus(value);
   if (value === "VERIFIED" || value === "PUBLISHED") {
     return `${value === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
   }

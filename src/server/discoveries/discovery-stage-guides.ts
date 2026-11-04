@@ -3,7 +3,7 @@ import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
 import {
-  defaultStageQuestions, MAX_STAGE_QUESTIONS, stageGuideCommandSchema, stageSchema,
+  defaultStageQuestions, isCurrentGuideStage, MAX_STAGE_QUESTIONS, stageGuideCommandSchema, stageSchema,
   type GuideStage, type StageGuideResponse,
 } from "@/lib/discovery-stage-guide";
 import { DELETE_RECOVERY_DAYS, DELETE_UNDO_SECONDS } from "@/server/auth/config";
@@ -47,11 +47,11 @@ function canRestore(question: StoredQuestion, actor: AuthUser, now: Date): boole
 
 function response(stage: GuideStage, row: GuideRow, actor: AuthUser, now: Date): StageGuideResponse {
   const questions = readQuestions(row, stage);
-  const canEdit = actor.permissions.includes("DISCOVERY_EDIT");
+  const canEdit = isCurrentGuideStage(stage) && actor.permissions.includes("DISCOVERY_EDIT");
   return {
     stage, version: row?.version ?? 0, canEdit,
     questions: questions.filter((q) => !q.deletion).map(({ id, text }) => ({ id, text })),
-    deletedQuestions: canEdit ? questions.filter((q) => q.deletion && new Date(q.deletion.recoverUntil) > now).map((q) => ({
+    deletedQuestions: actor.permissions.includes("DISCOVERY_EDIT") ? questions.filter((q) => q.deletion && new Date(q.deletion.recoverUntil) > now).map((q) => ({
       id: q.id, text: q.text, undoUntil: q.deletion!.undoUntil, recoverUntil: q.deletion!.recoverUntil,
       canRestore: canRestore(q, actor, now),
     })) : [],
@@ -71,6 +71,9 @@ export async function changeStageGuide(client: PrismaClient, actor: AuthUser, st
   const parsed = stageGuideCommandSchema.safeParse(input);
   if (!parsed.success) throw new AuthError("VALIDATION_ERROR", "Enter a question of 1–1,000 characters and a valid guide version.", 400);
   const command = parsed.data;
+  if (!isCurrentGuideStage(stage) && command.action !== "restore") {
+    throw new AuthError("VALIDATION_ERROR", "Historical guides are read-only. Deleted questions may still be restored within their recovery window.", 400);
+  }
 
   return client.$transaction(async (transaction) => {
     // Serialize changes even before the first guide row exists. ReadCommitted

@@ -1,5 +1,23 @@
 # DATABASE.md
 
+## Task 1 workflow schema (2026-11-01)
+
+The current workflow is defined in [STATUS_WORKFLOW.md](STATUS_WORKFLOW.md).
+`Discovery.status` remains authoritative; three new enum values join `DISCOVERED`.
+Legacy enum values remain for unchanged histories and pending/excluded records.
+`REJECTED` is a fifth current status. The workflow trigger accepts it on new
+status writes while preserving all historical rows. It is outside active phase counts.
+`ContactLog.behaviourStatus` remains nullable only to preserve historical data;
+new Contact Logs and edits do not write it. The existing `outcome` column is unchanged.
+`DiscoveryWorkflowMigration` keeps the original classification and review state.
+`DiscoveryWorkflowMigrationDecision` keeps immutable automatic/manual decisions,
+versions, previous/new states, reviewer identity snapshot, full reason and time.
+Its version uniqueness and Discovery lifecycle lock serialize corrections.
+No source identifiers, geography, Contact Logs or old history are rewritten.
+The SQL guard rejects new legacy statuses; read-only historical values are retained.
+The schema and data migrations are separate so enum additions commit before use.
+
+
 # Neptrails Discovery and Sales Management System
 
 ## Database
@@ -93,6 +111,7 @@ Important fields:
 Preserve:
 
 - finalpoint_fid
+- sourceDiscoveryId
 - name
 - propertyName
 - phone
@@ -121,6 +140,11 @@ Manual owner fields:
 - ownerPhone
 
 `finalpointFid` is nullable String and not unique until real source data is inspected.
+
+`sourceDiscoveryId` is a nullable, non-unique UUID copied from the reviewed
+Discovery ID column in the cleaned field CSV. It is read-only source metadata.
+It never replaces the internal UUID `Discovery.id`, system `fid`, or
+`finalpointFid`; repeated values intentionally relate multiple source rows.
 
 `fid` is the required unique, positive system identifier. A PostgreSQL sequence
 allocates it for every new Discovery, including imports with a supplied source
@@ -187,11 +211,17 @@ Keep:
 
 - contactedAt
 - contactMode
+- contactNumber (the exact number used for this attempt, optional)
+- contactNumberKey (server-generated comparison key; not client-editable)
 - attemptState
 - outcome
 - purpose
 - details
 - optional statusHistory link
+
+Migration `20261101090000_contact_attempt_phone_tracking` adds the two nullable
+number fields and comparison indexes without guessing or backfilling historical
+logs. Existing append-oriented records remain unchanged.
 
 ## Tasks
 

@@ -8,8 +8,9 @@ import {
 } from "./discovery-record";
 
 test("Discovery status labels remain display-only transformations", () => {
-  assert.equal(formatDiscoveryStatus("OWNERSHIP_REQUESTED"), "Ownership Requested");
-  assert.equal(formatDiscoveryStatus("DISCOVERED"), "Discovered");
+  assert.equal(formatDiscoveryStatus("OWNERSHIP_REQUESTED"), "Ownership Requested (legacy)");
+  assert.equal(formatDiscoveryStatus("DISCOVERED"), "Discovery");
+  assert.equal(formatDiscoveryStatus("OWNERSHIP_CLAIM"), "Phase 2 — Ownership Claim");
 });
 
 test("image editors round-trip approved arrays without inventing an item schema", () => {

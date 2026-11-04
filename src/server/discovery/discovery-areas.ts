@@ -32,9 +32,19 @@ export type AreaParentSummary = {
 export type ManagedDiscoveryArea = {
   id: string;
   name: string;
+  nameNe: string | null;
   slug: string;
   areaType: string | null;
   description: string | null;
+  geographicContext: string | null;
+  nameSource: string;
+  reviewStatus: string;
+  reviewedAt: Date | null;
+  osmType: string | null;
+  osmId: string | null;
+  archivedAt: Date | null;
+  archiveReason: string | null;
+  mergedIntoId: string | null;
   parentId: string | null;
   parent: AreaParentSummary | null;
   location: AreaLocation | null;
@@ -56,6 +66,8 @@ export type DiscoveryAreaListInput = {
   search?: string;
   areaType?: string;
   isActive?: boolean;
+  archived?: boolean;
+  reviewStatus?: "PENDING_REVIEW" | "APPROVED" | "CORRECTION_REQUIRED" | "ARCHIVED";
   parentId?: string | null;
   sortBy?:
     | "name"
@@ -98,9 +110,19 @@ export type UpdateDiscoveryAreaInput = {
 const areaSelect = Prisma.validator<Prisma.DiscoveryAreaSelect>()({
   id: true,
   name: true,
+  nameNe: true,
   slug: true,
   areaType: true,
   description: true,
+  geographicContext: true,
+  nameSource: true,
+  reviewStatus: true,
+  reviewedAt: true,
+  osmType: true,
+  osmId: true,
+  archivedAt: true,
+  archiveReason: true,
+  mergedIntoId: true,
   parentId: true,
   parent: {
     select: {
@@ -143,6 +165,8 @@ export async function listDiscoveryAreas(
   const search = input.search?.trim().slice(0, 200);
   const areaType = input.areaType?.trim().slice(0, 100);
   const where: Prisma.DiscoveryAreaWhereInput = {
+    ...(input.archived === undefined ? {} : { archivedAt: input.archived ? { not: null } : null }),
+    ...(input.reviewStatus ? { reviewStatus: input.reviewStatus } : {}),
     ...(input.isActive === undefined ? {} : { isActive: input.isActive }),
     ...(input.parentId === undefined ? {} : { parentId: input.parentId }),
     ...(areaType
@@ -262,6 +286,9 @@ export async function createDiscoveryArea(
           areaType,
           description,
           parentId,
+          createdById: actor.id,
+          nameSource: "MANUAL",
+          reviewStatus: "PENDING_REVIEW",
           isActive: true,
         },
         select: areaSelect,
@@ -331,6 +358,7 @@ export async function updateDiscoveryArea(
       await acquireHierarchyLock(transaction);
       await assertActorStillAuthorized(transaction, actor.id, "AREA_EDIT");
       const target = await loadManagedArea(transaction, areaId, true);
+      if (target.archivedAt) throw new AuthError("DISCOVERY_AREA_INACTIVE", "Restore the Area before editing it.", 409);
       const hierarchy = await loadHierarchy(transaction);
 
       if (hasParent) {
@@ -487,6 +515,7 @@ async function setDiscoveryAreaActive(
     await acquireHierarchyLock(transaction);
     await assertActorStillAuthorized(transaction, actor.id, "AREA_DISABLE");
     const target = await loadManagedArea(transaction, areaId, true);
+    if (isActive && target.archivedAt) throw new AuthError("DISCOVERY_AREA_INACTIVE", "Restore the Area through the Area review workflow.", 409);
     if (target.isActive === isActive) return target;
 
     await transaction.discoveryArea.update({
@@ -616,6 +645,7 @@ function toManagedArea(
 ): ManagedDiscoveryArea {
   return {
     ...record,
+    osmId: record.osmId?.toString() ?? null,
     location: gisValue?.location ?? null,
     hasBoundary: gisValue?.hasBoundary ?? false,
     ...(gisValue && "boundary" in gisValue
@@ -627,6 +657,13 @@ function toManagedArea(
 function toAreaAuditValue(area: ManagedDiscoveryArea) {
   return {
     name: area.name,
+    nameNe: area.nameNe,
+    geographicContext: area.geographicContext,
+    nameSource: area.nameSource,
+    reviewStatus: area.reviewStatus,
+    osmType: area.osmType,
+    osmId: area.osmId,
+    archivedAt: area.archivedAt,
     slug: area.slug,
     areaType: area.areaType,
     description: area.description,

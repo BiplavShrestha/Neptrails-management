@@ -1,4 +1,4 @@
-import { DiscoveryStatus } from "@prisma/client";
+import { CURRENT_DISCOVERY_STATUSES } from "@/lib/discovery-workflow";
 import { z } from "zod";
 
 import { AuthError } from "@/server/auth/errors";
@@ -44,8 +44,10 @@ export const discoveryListQuerySchema = z
     onboardingLikelihood: emptyAsUndefined(z.coerce.number().int().min(1).max(5).optional()),
     typeId: emptyAsUndefined(z.string().uuid().optional()),
     areaId: emptyAsUndefined(z.string().uuid().optional()),
+    areaIds: emptyAsUndefined(z.string().max(800).optional()),
+    areaAssignmentStatus: emptyAsUndefined(z.enum(["DETECTING", "VERIFIED", "NEEDS_VERIFICATION", "UNASSIGNED"]).optional()),
     trailRouteId: emptyAsUndefined(z.string().uuid().optional()),
-    status: emptyAsUndefined(z.enum(DiscoveryStatus).optional()),
+    status: emptyAsUndefined(z.enum(CURRENT_DISCOVERY_STATUSES).optional()),
     sortBy: z
       .enum(["propertyName", "name", "createdAt", "updatedAt", "status", "fid", "onboardingLikelihood"])
       .default("updatedAt"),

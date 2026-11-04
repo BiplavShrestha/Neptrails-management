@@ -72,6 +72,20 @@ test("valid empty extraction is accepted without inventing missing facts", async
   const empty = { schemaVersion: 1, summary: "Nothing explicitly stated.", facts: [], findings: [] };
   assert.deepEqual(await extractWithGroq("Hello", async () => response(empty)), empty);
 }));
+test("restores evidence casing from the saved transcript but still rejects paraphrases", async () => enabled(async () => {
+  const text = "The hotel number is 888888 and the address is Sita Paila.";
+  const casingOnly = {
+    schemaVersion: 1, summary: "Contact and address", facts: [
+      { field: "address", value: "Sita Paila", evidence: "the address is Sita Paila.", timestamp: null, confidence: "HIGH" },
+    ], contacts: [
+      { number: "888888", role: "HOTEL", info: null, whatsapp: null, viber: null, otherApps: null, evidence: "the hotel number is 888888", timestamp: null, confidence: "HIGH" },
+    ], findings: [],
+  };
+  const actual = await extractWithGroq(text, async () => response(casingOnly));
+  assert.equal(actual.facts[0].evidence, "the address is Sita Paila.");
+  assert.equal(actual.contacts?.[0].evidence, "The hotel number is 888888");
+  await assert.rejects(extractWithGroq(text, async () => response({ ...casingOnly, contacts: [{ ...casingOnly.contacts[0], evidence: "hotel phone is 888888" }] })), /INVALID_RESPONSE/);
+}));
 test("mapping guard keeps caller names as findings and converts guessed phone slots into unassigned candidates", () => {
   const guarded = constrainAutomaticExtraction({ ...result, findings: [], facts: [...result.facts,
     { field: "name", value: "Bipalab", evidence: "My name is Bipalab.", timestamp: null, confidence: "HIGH" },

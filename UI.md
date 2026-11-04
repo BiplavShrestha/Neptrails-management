@@ -40,6 +40,10 @@ Permission-aware application navigation:
 - Analytics
 - Admin
 
+The authenticated header includes a permission-gated Discovery search for users
+with `DISCOVERY_VIEW`. It searches the protected Discovery list endpoint by FID,
+property/text, phone and source ID and links directly to a matching record.
+
 ## Authentication
 
 ### Login
@@ -70,6 +74,8 @@ Show factual operational summaries only.
 
 Possible initial cards:
 
+- Rejected, counting current rejected Discoveries separately from active phases
+
 - Total Discoveries
 - Ever Contacted / clearly named contact metric
 - Follow-Ups Due
@@ -77,6 +83,10 @@ Possible initial cards:
 - Ownership Taken
 - Listed
 - Bookable
+- No Answer Attempts, classified from each active Discovery's latest Contact Log,
+  with a separate unique tracked-number count
+- Wrong Number Attempts, classified from each active Discovery's latest Contact Log,
+  with a separate unique tracked-number count
 
 Avoid ambiguous metric labels.
 
@@ -108,6 +118,12 @@ values, API/JSON keys, source records, permissions and Undo mappings do not chan
 
 ## Discovery Call Info
 
+The recording form supports an explicit browser microphone flow with
+Start/Pause/Resume/Stop, elapsed time, local preview and discard. Audio stays in
+the browser until the user confirms the existing consent form and upload. The
+existing supported-file upload remains available when browser recording is not
+supported or microphone access is denied.
+
 Each recording row has Open and, with CONTACT_DELETE, Delete recording. A dialog
 identifies the call and explains retained audio/history, 10-second Undo, 30-day
 recovery and unchanged contact fields. Only Confirm deletion sends the request;
@@ -136,10 +152,16 @@ manual AI-result import, evidence, field comparisons, final confirmation,
 Previous phone-contacts page links redirect to Call info. See
 reference/contact-call-review-20261013.md for the precise first-slice scope.
 Full conversation now offers Groq Free Plan transcription with disabled-setup
-guidance, per-request external consent, auto/Nepali/English language selection,
+guidance, per-request external consent, Nepali/English-only language selection
+(Nepali by default, or the last explicit request language),
 processing/failure/cooldown states and manual status reload. Drafts are visibly
 unreviewed; loading a draft into the editor never saves it. Users must separately
 confirm the reviewed transcript. Original provider output remains readable.
+For mixed speech, choose the main spoken language; this is transcription, not
+translation. An unaccepted draft blocks duplicate submission only for the same
+language. Users can explicitly retry old auto-detected drafts or select the other
+supported language, with fresh consent; previous draft records remain preserved.
+Provider-reported language mismatches show manual retry guidance and save no draft.
 No speaker attribution or timestamps are fabricated.
 
 Extracted information offers Extract information with fresh external-text consent,
@@ -180,14 +202,32 @@ Existing records and server APIs remain preserved. New Discovery workflow
 actions move directly from Discovered to Contacted; old Verified/Published
 records remain labeled as legacy so their saved status is clear.
 
+Property information shows the imported Discovery ID as a full-width, read-only
+code value after Owner Name/FID, with a Copy button and accessible success/failure
+feedback. Missing values show an em dash. Internal route/database UUIDs are not
+substituted for this source identifier.
+
 On Call info, the status section displays only the current stage and Change Status control;
-saved history remains available to the existing server/audit workflows. Below it,
-numbered questions form a shared call guide, with no hotel-specific answer fields.
+saved history remains available to the existing server/audit workflows. Each current
+stage displays its shared five-question starting guide, with no hotel-specific answer
+fields. Legacy Verified/Published records show a notice and no guide editor; the
+existing Change Status flow remains available to move them into a current stage.
 Discovery editors can add/edit/delete questions. Each confirmation states that
 the change affects every hotel in that stage. Other open guides refresh on focus
 and every 30 seconds while idle; an open editor keeps its draft and detects stale
 saves. Deleted questions have 10-second Undo and a local Deleted questions recovery
 list for 30 days (later recovery requires `DELETED_ITEMS_RESTORE`).
+
+Change Status refreshes its options when opened and includes a separately labeled
+"Return to [stage] — previous status" option when the latest recorded transition
+has a valid previous active status. Returning requires a reason. When none exists,
+the dialog says that no previous active status is recorded.
+
+Beside Add question, View other stages opens a read-only question browser. Its
+selector includes all 15 current stages and marks the hotel's current stage.
+Selecting a stage loads that shared guide, including any saved edits, without
+changing status or requiring the hotel to have visited the stage. Loading,
+empty-guide and retry states are supported; retired stages are excluded.
 
 ## Discovery Forms
 

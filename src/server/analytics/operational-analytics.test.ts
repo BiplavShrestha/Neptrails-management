@@ -1,3 +1,4 @@
+import { ACTIVE_DISCOVERY_WHERE } from "@/lib/discovery-workflow";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -59,9 +60,9 @@ class FakeAnalyticsDatabase {
         groupBy: async ({ by }: { by: string[] }) => {
           if (by.includes("status")) {
             return [
-              { status: DiscoveryStatus.INTERESTED, _count: { _all: 2 } },
-              { status: DiscoveryStatus.LISTED, _count: { _all: 1 } },
-              { status: DiscoveryStatus.BOOKABLE, _count: { _all: 2 } },
+              { status: DiscoveryStatus.OWNERSHIP_CLAIM, _count: { _all: 2 } },
+              { status: DiscoveryStatus.DISCOVERED, _count: { _all: 1 } },
+              { status: DiscoveryStatus.MAKING_BOOKABLE, _count: { _all: 2 } },
             ];
           }
           if (by.includes("typeId")) {
@@ -89,12 +90,12 @@ class FakeAnalyticsDatabase {
           by.includes("previousStatus")
             ? [
                 {
-                  previousStatus: DiscoveryStatus.CONTACTED,
-                  newStatus: DiscoveryStatus.INTERESTED,
+                  previousStatus: DiscoveryStatus.VERIFICATION_CONTACT,
+                  newStatus: DiscoveryStatus.OWNERSHIP_CLAIM,
                   _count: { _all: 2 },
                 },
               ]
-            : [{ newStatus: DiscoveryStatus.INTERESTED, _count: { _all: 2 } }],
+            : [{ newStatus: DiscoveryStatus.OWNERSHIP_CLAIM, _count: { _all: 2 } }],
         findMany: async () => [{ changedAt: new Date("2026-10-02T08:00:00.000Z") }],
       },
       contactLog: {
@@ -212,7 +213,7 @@ test("analytics keeps Ever Contacted distinct from current status and Contact ev
     return contactLogs && Object.keys(contactLogs.some ?? {}).length === 0;
   });
   assert.deepEqual(everContactedCall, {
-    where: { deletedAt: null, contactLogs: { some: {} } },
+    where: { ...ACTIVE_DISCOVERY_WHERE, contactLogs: { some: {} } },
   });
   assert.doesNotMatch(JSON.stringify(everContactedCall), /CONTACTED/);
 });
@@ -229,13 +230,13 @@ test("Discovery analytics preserves inactive linked values, unassigned rows, and
     { key: "unassigned", label: "Unassigned", count: 1, isActive: null },
   ]);
   assert.equal(
-    result.discoveries?.statusBreakdown.find(({ status }) => status === DiscoveryStatus.INTERESTED)?.count,
+    result.discoveries?.statusBreakdown.find(({ status }) => status === DiscoveryStatus.OWNERSHIP_CLAIM)?.count,
     2,
   );
   assert.equal(result.discoveries?.transitionCount, 2);
   assert.deepEqual(result.discoveries?.transitionPairs[0], {
-    previousStatus: DiscoveryStatus.CONTACTED,
-    newStatus: DiscoveryStatus.INTERESTED,
+    previousStatus: DiscoveryStatus.VERIFICATION_CONTACT,
+    newStatus: DiscoveryStatus.OWNERSHIP_CLAIM,
     count: 2,
   });
 });
@@ -270,7 +271,7 @@ test("Task, Claim, Verification, Source, and time-series analytics use real grou
   );
   assert.ok(
     database.taskCountWheres.every(
-      (where) => where.deletedAt === null && JSON.stringify(where).includes('"discovery":{"deletedAt":null}'),
+      (where) => where.deletedAt === null && JSON.stringify(where.discovery) === JSON.stringify({ deletedAt: null, status: { in: ["DISCOVERED", "VERIFICATION_CONTACT", "OWNERSHIP_CLAIM", "MAKING_BOOKABLE"] } }),
     ),
   );
   assert.deepEqual(database.contactCountWheres[0]?.contactedAt, {

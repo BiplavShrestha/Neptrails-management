@@ -178,7 +178,7 @@ export async function approveDiscoveryClaim(
           actor,
           discoveryId,
           {
-            targetStatus: DiscoveryStatus.OWNERSHIP_TAKEN,
+            targetStatus: DiscoveryStatus.OWNERSHIP_CLAIM,
             reason: reviewNotes,
           },
         );
@@ -193,7 +193,7 @@ export async function approveDiscoveryClaim(
         ) {
           throw new AuthError(
             "CLAIM_STATUS_TRANSITION_NOT_ALLOWED",
-            "The Discovery cannot currently move to Ownership Taken through the approved workflow.",
+            "The Discovery cannot currently move to Ownership Claim through the approved workflow.",
             409,
           );
         }

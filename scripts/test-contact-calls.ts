@@ -127,7 +127,7 @@ async function main() {
     const oldFreeConfirmation = process.env.GROQ_FREE_PLAN_CONFIRMED;
     process.env.GROQ_FREE_PLAN_CONFIRMED = "false";
     try {
-      const disabled = await route.POST(new Request(`${base}/transcribe`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ requestId: randomUUID(), expectedVersion: 2, language: "auto", externalProcessingConfirmed: true }) }), context(call.id, "transcribe"));
+      const disabled = await route.POST(new Request(`${base}/transcribe`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ requestId: randomUUID(), expectedVersion: 2, language: "ne", externalProcessingConfirmed: true }) }), context(call.id, "transcribe"));
       assert.equal(disabled.status, 503);
       assert.equal((await disabled.json()).error.code, "CONTACT_CALL_TRANSCRIPTION_UNAVAILABLE");
     } finally {

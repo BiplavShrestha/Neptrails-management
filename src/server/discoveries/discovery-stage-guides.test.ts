@@ -1,3 +1,4 @@
+import { ACTIVE_DISCOVERY_STATUSES, LEGACY_DISCOVERY_STATUSES } from "@/lib/discovery-workflow";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { DiscoveryStatus, Prisma, type PrismaClient } from "@prisma/client";
@@ -50,13 +51,20 @@ class Database {
 }
 function rejects(promise: Promise<unknown>, code: AuthError["code"]) { return assert.rejects(promise, (error: unknown) => error instanceof AuthError && error.code === code); }
 
-test("every stored status has stage-specific defaults, with no database writes on read", async () => {
-  assert.deepEqual(Object.keys(STAGE_QUESTIONS).sort(), Object.values(DiscoveryStatus).sort());
+test("current statuses have stage-specific defaults and legacy statuses have no guide", async () => {
+  const legacyStatuses = [...LEGACY_DISCOVERY_STATUSES];
+  const currentStatuses = [...ACTIVE_DISCOVERY_STATUSES];
+  assert.deepEqual(Object.keys(STAGE_QUESTIONS).sort(), currentStatuses.sort());
   const db = new Database();
-  for (const stage of Object.values(DiscoveryStatus)) {
+  for (const stage of currentStatuses) {
     const guide = await getStageGuide(db.client, actor(), stage, NOW);
-    assert.equal(guide.version, 0); assert.ok(guide.questions.length >= 2);
+    assert.equal(guide.version, 0); assert.ok(guide.questions.length > 0);
     assert.deepEqual(guide.questions, defaultStageQuestions(stage));
+  }
+  for (const stage of legacyStatuses) {
+    const guide = await getStageGuide(db.client, actor(), stage, NOW);
+    assert.equal(guide.version, 0); assert.equal(guide.canEdit, false);
+    assert.deepEqual(guide.questions, []); assert.deepEqual(defaultStageQuestions(stage), []);
   }
   assert.equal(db.rows.size, 0); assert.equal(db.audits.length, 0);
 });
@@ -75,27 +83,27 @@ test("read and write enforce exact permissions, active account and forced-passwo
 
 test("add and edit are global per stage, isolated from other stages, and audit changes", async () => {
   const db = new Database();
-  const added = await changeStageGuide(db.client, actor(), "CONTACTED", { action: "add", text: "  Who should we call?  ", expectedVersion: 0 }, NOW);
+  const added = await changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "add", text: "  Who should we call?  ", expectedVersion: 0 }, NOW);
   const q = added.questions.at(-1)!;
   assert.equal(q.text, "Who should we call?");
-  await changeStageGuide(db.client, actor(), "CONTACTED", { action: "edit", id: q.id, text: "When should we call?", expectedVersion: 1 }, NOW);
-  assert.equal((await getStageGuide(db.client, { ...actor(), id: "other-hotel-viewer" }, "CONTACTED")).questions.at(-1)!.text, "When should we call?");
-  assert.equal((await getStageGuide(db.client, actor(), "INTERESTED")).version, 0);
+  await changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "edit", id: q.id, text: "When should we call?", expectedVersion: 1 }, NOW);
+  assert.equal((await getStageGuide(db.client, { ...actor(), id: "other-hotel-viewer" }, "VERIFICATION_CONTACT")).questions.at(-1)!.text, "When should we call?");
+  assert.equal((await getStageGuide(db.client, actor(), "OWNERSHIP_CLAIM")).version, 0);
   assert.deepEqual(db.audits.map((a) => a.action), ["DISCOVERY_STAGE_QUESTION_ADDED", "DISCOVERY_STAGE_QUESTION_UPDATED"]);
-  assert.deepEqual(db.locks[0], ["discovery-stage-guide:CONTACTED"]);
+  assert.deepEqual(db.locks[0], ["discovery-stage-guide:VERIFICATION_CONTACT"]);
   assert.equal((db.options as { isolationLevel: string }).isolationLevel, "ReadCommitted");
 });
 
 test("deleted questions stay stored, disappear for all viewers, support Undo and restore in original order", async () => {
-  const db = new Database(); const id = defaultStageQuestions("CONTACTED")[1].id;
-  const deleted = await changeStageGuide(db.client, actor(), "CONTACTED", { action: "delete", id, expectedVersion: 0 }, NOW);
+  const db = new Database(); const id = defaultStageQuestions("VERIFICATION_CONTACT")[1].id;
+  const deleted = await changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "delete", id, expectedVersion: 0 }, NOW);
   assert.ok(!deleted.questions.some((q) => q.id === id));
   assert.equal(deleted.deletedQuestions[0].canRestore, true);
-  const stored = db.rows.get("CONTACTED")!.questions as Array<{ id: string; deletion: unknown }>;
+  const stored = db.rows.get("VERIFICATION_CONTACT")!.questions as Array<{ id: string; deletion: unknown }>;
   assert.ok(stored.find((q) => q.id === id)?.deletion);
-  assert.equal((await getStageGuide(db.client, actor(["DISCOVERY_VIEW"]), "CONTACTED", NOW)).deletedQuestions.length, 0);
-  const restored = await changeStageGuide(db.client, actor(), "CONTACTED", { action: "restore", id, expectedVersion: 1 }, new Date(NOW.getTime() + 9_999));
-  assert.deepEqual(restored.questions, defaultStageQuestions("CONTACTED"));
+  assert.equal((await getStageGuide(db.client, actor(["DISCOVERY_VIEW"]), "VERIFICATION_CONTACT", NOW)).deletedQuestions.length, 0);
+  const restored = await changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "restore", id, expectedVersion: 1 }, new Date(NOW.getTime() + 9_999));
+  assert.deepEqual(restored.questions, defaultStageQuestions("VERIFICATION_CONTACT"));
 });
 
 test("Undo owner, 10-second boundary and 30-day recovery are enforced server-side", async () => {
@@ -127,7 +135,7 @@ test("concurrent edits with the same version cannot overwrite each other", async
 
 test("audit failure rolls back the entire guide mutation", async () => {
   const db = new Database(); db.failAudit = true;
-  await assert.rejects(changeStageGuide(db.client, actor(), "CONTACTED", { action: "add", text: "Ready?", expectedVersion: 0 }));
+  await assert.rejects(changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "add", text: "Ready?", expectedVersion: 0 }));
   assert.equal(db.rows.size, 0); assert.equal(db.audits.length, 0);
 });
 
@@ -136,14 +144,14 @@ test("unknown stages, fields, commands, long or empty text, stale versions and a
   await rejects(getStageGuide(db.client, actor(), "CONTACTED; DROP TABLE"), "VALIDATION_ERROR");
   for (const input of [null, { action: "add", text: " ", expectedVersion: 0 }, { action: "add", text: "x".repeat(1001), expectedVersion: 0 }, { action: "add", text: "Ready?", expectedVersion: -1 }, { action: "add", text: "Ready?", expectedVersion: 0, answers: [] }, { action: "sql", expectedVersion: 0 }]) {
     assert.equal(stageGuideCommandSchema.safeParse(input).success, false);
-    await rejects(changeStageGuide(db.client, actor(), "CONTACTED", input), "VALIDATION_ERROR");
+    await rejects(changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", input), "VALIDATION_ERROR");
   }
-  await rejects(changeStageGuide(db.client, actor(), "CONTACTED", { action: "edit", id: "missing", text: "Ready?", expectedVersion: 0 }), "STAGE_QUESTION_NOT_FOUND");
+  await rejects(changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "edit", id: "missing", text: "Ready?", expectedVersion: 0 }), "STAGE_QUESTION_NOT_FOUND");
 });
 
 test("50-question limit and bounded JSON body prevent oversized requests", async () => {
-  const db = new Database(); db.rows.set("CONTACTED", { status: "CONTACTED", version: 1, questions: Array.from({ length: 50 }, (_, i) => ({ id: `q${i}`, text: "Question?", deletion: null })) });
-  await rejects(changeStageGuide(db.client, actor(), "CONTACTED", { action: "add", text: "One more?", expectedVersion: 1 }), "VALIDATION_ERROR");
+  const db = new Database(); db.rows.set("VERIFICATION_CONTACT", { status: "VERIFICATION_CONTACT", version: 1, questions: Array.from({ length: 50 }, (_, i) => ({ id: `q${i}`, text: "Question?", deletion: null })) });
+  await rejects(changeStageGuide(db.client, actor(), "VERIFICATION_CONTACT", { action: "add", text: "One more?", expectedVersion: 1 }), "VALIDATION_ERROR");
   await rejects(readStageGuideBody(new Request("http://localhost", { method: "POST", body: "x".repeat(16_385) })), "VALIDATION_ERROR");
   assert.equal(await readStageGuideBody(new Request("http://localhost", { method: "POST", body: "invalid" })), null);
 });

@@ -16,7 +16,8 @@ export default async function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <AppShell
-      navigation={buildNavigation(user.permissions)}
+      canSearchDiscoveries={user.permissions.includes("DISCOVERY_VIEW")}
+      navigation={buildNavigation(user.permissions, user.roles)}
       user={toAppShellUser(user)}
     >
       {children}

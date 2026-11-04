@@ -14,13 +14,14 @@ import {
 } from "./analytics-visuals";
 
 export function OperationalDashboard({ data }: { data: DashboardData }) {
-  const cards = data.discoverySummary
+  const cards: Array<{ key: string; label: string; value: number; description: string; href?: string }> = data.discoverySummary
     ? [
         {
           key: "active",
           label: "Active Discoveries",
           value: data.discoverySummary.activeDiscoveries,
-          description: "Current Discovery rows where deletedAt is null.",
+          description: "Non-deleted records in the four-state workflow; pending reviews and excluded records are not counted.",
+          href: "/app/dashboard/active",
         },
         ...(data.discoverySummary.everContacted === null
           ? []
@@ -30,32 +31,14 @@ export function OperationalDashboard({ data }: { data: DashboardData }) {
                 label: "Ever Contacted",
                 value: data.discoverySummary.everContacted,
                 description: "Active Discoveries with at least one Contact Log.",
+                href: "/app/dashboard/contacted",
               },
             ]),
-        {
-          key: "interested",
-          label: "Interested",
-          value: data.discoverySummary.interested,
-          description: "Active Discoveries currently in Interested status.",
-        },
-        {
-          key: "ownership",
-          label: "Ownership Taken",
-          value: data.discoverySummary.ownershipTaken,
-          description: "Active Discoveries currently in Ownership Taken status.",
-        },
-        {
-          key: "listed",
-          label: "Listed",
-          value: data.discoverySummary.listed,
-          description: "Active Discoveries currently in the manual Listed status.",
-        },
-        {
-          key: "bookable",
-          label: "Bookable",
-          value: data.discoverySummary.bookable,
-          description: "Active Discoveries currently in the manual Bookable status.",
-        },
+        { key: "discovery", label: "Discovery", value: data.discoverySummary.discovery, description: "Initial Discovery state.", href: "/app/dashboard/discovery" },
+        { key: "verificationContact", label: "Verification & Contact", value: data.discoverySummary.verificationContact, description: "Phase 1 workflow records.", href: "/app/dashboard/verificationContact" },
+        { key: "ownershipClaim", label: "Ownership Claim", value: data.discoverySummary.ownershipClaim, description: "Phase 2; ownership approval is recorded separately.", href: "/app/dashboard/ownershipClaim" },
+        { key: "makingBookable", label: "Making Bookable", value: data.discoverySummary.makingBookable, description: "Phase 3; bookability is confirmed separately.", href: "/app/dashboard/makingBookable" },
+        { key: "rejected", label: "Rejected", value: data.discoverySummary.rejected, description: "Excluded from active totals. Open to see each record’s phase before rejection.", href: "/app/dashboard/rejected" },
       ]
     : [];
   if (data.taskSummary) {
@@ -65,12 +48,32 @@ export function OperationalDashboard({ data }: { data: DashboardData }) {
         label: "Pending Tasks",
         value: data.taskSummary.pending,
         description: "Active, non-deleted Tasks currently pending.",
+        href: "/app/dashboard/pendingTasks",
       },
       {
         key: "overdueTasks",
         label: "Overdue Tasks",
         value: data.taskSummary.overdue,
         description: "Pending Tasks with dueAt before server current time.",
+        href: "/app/dashboard/overdueTasks",
+      },
+    );
+  }
+  if (data.contactSummary) {
+    cards.push(
+      {
+        key: "noAnswerAttempts",
+        label: "No Answer Attempts",
+        value: data.contactSummary.noAnswerAttempts,
+        description: `${data.contactSummary.noAnswerNumbers.toLocaleString()} unique tracked number${data.contactSummary.noAnswerNumbers === 1 ? "" : "s"} among latest matching contacts. Each active Discovery contributes its latest Contact Log.`,
+        href: "/app/dashboard/noAnswerAttempts",
+      },
+      {
+        key: "wrongNumberAttempts",
+        label: "Wrong Number Attempts",
+        value: data.contactSummary.wrongNumberAttempts,
+        description: `${data.contactSummary.wrongNumberNumbers.toLocaleString()} unique tracked number${data.contactSummary.wrongNumberNumbers === 1 ? "" : "s"} among latest matching contacts. Each active Discovery contributes its latest Contact Log.`,
+        href: "/app/dashboard/wrongNumberAttempts",
       },
     );
   }
@@ -95,7 +98,12 @@ export function OperationalDashboard({ data }: { data: DashboardData }) {
 
       {cards.length ? (
         <section aria-label="Operational summary" className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {cards.map(({ key, ...card }) => <MetricCard key={key} {...card} />)}
+          {cards.map(({ key, ...card }) => (
+            <MetricCard
+              key={key}
+              {...card}
+            />
+          ))}
         </section>
       ) : (
         <div className="mt-8"><EmptyState message="No operational dashboard sections are available for your current permissions." /></div>

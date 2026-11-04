@@ -1,4 +1,4 @@
-import { DiscoveryStatus } from "@prisma/client";
+import { CURRENT_DISCOVERY_STATUSES } from "@/lib/discovery-workflow";
 import { z } from "zod";
 
 const optionalText = (maximum: number) =>
@@ -8,6 +8,7 @@ const optionalDateTime = z.iso.datetime({ offset: true }).nullable().optional();
 const contactFields = {
   contactedAt: z.iso.datetime({ offset: true }),
   contactMode: z.string().min(1).max(200),
+  contactNumber: optionalText(100),
   attemptState: optionalText(500),
   outcome: optionalText(500),
   purpose: optionalText(500),
@@ -17,7 +18,7 @@ const contactFields = {
 export const createContactLogRequestSchema = z
   .object({
     ...contactFields,
-    status: z.enum(DiscoveryStatus).optional(),
+    status: z.enum(CURRENT_DISCOVERY_STATUSES).optional(),
     reason: z.string().max(10_000).nullable().optional(),
   })
   .strict()
@@ -29,6 +30,7 @@ export const updateContactLogRequestSchema = z
   .object({
     contactedAt: contactFields.contactedAt.optional(),
     contactMode: contactFields.contactMode.optional(),
+    contactNumber: contactFields.contactNumber,
     attemptState: contactFields.attemptState,
     outcome: contactFields.outcome,
     purpose: contactFields.purpose,

@@ -12,6 +12,7 @@ import { AuthError } from "@/server/auth/errors";
 import { authUserSelect, toAuthUser } from "@/server/auth/permissions";
 import type { AuthUser } from "@/server/auth/types";
 import { acquireDiscoveryLifecycleLock } from "@/server/deletion/lifecycle-lock";
+import { normalizeContactNumberKey } from "@/lib/contact-outcomes";
 
 import {
   transitionDiscoveryStatusInTransaction,
@@ -29,6 +30,7 @@ const contactSelect = Prisma.validator<Prisma.ContactLogSelect>()({
   discoveryId: true,
   contactedAt: true,
   contactMode: true,
+  contactNumber: true,
   attemptState: true,
   outcome: true,
   purpose: true,
@@ -60,6 +62,7 @@ export type ContactStatusTransitionInput = {
 export type CreateContactLogInput = {
   contactedAt: string;
   contactMode: string;
+  contactNumber?: string | null;
   attemptState?: string | null;
   outcome?: string | null;
   purpose?: string | null;
@@ -79,6 +82,8 @@ export type CreateContactLogResult = {
 type NormalizedContactInput = {
   contactedAt?: Date;
   contactMode?: string;
+  contactNumber?: string | null;
+  contactNumberKey?: string | null;
   attemptState?: string | null;
   outcome?: string | null;
   purpose?: string | null;
@@ -140,6 +145,8 @@ export async function createContactLog(
           discoveryId,
           contactedAt: data.contactedAt!,
           contactMode: data.contactMode!,
+          contactNumber: data.contactNumber,
+          contactNumberKey: data.contactNumberKey,
           attemptState: data.attemptState,
           outcome: data.outcome,
           purpose: data.purpose,
@@ -240,6 +247,19 @@ function normalizeContactInput(
       "Contact Mode",
     );
   }
+  if (!partial || hasOwn(input, "contactNumber")) {
+    output.contactNumber = normalizeOptionalText(
+      input.contactNumber,
+      100,
+      "Contact Number",
+    );
+    output.contactNumberKey = output.contactNumber
+      ? normalizeContactNumberKey(output.contactNumber)
+      : null;
+    if (output.contactNumber && (output.contactNumberKey?.length ?? 0) < 3) {
+      throw validationError("Contact Number must contain at least 3 digits.");
+    }
+  }
   for (const field of ["attemptState", "outcome", "purpose"] as const) {
     if (!partial || hasOwn(input, field)) {
       output[field] = normalizeOptionalText(
@@ -304,7 +324,7 @@ function fieldLabel(field: "attemptState" | "outcome" | "purpose") {
   return field === "attemptState"
     ? "Attempt State"
     : field === "outcome"
-      ? "Outcome"
+      ? "Feedback"
       : "Purpose";
 }
 
@@ -312,6 +332,7 @@ function toContactAuditValue(contact: ManagedContactLog) {
   return {
     contactedAt: contact.contactedAt.toISOString(),
     contactMode: contact.contactMode,
+    hasContactNumber: Boolean(contact.contactNumber),
     attemptState: contact.attemptState,
     outcome: contact.outcome,
     purpose: contact.purpose,

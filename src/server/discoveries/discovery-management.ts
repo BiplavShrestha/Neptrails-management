@@ -1,4 +1,7 @@
+import { CURRENT_DISCOVERY_WHERE, rejectedFromStatus, type ActiveDiscoveryStatus } from "@/lib/discovery-workflow";
 import {
+  DiscoveryAreaAssignmentSource,
+  DiscoveryAreaAssignmentStatus,
   DiscoveryStatus,
   Prisma,
   type PrismaClient,
@@ -24,6 +27,7 @@ import {
   writeDiscoveryLocation,
   type DiscoveryLocation,
 } from "./discovery-gis";
+import { queueAreaDetection } from "@/server/discovery/area-detection";
 
 const MAX_LIST_PAGE = 100_000;
 const DEFAULT_PAGE_SIZE = 20;
@@ -44,6 +48,7 @@ const discoveryCoreSelect = Prisma.validator<Prisma.DiscoverySelect>()({
   fid: true,
   onboardingLikelihood: true,
   finalpointFid: true,
+  sourceDiscoveryId: true,
   name: true,
   propertyName: true,
   ownerContactName: true,
@@ -54,13 +59,21 @@ const discoveryCoreSelect = Prisma.validator<Prisma.DiscoverySelect>()({
   address: true,
   details: true,
   areaId: true,
-  area: { select: relationSummarySelect },
+  area: { select: { ...relationSummarySelect, geographicContext: true } },
+  areaAssignmentStatus: true,
+  areaAssignmentSource: true,
+  locationRevision: true,
   trailRoutes: true,
   trailRouteLinks: { select: { trailRoute: { select: relationSummarySelect } }, orderBy: { trailRoute: { name: "asc" } } },
   photos: true,
   discoveryListingImages: true,
   informationImages: true,
   status: true,
+  statusHistory: {
+    select: { previousStatus: true, newStatus: true },
+    orderBy: [{ changedAt: "desc" }, { id: "desc" }],
+    take: 1,
+  },
   ownerName: true,
   ownerPhone: true,
   createdAt: true,
@@ -93,7 +106,9 @@ export type ManagedDiscoverySummary = Omit<
   | "ownerPhone"
   | "phoneContacts"
   | "trailRouteLinks"
+  | "statusHistory"
 > & {
+  rejectedFromStatus: ActiveDiscoveryStatus | null;
   assignedTrailRoutes: DiscoveryRelationSummary[];
   hasLocation: boolean;
   primaryPhone: string | null;
@@ -105,9 +120,10 @@ export type ManagedDiscoverySummary = Omit<
   };
 };
 
-export type ManagedDiscoveryDetail = Omit<DiscoveryRecord, "trailRouteLinks"> & {
+export type ManagedDiscoveryDetail = Omit<DiscoveryRecord, "trailRouteLinks" | "statusHistory"> & {
   assignedTrailRoutes: DiscoveryRelationSummary[];
   location: DiscoveryLocation | null;
+  rejectedFromStatus: ActiveDiscoveryStatus | null;
 };
 
 export type DiscoveryListInput = {
@@ -118,6 +134,8 @@ export type DiscoveryListInput = {
   onboardingLikelihood?: number;
   typeId?: string;
   areaId?: string;
+  areaIds?: string[];
+  areaAssignmentStatus?: DiscoveryAreaAssignmentStatus;
   trailRouteId?: string;
   status?: DiscoveryStatus;
   sortBy?: "propertyName" | "name" | "createdAt" | "updatedAt" | "status" | "fid" | "onboardingLikelihood";
@@ -175,9 +193,11 @@ export async function listDiscoveries(
     100,
   );
   const where: Prisma.DiscoveryWhereInput = {
-    deletedAt: null,
+    ...CURRENT_DISCOVERY_WHERE,
+    AND: [CURRENT_DISCOVERY_WHERE],
     ...(input.typeId ? { typeId: input.typeId } : {}),
-    ...(input.areaId ? { areaId: input.areaId } : {}),
+    ...(input.areaIds?.length ? { areaId: { in: input.areaIds } } : input.areaId ? { areaId: input.areaId } : {}),
+    ...(input.areaAssignmentStatus ? { areaAssignmentStatus: input.areaAssignmentStatus } : {}),
     ...(input.trailRouteId ? { trailRouteLinks: { some: { trailRouteId: input.trailRouteId } } } : {}),
     ...(input.status ? { status: input.status } : {}),
     ...(input.onboardingLikelihood ? { onboardingLikelihood: input.onboardingLikelihood } : {}),
@@ -277,7 +297,8 @@ export async function getDiscoveryAssignmentOptions(
       orderBy: [{ name: "asc" }, { id: "asc" }],
     }),
     client.discoveryArea.findMany({
-      select: relationSummarySelect,
+      where: { isActive: true, archivedAt: null, reviewStatus: { not: "ARCHIVED" } },
+      select: { ...relationSummarySelect, geographicContext: true },
       orderBy: [{ name: "asc" }, { id: "asc" }],
     }),
     client.discoveryTrailRoute.findMany({ select: relationSummarySelect, orderBy: [{ name: "asc" }, { id: "asc" }] }),
@@ -315,9 +336,17 @@ export async function createDiscovery(
         ownerContactName: normalized.ownerContactName,
         typeId: normalized.typeId,
         phone: normalized.phone,
-        address: normalized.address,
-        details: normalized.details,
-        areaId: normalized.areaId,
+      address: normalized.address,
+      details: normalized.details,
+      areaId: normalized.areaId,
+      areaAssignmentStatus: normalized.areaId
+        ? DiscoveryAreaAssignmentStatus.VERIFIED
+        : normalized.location
+          ? DiscoveryAreaAssignmentStatus.DETECTING
+          : DiscoveryAreaAssignmentStatus.UNASSIGNED,
+      areaAssignmentSource: normalized.areaId
+        ? DiscoveryAreaAssignmentSource.MANUAL
+        : null,
 
         ...(normalized.photos !== undefined
           ? { photos: toNullableJsonInput(normalized.photos) }
@@ -348,6 +377,27 @@ export async function createDiscovery(
         created.id,
         normalized.location,
       );
+    }
+    if (normalized.areaId) {
+      await transaction.discoveryAreaAssignmentHistory.create({
+        data: {
+          discoveryId: created.id,
+          newAreaId: normalized.areaId,
+          source: DiscoveryAreaAssignmentSource.MANUAL,
+          status: DiscoveryAreaAssignmentStatus.VERIFIED,
+          action: "MANUAL_AREA_ASSIGNED",
+          actorId: actor.id,
+        },
+        select: { id: true },
+      });
+    }
+    if (normalized.location) {
+      await queueAreaDetection(transaction, {
+        discoveryId: created.id,
+        coordinates: normalized.location,
+        locationRevision: 0,
+        requestedById: actor.id,
+      });
     }
     await replaceTrailRouteAssignments(transaction, created.id, normalized.trailRouteIds);
     const discovery = await loadDiscoveryDetail(transaction, created.id);
@@ -388,6 +438,30 @@ export async function updateDiscovery(
     const existing = await loadDiscoveryDetail(transaction, discoveryId);
     const typeChanged = hasOwn(input, "typeId") && normalized.typeId !== existing.typeId;
     const areaChanged = hasOwn(input, "areaId") && normalized.areaId !== existing.areaId;
+    const locationChanged = hasOwn(input, "location") && !sameLocation(normalized.location ?? null, existing.location);
+    const clearAreaForDetection = areaChanged && !normalized.areaId && Boolean(
+      locationChanged ? normalized.location : existing.location,
+    );
+    const shouldQueueDetection = locationChanged || clearAreaForDetection;
+    const nextAreaId = areaChanged ? normalized.areaId ?? null : existing.areaId;
+    const nextAssignmentSource = areaChanged
+      ? nextAreaId ? DiscoveryAreaAssignmentSource.MANUAL : null
+      : existing.areaAssignmentSource;
+    let nextAssignmentStatus = existing.areaAssignmentStatus;
+    if (areaChanged) {
+      nextAssignmentStatus = nextAreaId
+        ? DiscoveryAreaAssignmentStatus.VERIFIED
+        : (locationChanged ? normalized.location : existing.location)
+          ? DiscoveryAreaAssignmentStatus.DETECTING
+          : DiscoveryAreaAssignmentStatus.UNASSIGNED;
+    }
+    if (locationChanged) {
+      nextAssignmentStatus = nextAreaId && nextAssignmentSource === DiscoveryAreaAssignmentSource.MANUAL
+        ? DiscoveryAreaAssignmentStatus.VERIFIED
+        : normalized.location
+          ? DiscoveryAreaAssignmentStatus.DETECTING
+          : nextAreaId ? DiscoveryAreaAssignmentStatus.NEEDS_VERIFICATION : DiscoveryAreaAssignmentStatus.UNASSIGNED;
+    }
     await validateNewAssignments(
       transaction,
       typeChanged ? normalized.typeId : undefined,
@@ -412,7 +486,14 @@ export async function updateDiscovery(
       ...(hasOwn(input, "phone") ? { phone: normalized.phone } : {}),
       ...(hasOwn(input, "address") ? { address: normalized.address } : {}),
       ...(hasOwn(input, "details") ? { details: normalized.details } : {}),
-      ...(hasOwn(input, "areaId") ? { areaId: normalized.areaId } : {}),
+      ...(areaChanged ? {
+        areaId: normalized.areaId,
+        areaAssignmentSource: nextAssignmentSource,
+      } : {}),
+      ...(areaChanged || locationChanged ? {
+        areaAssignmentStatus: nextAssignmentStatus,
+      } : {}),
+      ...(shouldQueueDetection ? { locationRevision: { increment: 1 } } : {}),
 
       ...(hasOwn(input, "photos")
         ? { photos: toNullableJsonInput(normalized.photos) }
@@ -444,6 +525,33 @@ export async function updateDiscovery(
         existing.id,
         normalized.location ?? null,
       );
+    }
+
+    if (areaChanged || locationChanged) {
+      const nextLocationRevision = existing.locationRevision + (shouldQueueDetection ? 1 : 0);
+      if (areaChanged || nextAssignmentStatus !== existing.areaAssignmentStatus) {
+        await transaction.discoveryAreaAssignmentHistory.create({
+          data: {
+            discoveryId: existing.id,
+            previousAreaId: existing.areaId,
+            newAreaId: nextAreaId,
+            source: nextAssignmentSource,
+            status: nextAssignmentStatus,
+            action: areaChanged ? "MANUAL_AREA_ASSIGNED" : "AREA_COORDINATES_CHANGED",
+            actorId: actor.id,
+          },
+          select: { id: true },
+        });
+      }
+      const coordinates = locationChanged ? normalized.location ?? null : existing.location;
+      if (shouldQueueDetection && coordinates) {
+        await queueAreaDetection(transaction, {
+          discoveryId: existing.id,
+          coordinates,
+          locationRevision: nextLocationRevision,
+          requestedById: actor.id,
+        });
+      }
     }
 
     const updated = await loadDiscoveryDetail(transaction, existing.id);
@@ -636,7 +744,7 @@ async function validateNewAssignments(
   if (areaId) {
     const area = await transaction.discoveryArea.findUnique({
       where: { id: areaId },
-      select: { isActive: true },
+      select: { isActive: true, archivedAt: true, reviewStatus: true },
     });
     if (!area) {
       throw new AuthError(
@@ -645,7 +753,7 @@ async function validateNewAssignments(
         404,
       );
     }
-    if (!area.isActive) {
+    if (!area.isActive || area.archivedAt || area.reviewStatus === "ARCHIVED") {
       throw new AuthError(
         "DISCOVERY_AREA_INACTIVE",
         "Select an active Discovery Area.",
@@ -671,9 +779,9 @@ async function loadDiscoveryDetail(
     );
   }
   const locations = await readDiscoveryLocations(client, [record.id]);
-  const { trailRouteLinks, ...fields } = record;
+  const { trailRouteLinks, statusHistory, ...fields } = record;
   const assignedTrailRoutes = trailRouteLinks.map((link) => link.trailRoute);
-  return { ...fields, assignedTrailRoutes, trailRoutes: assignedTrailRoutes.map((route) => route.name), location: locations.get(record.id) ?? null };
+  return { ...fields, assignedTrailRoutes, trailRoutes: assignedTrailRoutes.map((route) => route.name), location: locations.get(record.id) ?? null, rejectedFromStatus: rejectedFromStatus(record.status, statusHistory?.[0]) };
 }
 
 function toDiscoverySummary(
@@ -685,6 +793,7 @@ function toDiscoverySummary(
     id: record.id,
     fid: record.fid,
     onboardingLikelihood: record.onboardingLikelihood,
+    sourceDiscoveryId: record.sourceDiscoveryId,
     primaryPhone: contacts.hotelPrimary.number || contacts.ownerPrimary.number || contacts.primary.number || null,
     phoneContactCount: countPhoneContacts(contacts),
     finalpointFid: record.finalpointFid,
@@ -697,9 +806,13 @@ function toDiscoverySummary(
     address: record.address,
     areaId: record.areaId,
     area: record.area,
+    areaAssignmentStatus: record.areaAssignmentStatus,
+    areaAssignmentSource: record.areaAssignmentSource,
+    locationRevision: record.locationRevision,
     trailRoutes: record.trailRouteLinks.map((link) => link.trailRoute.name),
     assignedTrailRoutes: record.trailRouteLinks.map((link) => link.trailRoute),
     status: record.status,
+    rejectedFromStatus: rejectedFromStatus(record.status, record.statusHistory?.[0]),
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
     hasLocation: location !== null,
@@ -723,12 +836,15 @@ function toDiscoveryAuditValue(discovery: ManagedDiscoveryDetail) {
     fid: discovery.fid,
     onboardingLikelihood: discovery.onboardingLikelihood,
     finalpointFid: discovery.finalpointFid,
+    sourceDiscoveryId: discovery.sourceDiscoveryId,
     name: discovery.name,
     propertyName: discovery.propertyName,
     typeId: discovery.typeId,
     phone: discovery.phone,
     address: discovery.address,
     areaId: discovery.areaId,
+    areaAssignmentStatus: discovery.areaAssignmentStatus,
+    areaAssignmentSource: discovery.areaAssignmentSource,
     trailRoutes: discovery.trailRoutes,
     trailRouteIds: discovery.assignedTrailRoutes.map((route) => route.id),
     status: discovery.status,
@@ -761,6 +877,11 @@ function toNullableJsonInput(
   return value === null || value === undefined
     ? Prisma.DbNull
     : (value as Prisma.InputJsonValue);
+}
+
+function sameLocation(left: DiscoveryLocation | null, right: DiscoveryLocation | null): boolean {
+  if (left === null || right === null) return left === right;
+  return left.latitude === right.latitude && left.longitude === right.longitude;
 }
 
 function getDiscoveryOrderBy(

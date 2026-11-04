@@ -7,6 +7,20 @@ import { GroqExtractionPanel } from "./groq-extraction-panel";
 import { ExtractedContactReview } from "./extracted-contact-review";
 import { emptyPhoneContacts } from "@/lib/discovery-phone-contacts";
 import type { CallDetail, CallListItem } from "@/lib/contact-call-contract";
+import { BrowserCallRecorder, formatRecordingDuration, preferredCallRecordingMimeType } from "./browser-call-recorder";
+
+test("browser recording starts only through an explicit control and keeps upload as a fallback", () => {
+  const html = renderToStaticMarkup(<BrowserCallRecorder disabled={false} onFileReady={() => {}} onUnsavedChange={() => {}} resetToken={0} />);
+  assert.match(html, /Start recording/);
+  assert.match(html, /Nothing is uploaded until the form below is confirmed/);
+  assert.match(html, /00:00/);
+});
+
+test("browser recording chooses only server-supported browser formats", () => {
+  assert.equal(preferredCallRecordingMimeType((value) => value === "audio/ogg;codecs=opus"), "audio/ogg;codecs=opus");
+  assert.equal(preferredCallRecordingMimeType(() => false), null);
+  assert.equal(formatRecordingDuration(65), "01:05");
+});
 
 test("recording deletion is a separate permission-gated action and disabled while busy", () => {
   const render = (canDelete: boolean, busy = false) => renderToStaticMarkup(<CallRecordingActions selected={false} canDelete={canDelete} busy={busy} onOpen={() => {}} onDelete={() => {}} />);
@@ -38,13 +52,46 @@ test("Groq control starts with unchecked external consent and disabled send butt
   assert.doesNotMatch(html, /checked=""/); assert.match(html, /disabled=""[^>]*>Confirm and transcribe/);
   assert.doesNotMatch(renderGroq({ config: configuration, latest: null }, false), /Confirm and transcribe/);
 });
+test("Groq offers only Nepali and English and defaults new recordings to Nepali", () => {
+  const html = renderGroq({ config: configuration, latest: null });
+  assert.match(html, /<option value="ne" selected="">Nepali<\/option>/);
+  assert.match(html, /<option value="en">English<\/option>/);
+  assert.equal((html.match(/<option /g) ?? []).length, 2);
+  assert.doesNotMatch(html, /value="auto"|Bengali|Auto-detect/);
+  assert.match(html, /for mixed speech, choose the main language/);
+});
 test("Groq output is an escaped, unreviewed draft and never presented as saved contact data", () => {
   const html = renderGroq({ config: configuration, latest: {
     id: "draft", baseVersion: 0, requestedLanguage: "auto", model: "whisper-large-v3", status: "SUCCEEDED", text: "<script>unsafe</script>", language: "nepali", errorCode: null,
     retryAt: null, createdAt: new Date().toISOString(), expiresAt: new Date().toISOString(), acceptedTranscriptId: null,
   } });
   assert.match(html, /human review required/); assert.match(html, /Load draft into transcript review/);
+  assert.match(html, /Transcribe again in Nepali/);
+  assert.match(html, /Earlier drafts and saved transcripts will be preserved/);
+  assert.doesNotMatch(html, /checked=""/);
   assert.doesNotMatch(html, /<script>/); assert.match(html, /&lt;script&gt;/);
+});
+test("existing explicit-language drafts retain their language and do not offer duplicate submission", () => {
+  for (const language of ["en", "ne"]) {
+    const html = renderGroq({ config: configuration, latest: {
+      id: "draft", baseVersion: 0, requestedLanguage: language, model: "whisper-large-v3", status: "SUCCEEDED", text: "Synthetic draft", language, errorCode: null,
+      retryAt: null, createdAt: new Date().toISOString(), expiresAt: new Date().toISOString(), acceptedTranscriptId: null,
+    } });
+    assert.match(html, new RegExp(`<option value="${language}" selected="">`));
+    assert.match(html, /A draft already exists for this language/);
+    assert.doesNotMatch(html, /Transcribe again in/);
+    assert.match(html, /disabled=""[^>]*>Confirm and transcribe/);
+  }
+});
+test("wrong-language responses show actionable manual retry guidance", () => {
+  const html = renderGroq({ config: configuration, latest: {
+    id: "failed", baseVersion: 0, requestedLanguage: "ne", model: "whisper-large-v3", status: "FAILED", text: null, language: null, errorCode: "LANGUAGE_MISMATCH",
+    retryAt: null, createdAt: new Date().toISOString(), expiresAt: new Date().toISOString(), acceptedTranscriptId: null,
+  } });
+  assert.match(html, /No draft was saved/);
+  assert.match(html, /Choose Nepali or English to match the recording/);
+  assert.match(html, /disabled=""[^>]*>Retry manually with Groq/);
+  assert.doesNotMatch(html, /Load draft into transcript review/);
 });
 test("confirmation shows the specific before and after values, including empty fields", () => {
   const html = renderToStaticMarkup(<ChangeTable changes={[{ field: "address", before: null, after: "Pokhara" }, { field: "propertyName", before: "Old", after: "New" }]} />);

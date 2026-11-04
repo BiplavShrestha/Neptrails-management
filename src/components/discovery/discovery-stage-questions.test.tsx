@@ -5,8 +5,8 @@ import { StageQuestionList } from "./discovery-stage-questions";
 import { DiscoveryStatusWorkflow } from "./discovery-status-workflow";
 
 test("status section shows only current stage and shared guide, without the history list", () => {
-  const html = renderToStaticMarkup(<DiscoveryStatusWorkflow discoveryId="hotel" currentStatus="INTERESTED" canChangeStatus={false} onStatusChanged={() => {}} />);
-  assert.match(html, /Current Status/); assert.match(html, /Interested/);
+  const html = renderToStaticMarkup(<DiscoveryStatusWorkflow discoveryId="hotel" currentStatus="VERIFICATION_CONTACT" canChangeStatus={false} onStatusChanged={() => {}} />);
+  assert.match(html, /Current Status/); assert.match(html, /Verification &amp; Contact/);
   assert.match(html, /Questions to ask/); assert.match(html, /shared call guide/);
   assert.doesNotMatch(html, /Status History|Append-only history|Change Status|<textarea|<input/);
 });

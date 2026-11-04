@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { PageContainer, PageHeader } from "@/components/app-shell/page-primitives";
 import { DISCOVERY_FIELD_LABELS } from "@/lib/discovery-fields";
+import { discoveryPageHref } from "@/lib/discovery-list-state";
 import {
   PHONE_CONTACT_SLOTS, ACTIVE_PHONE_CONTACT_SLOTS, RETIRED_PHONE_CONTACT_SLOTS, emptyPhoneContacts, phoneContactsSchema, changedPhoneSlots,
   type DiscoveryPhoneContacts, type DiscoveryPhoneContactsResponse,
@@ -13,7 +14,7 @@ import { getErrorMessage, InlineError, inputClassName, primaryButtonClassName, r
 import { ContactCalls } from "./contact-calls";
 import { DiscoveryCallWorkflow } from "./discovery-call-workflow";
 
-export function DiscoveryCallInfo({ discoveryId, canEdit, permissions = [], actorId = "" }: { discoveryId: string; canEdit: boolean; permissions?: readonly string[]; actorId?: string }) {
+export function DiscoveryCallInfo({ discoveryId, listHref, canEdit, permissions = [], actorId = "" }: { discoveryId: string; listHref: string; canEdit: boolean; permissions?: readonly string[]; actorId?: string }) {
   const [saved, setSaved] = useState<DiscoveryPhoneContactsResponse | null>(null);
   const [draft, setDraft] = useState(emptyPhoneContacts);
   const [loading, setLoading] = useState(true);
@@ -62,7 +63,7 @@ export function DiscoveryCallInfo({ discoveryId, canEdit, permissions = [], acto
     <PageContainer>
       <PageHeader eyebrow="Discovery" title="Call info"
         description={saved ? `${saved.discovery.propertyName || saved.discovery.name || "Discovery"} · FID ${saved.discovery.fid}` : "Call information for this property."}
-        actions={<><Link className={secondaryButtonClassName} href="/app/discoveries">Back to list</Link><Link className={secondaryButtonClassName} href={`/app/discoveries/${discoveryId}`}>Open Discovery</Link></>} />
+        actions={<><Link className={secondaryButtonClassName} href={listHref}>Back to list</Link><Link className={secondaryButtonClassName} href={discoveryPageHref(`/app/discoveries/${discoveryId}`, listHref)}>Open Discovery</Link></>} />
       {error ? <div className="mt-6"><InlineError message={error} /><button className={`${secondaryButtonClassName} mt-3`} disabled={busy || loading} onClick={() => { setNotice(null); setReload((value) => value + 1); }} type="button">Discard edits and reload saved contacts</button></div> : null}
       {notice ? <p className="mt-6 rounded-xl bg-emerald-50 dark:bg-emerald-950 p-4 text-sm text-emerald-800 dark:text-emerald-300" role="status">{notice}</p> : null}
       {contactsChanged ? <div className="mt-6 rounded-xl bg-amber-50 dark:bg-amber-950 p-4 text-sm text-amber-900 dark:text-amber-200">A conversation review changed this Discovery. Reload the contacts to see saved values; unsaved contact edits will be discarded.<button className={`${secondaryButtonClassName} ml-3`} disabled={busy} type="button" onClick={() => { setReload((value) => value + 1); setContactsChanged(false); }}>Reload saved contacts</button></div> : null}
@@ -71,13 +72,13 @@ export function DiscoveryCallInfo({ discoveryId, canEdit, permissions = [], acto
           <div className="border-b border-slate-200 dark:border-slate-800 p-6"><h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Contact numbers</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Owner and Hotel each have Primary and Secondary numbers, plus two Other / unassigned contacts. Existing numbers and Info are preserved. Check an app only when confirmed; unchecked means not confirmed. Moving a contact keeps its Info and apps and only takes effect when saved.</p>{permissions.includes("CONTACT_VIEW") ? <p className="mt-3 text-sm text-emerald-900 dark:text-emerald-200">To fill numbers from a transcript: <a href="#call-recordings" className="font-semibold underline">open its recording below</a>, choose Extract information, select where each number belongs, then Review selected changes → Confirm and apply.</p> : null}</div>
           <PhoneContactsTable contacts={draft} onChange={canEdit ? setDraft : undefined} disabled={busy} />
           <div className="space-y-4 border-t border-slate-200 dark:border-slate-800 p-6">
-            <p className="text-sm text-slate-600 dark:text-slate-400"><span className="font-medium text-slate-800 dark:text-slate-200">{DISCOVERY_FIELD_LABELS.ownerContactName}:</span> {saved.discovery.ownerContactName || "Not provided"}. <span>Contact identity only, not approved ownership.</span> <Link className="font-semibold text-emerald-800 dark:text-emerald-300 underline" href={`/app/discoveries/${discoveryId}${canEdit ? "?edit=1" : ""}`}>{canEdit ? "Edit on Discovery" : "Open Discovery"}</Link></p>
+            <p className="text-sm text-slate-600 dark:text-slate-400"><span className="font-medium text-slate-800 dark:text-slate-200">{DISCOVERY_FIELD_LABELS.ownerContactName}:</span> {saved.discovery.ownerContactName || "Not provided"}. <span>Contact identity only, not approved ownership.</span> <Link className="font-semibold text-emerald-800 dark:text-emerald-300 underline" href={discoveryPageHref(`/app/discoveries/${discoveryId}`, listHref, canEdit ? { edit: "1" } : {})}>{canEdit ? "Edit on Discovery" : "Open Discovery"}</Link></p>
             <p className="text-sm text-slate-600 dark:text-slate-400"><span className="font-medium text-slate-800 dark:text-slate-200">Source phone:</span> <span className="whitespace-pre-wrap break-words">{saved.discovery.sourcePhone || "Not provided"}</span>{saved.usingSourcePhone ? <span className="mt-1 block">The original phone value is preserved in Other 1 / unassigned. You can organize these contacts without changing the source value.</span> : null}</p>
             {canEdit ? <button className={primaryButtonClassName} disabled={busy} type="submit">{busy ? "Saving…" : "Save contacts"}</button> : <p className="text-sm text-slate-500 dark:text-slate-400">You have view-only access to these contacts.</p>}
           </div>
         </form>
       ) : null}
-      {permissions.includes("CONTACT_VIEW") ? <ContactCalls discoveryId={discoveryId} permissions={permissions} actorId={actorId} onDataChanged={() => { if (saved && !busy && !changedPhoneSlots(saved.contacts, draft).length) { setReload((value) => value + 1); setContactsChanged(false); } else setContactsChanged(true); }} /> : <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">Contact view permission is required to access recordings and conversations.</p>}
+      {permissions.includes("CONTACT_VIEW") ? <ContactCalls discoveryId={discoveryId} listHref={listHref} permissions={permissions} actorId={actorId} onDataChanged={() => { if (saved && !busy && !changedPhoneSlots(saved.contacts, draft).length) { setReload((value) => value + 1); setContactsChanged(false); } else setContactsChanged(true); }} /> : <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">Contact view permission is required to access recordings and conversations.</p>}
       {saved?.discovery.id === discoveryId ? <DiscoveryCallWorkflow
         key={discoveryId}
         discoveryId={discoveryId}

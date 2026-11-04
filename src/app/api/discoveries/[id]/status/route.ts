@@ -32,6 +32,7 @@ export async function POST(request: Request, context: RouteContext) {
     const result = await changeDiscoveryStatus(prisma, actor, discoveryId, {
       targetStatus: parsed.data.status,
       reason: parsed.data.reason,
+      previousHistoryId: parsed.data.previousHistoryId,
     });
     return noStoreJson(result);
   } catch (error) {

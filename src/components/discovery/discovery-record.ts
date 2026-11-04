@@ -1,30 +1,15 @@
-export const DISCOVERY_STATUSES = [
-  "DISCOVERED",
-  "VERIFIED",
-  "PUBLISHED",
-  "CONTACTED",
-  "FOLLOW_UP",
-  "INTERESTED",
-  "OWNERSHIP_REQUESTED",
-  "OWNERSHIP_TAKEN",
-  "ONBOARDING",
-  "LISTED",
-  "BOOKABLE",
-  "NOT_INTERESTED",
-  "UNREACHABLE",
-  "REMOVAL_REQUESTED",
-  "REMOVED",
-  "INVALID",
-  "DUPLICATE",
-] as const;
+import { CURRENT_DISCOVERY_STATUSES, LEGACY_DISCOVERY_STATUSES, formatWorkflowStatus, type ActiveDiscoveryStatus } from "@/lib/discovery-workflow";
 
-export type DiscoveryStatusValue = (typeof DISCOVERY_STATUSES)[number];
+export const DISCOVERY_STATUSES = CURRENT_DISCOVERY_STATUSES;
+
+export type DiscoveryStatusValue = (typeof CURRENT_DISCOVERY_STATUSES)[number] | (typeof LEGACY_DISCOVERY_STATUSES)[number];
 
 export type DiscoveryRelationOption = {
   id: string;
   name: string;
   slug: string;
   isActive: boolean;
+  geographicContext?: string | null;
 };
 
 export type DiscoveryOptions = {
@@ -43,6 +28,7 @@ export type DiscoveryDetailRecord = {
   fid: number;
   onboardingLikelihood: number | null;
   finalpointFid: string | null;
+  sourceDiscoveryId: string | null;
   name: string | null;
   propertyName: string | null;
   ownerContactName?: string | null;
@@ -53,6 +39,9 @@ export type DiscoveryDetailRecord = {
   details: string | null;
   areaId: string | null;
   area: DiscoveryRelationOption | null;
+  areaAssignmentStatus: "DETECTING" | "VERIFIED" | "NEEDS_VERIFICATION" | "UNASSIGNED";
+  areaAssignmentSource: "OSM" | "MANUAL" | null;
+  locationRevision: number;
   trailRoutes?: string[];
   assignedTrailRoutes?: DiscoveryRelationOption[];
   location: DiscoveryLocation | null;
@@ -60,6 +49,7 @@ export type DiscoveryDetailRecord = {
   discoveryListingImages: unknown;
   informationImages: unknown;
   status: DiscoveryStatusValue;
+  rejectedFromStatus?: ActiveDiscoveryStatus | null;
   ownerName: string | null;
   ownerPhone: string | null;
   createdAt: string;
@@ -77,7 +67,7 @@ export type DiscoveryMutationPayload = {
   phone: string | null;
   address: string | null;
   details: string | null;
-  areaId: string | null;
+  areaId?: string | null;
   location: DiscoveryLocation | null;
   photos?: unknown[] | null;
   discoveryListingImages?: unknown[] | null;
@@ -111,11 +101,14 @@ export type StatusTransitionOption = {
   reasonRequired: boolean;
 };
 
+export type PreviousStatusTransitionOption = StatusTransitionOption & { historyId: string };
+
 export type ContactLogRecord = {
   id: string;
   discoveryId: string;
   contactedAt: string;
   contactMode: string;
+  contactNumber: string | null;
   attemptState: string | null;
   outcome: string | null;
   purpose: string | null;
@@ -243,16 +236,7 @@ export function getDiscoveryWorkflowCapabilities(
   };
 }
 
-export function formatDiscoveryStatus(status: string): string {
-  if (status === "VERIFIED" || status === "PUBLISHED") {
-    return `${status === "VERIFIED" ? "Verified" : "Published"} (legacy)`;
-  }
-  return status
-    .toLocaleLowerCase("en-US")
-    .split("_")
-    .map((part) => part.charAt(0).toLocaleUpperCase("en-US") + part.slice(1))
-    .join(" ");
-}
+export const formatDiscoveryStatus = formatWorkflowStatus;
 
 export function formatJsonEditorValue(value: unknown): string {
   if (value === null || value === undefined) return "";

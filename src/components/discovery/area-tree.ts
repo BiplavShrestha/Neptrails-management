@@ -13,9 +13,19 @@ export type AreaParentSummary = {
 export type DiscoveryAreaSummary = {
   id: string;
   name: string;
+  nameNe?: string | null;
   slug: string;
   areaType: string | null;
   description: string | null;
+  geographicContext?: string | null;
+  nameSource?: string;
+  reviewStatus?: string;
+  reviewedAt?: string | null;
+  osmType?: string | null;
+  osmId?: string | null;
+  archivedAt?: string | null;
+  archiveReason?: string | null;
+  mergedIntoId?: string | null;
   parentId: string | null;
   parent: AreaParentSummary | null;
   location: AreaLocation | null;

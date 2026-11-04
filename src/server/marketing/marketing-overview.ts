@@ -1,3 +1,4 @@
+import { ACTIVE_DISCOVERY_STATUSES, ACTIVE_DISCOVERY_WHERE } from "@/lib/discovery-workflow";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { DAY_MS, MARKETING_PROSPECT_STATUSES, MARKETING_STAGES, formatMarketingStatus, type MarketingData, type MarketingSignals } from "@/lib/marketing";
 import type { AnalyticsDateRange } from "@/server/analytics/analytics-types";
@@ -55,19 +56,19 @@ export async function loadMarketingSignals(client: PrismaClient, actor: AuthUser
         COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM "DiscoveryTrailRouteAssignment" link WHERE link."discoveryId" = d.id))::int AS "missingTrailRoutes",
         COUNT(*) FILTER (WHERE d."typeId" IS NULL)::int AS "missingType",
         COUNT(*) FILTER (WHERE d."updatedAt" < ${new Date(now.getTime() - 30 * DAY_MS)})::int AS "staleRecords"
-      FROM "Discovery" d WHERE d."deletedAt" IS NULL
+      FROM "Discovery" d WHERE d."deletedAt" IS NULL AND d.status::text IN (${Prisma.join([...ACTIVE_DISCOVERY_STATUSES])})
     `),
     Promise.all(MARKETING_STAGES.map(async (status) => ({
       key: status, label: formatMarketingStatus(status),
-      count: await client.discovery.count({ where: { deletedAt: null, statusHistory: { some: { newStatus: status, changedAt: eventRange } } } }),
+      count: await client.discovery.count({ where: { ...ACTIVE_DISCOVERY_WHERE, statusHistory: { some: { newStatus: status, changedAt: eventRange } } } }),
     }))),
-    client.discovery.groupBy({ by: ["onboardingLikelihood"], where: { deletedAt: null }, _count: { _all: true } }),
-    tasks ? client.discovery.count({ where: { deletedAt: null, status: { in: ["INTERESTED", "FOLLOW_UP"] }, tasks: { none: { deletedAt: null, status: "PENDING" } } } }) : null,
-    contacts ? client.contactLog.count({ where: { discovery: { deletedAt: null }, contactedAt: eventRange, OR: [{ outcome: null }, { outcome: "" }] } }) : null,
-    sources ? client.discovery.count({ where: { deletedAt: null, sources: { none: {} } } }) : null,
-    contacts ? client.contactLog.count({ where: { discovery: { deletedAt: null }, contactedAt: { gte: previousFrom, lt: range.from } } }) : null,
+    client.discovery.groupBy({ by: ["onboardingLikelihood"], where: { ...ACTIVE_DISCOVERY_WHERE }, _count: { _all: true } }),
+    tasks ? client.discovery.count({ where: { ...ACTIVE_DISCOVERY_WHERE, onboardingLikelihood: { gte: 4 }, tasks: { none: { deletedAt: null, status: "PENDING" } } } }) : null,
+    contacts ? client.contactLog.count({ where: { discovery: ACTIVE_DISCOVERY_WHERE, contactedAt: eventRange, OR: [{ outcome: null }, { outcome: "" }] } }) : null,
+    sources ? client.discovery.count({ where: { ...ACTIVE_DISCOVERY_WHERE, sources: { none: {} } } }) : null,
+    contacts ? client.contactLog.count({ where: { discovery: ACTIVE_DISCOVERY_WHERE, contactedAt: { gte: previousFrom, lt: range.from } } }) : null,
     client.discovery.findMany({
-      where: { deletedAt: null, status: { in: [...MARKETING_PROSPECT_STATUSES] }, onboardingLikelihood: { gte: 4 } },
+      where: { ...ACTIVE_DISCOVERY_WHERE, status: { in: [...MARKETING_PROSPECT_STATUSES] }, onboardingLikelihood: { gte: 4 } },
       select: { id: true, fid: true, propertyName: true, name: true, status: true, onboardingLikelihood: true },
       orderBy: [{ updatedAt: "asc" }, { id: "asc" }], take: 10,
     }),
@@ -78,7 +79,7 @@ export async function loadMarketingSignals(client: PrismaClient, actor: AuthUser
       JOIN "DiscoveryTrailRouteAssignment" link ON link."discoveryId" = d.id
       JOIN "DiscoveryTrailRoute" route ON route.id = link."trailRouteId"
       LEFT JOIN "DiscoveryArea" a ON a.id = d."areaId"
-      WHERE d."deletedAt" IS NULL
+      WHERE d."deletedAt" IS NULL AND d.status::text IN (${Prisma.join([...ACTIVE_DISCOVERY_STATUSES])})
       GROUP BY route.id, route.name, d."areaId", a.name, a."isActive"
       ORDER BY count DESC, "routeKey" ASC, d."areaId" ASC NULLS LAST
     `),

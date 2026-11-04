@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   CALL_FIELD_LABELS, CONTACT_REVIEW_KEYS, EXTRACTION_PROMPT, callFieldValue, compareCallFact, extractionSchema, planCallChanges,
-  type CallChange, type CallChangeSetView, type CallDecision, type CallDetail, type CallListItem,
+  type CallChange, type CallChangeSetView, type CallDecision, type CallDetail, type CallListItem, type TranscriptionLanguage,
 } from "@/lib/contact-call-contract";
 import { GroqTranscriptionPanel } from "./groq-transcription-panel";
 import { GroqExtractionPanel } from "./groq-extraction-panel";
 import { ExtractedContactReview } from "./extracted-contact-review";
 import { announceDeletionUndo, type DeletionApiResponse } from "@/components/deletion/deletion-undo";
 import { PHONE_CONTACT_SLOTS, ACTIVE_PHONE_CONTACT_SLOTS } from "@/lib/discovery-phone-contacts";
+import { discoveryPageHref } from "@/lib/discovery-list-state";
 import { getErrorMessage, InlineError, inputClassName, ManagementDialog, primaryButtonClassName, requestJson, secondaryButtonClassName } from "./management-shared";
+import { BrowserCallRecorder } from "./browser-call-recorder";
 
 const panel = "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm";
 const label = "block text-sm font-medium text-slate-800 dark:text-slate-200";
@@ -19,8 +21,8 @@ const formatDate = (value: string) => new Date(value).toLocaleString("en-GB", { 
 const localNow = () => new Date(Date.now() + 345 * 60_000).toISOString().slice(0, 16);
 const toIso = (value: string) => new Date(`${value}:00+05:45`).toISOString();
 
-export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged }: {
-  discoveryId: string; permissions: readonly string[]; actorId: string; onDataChanged: () => void;
+export function ContactCalls({ discoveryId, listHref, permissions, actorId, onDataChanged }: {
+  discoveryId: string; listHref: string; permissions: readonly string[]; actorId: string; onDataChanged: () => void;
 }) {
   const canCreate = permissions.includes("CONTACT_CREATE");
   const canDelete = permissions.includes("CONTACT_DELETE");
@@ -41,6 +43,9 @@ export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged 
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const [recordedAudio, setRecordedAudio] = useState<File | null>(null);
+  const [hasUnsavedRecording, setHasUnsavedRecording] = useState(false);
+  const [recorderResetToken, setRecorderResetToken] = useState(0);
   const [transcriptText, setTranscriptText] = useState("");
   const [language, setLanguage] = useState("Nepali / English");
   const [transcriptConfirmed, setTranscriptConfirmed] = useState(false);
@@ -121,10 +126,12 @@ export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged 
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const form = event.currentTarget; const values = new FormData(form);
     await run(async () => {
-      const payload = new FormData(); payload.set("audio", values.get("audio") as File);
+      const selectedAudio = recordedAudio ?? values.get("audio");
+      if (!(selectedAudio instanceof File) || selectedAudio.size === 0) throw new Error("Record the call or choose an audio file before uploading.");
+      const payload = new FormData(); payload.set("audio", selectedAudio);
       payload.set("metadata", JSON.stringify({ calledAt: toIso(String(values.get("calledAt"))), contactName: String(values.get("contactName")), direction: values.get("direction"), consentConfirmed: values.get("consent") === "on", consentNote: String(values.get("consentNote")), consentAt: toIso(String(values.get("consentAt"))) }));
       const result = await requestJson<{ id: string }>(endpoint, { method: "POST", body: payload });
-      setCallId(result.id); setUploadOpen(false); setPage(1); refresh();
+      setCallId(result.id); setUploadOpen(false); setRecordedAudio(null); setRecorderResetToken((current) => current + 1); setPage(1); refresh();
       setNotice("Recording uploaded. You can request Groq free-plan transcription or add a transcript manually.");
     });
   }
@@ -134,7 +141,7 @@ export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged 
       refresh(); setNotice("Transcript revision saved. You can now click Extract information or import suggestions manually.");
     });
   }
-  async function transcribe(recordingLanguage: "auto" | "ne" | "en") {
+  async function transcribe(recordingLanguage: TranscriptionLanguage) {
     await run(async () => {
       const result = await post<CallDetail["transcription"]>("transcribe", { requestId: crypto.randomUUID(), expectedVersion: transcript?.version ?? 0, language: recordingLanguage, externalProcessingConfirmed: true });
       refresh();
@@ -190,15 +197,26 @@ export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged 
     if (audio.current) { audio.current.currentTime = seconds; audio.current.focus(); }
   }
 
+  function toggleUpload() {
+    if (uploadOpen && hasUnsavedRecording && !window.confirm("Discard this unsaved browser recording and close the form?")) return;
+    if (uploadOpen) {
+      setRecordedAudio(null);
+      setRecorderResetToken((current) => current + 1);
+    }
+    setUploadOpen((current) => !current);
+  }
+
   return <section id="call-recordings" className="mt-8 space-y-6 scroll-mt-6" aria-label="Call recordings and conversations">
     <div className={panel}>
-      <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Recordings & conversations</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Upload a recording, add the full transcript, then review extracted information. Every field change needs your confirmation.</p></div>{canCreate ? <button className={primaryButtonClassName} disabled={busy} onClick={() => setUploadOpen(!uploadOpen)} type="button">{uploadOpen ? "Close upload" : "Upload recording"}</button> : null}</div>
+      <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Recordings & conversations</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Record here or upload an audio file, add the full transcript, then review extracted information. Every field change needs your confirmation.</p></div>{canCreate ? <button className={primaryButtonClassName} disabled={busy} onClick={toggleUpload} type="button">{uploadOpen ? "Close recording form" : "Record or upload"}</button> : null}</div>
       {uploadOpen && canCreate ? <form className="mt-6 space-y-4 border-t border-slate-200 dark:border-slate-800 pt-6" onSubmit={upload}>
+        <BrowserCallRecorder disabled={busy} onFileReady={setRecordedAudio} onUnsavedChange={setHasUnsavedRecording} resetToken={recorderResetToken} />
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-slate-400"><span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" /><span>or upload an existing file</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-800" /></div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={label}>Call date and time (Nepal)<input className={inputClassName} defaultValue={localNow()} name="calledAt" required type="datetime-local" /></label>
           <label className={label}>Contact person<input className={inputClassName} name="contactName" maxLength={500} /></label>
           <label className={label}>Direction<select className={inputClassName} name="direction"><option value="OUTGOING">Outgoing</option><option value="INCOMING">Incoming</option></select></label>
-          <label className={label}>Audio file · up to 30 MiB<input className={inputClassName} name="audio" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm" required /></label>
+          <label className={label}>Audio file · up to 30 MiB<input className={inputClassName} disabled={Boolean(recordedAudio)} name="audio" type="file" accept=".mp3,.wav,.m4a,.ogg,.webm" required={!recordedAudio} />{recordedAudio ? <span className="mt-1 block text-xs font-normal text-slate-500 dark:text-slate-400">The reviewed browser recording above will be uploaded.</span> : null}</label>
           <label className={label}>Consent date and time (Nepal)<input className={inputClassName} defaultValue={localNow()} name="consentAt" required type="datetime-local" /></label>
           <label className={label}>How consent was recorded<input className={inputClassName} name="consentNote" placeholder="e.g. Verbal agreement at the start of the call" required maxLength={1000} /></label>
         </div>
@@ -251,7 +269,7 @@ export function ContactCalls({ discoveryId, permissions, actorId, onDataChanged 
             </article>;
           })}</div>
           <ExtractedContactReview contacts={extraction.result.contacts ?? []} discovery={detail.discovery} decisions={decisions} disabled={busy || !canApply || Boolean(extraction.changeSet)} onDecision={(decision) => setDecisions((current) => current.map((entry) => entry.field === decision.field ? decision : entry))} />
-          {extraction.result.findings.length ? <div className="rounded-xl bg-slate-50 dark:bg-slate-950 p-4"><h4 className="text-sm font-semibold">Other findings and workflow suggestions</h4><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">These stay with the call for review. Current Status, Contact Logs and Follow-Up Tasks are below on Call info. Internal Notes remain on Discovery details. Ownership still requires its separate approval workflow.</p><ul className="mt-3 space-y-3">{extraction.result.findings.map((f, index) => <li className="text-sm" key={index}><span className="font-semibold">{f.category.toLowerCase()}: </span>{f.text}<blockquote className="mt-1 pl-3 text-slate-500 dark:text-slate-400">“{f.evidence}”</blockquote></li>)}</ul><div className="mt-4 flex flex-wrap gap-4"><a className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 underline" href="#call-workflow">Go to status, contact logs and tasks</a><Link className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 underline" href={`/app/discoveries/${discoveryId}`}>Open Discovery notes and sources</Link></div></div> : null}
+          {extraction.result.findings.length ? <div className="rounded-xl bg-slate-50 dark:bg-slate-950 p-4"><h4 className="text-sm font-semibold">Other findings and workflow suggestions</h4><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">These stay with the call for review. Current Status, Contact Logs and Follow-Up Tasks are below on Call info. Internal Notes remain on Discovery details. Ownership still requires its separate approval workflow.</p><ul className="mt-3 space-y-3">{extraction.result.findings.map((f, index) => <li className="text-sm" key={index}><span className="font-semibold">{f.category.toLowerCase()}: </span>{f.text}<blockquote className="mt-1 pl-3 text-slate-500 dark:text-slate-400">“{f.evidence}”</blockquote></li>)}</ul><div className="mt-4 flex flex-wrap gap-4"><a className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 underline" href="#call-workflow">Go to status, contact logs and tasks</a><Link className="text-sm font-semibold text-emerald-800 dark:text-emerald-300 underline" href={discoveryPageHref(`/app/discoveries/${discoveryId}`, listHref)}>Open Discovery notes and sources</Link></div></div> : null}
           {!extraction.changeSet && canApply ? <button className={primaryButtonClassName} disabled={busy} type="button" onClick={prepareConfirmation}>Review selected changes</button> : extraction.changeSet ? <p className="text-sm text-slate-600 dark:text-slate-400">This extraction was reviewed. See its receipt below; import a new result to make another proposal.</p> : <p className="text-sm text-slate-600 dark:text-slate-400">Discovery edit and Contact create permissions are required to apply a review.</p>}
         </div> : <p className="mt-4 rounded-xl bg-amber-50 dark:bg-amber-950 p-4 text-sm text-amber-900 dark:text-amber-200" role="status">Transcript saved; extraction is the next step. Confirm permission above and click Extract information, or import an AI result under Advanced. Transcription alone does not fill contact numbers. After extraction, select each number’s destination and confirm the changes.</p>}
       </div> : null}
