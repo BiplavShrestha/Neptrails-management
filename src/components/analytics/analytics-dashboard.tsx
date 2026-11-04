@@ -124,9 +124,9 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
       ) : null}
 
       {data.contacts ? (
-        <AnalyticsSection description={`Contact Logs use contactedAt in ${data.range.label}. Unique Discoveries is distinct from total Contact Logs; attempt state and outcome remain separate.`} title="Contacts">
+        <AnalyticsSection description={`Contact Logs use contactedAt in ${data.range.label}. Unique Discoveries is distinct from total Contact Logs; attempt state and feedback remain separate.`} title="Contacts">
           <div className="mb-6 grid gap-4 sm:grid-cols-2"><MetricCard description="Contact event count in the selected range." label="Total Contact Logs" value={data.contacts.totalLogs} /><MetricCard description="Distinct active Discoveries with a Contact Log in the selected range." label="Unique Discoveries Contacted" value={data.contacts.uniqueDiscoveries} /></div>
-          <div className="grid gap-8 xl:grid-cols-3"><ChartPanel title="Contact mode"><BreakdownChart emptyMessage="No Contacts in this period." items={data.contacts.contactMode} /></ChartPanel><ChartPanel title="Attempt state"><BreakdownChart emptyMessage="No Contact attempt states in this period." items={data.contacts.attemptState} /></ChartPanel><ChartPanel title="Outcome"><BreakdownChart emptyMessage="No Contact outcomes in this period." items={data.contacts.outcome} /></ChartPanel></div>
+          <div className="grid gap-8 xl:grid-cols-3"><ChartPanel title="Contact mode"><BreakdownChart emptyMessage="No Contacts in this period." items={data.contacts.contactMode} /></ChartPanel><ChartPanel title="Attempt state"><BreakdownChart emptyMessage="No Contact attempt states in this period." items={data.contacts.attemptState} /></ChartPanel><ChartPanel title="Feedback"><BreakdownChart emptyMessage="No Contact feedback in this period." items={data.contacts.outcome} /></ChartPanel></div>
         </AnalyticsSection>
       ) : null}
 

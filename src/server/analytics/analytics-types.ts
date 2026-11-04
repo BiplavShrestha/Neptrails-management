@@ -87,11 +87,18 @@ export type DashboardData = {
   discoverySummary: null | {
     activeDiscoveries: number;
     everContacted: number | null;
-    interested: number;
-    ownershipTaken: number;
-    listed: number;
-    bookable: number;
+    discovery: number;
+    verificationContact: number;
+    ownershipClaim: number;
+    makingBookable: number;
+    rejected: number;
     workflowSnapshot: StatusBreakdown[] | null;
+  };
+  contactSummary: null | {
+    noAnswerAttempts: number;
+    noAnswerNumbers: number;
+    wrongNumberAttempts: number;
+    wrongNumberNumbers: number;
   };
   taskSummary: null | {
     pending: number;

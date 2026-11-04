@@ -31,6 +31,8 @@ import { LogoutButton } from "@/components/auth/logout-button";
 import { NeptrailsLogo } from "@/components/brand/neptrails-logo";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { DeletionUndoBanner } from "@/components/deletion/deletion-undo";
+import { GlobalDiscoverySearch } from "@/components/app-shell/global-discovery-search";
+import { AreaNotifications } from "@/components/app-shell/area-notifications";
 
 import {
   findActiveNavigationItem,
@@ -40,6 +42,7 @@ import {
 } from "./navigation";
 
 type AppShellProps = {
+  canSearchDiscoveries: boolean;
   children: ReactNode;
   navigation: readonly NavigationGroup[];
   user: AppShellUser;
@@ -61,7 +64,7 @@ const NAVIGATION_ICONS: Record<NavigationIcon, LucideIcon> = {
   users: Users,
 };
 
-export function AppShell({ children, navigation, user }: AppShellProps) {
+export function AppShell({ canSearchDiscoveries, children, navigation, user }: AppShellProps) {
   const pathname = usePathname();
   const activeItem = findActiveNavigationItem(navigation, pathname);
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
@@ -218,6 +221,8 @@ export function AppShell({ children, navigation, user }: AppShellProps) {
               </p>
             </div>
 
+            {canSearchDiscoveries ? <GlobalDiscoverySearch /> : null}
+            {user.permissions?.includes("DISCOVERY_VIEW") ? <AreaNotifications /> : null}
             <ThemeSwitcher />
             <div className="hidden min-w-0 items-center gap-4 sm:flex">
               <div className="hidden min-w-0 text-right xl:block">

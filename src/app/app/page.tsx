@@ -1,11 +1,8 @@
-import { OperationalDashboard } from "@/components/analytics/operational-dashboard";
-import { prisma } from "@/lib/db/prisma";
-import { getDashboardData } from "@/server/analytics/dashboard";
+import { CombinedDashboard } from "@/components/analytics/combined-dashboard";
+import { canReviewWorkflowMigration } from "@/lib/discovery-workflow";
 import { requireAppSection } from "@/server/auth/page-access";
 
 export default async function DashboardPage() {
   const actor = await requireAppSection("dashboard");
-  const data = await getDashboardData(prisma, actor);
-
-  return <OperationalDashboard data={data} />;
+  return <CombinedDashboard canViewStaff={actor.permissions.includes("ANALYTICS_VIEW") && actor.permissions.includes("ANALYTICS_STAFF_VIEW")} canViewMigration={canReviewWorkflowMigration(actor)} />;
 }

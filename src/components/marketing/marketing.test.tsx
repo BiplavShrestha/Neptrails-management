@@ -17,7 +17,7 @@ function fixture(): MarketingData {
   return {
     analytics: {
       generatedAt: now.toISOString(), range: serializeAnalyticsRange(range), overview: [],
-      discoveries: { active: 12, createdInRange: 2, everContacted: 6, statusBreakdown: [{ key: "INTERESTED", label: "Interested", status: "INTERESTED", count: 4, shareOfActive: 33.33 }], typeBreakdown: [], areaBreakdown: [], transitionCount: 1, transitionsByNewStatus: [], transitionPairs: [] },
+      discoveries: { active: 12, createdInRange: 2, everContacted: 6, statusBreakdown: [{ key: "VERIFICATION_CONTACT", label: "Verification & Contact", status: "VERIFICATION_CONTACT", count: 4, shareOfActive: 33.33 }], typeBreakdown: [], areaBreakdown: [], transitionCount: 1, transitionsByNewStatus: [], transitionPairs: [] },
       contacts: { totalLogs: 30, uniqueDiscoveries: 6, contactMode: [{ key: "phone", label: "Phone", count: 30 }], attemptState: [], outcome: [] },
       tasks: { current: [], pending: 3, overdue: 2, createdInRange: 1, completedInRange: 0 }, claims: null, verifications: null, sources: { totalCurrentSources: 2, sourceTypes: [], semantics: "Current source records linked to active Discoveries; date-range independent." },
       timeSeries: { series: [], buckets: [{ start: range.from.toISOString(), label: "2026-09-15", values: { contacts: 30, discoveriesCreated: 2 } }] },
@@ -25,7 +25,7 @@ function fixture(): MarketingData {
     signals: {
       quality: { missingPhone: 1, missingOwner: 2, missingPropertyName: 0, missingArea: 1, missingTrailRoutes: 12, missingType: 0, staleRecords: 1 },
       trailRoutes: [], areaRoutes: [],
-      history: MARKETING_STAGES.map((stage) => ({ key: stage, label: stage, count: stage === "INTERESTED" ? 1 : 0 })), likelihood: [],
+      history: MARKETING_STAGES.map((stage) => ({ key: stage, label: stage, count: stage === "VERIFICATION_CONTACT" ? 1 : 0 })), likelihood: [],
       warmWithoutTask: 2, missingOutcomes: 3, withoutSource: 4, previousContacts: 0,
       previousRange: { from: new Date(range.from.getTime() - (range.toExclusive.getTime() - range.from.getTime())).toISOString(), toExclusive: range.from.toISOString() }, prospects: [],
     },
@@ -66,10 +66,10 @@ test("signal queries gate child data, scope active parents and whitelist shortli
   assert.equal(countQueries.length, MARKETING_STAGES.length);
   for (const args of countQueries) assert.equal((args.where as { deletedAt: unknown }).deletedAt, null);
   assert.match(JSON.stringify(prospectQuery), /"take":10/);
-  assert.match(JSON.stringify(prospectQuery), /"status":\{"in":\["DISCOVERED","CONTACTED","FOLLOW_UP","INTERESTED"\]\}/);
+  assert.match(JSON.stringify(prospectQuery), /"status":\{"in":\["DISCOVERED","VERIFICATION_CONTACT","OWNERSHIP_CLAIM"\]\}/);
   assert.equal(data!.likelihood.find((x) => x.key === "4")!.count, 2);
   assert.deepEqual(data!.trailRoutes, [{ key: "route a", label: "Route A", count: 3 }]);
-  assert.deepEqual(qualitySql!.values, [new Date(now.getTime() - 30 * DAY_MS)]);
+  assert.deepEqual(qualitySql!.values, [new Date(now.getTime() - 30 * DAY_MS), "DISCOVERED", "VERIFICATION_CONTACT", "OWNERSHIP_CLAIM", "MAKING_BOOKABLE"]);
   assert.match(qualitySql!.strings.join("?"), /d\."deletedAt" IS NULL/);
 });
 test("future-only ranges fail and partially future ranges use elapsed time", () => {

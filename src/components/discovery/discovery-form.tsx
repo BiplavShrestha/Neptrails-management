@@ -55,7 +55,6 @@ export function DiscoveryForm({
   const [phone, setPhone] = useState(initial?.phone ?? "");
   const [address, setAddress] = useState(initial?.address ?? "");
   const [details, setDetails] = useState(initial?.details ?? "");
-  const [areaId, setAreaId] = useState(initial?.areaId ?? "");
   const [trailRouteIds, setTrailRouteIds] = useState<string[]>(initial?.assignedTrailRoutes?.map((route) => route.id) ?? []);
   const [routeSearch, setRouteSearch] = useState("");
   const [latitude, setLatitude] = useState(
@@ -72,9 +71,7 @@ export function DiscoveryForm({
     initialImages.informationImages,
   );
   const [localError, setLocalError] = useState<string | null>(null);
-
   const selectableTypes = includeCurrentInactive(options.types, initial?.type);
-  const selectableAreas = includeCurrentInactive(options.areas, initial?.area);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,7 +88,7 @@ export function DiscoveryForm({
         phone: blankToNull(phone),
         address: blankToNull(address),
         details: blankToNull(details),
-        areaId: areaId || null,
+        ...(!initial ? { areaId: null } : {}),
         location,
       };
       addImageIfChanged(payload, "photos", photos, initialImages.photos);
@@ -161,13 +158,9 @@ export function DiscoveryForm({
             ))}
           </select>
         </Field>
-        <Field label="Area">
-          <select className={inputClassName} disabled={busy} onChange={(event) => setAreaId(event.target.value)} value={areaId}>
-            <option value="">No Area</option>
-            {selectableAreas.map((area) => (
-              <option key={area.id} value={area.id}>{area.name}{area.isActive ? "" : " (inactive current value)"}</option>
-            ))}
-          </select>
+        <Field label="Area (automatic)">
+          <input className={inputClassName} readOnly value={initial?.area?.name ?? "Detected from coordinates after saving"} />
+          <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Save the coordinates to fill the Area automatically.</span>
         </Field>
       </div>
       <fieldset className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
@@ -193,7 +186,7 @@ export function DiscoveryForm({
       </Field>
       <fieldset className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
         <legend className="px-2 text-sm font-semibold text-slate-900 dark:text-slate-100">Location Coordinate</legend>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Enter both values, or leave both blank to clear the point.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">Enter both values, or leave both blank to clear the point. The Area is filled automatically after you save the coordinates.</p>
         <div className="mt-2 grid gap-4 sm:grid-cols-2">
           <Field label="Latitude"><input className={inputClassName} disabled={busy} inputMode="decimal" onChange={(event) => setLatitude(event.target.value)} value={latitude} /></Field>
           <Field label="Longitude"><input className={inputClassName} disabled={busy} inputMode="decimal" onChange={(event) => setLongitude(event.target.value)} value={longitude} /></Field>

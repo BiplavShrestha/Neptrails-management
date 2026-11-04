@@ -1,4 +1,4 @@
-import { DiscoveryStatus } from "@prisma/client";
+import { CURRENT_DISCOVERY_STATUSES } from "@/lib/discovery-workflow";
 import { z } from "zod";
 
 import { AuthError } from "@/server/auth/errors";
@@ -32,8 +32,9 @@ export const updateDiscoverySourceRequestSchema = z
 
 export const changeDiscoveryStatusRequestSchema = z
   .object({
-    status: z.enum(DiscoveryStatus),
+    status: z.enum(CURRENT_DISCOVERY_STATUSES),
     reason: z.string().max(10_000).nullable().optional(),
+    previousHistoryId: z.string().uuid().optional(),
   })
   .strict();
 

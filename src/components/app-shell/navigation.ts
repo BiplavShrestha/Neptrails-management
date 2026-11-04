@@ -1,3 +1,4 @@
+import { canReviewWorkflowMigration } from "@/lib/discovery-workflow";
 import type { AuthUser } from "@/server/auth/types";
 
 export const DISCOVERY_NAVIGATION_PERMISSIONS = [
@@ -49,6 +50,7 @@ export type NavigationIcon =
   | "users";
 
 export type NavigationItemId =
+  | "migration-review"
   | "analytics"
   | "marketing"
   | "audit"
@@ -82,6 +84,7 @@ export type AppShellUser = {
   name: string;
   email: string;
   roles: readonly { name: string }[];
+  permissions: readonly string[];
 };
 
 type NavigationDefinition = Omit<NavigationItem, "children"> & {
@@ -215,16 +218,19 @@ export function hasAnyPermission(
 
 export function buildNavigation(
   permissions: readonly string[],
+  roles: readonly { name: string }[] = [],
 ): NavigationGroup[] {
   const permissionSet = new Set(permissions);
 
   return NAVIGATION_DEFINITIONS.map((group) => ({
     id: group.id,
     label: group.label,
-    items: group.items.flatMap((item) => {
+    items: [
+      ...(group.id === "admin" && canReviewWorkflowMigration({ roles }) ? [{ id: "migration-review" as const, label: "Migration Review", href: "/app/admin/migration-review", icon: "audit" as const }] : []),
+      ...group.items.flatMap((item) => {
       const visibleItem = buildNavigationItem(item, permissionSet);
       return visibleItem ? [visibleItem] : [];
-    }),
+    })],
   })).filter((group) => group.items.length > 0);
 }
 
@@ -260,6 +266,7 @@ export function toAppShellUser(
     name: user.name,
     email: user.email,
     roles: user.roles.map(({ name }) => ({ name })),
+    permissions: user.permissions,
   };
 }
 

@@ -54,6 +54,16 @@
 - DISC-008: A property may have multiple manually assigned catalogue Trail Routes,
   separate from Area. Preserve existing fields, validate on the server, require
   existing create/edit permissions, and audit route edits transactionally.
+- DISC-009: Discovery list search/filter/sort/page state shall be URL-backed and
+  restored when the user returns from Discovery detail or Call info.
+- DISC-010: Authenticated users with DISCOVERY_VIEW shall have a global header
+  search using the protected whitelisted Discovery list query, including the
+  dedicated phone and source-ID search modes where applicable.
+- DISC-011: Saving coordinates shall queue automatic Area assignment. Use the
+  place names in the reverse-geocoded address even when the returned OSM object
+  is a road or building. Normal assignment and updates to OSM-assigned Areas
+  require no manual selection or approval. Preserve explicitly manual overrides.
+  Never attach a road/building OSM identity to its parent locality.
 
 ## Types
 
@@ -98,11 +108,24 @@
 
 ## Contacts
 
+- STATUS-REJECTED: Any current Discovery phase can move to Rejected through the
+  authorized status workflow. A rejected Discovery may return to a current phase.
+  Changes retain status history and audit entries. Dashboard Rejected counts are
+  separate from active phase totals and link to matching records.
+
 - CONTACT-001: Contact Logs shall store contactedAt.
 - CONTACT-002: Contact mode shall be tracked.
 - CONTACT-003: Attempt state and outcome shall remain distinct.
 - CONTACT-004: Contact + status change shall be transactional.
 - CONTACT-005: Contact history shall normally be preserved.
+- CONTACT-006: A Contact Log may store the exact number used for that attempt;
+  its comparison key is server-derived and not client-editable.
+- CONTACT-007: `No Answer` is an attempt state and `Wrong Number` is an outcome.
+  Dashboard attempt cards classify each active Discovery by its latest Contact
+  Log (`contactedAt`, then `createdAt`, then stable `id` tie-break). A newer
+  Contact Log supersedes older attempt states and outcomes for these cards;
+  historical Contact Logs remain preserved. Unique known number keys are counted
+  only among latest matching logs, and missing numbers are never inferred.
 
 ## Tasks
 
@@ -239,6 +262,11 @@ First-slice field support and limits: reference/contact-call-review-20261013.md.
   corrections/deletions cancel pending output, and late results cannot replace a
   newer manual extraction. Initial automatic limit: 12,000 UTF-8 transcript bytes,
   5 requests/minute and 100/rolling day, no silent truncation or paid fallback.
+- CALL-018: Authorized users may deliberately record microphone audio in the
+  browser with pause/resume/stop, local preview and discard. Nothing uploads
+  before the existing consent confirmation; supported file upload remains the
+  fallback. Browser recording reuses the same private call storage and review
+  workflow and does not add an external calling provider.
 
 ## Managed Trail Routes
 

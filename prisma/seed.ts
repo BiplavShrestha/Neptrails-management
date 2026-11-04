@@ -19,6 +19,7 @@ const permissions = [
   ["AREA_CREATE", "Create Discovery Areas."],
   ["AREA_EDIT", "Edit Discovery Areas and hierarchy."],
   ["AREA_DISABLE", "Activate or deactivate Discovery Areas."],
+  ["AREA_ADMIN", "Review, merge, archive, restore and link Discovery Areas."],
 
   ["SOURCE_VIEW", "View Discovery Sources."],
   ["SOURCE_CREATE", "Create Discovery Sources."],
@@ -108,7 +109,7 @@ const rolePermissions: Record<string, string[]> = {
   ADMIN: [
     "DISCOVERY_VIEW","DISCOVERY_CREATE","DISCOVERY_EDIT","DISCOVERY_DELETE","DISCOVERY_RESTORE","DISCOVERY_STATUS_CHANGE",
     "TYPE_VIEW","TYPE_CREATE","TYPE_EDIT","TYPE_DISABLE",
-    "AREA_VIEW","AREA_CREATE","AREA_EDIT","AREA_DISABLE",
+    "AREA_VIEW","AREA_CREATE","AREA_EDIT","AREA_DISABLE","AREA_ADMIN",
     "SOURCE_VIEW","SOURCE_CREATE","SOURCE_EDIT",
     "CONTACT_VIEW","CONTACT_CREATE","CONTACT_EDIT",
     "TASK_VIEW","TASK_CREATE","TASK_EDIT","TASK_ASSIGN","TASK_COMPLETE","TASK_CANCEL","TASK_DELETE",

@@ -34,6 +34,8 @@ type ContactRow = {
   discoveryId: string;
   contactedAt: Date;
   contactMode: string;
+  contactNumber: string | null;
+  contactNumberKey: string | null;
   attemptState: string | null;
   outcome: string | null;
   purpose: string | null;
@@ -55,7 +57,7 @@ type HistoryRow = {
 };
 
 class FakeContactDatabase {
-  status: DiscoveryStatus = DiscoveryStatus.CONTACTED;
+  status: DiscoveryStatus = DiscoveryStatus.VERIFICATION_CONTACT;
   deleted = false;
   actorPermissions = [...CONTACT_PERMISSIONS];
   contacts: ContactRow[] = [];
@@ -120,6 +122,8 @@ class FakeContactDatabase {
             discoveryId: data.discoveryId as string,
             contactedAt: data.contactedAt as Date,
             contactMode: data.contactMode as string,
+            contactNumber: (data.contactNumber as string | null) ?? null,
+            contactNumberKey: (data.contactNumberKey as string | null) ?? null,
             attemptState: (data.attemptState as string | null) ?? null,
             outcome: (data.outcome as string | null) ?? null,
             purpose: (data.purpose as string | null) ?? null,
@@ -176,6 +180,8 @@ class FakeContactDatabase {
       discoveryId: DISCOVERY_ID,
       contactedAt: NOW,
       contactMode: "Phone Call",
+      contactNumber: null,
+      contactNumberKey: null,
       attemptState: "Success",
       outcome: "Follow Up",
       purpose: "Introduction",
@@ -277,11 +283,14 @@ test("Contact creation preserves attempt/outcome separation and creates no fake 
   const result = await createContactLog(database.client, actor(), DISCOVERY_ID, {
     contactedAt: NOW.toISOString(),
     contactMode: " Phone Call ",
+    contactNumber: " +977 980-123-4567 ",
     attemptState: " No Answer ",
     outcome: " Call Back Later ",
     details: "private narrative",
   });
   assert.equal(result.contact.contactMode, "Phone Call");
+  assert.equal(result.contact.contactNumber, "+977 980-123-4567");
+  assert.equal(database.contacts[0]!.contactNumberKey, "9779801234567");
   assert.equal(result.contact.attemptState, "No Answer");
   assert.equal(result.contact.outcome, "Call Back Later");
   assert.equal(result.contact.statusHistoryId, null);
@@ -289,6 +298,8 @@ test("Contact creation preserves attempt/outcome separation and creates no fake 
   assert.equal(database.history.length, 0);
   assert.equal(database.audits[0]!.action, "CONTACT_LOG_CREATED");
   assert.equal(JSON.stringify(database.audits[0]).includes("private narrative"), false);
+  assert.equal(JSON.stringify(database.audits[0]).includes("980-123-4567"), false);
+  assert.equal(database.audits[0]!.newValue && (database.audits[0]!.newValue as Record<string, unknown>).hasContactNumber, true);
 });
 
 test("Contact creation atomically links a valid centralized status transition", async () => {
@@ -297,9 +308,9 @@ test("Contact creation atomically links a valid centralized status transition", 
     contactedAt: NOW.toISOString(),
     contactMode: "Phone Call",
     outcome: "Interested",
-    statusTransition: { status: DiscoveryStatus.INTERESTED },
+    statusTransition: { status: DiscoveryStatus.OWNERSHIP_CLAIM },
   });
-  assert.equal(database.status, DiscoveryStatus.INTERESTED);
+  assert.equal(database.status, DiscoveryStatus.OWNERSHIP_CLAIM);
   assert.equal(database.history.length, 1);
   assert.equal(result.contact.statusHistoryId, database.history[0]!.id);
   assert.equal(result.statusTransition?.history?.id, database.history[0]!.id);
@@ -309,20 +320,20 @@ test("Contact creation atomically links a valid centralized status transition", 
   ]);
 });
 
-test("invalid and reason-required Contact transitions roll back without partial writes", async (context) => {
+test("legacy Contact transitions roll back without partial writes", async (context) => {
   const invalid = new FakeContactDatabase();
   await context.test("invalid transition", async () => {
     await expectAuthError(createContactLog(invalid.client, actor(), DISCOVERY_ID, {
       contactedAt: NOW.toISOString(), contactMode: "Phone", statusTransition: { status: DiscoveryStatus.BOOKABLE },
     }), "STATUS_TRANSITION_NOT_ALLOWED");
-    assert.deepEqual([invalid.status, invalid.contacts.length, invalid.history.length, invalid.audits.length], [DiscoveryStatus.CONTACTED, 0, 0, 0]);
+    assert.deepEqual([invalid.status, invalid.contacts.length, invalid.history.length, invalid.audits.length], [DiscoveryStatus.VERIFICATION_CONTACT, 0, 0, 0]);
   });
   const reasonRequired = new FakeContactDatabase();
-  await context.test("reason required", async () => {
+  await context.test("retired target", async () => {
     await expectAuthError(createContactLog(reasonRequired.client, actor(), DISCOVERY_ID, {
       contactedAt: NOW.toISOString(), contactMode: "Phone", statusTransition: { status: DiscoveryStatus.UNREACHABLE },
-    }), "STATUS_REASON_REQUIRED");
-    assert.deepEqual([reasonRequired.status, reasonRequired.contacts.length, reasonRequired.history.length, reasonRequired.audits.length], [DiscoveryStatus.CONTACTED, 0, 0, 0]);
+    }), "STATUS_TRANSITION_NOT_ALLOWED");
+    assert.deepEqual([reasonRequired.status, reasonRequired.contacts.length, reasonRequired.history.length, reasonRequired.audits.length], [DiscoveryStatus.VERIFICATION_CONTACT, 0, 0, 0]);
   });
 });
 
@@ -330,16 +341,16 @@ test("Contact, status, history, and both audits roll back as one unit", async ()
   const database = new FakeContactDatabase();
   database.failContactAudit = true;
   await assert.rejects(createContactLog(database.client, actor(), DISCOVERY_ID, {
-    contactedAt: NOW.toISOString(), contactMode: "Phone", statusTransition: { status: DiscoveryStatus.INTERESTED },
+    contactedAt: NOW.toISOString(), contactMode: "Phone", statusTransition: { status: DiscoveryStatus.OWNERSHIP_CLAIM },
   }), /Simulated Contact audit failure/);
-  assert.deepEqual([database.status, database.contacts.length, database.history.length, database.audits.length], [DiscoveryStatus.CONTACTED, 0, 0, 0]);
+  assert.deepEqual([database.status, database.contacts.length, database.history.length, database.audits.length], [DiscoveryStatus.VERIFICATION_CONTACT, 0, 0, 0]);
 });
 
 test("same-status Contact creation succeeds without synthetic history", async () => {
   const database = new FakeContactDatabase();
-  database.status = DiscoveryStatus.FOLLOW_UP;
+  database.status = DiscoveryStatus.VERIFICATION_CONTACT;
   const result = await createContactLog(database.client, actor(), DISCOVERY_ID, {
-    contactedAt: NOW.toISOString(), contactMode: "Phone", outcome: "Call next week", statusTransition: { status: DiscoveryStatus.FOLLOW_UP },
+    contactedAt: NOW.toISOString(), contactMode: "Phone", outcome: "Call next week", statusTransition: { status: DiscoveryStatus.VERIFICATION_CONTACT },
   });
   assert.equal(result.statusTransition?.changed, false);
   assert.equal(result.contact.statusHistoryId, null);
@@ -349,7 +360,7 @@ test("same-status Contact creation succeeds without synthetic history", async ()
 
 test("Contact edit changes allowed fields while preserving creator, parent, and status history", async () => {
   const database = new FakeContactDatabase();
-  database.history.push({ id: "history-1", discoveryId: DISCOVERY_ID, previousStatus: DiscoveryStatus.CONTACTED, newStatus: DiscoveryStatus.INTERESTED, reason: null, changedAt: NOW, changedById: ACTOR_ID });
+  database.history.push({ id: "history-1", discoveryId: DISCOVERY_ID, previousStatus: DiscoveryStatus.VERIFICATION_CONTACT, newStatus: DiscoveryStatus.OWNERSHIP_CLAIM, reason: null, changedAt: NOW, changedById: ACTOR_ID });
   database.addContact({ statusHistoryId: "history-1" });
   const updated = await updateContactLog(database.client, actor(), DISCOVERY_ID, CONTACT_ID, { contactedAt: "2026-10-06T11:00:00.000Z", attemptState: "Success", outcome: "Interested", details: "corrected details" });
   assert.equal(updated.statusHistoryId, "history-1");
@@ -360,11 +371,23 @@ test("Contact edit changes allowed fields while preserving creator, parent, and 
 });
 
 test("Contact request schemas reject protected history/security fields", () => {
-  for (const field of ["discoveryId", "createdById", "createdAt", "statusHistoryId"] as const) {
+  for (const field of ["discoveryId", "createdById", "createdAt", "statusHistoryId", "contactNumberKey"] as const) {
     assert.equal(createContactLogRequestSchema.safeParse({ contactedAt: NOW.toISOString(), contactMode: "Phone", [field]: "value" }).success, false);
     assert.equal(updateContactLogRequestSchema.safeParse({ outcome: "Interested", [field]: "value" }).success, false);
   }
   assert.equal(updateContactLogRequestSchema.safeParse({ status: "INTERESTED" }).success, false);
+});
+
+test("Contact numbers require at least three digits and editing clears the comparison key", async () => {
+  const database = new FakeContactDatabase();
+  database.addContact({ contactNumber: "+977 9801234567", contactNumberKey: "9779801234567" });
+  await assert.rejects(
+    updateContactLog(database.client, actor(), DISCOVERY_ID, CONTACT_ID, { contactNumber: "x1" }),
+    /at least 3 digits/,
+  );
+  const updated = await updateContactLog(database.client, actor(), DISCOVERY_ID, CONTACT_ID, { contactNumber: null });
+  assert.equal(updated.contactNumber, null);
+  assert.equal(database.contacts[0]!.contactNumberKey, null);
 });
 
 test("deleted Discoveries reject Contact list/create/edit", async () => {

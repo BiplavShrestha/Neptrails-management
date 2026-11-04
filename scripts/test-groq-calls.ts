@@ -17,19 +17,25 @@ export async function testGroqCalls(client: PrismaClient, actor: AuthUser, disco
   await client.contactCall.update({ where: { id: call.id }, data: fixtureAudio });
   const initialDiscovery = await client.discovery.findUniqueOrThrow({ where: { id: discoveryId } });
   let requests = 0;
-  const provider: typeof fetch = async (url) => { assert.equal(url, GROQ_ENDPOINT); requests++; return Response.json({ text: "नमस्ते. This is a synthetic hotel call.", language: "nepali" }); };
-  const input = (expectedVersion = 0) => ({ requestId: randomUUID(), expectedVersion, language: "auto", externalProcessingConfirmed: true });
+  const provider: typeof fetch = async (url, init) => { assert.equal(url, GROQ_ENDPOINT); assert.equal((init?.body as FormData).get("language"), "ne"); requests++; return Response.json({ text: "नमस्ते. This is a synthetic hotel call.", language: "nepali" }); };
+  const input = (expectedVersion = 0) => ({ requestId: randomUUID(), expectedVersion, language: "ne", externalProcessingConfirmed: true });
   const run = (body = input(), fetcher = provider) => transcribeCall(client, actor, discoveryId, call.id, body, fetcher);
   try {
     process.env.GROQ_API_KEY = "fake-groq-test-key"; process.env.GROQ_FREE_PLAN_CONFIRMED = "false";
     await assert.rejects(run(), /Disabled/); assert.equal(requests, 0);
     process.env.GROQ_FREE_PLAN_CONFIRMED = "true";
+    for (const language of ["auto", "bn"]) await assert.rejects(run({ ...input(), language }), /select Nepali or English/);
     await assert.rejects(run({ ...input(), externalProcessingConfirmed: false }), /Confirm external/);
     await assert.rejects(transcribeCall(client, { ...actor, permissions: actor.permissions.filter((p) => p !== "EXPORT_DATA") }, discoveryId, call.id, input(), provider), /permission|authorized/i);
     await assert.rejects(transcribeCall(client, actor, otherId, call.id, input(), provider), /not found/);
     assert.equal(requests, 0);
+    // Old auto-detected drafts remain readable but must not block an explicit-language retry.
+    const legacy = await client.contactCallTranscription.create({ data: { id: randomUUID(), callId: call.id, baseVersion: 0, requestedLanguage: "auto", model: "whisper-large-v3", status: "SUCCEEDED", text: "Legacy auto-detected draft", language: "bengali", expiresAt: new Date(), createdById: actor.id } });
     const body = input(); const draft = (await run(body)).latest!;
     assert.equal(draft.status, "SUCCEEDED"); assert.match(draft.text!, /नमस्ते/);
+    assert.notEqual(draft.id, legacy.id);
+    assert.equal(draft.requestedLanguage, "ne");
+    assert.equal((await client.contactCallTranscription.findUniqueOrThrow({ where: { id: legacy.id } })).text, legacy.text);
     assert.equal(await client.contactCallTranscript.count({ where: { callId: call.id } }), 0);
     assert.deepEqual(await client.discovery.findUniqueOrThrow({ where: { id: discoveryId } }), initialDiscovery);
     assert.equal((await run(body)).latest!.id, draft.id);

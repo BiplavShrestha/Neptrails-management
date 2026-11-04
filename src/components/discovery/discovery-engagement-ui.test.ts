@@ -51,6 +51,13 @@ test("engagement UI exposes dedicated actions and recoverable Task deletion", ()
   assert.match(contactUi, /status-options/);
 });
 
+test("Contact logging captures the attempted number and canonical dashboard outcomes", () => {
+  assert.match(contactUi, /label="Contact Number"/);
+  assert.match(contactUi, /Number used for this attempt/);
+  assert.match(contactUi, /CONTACT_ATTEMPT_STATES/);
+  assert.match(contactUi, /CONTACT_OUTCOMES/);
+});
+
 test("generic Discovery edit remains status and ownership protected", () => {
   assert.equal(updateDiscoveryRequestSchema.safeParse({ status: "CONTACTED" }).success, false);
   assert.equal(updateDiscoveryRequestSchema.safeParse({ ownerName: "Owner" }).success, false);

@@ -1,5 +1,35 @@
 # API.md
 
+## Task 1 workflow API (2026-11-01)
+
+This section and [STATUS_WORKFLOW.md](STATUS_WORKFLOW.md) supersede older status
+transition descriptions below. Status mutation and Contact-with-status accept
+`DISCOVERED`, `VERIFICATION_CONTACT`, `OWNERSHIP_CLAIM`, `MAKING_BOOKABLE`,
+and `REJECTED`. Rejected is reachable from any phase and can return to any phase.
+Reasons are optional; unchanged status returns
+`history: null` and writes no history. Legacy history remains readable.
+Contact create/edit no longer accept `behaviourStatus`; existing stored values are
+preserved. `outcome` remains the Feedback field.
+Claim approval retains its existing request key `transitionToOwnershipTaken` for
+compatibility; when selected, its target is now `OWNERSHIP_CLAIM`.
+
+Migration Review is restricted to active Admin/Super Admin roles on every page/API:
+
+- `GET /api/discoveries/migration-review`: `state` (PENDING/REVIEWED/AUTOMATIC/EXCLUDED),
+  optional `search`, `originalStatus`, `page`; 20 records per page.
+- `GET /api/discoveries/migration-review/:id`: original classification, current
+  Discovery, decision history and status history; contacts additionally require CONTACT_VIEW.
+- `POST /api/discoveries/migration-review/:id`: `action` (assign/correct/restore),
+  `status`, `expectedVersion`, `expectedStatus`, `expectedUpdatedAt`, optional `reason`.
+  Same-origin, strict validation, active role recheck, lifecycle lock and atomic audit.
+  Stale decisions return 409; corrections never overwrite earlier decisions.
+
+Dashboard summary now exposes `discovery`, `verificationContact`, `ownershipClaim`,
+`makingBookable`, and `rejected`, each with a matching drilldown key. Rejected
+records are excluded from active phase counts. All current scopes exclude pending
+reviews, excluded records and soft-deleted rows.
+
+
 # Neptrails Discovery and Sales Management System
 
 ## Shared Stage Question Guides
@@ -12,7 +42,10 @@
   (`add`, `edit`, `delete`, `restore`), `id` for existing questions, and `text` for
   add/edit. Unknown fields are rejected. Limits: 16 KiB body, 1,000 characters
   per question, 50 active questions per stage. No hotel IDs or answers are accepted.
-- Stage names are whitelisted existing enum values. A parameterized transaction
+- Current workflow stages are accepted for guide reads and writes. Legacy
+  status values remain accepted for historical reads: GET returns any preserved
+  guide as non-editable (or an empty guide when absent), and POST accepts only
+  recovery of previously deleted questions. Other legacy edits fail with `VALIDATION_ERROR`. A parameterized transaction
   advisory lock serializes each stage; stale versions return `STAGE_GUIDE_CHANGED`
   (409). Guide mutation and `DISCOVERY_STAGE_QUESTION_ADDED/UPDATED/DELETED/RESTORED`
   audit are atomic. Current active permissions are rechecked inside the transaction.
@@ -90,6 +123,16 @@ ADMIN does not receive ROLE_MANAGE by default.
 Dedicated status endpoint:
 
 - `POST /api/discoveries/:id/status`
+- `GET /api/discoveries/:id/status-options` returns currentStatus,
+  allowedTransitions and nullable previousTransition (`status`, `reasonRequired`,
+  `historyId`). A previous transition is offered only for the latest matching
+  history entry whose previous status is active.
+- POST accepts optional `previousHistoryId` (UUID) alongside `status` and `reason`
+  for an explicit return. This requires a reason and matching latest history and
+  target under the Discovery lock; stale returns give `STATUS_HISTORY_CHANGED`
+  (409). Returns use the same status permission, transaction, history and audit
+  write as regular changes. No history is deleted. Regular transitions and Contact
+  Log status options keep their existing map.
 
 Generic PATCH must not mutate:
 
@@ -99,7 +142,10 @@ Generic PATCH must not mutate:
 - deletedById
 - purgeAfter
 
-Discovery list/detail return the system `fid` and nullable `onboardingLikelihood`.
+Discovery list/detail return the system `fid`, nullable `onboardingLikelihood`,
+and nullable read-only `sourceDiscoveryId`. The source Discovery ID is not the
+internal `Discovery.id`, is not unique, and is rejected by generic create/update
+request schemas.
 Creation always generates a new FID even when `finalpointFid` is supplied.
 POST/PATCH accept `onboardingLikelihood` as integer 1–5 or null; changes require
 the existing Discovery create/edit permissions and are audited.
@@ -172,6 +218,13 @@ Discovery-scoped source CRUD.
 
 Discovery-scoped Contact Logs.
 
+Create/edit accepts optional `contactNumber`; the server derives the private
+comparison key. `contactNumberKey` is never accepted from clients. `No Answer`
+belongs in attempt state and `Wrong Number` in outcome. Dashboard results expose
+latest matching Contact Log counts per active Discovery and unique tracked-number
+counts, not the stored number keys. Historical Contact Logs remain preserved;
+older outcomes are superseded in these dashboard cards by a newer Contact Log.
+
 A contact endpoint may accept an optional approved status transition; if used, contact + status history + audit are transactional.
 
 ## Tasks
@@ -212,6 +265,12 @@ Internal Notes require dedicated internal-note permissions.
 Cleanup is server-controlled and not a normal user hard-delete endpoint.
 
 ## Dashboard / Analytics
+
+With Discovery and Contact view permissions, dashboard data includes No Answer
+and Wrong Number counts based on each active Discovery's latest Contact Log, plus
+distinct tracked-number totals among those latest matching logs. Historical
+Contact Logs remain visible in Discovery history but older states do not drive
+these dashboard cards. Missing numbers are never inferred.
 
 Expose only factual metrics.
 
@@ -318,8 +377,12 @@ allowed Origin. Every mutation rechecks active permissions transactionally.
   immutable MANUAL_AI revision, or GROQ_WHISPER_REVIEWED linked to a successful
   unaccepted draft from the same call and base version. Preserves the original draft.
 - POST /:callId/transcribe: requestId (UUID), expectedVersion, language
-  (auto/ne/en), externalProcessingConfirmed: true. Additionally requires
+  (ne/en only; auto and other languages are rejected), externalProcessingConfirmed: true. Additionally requires
   EXPORT_DATA. Server-only GROQ_API_KEY + GROQ_FREE_PLAN_CONFIRMED=true enable it.
+  The selected input language is always sent explicitly to Groq. A response that
+  reports a different language fails with LANGUAGE_MISMATCH without saving a draft
+  or retrying automatically. Historic auto-detected drafts remain preserved; a new
+  explicit-language request may replace the latest draft view, not saved transcripts.
   Groq whisper-large-v3 only, fixed endpoint, <=25,000,000 audio bytes, checksum
   validation, 90-second timeout, no redirects/fallback/retries. Persist request
   and 120-second lease before I/O. Reuse identical requests/current drafts;

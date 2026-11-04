@@ -1,160 +1,105 @@
-# STATUS_WORKFLOW.md
+# Discovery workflow — Task 1
 
-## Discovery Statuses
+Approved decision source: [List Requirements First](https://chatgpt.com/share/6ae6dbc9-a868-83e8-9b3d-33d16c560c2a), Task 1 review, followed by implementation authorization in Codex.
+The 2026-11-03 follow-up adds Rejected as a current outcome and dashboard metric.
 
-- DISCOVERED
-- CONTACTED
-- FOLLOW_UP
-- INTERESTED
-- OWNERSHIP_REQUESTED
-- OWNERSHIP_TAKEN
-- ONBOARDING
-- LISTED
-- BOOKABLE
-- NOT_INTERESTED
-- UNREACHABLE
-- REMOVAL_REQUESTED
-- REMOVED
-- INVALID
-- DUPLICATE
+## Current workflow
 
-`VERIFIED` and `PUBLISHED` are legacy database values. They remain readable for
-existing records and status history, but new workflows cannot enter either state.
-Current records already in either state can move directly to `CONTACTED`.
+There is one current `Discovery.status`. There is no parallel phase field.
 
-## Primary Success Path
+| Stored value | Display |
+| --- | --- |
+| `DISCOVERED` | Discovery |
+| `VERIFICATION_CONTACT` | Phase 1 — Verification & Contact |
+| `OWNERSHIP_CLAIM` | Phase 2 — Ownership Claim |
+| `MAKING_BOOKABLE` | Phase 3 — Making Bookable |
+| `REJECTED` | Rejected |
 
-DISCOVERED → CONTACTED → INTERESTED → OWNERSHIP_REQUESTED → OWNERSHIP_TAKEN → ONBOARDING → LISTED → BOOKABLE
+Every current state can transition directly to every other current state, including
+Rejected from any phase and reopening a rejected Discovery into a phase. Returning, skipping and
+backward movement need no prerequisites. A reason is optional. Selecting the
+current state is a successful no-op and does not add history or audit entries.
+An actual change writes Discovery, DiscoveryStatusHistory and AuditLog atomically,
+under the Discovery lifecycle lock, with authorization rechecked in the transaction.
+Generic Discovery create/update bodies do not accept status changes.
 
-## Recommended Allowed Transitions
+## Independent activities
 
-### DISCOVERED
-- CONTACTED
-- INVALID
-- DUPLICATE
-- REMOVAL_REQUESTED
+All activities remain optional and can be recorded regardless of current phase:
 
-### VERIFIED (legacy)
-- CONTACTED
-- DISCOVERED
-- INVALID
-- DUPLICATE
-- REMOVAL_REQUESTED
+- Verification: existing `DiscoveryVerification` records.
+- Contact and feedback: existing Contact Logs.
+- Claim links, channel, guides/videos shared and follow-ups: Contact Log
+  `purpose`, `contactMode`, `details`, and existing Tasks.
+- Manual ownership confirmation: existing claim approval and owner fields.
+  Its optional phase move now targets `OWNERSHIP_CLAIM`; approval is not required
+  to enter or leave that phase.
+- Listing, pricing, availability and booking discussions, setup follow-up and
+  manual bookable confirmation: Contact Logs using Purpose/Details.
 
-### PUBLISHED (legacy)
-- CONTACTED
-- FOLLOW_UP
-- INVALID
-- DUPLICATE
-- REMOVAL_REQUESTED
+Making Bookable is a work phase, not confirmed bookability. No messaging,
+WhatsApp, booking synchronization, main application authentication or other
+external integration is introduced.
 
-### CONTACTED
-- FOLLOW_UP
-- INTERESTED
-- NOT_INTERESTED
-- UNREACHABLE
-- REMOVAL_REQUESTED
+## Feedback and contact history
 
-### FOLLOW_UP
-- CONTACTED
-- FOLLOW_UP
-- INTERESTED
-- NOT_INTERESTED
-- UNREACHABLE
-- REMOVAL_REQUESTED
+`outcome` remains the API and database field. Only its visible label changes to
+Feedback. Its current suggestions, text handling, limits and validation are kept.
+Attempt State is unchanged.
 
-### INTERESTED
-- FOLLOW_UP
-- OWNERSHIP_REQUESTED
-- NOT_INTERESTED
-- REMOVAL_REQUESTED
+Behaviour Status has been removed from the active Contact Log form, history display,
+and API. Previously stored values remain in the nullable database column and
+historical audit records; editing a Contact Log does not erase them.
 
-### OWNERSHIP_REQUESTED
-- OWNERSHIP_TAKEN
-- INTERESTED
-- FOLLOW_UP
-- NOT_INTERESTED
-- REMOVAL_REQUESTED
+Shared question guides are optional prompts. Existing persisted guides are kept;
+legacy guide rows remain readable and cannot be edited, except to restore a
+previously deleted question within its existing recovery window. Current phases have their
+own guides and continue to support the established deletion/Undo/recovery rules.
 
-### OWNERSHIP_TAKEN
-- ONBOARDING
-- FOLLOW_UP
-- REMOVAL_REQUESTED
+## Migration
 
-### ONBOARDING
-- LISTED
-- FOLLOW_UP
-- REMOVAL_REQUESTED
+Historical enum values and status history are retained unchanged.
 
-### LISTED
-- BOOKABLE
-- ONBOARDING
-- REMOVAL_REQUESTED
+| Original status | Treatment |
+| --- | --- |
+| DISCOVERED | Discovery (same stored status; no synthetic status change) |
+| VERIFIED, CONTACTED | Verification & Contact |
+| OWNERSHIP_REQUESTED, OWNERSHIP_TAKEN | Ownership Claim |
+| BOOKABLE | Making Bookable; original BOOKABLE evidence retained |
+| PUBLISHED, FOLLOW_UP, INTERESTED, ONBOARDING, LISTED, NOT_INTERESTED, UNREACHABLE, REMOVAL_REQUESTED | Pending administrator review; no inferred phase |
+| REMOVED, INVALID, DUPLICATE | Excluded until explicitly restored |
 
-### BOOKABLE
-- LISTED
-- REMOVAL_REQUESTED
+Every pre-migration record has an immutable original-status snapshot in
+`DiscoveryWorkflowMigration`. Automatic assignments and every later manual
+assignment, correction or restoration are recorded in append-only
+`DiscoveryWorkflowMigrationDecision` rows. The original INTERESTED/NOT_INTERESTED,
+PUBLISHED/LISTED and BOOKABLE meanings remain available as historical facts;
+the migration does not fabricate Contact Logs, verification or ownership claims.
+Soft-deleted records keep their deletion metadata and are never reactivated by migration.
 
-### NOT_INTERESTED
-- CONTACTED
-- FOLLOW_UP
-- INTERESTED
-- REMOVAL_REQUESTED
+`/app/admin/migration-review` supports search, previous-status filter and pagination,
+with pending, reviewed, automatic and excluded lists. Only active Admin and Super
+Admin users may access its page or APIs. Decisions include reviewer ID/name,
+timestamp, original status, previous/new state, optional full reason and version.
+Corrections retain all earlier decisions. Excluded records require an explicit
+restoration action. A stale version, current status or record timestamp is rejected.
 
-### UNREACHABLE
-- CONTACTED
-- FOLLOW_UP
-- REMOVAL_REQUESTED
+Normal status endpoints cannot move pending/excluded records into active work.
+Normal lists and global search include the four active phases plus Rejected, and
+exclude soft-deleted records. Active dashboard/analytics/marketing scopes include
+only the four active phases. The Rejected dashboard chip counts non-deleted
+Discoveries currently in Rejected; those records are outside active phase totals.
+The Rejected drilldown and Discovery views show the phase immediately before the
+current rejection from the latest matching status-history entry. If that entry
+is missing, they show that the previous phase is unavailable rather than
+inferring one.
+Historical transitions
+remain historical events, including migration transitions; phase counts are not
+conversion rates or evidence of approved ownership/bookability.
 
-### REMOVAL_REQUESTED
-- REMOVED
-- CONTACTED
-- INTERESTED
-- OWNERSHIP_TAKEN
-- ONBOARDING
-- LISTED
-- BOOKABLE
+## Delivery and deployment
 
-The non-REMOVED transition should be selected only when business context supports cancellation of the removal request.
-
-### REMOVED
-- DISCOVERED
-
-### INVALID
-- DISCOVERED
-
-### DUPLICATE
-- DISCOVERED
-
-## Rules
-
-- Generic Discovery PATCH must not change status.
-- Use a dedicated status service.
-- Validate transition server-side.
-- Create `DiscoveryStatusHistory` for every successful change.
-- Create AuditLog.
-- Same-status changes are normally no-op.
-- FOLLOW_UP → FOLLOW_UP should usually be represented by a new contact/task rather than fake history.
-- Exceptional/backward transitions should require or strongly recommend a reason.
-- LISTED and BOOKABLE are internal manual states.
-- REMOVED is a business state, not database soft deletion.
-
-## Shared Stage Questions
-
-Call info shows the current status rather than a transition-history list.
-Status changes still append history and audit records. Each stage has a global
-question guide, shared by all hotels at that stage. Questions are prompts only;
-there are no per-hotel answers and they do not change status automatically.
-Authored initial guides appear without creating hotel data or running a seed.
-The first edit stores that stage's guide; an intentionally empty guide stays empty.
-`DISCOVERY_VIEW` reads guides; `DISCOVERY_VIEW` + `DISCOVERY_EDIT` manages them.
-Changes are transactional, audited and version-checked. Deleted questions remain
-stored, with 10-second author Undo and 30-day permission-controlled recovery.
-
-## Legacy State Mapping
-
-- Took ownership → OWNERSHIP_TAKEN
-- Turned bookable → BOOKABLE
-- will schedule later → FOLLOW_UP
-- Not interested → NOT_INTERESTED
-- Requested for removing his property → REMOVAL_REQUESTED
+See [Task 1 deployment and implementation notes](reference/task1-workflow-20261101.md).
+The previous workflow is archived in
+[workflow-before-task1-20261101.md](reference/workflow-before-task1-20261101.md).
+This specification supersedes historical status rules in older task notes.

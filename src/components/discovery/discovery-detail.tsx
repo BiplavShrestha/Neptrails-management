@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PageContainer, PageHeader } from "@/components/app-shell/page-primitives";
 import { DISCOVERY_FIELD_LABELS, onboardingLabel } from "@/lib/discovery-fields";
+import { discoveryPageHref } from "@/lib/discovery-list-state";
 import { DiscoveryImageGallery } from "./discovery-images";
 import {
   announceDeletionUndo,
@@ -13,6 +14,7 @@ import {
 } from "@/components/deletion/deletion-undo";
 
 import { DiscoveryForm } from "./discovery-form";
+import { DiscoveryAreaAssignment } from "./discovery-area-assignment";
 import { DiscoveryNotes } from "./discovery-notes";
 import { DiscoverySources } from "./discovery-sources";
 import {
@@ -35,12 +37,14 @@ import {
 
 type DiscoveryDetailProps = {
   discoveryId: string;
+  listHref: string;
   permissions: readonly string[];
   startEditing?: boolean;
 };
 
 export function DiscoveryDetail({
   discoveryId,
+  listHref,
   permissions,
   startEditing = false,
 }: DiscoveryDetailProps) {
@@ -132,7 +136,7 @@ export function DiscoveryDetail({
         undoUntil: body.deletion.undoUntil,
       });
       setConfirmingDelete(false);
-      router.push("/app/discoveries");
+      router.push(listHref);
     } catch (deleteError) {
       setMutationError(deleteError);
     } finally {
@@ -140,11 +144,23 @@ export function DiscoveryDetail({
     }
   }
 
+  async function refreshDiscovery() {
+    try {
+      const body = await requestJson<{ discovery: DiscoveryDetailRecord }>(
+        `/api/discoveries/${encodeURIComponent(discoveryId)}`,
+        { cache: "no-store" },
+      );
+      setDiscovery(body.discovery);
+    } catch {
+      // The Area panel retains its current state if this secondary refresh fails.
+    }
+  }
+
   if (isLoading) {
     return <PageContainer><p className="py-16 text-center text-sm text-slate-600 dark:text-slate-400">Loading Discovery…</p></PageContainer>;
   }
   if (error || !discovery) {
-    return <PageContainer><InlineError message={error ?? "Discovery was not found."} /><Link className={`${secondaryButtonClassName} mt-5 inline-flex`} href="/app/discoveries">Back to Discoveries</Link></PageContainer>;
+    return <PageContainer><InlineError message={error ?? "Discovery was not found."} /><Link className={`${secondaryButtonClassName} mt-5 inline-flex`} href={listHref}>Back to Discoveries</Link></PageContainer>;
   }
 
   const title = discovery.propertyName ?? discovery.name ?? discovery.finalpointFid ?? "Discovery";
@@ -152,7 +168,7 @@ export function DiscoveryDetail({
   return (
     <PageContainer>
       <PageHeader
-        actions={<><Link className={secondaryButtonClassName} href="/app/discoveries">Back to list</Link><Link className={secondaryButtonClassName} href={`/app/discoveries/${discovery.id}/call-info`}>Call info</Link>{canEdit ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setEditing(true); }} type="button">Edit Discovery</button> : null}{canDelete ? <button className={dangerButtonClassName} onClick={() => { setMutationError(null); setConfirmingDelete(true); }} type="button">Delete Discovery</button> : null}</>}
+        actions={<><Link className={secondaryButtonClassName} href={listHref}>Back to list</Link><Link className={secondaryButtonClassName} href={discoveryPageHref(`/app/discoveries/${discovery.id}/call-info`, listHref)}>Call info</Link>{canEdit ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setEditing(true); }} type="button">Edit Discovery</button> : null}{canDelete ? <button className={dangerButtonClassName} onClick={() => { setMutationError(null); setConfirmingDelete(true); }} type="button">Delete Discovery</button> : null}</>}
         description="Core Discovery record, Sources and Internal Notes. Current Status, Contact Logs and Follow-Up Tasks are on Call info."
         eyebrow="Discovery detail"
         title={title}
@@ -166,6 +182,7 @@ export function DiscoveryDetail({
             <Value label={DISCOVERY_FIELD_LABELS.name} value={discovery.name} />
             <Value label={DISCOVERY_FIELD_LABELS.ownerContactName} value={discovery.ownerContactName ?? null} />
             <Value label="FID" value={String(discovery.fid)} />
+            <DiscoveryIdValue value={discovery.sourceDiscoveryId} />
             <Value label="Source FID" value={discovery.finalpointFid} />
             <Value label="Onboarding likelihood" value={onboardingLabel(discovery.onboardingLikelihood)} />
             <Value label="Source phone" value={discovery.phone} />
@@ -181,7 +198,7 @@ export function DiscoveryDetail({
         <aside className="space-y-6">
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Workflow values</h2>
-            <dl className="mt-5 space-y-4"><Value label="Current Status" value={formatDiscoveryStatus(discovery.status)} /><Value label="Approved Owner Name" value={discovery.ownerName} /><Value label="Approved owner phone" value={discovery.ownerPhone} /></dl>
+            <dl className="mt-5 space-y-4"><Value label="Current Status" value={formatDiscoveryStatus(discovery.status)} />{discovery.status === "REJECTED" ? <Value label="Rejected after" value={discovery.rejectedFromStatus ? formatDiscoveryStatus(discovery.rejectedFromStatus) : "Previous phase unavailable"} /> : null}<Value label="Approved Owner Name" value={discovery.ownerName} /><Value label="Approved owner phone" value={discovery.ownerPhone} /></dl>
             <p className="mt-5 rounded-lg bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs leading-5 text-slate-600 dark:text-slate-400">Owner values are read-only on this page.</p>
           </section>
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
@@ -190,6 +207,13 @@ export function DiscoveryDetail({
           </section>
         </aside>
       </section>
+      <DiscoveryAreaAssignment
+        canAdmin={permissions.includes("AREA_ADMIN")}
+        canEdit={canEdit}
+        discovery={discovery}
+        onChanged={() => void refreshDiscovery()}
+        options={options}
+      />
       <section className="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-100">Images</h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Select an image to open a larger preview.</p>
@@ -217,6 +241,38 @@ export function DiscoveryDetail({
 
 function Value({ label, value, wide = false, preserveLines = false }: { label: string; value: string | null | undefined; wide?: boolean; preserveLines?: boolean }) {
   return <div className={wide ? "sm:col-span-2" : ""}><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</dt><dd className={`mt-1 text-sm text-slate-900 dark:text-slate-100 ${preserveLines ? "whitespace-pre-wrap" : ""}`}>{value || "—"}</dd></div>;
+}
+
+export function DiscoveryIdValue({ value }: { value: string | null | undefined }) {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+
+  async function copyDiscoveryId() {
+    if (!value) return;
+    setCopyState("idle");
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    }
+  }
+
+  const feedback = copyState === "copied"
+    ? "Discovery ID copied."
+    : copyState === "error"
+      ? "Unable to copy Discovery ID. Try again."
+      : "";
+
+  return (
+    <div className="sm:col-span-2">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Discovery ID</dt>
+      <dd className="mt-1 flex min-w-0 flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950 sm:flex-row sm:items-center">
+        <code className="min-w-0 flex-1 break-all font-mono text-sm text-slate-900 dark:text-slate-100">{value || "—"}</code>
+        {value ? <button aria-label="Copy Discovery ID" className={`${secondaryButtonClassName} shrink-0`} onClick={() => void copyDiscoveryId()} type="button">{copyState === "copied" ? "Copied" : copyState === "error" ? "Try again" : "Copy"}</button> : null}
+      </dd>
+      <span aria-live="polite" className="sr-only" role="status">{feedback}</span>
+    </div>
+  );
 }
 
 function relationLabel(value: DiscoveryDetailRecord["type"]): string | null {

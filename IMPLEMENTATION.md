@@ -277,6 +277,10 @@ Discovery lifecycle lock and Serializable transactions protect mutations. Core
 call records are Prisma tables, with typed validation around JSON extraction
 payloads. Optional user-initiated Groq Free Plan transcription uses native server
 fetch and a durable Prisma attempt; no SDK dependency or background worker.
+The shared transcription language contract permits only ne/en, always sent to
+the provider; response language metadata must match if present. Legacy auto
+attempts remain readable, but do not suppress a new explicit-language request.
+No data migration or rewriting of old transcripts is needed for this restriction.
 The provider call runs outside DB transactions; admission/completion use the
 existing lifecycle lock and current authorization. Draft acceptance is atomic
 with the transcript and audit. Global DB-backed 20/minute and 2,000/rolling-day
@@ -285,6 +289,20 @@ key must remain on Free Plan; local configuration is an attestation, not proof.
 See reference/groq-free-transcription-20261013.md for setup and limitations.
 See reference/contact-call-review-20261013.md for permissions, supported fields,
 rollbacks, storage requirements and verification results.
+
+The browser recorder is a client-only MediaRecorder layer over the same private
+upload endpoint and consent metadata. It accepts only server-supported Opus
+WebM/Ogg output, never starts automatically, stops microphone tracks after use,
+warns before abandoning unsaved audio, and leaves the file-upload fallback in
+place. No external telephony or main NepTrails integration is added.
+
+## Global Discovery search and outreach outcomes — November 1, 2026
+
+The application header reuses the protected, whitelisted Discovery list query for
+permission-gated global search. ContactLog now optionally records the exact number
+used for an attempt and a server-derived normalized key. Dashboard No Answer and
+Wrong Number cards classify each active Discovery by its latest Contact Log;
+distinct known number keys are calculated from those latest matching logs.
 
 Call recording deletion reuses the central recovery service and global Undo
 banner. ContactCall shares its Discovery lifecycle lock with transcript/review
@@ -316,6 +334,20 @@ do not write default questions; the first edit persists that stage. No answers o
 hotel-specific question copies are stored. Recovery is in the guide's Deleted
 questions list (10-second Undo / 30 days); physical guide-question purge is deferred.
 No new dependencies, permission keys, seeds or runtime-generated tables.
+
+### Current-stage guide defaults — October 15, 2026
+
+Active guide defaults cover the 15 current statuses with five prompts each.
+Legacy VERIFIED/PUBLISHED values remain valid for existing Discovery records but
+have no active guide: reads return an empty non-editable result and writes are
+rejected. Previously persisted legacy guide rows, if any, are left untouched.
+
+The question header also provides a read-only browser across current stages,
+using the existing guide endpoint and saved guide content. Change Status loads a
+previousTransition from the latest matching history row. Explicit returns carry
+previousHistoryId, require a reason, and revalidate the row and target inside the
+existing lifecycle lock before the atomic status/history/audit write. No schema
+change; the regular transition map and linked Contact Log/claim paths are retained.
 
 ### Guidelines
 

@@ -85,7 +85,7 @@ export function MarketingOverview({ data, onOpenGeography }: { data: MarketingDa
   return <>
     <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Marketing metrics">
       <MetricCard label="Properties in the database" value={a.discoveries.active} description="Not soft-deleted; includes non-prospect workflow states. Not a consented marketing audience." />
-      <MetricCard label="Currently interested" value={current("INTERESTED")} description="Current Interested status only; not a measured conversion rate." />
+      <MetricCard label="Verification & Contact" value={current("VERIFICATION_CONTACT")} description="Current Phase 1 records; not a measured conversion rate." />
       {a.contacts ? <MetricCard label="Sales conversations / attempts" value={a.contacts.totalLogs} description="Contact Logs by contactedAt in the selected period. Includes unsuccessful attempts and repeat contacts." /> : <AccessNote permission="CONTACT_VIEW" title="Sales contact activity" />}
       {a.tasks ? <MetricCard label="Overdue follow-up tasks" value={a.tasks.overdue} description="Current pending tasks with dueAt before refresh time; excludes deleted tasks and properties." /> : <AccessNote permission="TASK_VIEW" title="Follow-up workload" />}
     </section>

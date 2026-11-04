@@ -22,6 +22,20 @@ edit and recoverable delete affect all hotels at the selected stage. No per-hote
 answers. Includes permission checks, same-origin protection, optimistic locking,
 audit and isolated regression tests. See reference/shared-stage-questions-20261014.md.
 
+### Completed follow-up — October 15, 2026: current-stage question guides
+
+The editable shared guides now have five authored prompts for each of the 15
+current workflow stages. Legacy VERIFIED/PUBLISHED records remain readable and
+transitionable but no longer display or accept guide edits. Any previously stored
+legacy guide rows are preserved and not modified.
+
+### Completed follow-up — October 15, 2026: previous status and question browsing
+
+Change Status can return to the previous recorded active state, with a required
+reason and latest-history conflict protection. View other stages lets users read
+shared guides for all active stages without changing a hotel's status.
+See reference/status-return-and-question-browser-20261015.md for files and checks.
+
 ### Completed follow-up — October 12, 2026
 
 - Private Sales image copies, authenticated previews, list thumbnails and galleries.

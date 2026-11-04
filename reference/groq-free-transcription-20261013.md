@@ -22,7 +22,8 @@ part of this change.
    running server loads the regenerated Prisma client for the new attempt table.
 4. Sign in normally. Open Discovery > Call info > an existing recording, or
    upload a short recording whose participants consented to processing.
-5. A user with CONTACT_CREATE and EXPORT_DATA chooses auto/Nepali/English,
+5. A user with CONTACT_CREATE and EXPORT_DATA chooses Nepali or English
+   (updated 2026-10-27: auto-detection removed; Nepali is the default),
    checks external-processing consent, and clicks Confirm and transcribe.
 6. Load the returned draft into transcript review. Listen and correct names,
    numbers, omissions and unclear speech. Confirm and save the transcript.

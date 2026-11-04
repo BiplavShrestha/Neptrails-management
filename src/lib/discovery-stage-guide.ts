@@ -1,87 +1,45 @@
+import { LEGACY_DISCOVERY_STATUSES } from "./discovery-workflow";
 import { z } from "zod";
 
 // Authored call prompts, not analytics or hotel data. A persisted guide always
 // takes precedence, including an intentionally empty guide.
 export const STAGE_QUESTIONS = {
   DISCOVERED: [
-    "Is this the correct hotel name and location?",
-    "Who is the owner or person responsible for listing and booking decisions?",
-    "What is the best phone number and time to reach that person?",
-    "May we contact them to discuss onboarding the hotel?",
+    "What property have we discovered, and which source supports it?",
+    "Are its name and location accurate?",
+    "Who is the owner or person responsible for listing decisions?",
+    "What is the best contact number and time to reach them?",
+    "What would be a useful next conversation?",
   ],
-  VERIFIED: ["Who should we contact about onboarding?", "What is their preferred number and contact time?"],
-  PUBLISHED: ["Who makes onboarding decisions for this hotel?", "May we discuss the hotel’s onboarding options with them?"],
-  CONTACTED: [
-    "Am I speaking with the person who decides about onboarding?",
-    "How does the hotel currently receive and manage bookings?",
-    "Would you like to hear more about listing the hotel?",
-    "What questions or concerns would you like us to address?",
-    "What should our next step be, and when should we follow up?",
+  VERIFICATION_CONTACT: [
+    "Are the property details and owner contacts correct?",
+    "What feedback and behaviour did the owner share?",
+    "Who can verify the property information?",
+    "Which channel does the owner prefer for contact?",
+    "Is a follow-up useful, and when?",
   ],
-  FOLLOW_UP: [
-    "Have you had a chance to consider our previous discussion?",
-    "What information or support do you still need?",
-    "Is anything preventing you from moving forward?",
-    "What is the agreed next action and follow-up date?",
+  OWNERSHIP_CLAIM: [
+    "Has a claim link or guide been shared, and through which channel?",
+    "Has ownership been manually confirmed, or would a follow-up help?",
+    "Who is authorized to manage this property?",
+    "Would a how-to guide or video help?",
+    "What support does the owner need with the claim?",
   ],
-  INTERESTED: [
-    "Which onboarding benefits are most useful to your hotel?",
-    "Who will approve the onboarding and provide the hotel details?",
-    "Are there any requirements or concerns we should resolve first?",
-    "When would you like to start onboarding?",
+  MAKING_BOOKABLE: [
+    "What listing information, pricing and availability have been discussed?",
+    "What setup follow-up is useful? Has bookable readiness been manually confirmed?",
+    "Which booking requirements have been discussed?",
+    "Who will maintain the listing information?",
+    "What information still needs the owner’s confirmation?",
   ],
-  OWNERSHIP_REQUESTED: [
-    "Who is requesting ownership, and what is their role at the hotel?",
-    "What information can confirm their authority to manage the hotel?",
-    "Which contact details should be used for the ownership review?",
-    "Is any information still missing before the request can be reviewed?",
-  ],
-  OWNERSHIP_TAKEN: [
-    "Are the owner’s name and contact details correct?",
-    "Who will be our main contact during onboarding?",
-    "Who will provide room details, rates, policies, and photos?",
-    "What onboarding date can we agree on?",
-  ],
-  ONBOARDING: [
-    "Are the hotel description, location, amenities, and photos complete?",
-    "Have room types, rates, availability, and policies been confirmed?",
-    "Who will manage booking enquiries and keep information up to date?",
-    "What is still outstanding before the hotel can be marked Listed?",
-  ],
-  LISTED: [
-    "Has the hotel reviewed and approved its listing information?",
-    "Are rates, availability, and booking policies up to date?",
-    "Who will receive and respond to booking enquiries?",
-    "Is anything preventing the hotel from being marked Bookable?",
-  ],
-  BOOKABLE: [
-    "Are the hotel’s availability and rates still accurate?",
-    "Is the booking contact able to respond to enquiries?",
-    "Are there any booking or operational issues we should help resolve?",
-    "When should we next check in with the hotel?",
-  ],
-  NOT_INTERESTED: [
-    "What is the main reason onboarding is not suitable at this time?",
-    "Is there anything that would change that decision?",
-    "Would you prefer no further contact, or may we follow up later?",
-  ],
-  UNREACHABLE: [
-    "Is the contact number correct and still in use?",
-    "Is there an alternative contact person or number?",
-    "What time or communication method should we try next?",
-  ],
-  REMOVAL_REQUESTED: [
-    "Who requested removal, and are they authorized to make that request?",
-    "What is the reason and scope of the removal request?",
-    "Is any clarification needed before the request is completed?",
-  ],
-  REMOVED: ["Has the removal request been completed as agreed?", "Should further contact stop, or is a follow-up requested?"],
-  INVALID: ["What makes this hotel record invalid?", "Can the information be corrected, and what evidence is available?"],
-  DUPLICATE: ["Which existing hotel record is the correct one?", "Is there any unique contact or source information that should be preserved?"],
 } as const;
 
-export const stageSchema = z.enum(Object.keys(STAGE_QUESTIONS) as [keyof typeof STAGE_QUESTIONS, ...(keyof typeof STAGE_QUESTIONS)[]]);
+export const LEGACY_GUIDE_STAGES = LEGACY_DISCOVERY_STATUSES;
+const currentStageSchema = z.enum(Object.keys(STAGE_QUESTIONS) as [keyof typeof STAGE_QUESTIONS, ...(keyof typeof STAGE_QUESTIONS)[]]);
+export const stageSchema = z.union([currentStageSchema, z.enum(LEGACY_GUIDE_STAGES)]);
 export type GuideStage = z.infer<typeof stageSchema>;
+export type CurrentGuideStage = keyof typeof STAGE_QUESTIONS;
+export const CURRENT_GUIDE_STAGES = Object.keys(STAGE_QUESTIONS) as CurrentGuideStage[];
 export const MAX_STAGE_QUESTIONS = 50;
 export const MAX_QUESTION_LENGTH = 1_000;
 const questionId = z.string().min(1).max(80).regex(/^[a-zA-Z0-9_-]+$/);
@@ -103,6 +61,11 @@ export type StageGuideResponse = {
   canEdit: boolean;
 };
 
+export function isCurrentGuideStage(stage: GuideStage): stage is CurrentGuideStage {
+  return Object.prototype.hasOwnProperty.call(STAGE_QUESTIONS, stage);
+}
+
 export function defaultStageQuestions(stage: GuideStage): GuideQuestion[] {
+  if (!isCurrentGuideStage(stage)) return [];
   return STAGE_QUESTIONS[stage].map((text, index) => ({ id: `${stage.toLowerCase()}-${index + 1}`, text }));
 }

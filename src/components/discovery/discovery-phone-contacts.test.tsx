@@ -39,10 +39,10 @@ test("read-only phone table renders escaped values with no editable controls", (
 });
 
 test("Call info groups Current Status, Contact Logs and Follow-Up Tasks in order", () => {
-  const html = renderToStaticMarkup(<DiscoveryCallWorkflow discoveryId="hotel" currentStatus="INTERESTED" permissions={["CONTACT_VIEW", "TASK_VIEW"]} onStatusChanged={() => {}} />);
+  const html = renderToStaticMarkup(<DiscoveryCallWorkflow discoveryId="hotel" currentStatus="VERIFICATION_CONTACT" permissions={["CONTACT_VIEW", "TASK_VIEW"]} onStatusChanged={() => {}} />);
   const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((match) => match[1]);
   assert.deepEqual(headings, ["Current Status", "Contact Logs", "Follow-Up Tasks"]);
-  assert.match(html, /Interested/);
+  assert.match(html, /Phase 1 — Verification &amp; Contact/);
   assert.match(html, /Questions to ask/);
   assert.match(html, /id="call-workflow"/);
   assert.doesNotMatch(html, /Internal Notes|Sources|Change Status|Add Contact|Create Task/);

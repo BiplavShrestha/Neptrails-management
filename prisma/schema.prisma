@@ -9,6 +9,10 @@ datasource db {
 }
 
 enum DiscoveryStatus {
+  VERIFICATION_CONTACT
+  OWNERSHIP_CLAIM
+  MAKING_BOOKABLE
+  REJECTED
   DISCOVERED
   VERIFIED
   PUBLISHED
@@ -54,6 +58,73 @@ enum CustomRelationType {
   MANY_TO_MANY
 }
 
+enum DiscoveryAreaAssignmentStatus {
+  DETECTING
+  VERIFIED
+  NEEDS_VERIFICATION
+  UNASSIGNED
+}
+
+enum DiscoveryAreaAssignmentSource {
+  OSM
+  MANUAL
+}
+
+enum DiscoveryAreaSuggestionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUPERSEDED
+}
+
+enum DiscoveryAreaReviewStatus {
+  PENDING_REVIEW
+  APPROVED
+  CORRECTION_REQUIRED
+  ARCHIVED
+}
+
+enum DiscoveryAreaDetectionJobStatus {
+  QUEUED
+  PROCESSING
+  RETRY_WAIT
+  SUCCEEDED
+  FAILED
+  STALE
+  CANCELLED
+}
+
+enum DiscoveryAreaNameSource {
+  MANUAL
+  OSM
+}
+
+enum AreaBackfillStatus {
+  RUNNING
+  PAUSED
+  COMPLETED
+  FAILED
+}
+
+enum NominatimRequestStatus {
+  RESERVED
+  SUCCESS
+  RETRYABLE_FAILURE
+  PERMANENT_FAILURE
+}
+
+enum AreaNotificationType {
+  AREA_VERIFICATION_NEEDED
+  OSM_SUGGESTION_AWAITING_APPROVAL
+  AREA_DETECTION_FAILED
+}
+
+enum OsmObjectType {
+  NODE
+  WAY
+  RELATION
+}
+
 model User {
   id String @id @default(uuid()) @db.Uuid
 
@@ -80,6 +151,16 @@ model User {
   discoveriesCreated Discovery[] @relation("DiscoveryCreatedBy")
   discoveriesUpdated Discovery[] @relation("DiscoveryUpdatedBy")
   discoveriesDeleted Discovery[] @relation("DiscoveryDeletedBy")
+
+  areasCreated               DiscoveryArea[]                  @relation("DiscoveryAreaCreatedBy")
+  areasReviewed              DiscoveryArea[]                  @relation("DiscoveryAreaReviewedBy")
+  areasArchived              DiscoveryArea[]                  @relation("DiscoveryAreaArchivedBy")
+  areaMergesCreated          DiscoveryAreaMerge[]             @relation("DiscoveryAreaMergeActor")
+  areaAssignmentHistory      DiscoveryAreaAssignmentHistory[] @relation("DiscoveryAreaAssignmentActor")
+  areaSuggestionsReviewed    DiscoveryAreaSuggestion[]        @relation("DiscoveryAreaSuggestionReviewer")
+  areaDetectionJobsRequested DiscoveryAreaDetectionJob[]      @relation("DiscoveryAreaDetectionRequester")
+  areaBackfillRunsStarted    AreaBackfillRun[]                @relation("AreaBackfillStarter")
+  notificationsReceived      UserNotification[]               @relation("UserNotificationRecipient")
 
   discoverySourcesCreated     DiscoverySource[]              @relation("DiscoverySourceCreatedBy")
   contactLogsCreated          ContactLog[]                   @relation("ContactLogCreatedBy")
@@ -255,11 +336,33 @@ model DiscoveryTrailRouteAssignment {
 }
 
 model DiscoveryArea {
-  id          String  @id @default(uuid()) @db.Uuid
-  name        String
-  slug        String  @unique
-  areaType    String?
-  description String? @db.Text
+  id                String  @id @default(uuid()) @db.Uuid
+  name              String
+  nameNe            String?
+  slug              String  @unique
+  areaType          String?
+  description       String? @db.Text
+  geographicContext String? @db.Text
+
+  nameSource   DiscoveryAreaNameSource   @default(MANUAL)
+  reviewStatus DiscoveryAreaReviewStatus @default(PENDING_REVIEW)
+  reviewedAt   DateTime?
+  reviewedById String?                   @db.Uuid
+  reviewedBy   User?                     @relation("DiscoveryAreaReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  createdById  String?                   @db.Uuid
+  createdBy    User?                     @relation("DiscoveryAreaCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  osmType    OsmObjectType?
+  osmId      BigInt?
+  osmContext Json?
+
+  archivedAt    DateTime?
+  archivedById  String?         @db.Uuid
+  archivedBy    User?           @relation("DiscoveryAreaArchivedBy", fields: [archivedById], references: [id], onDelete: SetNull)
+  archiveReason String?         @db.Text
+  mergedIntoId  String?         @db.Uuid
+  mergedInto    DiscoveryArea?  @relation("DiscoveryAreaMergedInto", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  mergedAreas   DiscoveryArea[] @relation("DiscoveryAreaMergedInto")
 
   parentId String?         @db.Uuid
   parent   DiscoveryArea?  @relation("DiscoveryAreaHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
@@ -272,18 +375,28 @@ model DiscoveryArea {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  discoveries Discovery[]
+  discoveries                 Discovery[]
+  suggestions                 DiscoveryAreaSuggestion[]
+  mergeEventsAsSource         DiscoveryAreaMerge[]             @relation("DiscoveryAreaMergeSource")
+  mergeEventsAsTarget         DiscoveryAreaMerge[]             @relation("DiscoveryAreaMergeTarget")
+  assignmentHistoryAsPrevious DiscoveryAreaAssignmentHistory[] @relation("DiscoveryAreaAssignmentPrevious")
+  assignmentHistoryAsNew      DiscoveryAreaAssignmentHistory[] @relation("DiscoveryAreaAssignmentNew")
 
+  @@unique([osmType, osmId], map: "DiscoveryArea_osm_identity_key")
   @@index([name])
+  @@index([nameNe])
   @@index([areaType])
   @@index([parentId])
   @@index([isActive])
+  @@index([reviewStatus, archivedAt])
+  @@index([mergedIntoId])
 }
 
 model Discovery {
   id                   String  @id @default(uuid()) @db.Uuid
   fid                  Int     @unique @default(autoincrement())
   finalpointFid        String? @map("finalpoint_fid")
+  sourceDiscoveryId    String? @map("source_discovery_id") @db.Uuid
   onboardingLikelihood Int?
   name                 String?
   propertyName         String?
@@ -299,6 +412,10 @@ model Discovery {
 
   areaId String?        @db.Uuid
   area   DiscoveryArea? @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  areaAssignmentStatus DiscoveryAreaAssignmentStatus  @default(UNASSIGNED)
+  areaAssignmentSource DiscoveryAreaAssignmentSource?
+  locationRevision     Int                            @default(0)
 
   // Preserved legacy labels; current assignments use trailRouteLinks.
   trailRoutes     String[]                        @default([])
@@ -328,16 +445,22 @@ model Discovery {
   deletedBy   User?     @relation("DiscoveryDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
   purgeAfter  DateTime?
 
-  sources       DiscoverySource[]
-  contactLogs   ContactLog[]
-  tasks         DiscoveryTask[]
-  statusHistory DiscoveryStatusHistory[]
-  verifications DiscoveryVerification[]
-  claims        DiscoveryClaim[]
-  notes         DiscoveryNote[]
-  calls         ContactCall[]
+  sources               DiscoverySource[]
+  workflowMigration     DiscoveryWorkflowMigration?
+  contactLogs           ContactLog[]
+  tasks                 DiscoveryTask[]
+  statusHistory         DiscoveryStatusHistory[]
+  verifications         DiscoveryVerification[]
+  claims                DiscoveryClaim[]
+  notes                 DiscoveryNote[]
+  calls                 ContactCall[]
+  areaSuggestions       DiscoveryAreaSuggestion[]
+  areaDetectionJobs     DiscoveryAreaDetectionJob[]
+  areaAssignmentHistory DiscoveryAreaAssignmentHistory[]
+  areaNotifications     UserNotification[]
 
   @@index([finalpointFid])
+  @@index([sourceDiscoveryId], map: "Discovery_source_discovery_id_idx")
   @@index([propertyName])
   @@index([phone])
   @@index([typeId])
@@ -347,6 +470,168 @@ model Discovery {
   @@index([purgeAfter])
   @@index([areaId, typeId])
   @@index([areaId, typeId, status])
+}
+
+// A durable, rate-limited reverse-geocoding request. Coordinates remain on
+// Discovery; this job stores only a normalized fingerprint for stale checks.
+model DiscoveryAreaDetectionJob {
+  id                       String                          @id @default(uuid()) @db.Uuid
+  discoveryId              String                          @db.Uuid
+  discovery                Discovery                       @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  coordinateHash           String
+  locationRevision         Int
+  status                   DiscoveryAreaDetectionJobStatus @default(QUEUED)
+  attemptCount             Int                             @default(0)
+  availableAt              DateTime                        @default(now())
+  leaseExpiresAt           DateTime?
+  leaseToken               String?
+  lastErrorCode            String?
+  forceRefresh             Boolean                         @default(false)
+  ignoreRejectedSuggestion Boolean                         @default(false)
+  requestedById            String?                         @db.Uuid
+  requestedBy              User?                           @relation("DiscoveryAreaDetectionRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+  backfillRunId            String?                         @db.Uuid
+  backfillRun              AreaBackfillRun?                @relation(fields: [backfillRunId], references: [id], onDelete: SetNull)
+  createdAt                DateTime                        @default(now())
+  updatedAt                DateTime                        @updatedAt
+  finishedAt               DateTime?
+
+  suggestion DiscoveryAreaSuggestion?
+
+  @@index([status, availableAt, createdAt])
+  @@index([discoveryId, createdAt])
+  @@index([coordinateHash])
+  @@index([backfillRunId])
+}
+
+model DiscoveryAreaSuggestion {
+  id               String                        @id @default(uuid()) @db.Uuid
+  discoveryId      String                        @db.Uuid
+  discovery        Discovery                     @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  areaId           String                        @db.Uuid
+  area             DiscoveryArea                 @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  jobId            String                        @unique @db.Uuid
+  job              DiscoveryAreaDetectionJob     @relation(fields: [jobId], references: [id], onDelete: Restrict)
+  coordinateHash   String
+  locationRevision Int
+  status           DiscoveryAreaSuggestionStatus @default(PENDING)
+  suggestedAt      DateTime                      @default(now())
+  reviewedAt       DateTime?
+  reviewedById     String?                       @db.Uuid
+  reviewedBy       User?                         @relation("DiscoveryAreaSuggestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewReason     String?                       @db.Text
+
+  @@index([discoveryId, status, suggestedAt])
+  @@index([coordinateHash, status])
+  @@index([areaId])
+}
+
+model DiscoveryAreaAssignmentHistory {
+  id             String                         @id @default(uuid()) @db.Uuid
+  discoveryId    String                         @db.Uuid
+  discovery      Discovery                      @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  previousAreaId String?                        @db.Uuid
+  previousArea   DiscoveryArea?                 @relation("DiscoveryAreaAssignmentPrevious", fields: [previousAreaId], references: [id], onDelete: Restrict)
+  newAreaId      String?                        @db.Uuid
+  newArea        DiscoveryArea?                 @relation("DiscoveryAreaAssignmentNew", fields: [newAreaId], references: [id], onDelete: Restrict)
+  source         DiscoveryAreaAssignmentSource?
+  status         DiscoveryAreaAssignmentStatus
+  action         String
+  reason         String?                        @db.Text
+  actorId        String?                        @db.Uuid
+  actor          User?                          @relation("DiscoveryAreaAssignmentActor", fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt      DateTime                       @default(now())
+
+  @@index([discoveryId, createdAt])
+  @@index([previousAreaId])
+  @@index([newAreaId])
+}
+
+model DiscoveryAreaMerge {
+  id             String        @id @default(uuid()) @db.Uuid
+  sourceAreaId   String        @db.Uuid
+  sourceArea     DiscoveryArea @relation("DiscoveryAreaMergeSource", fields: [sourceAreaId], references: [id], onDelete: Restrict)
+  targetAreaId   String        @db.Uuid
+  targetArea     DiscoveryArea @relation("DiscoveryAreaMergeTarget", fields: [targetAreaId], references: [id], onDelete: Restrict)
+  actorId        String?       @db.Uuid
+  actor          User?         @relation("DiscoveryAreaMergeActor", fields: [actorId], references: [id], onDelete: SetNull)
+  reason         String        @db.Text
+  discoveryCount Int
+  childAreaCount Int
+  createdAt      DateTime      @default(now())
+
+  @@index([sourceAreaId, createdAt])
+  @@index([targetAreaId, createdAt])
+}
+
+model NominatimGeocodeCache {
+  id             String   @id @default(uuid()) @db.Uuid
+  providerKey    String
+  coordinateHash String
+  result         Json?
+  noResult       Boolean  @default(false)
+  fetchedAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  @@unique([providerKey, coordinateHash], map: "NominatimGeocodeCache_provider_coordinate_key")
+  @@index([expiresAt])
+}
+
+model NominatimRequestGate {
+  id              Int       @id @default(1) @db.SmallInt
+  lastRequestedAt DateTime?
+  suspendedUntil  DateTime?
+  updatedAt       DateTime  @updatedAt
+}
+
+model NominatimRequestLog {
+  id              String                 @id @default(uuid()) @db.Uuid
+  providerKey     String
+  coordinateHash  String
+  status          NominatimRequestStatus @default(RESERVED)
+  httpStatus      Int?
+  requestedAt     DateTime               @default(now())
+  finishedAt      DateTime?
+  retryAfterUntil DateTime?
+
+  @@index([requestedAt])
+  @@index([retryAfterUntil])
+}
+
+model AreaBackfillRun {
+  id             String                      @id @default(uuid()) @db.Uuid
+  status         AreaBackfillStatus          @default(RUNNING)
+  startedById    String?                     @db.Uuid
+  startedBy      User?                       @relation("AreaBackfillStarter", fields: [startedById], references: [id], onDelete: SetNull)
+  totalEligible  Int
+  maxFid         Int
+  scannedCount   Int                         @default(0)
+  queuedCount    Int                         @default(0)
+  processedCount Int                         @default(0)
+  failedCount    Int                         @default(0)
+  cursorFid      Int                         @default(0)
+  createdAt      DateTime                    @default(now())
+  updatedAt      DateTime                    @updatedAt
+  finishedAt     DateTime?
+  failureCode    String?
+  jobs           DiscoveryAreaDetectionJob[]
+
+  @@index([status, createdAt])
+}
+
+model UserNotification {
+  id          String               @id @default(uuid()) @db.Uuid
+  recipientId String               @db.Uuid
+  recipient   User                 @relation("UserNotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  type        AreaNotificationType
+  dedupeKey   String
+  discoveryId String               @db.Uuid
+  discovery   Discovery            @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  readAt      DateTime?
+  createdAt   DateTime             @default(now())
+
+  @@unique([recipientId, dedupeKey], map: "UserNotification_recipient_dedupe_key")
+  @@index([recipientId, readAt, createdAt])
 }
 
 // Private business recordings, not a generic Media library. Transcripts and
@@ -503,12 +788,15 @@ model ContactLog {
   discoveryId String    @db.Uuid
   discovery   Discovery @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
 
-  contactedAt  DateTime
-  contactMode  String
-  attemptState String?
-  outcome      String?
-  purpose      String?
-  details      String?  @db.Text
+  contactedAt      DateTime
+  contactMode      String
+  contactNumber    String?
+  contactNumberKey String?
+  attemptState     String?
+  outcome          String?
+  behaviourStatus  String?
+  purpose          String?
+  details          String?  @db.Text
 
   statusHistoryId String?                 @unique @db.Uuid
   statusHistory   DiscoveryStatusHistory? @relation("ContactLogStatusHistory", fields: [statusHistoryId], references: [id], onDelete: SetNull)
@@ -520,8 +808,12 @@ model ContactLog {
   updatedAt DateTime @updatedAt
 
   @@index([discoveryId])
+  @@index([discoveryId, contactedAt, createdAt])
   @@index([contactedAt])
   @@index([contactMode])
+  @@index([contactNumberKey])
+  @@index([attemptState, contactNumberKey])
+  @@index([outcome, contactNumberKey])
   @@index([attemptState])
   @@index([outcome])
   @@index([createdById])
@@ -934,4 +1226,42 @@ model CustomRelationValue {
   @@index([createdById])
   @@index([deletedAt])
   @@index([purgeAfter])
+}
+
+// Immutable original classification; status on Discovery remains authoritative.
+model DiscoveryWorkflowMigration {
+  discoveryId    String                               @id @db.Uuid
+  discovery      Discovery                            @relation(fields: [discoveryId], references: [id], onDelete: Restrict)
+  originalStatus DiscoveryStatus
+  state          WorkflowMigrationState
+  version        Int                                  @default(0)
+  migratedAt     DateTime                             @default(now())
+  decisions      DiscoveryWorkflowMigrationDecision[]
+
+  @@index([state, originalStatus])
+}
+
+enum WorkflowMigrationState {
+  PENDING
+  AUTOMATIC
+  REVIEWED
+  EXCLUDED
+}
+
+// Append-only; corrections never update or remove an earlier decision.
+model DiscoveryWorkflowMigrationDecision {
+  id             String                     @id @default(uuid()) @db.Uuid
+  discoveryId    String                     @db.Uuid
+  migration      DiscoveryWorkflowMigration @relation(fields: [discoveryId], references: [discoveryId], onDelete: Restrict)
+  version        Int
+  action         String
+  previousStatus DiscoveryStatus
+  newStatus      DiscoveryStatus
+  reason         String?                    @db.Text
+  reviewerId     String?                    @db.Uuid
+  reviewerName   String?
+  decidedAt      DateTime                   @default(now())
+
+  @@unique([discoveryId, version])
+  @@index([decidedAt])
 }

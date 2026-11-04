@@ -1,9 +1,23 @@
-import { z } from "zod";
 import { DiscoveryManagement } from "@/components/discovery/discovery-management";
+import {
+  discoveryListHref,
+  parseDiscoveryListState,
+  type DiscoveryListSearchParams,
+} from "@/lib/discovery-list-state";
 import { requireAppSection } from "@/server/auth/page-access";
 
-export default async function DiscoveriesPage({ searchParams }: { searchParams: Promise<{ trailRouteId?: string }> }) {
+export default async function DiscoveriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<DiscoveryListSearchParams>;
+}) {
   const user = await requireAppSection("discoveries");
-  const parsed = z.string().uuid().safeParse((await searchParams).trailRouteId);
-  return <DiscoveryManagement key={parsed.success ? parsed.data : "all"} permissions={user.permissions} initialTrailRouteId={parsed.success ? parsed.data : undefined} />;
+  const initialState = parseDiscoveryListState(await searchParams);
+  return (
+    <DiscoveryManagement
+      key={discoveryListHref(initialState)}
+      permissions={user.permissions}
+      initialState={initialState}
+    />
+  );
 }

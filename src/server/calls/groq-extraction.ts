@@ -66,6 +66,30 @@ export function validateExtractionEvidence(result: CallExtractionResult, transcr
   if ((result.contacts ?? []).some((contact) => [contact.number, contact.info, contact.otherApps].some((value) => value && !normalized(contact.evidence).includes(normalized(value))))) throw new AuthError("VALIDATION_ERROR", "Extracted contact numbers, Info and app names must appear in their supporting quote.", 400);
 }
 
+// Groq can preserve every character of a quote while changing only ASCII case
+// (for example, "The hotel number" to "the hotel number"). Restore the exact
+// slice from the saved transcript before the authoritative evidence check. Do
+// not fuzzy-match punctuation, words or digits: paraphrases remain rejected.
+export function alignAutomaticEvidence(result: CallExtractionResult, transcript: string): CallExtractionResult {
+  const foldedTranscript = transcript.toLocaleLowerCase("en");
+  function align(quote: string) {
+    if (transcript.includes(quote)) return quote;
+    const foldedQuote = quote.toLocaleLowerCase("en");
+    // Some Unicode case mappings change string length. Refuse those rather
+    // than risk slicing a different portion of the source transcript.
+    if (foldedTranscript.length !== transcript.length || foldedQuote.length !== quote.length) throw new GroqExtractionError("INVALID_RESPONSE");
+    const start = foldedTranscript.indexOf(foldedQuote);
+    if (start < 0) throw new GroqExtractionError("INVALID_RESPONSE");
+    return transcript.slice(start, start + quote.length);
+  }
+  return extractionSchema.parse({
+    ...result,
+    facts: result.facts.map((fact) => ({ ...fact, evidence: align(fact.evidence) })),
+    ...(result.contacts ? { contacts: result.contacts.map((contact) => ({ ...contact, evidence: align(contact.evidence) })) } : {}),
+    findings: result.findings.map((finding) => ({ ...finding, evidence: align(finding.evidence) })),
+  });
+}
+
 export function constrainAutomaticExtraction(result: CallExtractionResult): CallExtractionResult {
   // A valid schema/quote does not prove correct identity or contact-slot mapping.
   // Even if a provider violates its narrower schema, never propose those writes.
@@ -132,7 +156,7 @@ export async function extractWithGroq(transcript: string, fetcher: typeof fetch 
     try {
       const bytes = await readBoundedBody(response, 262_144);
       const envelope = envelopeSchema.parse(JSON.parse(bytes.toString("utf8")));
-      const result = extractionSchema.parse(JSON.parse(envelope.choices[0].message.content));
+      const result = alignAutomaticEvidence(extractionSchema.parse(JSON.parse(envelope.choices[0].message.content)), transcript);
       validateExtractionEvidence(result, transcript);
       return constrainAutomaticExtraction(result);
     } catch {

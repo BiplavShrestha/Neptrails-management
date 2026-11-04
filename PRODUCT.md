@@ -18,7 +18,9 @@ An internal standalone system for managing discovered tourism properties/busines
 - track Ownership Claims
 - track one current Discovery workflow state
 - preserve status history
-- show the current stage with a shared, editable question guide for all hotels at that stage (questions only, no per-hotel answers)
+- allow a reasoned return to the previous recorded active status through Change Status
+- show the current stage with a shared, editable five-question starting guide for each active stage (questions only, no per-hotel answers); legacy Verified/Published records remain readable but have no active guide
+- allow browsing the shared questions of any active stage without changing the hotel's status
 - support internal Notes
 - provide safe deletion/recovery
 - provide factual operational analytics
@@ -116,6 +118,7 @@ The system tracks:
 
 - ContactLog
 - contact mode
+- exact number used for the attempt (optional)
 - attempt state
 - outcome
 - purpose
@@ -126,6 +129,12 @@ The system tracks:
 - due date
 - completion/cancellation
 - computed overdue state
+
+Canonical outreach reporting uses `No Answer` as an attempt state and `Wrong
+Number` as an outcome. Dashboard attempt cards classify each active Discovery by
+its latest Contact Log, while older logs remain in the append-oriented history.
+Distinct tracked-number totals use only those latest matching logs; missing
+historical numbers are never inferred.
 
 ## Verification
 
@@ -157,6 +166,9 @@ information. Call info also supports private recording upload, manually supplied
 full transcripts, AI-result JSON import, explicit field confirmation and Undo.
 Optional Groq Free Plan transcription prepares a draft for human review; it does
 not automatically update contact data or run extraction. Manual entry remains.
+New audio transcription requests require an explicit Nepali or English selection;
+automatic language detection is not offered. Existing recordings and transcripts
+are preserved, and every corrected transcript still needs human confirmation.
 Discovery
 also has an automatic unique system FID and a manually set five-level onboarding
 likelihood, independent of current workflow status.

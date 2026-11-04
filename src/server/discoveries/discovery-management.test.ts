@@ -84,6 +84,7 @@ type RecordRow = {
   fid: number;
   onboardingLikelihood: number | null;
   finalpointFid: string | null;
+  sourceDiscoveryId: string | null;
   name: string | null;
   propertyName: string | null;
   typeId: string | null;
@@ -92,6 +93,9 @@ type RecordRow = {
   address: string | null;
   details: string | null;
   areaId: string | null;
+  areaAssignmentStatus: "DETECTING" | "VERIFIED" | "NEEDS_VERIFICATION" | "UNASSIGNED";
+  areaAssignmentSource: "OSM" | "MANUAL" | null;
+  locationRevision: number;
   trailRoutes: string[];
   photos: unknown;
   discoveryListingImages: unknown;
@@ -114,6 +118,8 @@ class FakeDiscoveryDatabase {
   links: { discoveryId: string; trailRouteId: string }[] = [];
   locations = new Map<string, { latitude: number; longitude: number } | null>();
   audits: Array<Record<string, unknown>> = [];
+  areaHistory: Array<Record<string, unknown>> = [];
+  detectionJobs: Array<Record<string, unknown>> = [];
   actorPermissions = [...PERMISSIONS];
   lastFindMany: Record<string, unknown> | undefined;
   failAudit = false;
@@ -136,6 +142,15 @@ class FakeDiscoveryDatabase {
         deleteMany: async ({ where }: { where: { discoveryId: string; trailRouteId: { notIn: string[] } } }) => { this.links = this.links.filter((link) => link.discoveryId !== where.discoveryId || where.trailRouteId.notIn.includes(link.trailRouteId)); },
         createMany: async ({ data }: { data: Array<{ discoveryId: string; trailRouteId: string }> }) => { for (const link of data) if (!this.links.some((item) => item.discoveryId === link.discoveryId && item.trailRouteId === link.trailRouteId)) this.links.push(link); },
       },
+      discoveryAreaAssignmentHistory: {
+        create: async ({ data }: { data: Record<string, unknown> }) => { this.areaHistory.push(structuredClone(data)); return { id: `area-history-${this.areaHistory.length}` }; },
+      },
+      discoveryAreaSuggestion: { updateMany: async () => ({ count: 0 }) },
+      discoveryAreaDetectionJob: {
+        findFirst: async () => null,
+        updateMany: async () => ({ count: 0 }),
+        create: async ({ data }: { data: Record<string, unknown> }) => { this.detectionJobs.push(structuredClone(data)); return { id: `area-job-${this.detectionJobs.length}` }; },
+      },
       discovery: {
         findMany: async (arguments_: Record<string, unknown>) => {
           this.lastFindMany = structuredClone(arguments_);
@@ -143,12 +158,15 @@ class FakeDiscoveryDatabase {
           let rows = this.discoveries.filter((row) => row.deletedAt === null);
           if (where.typeId) rows = rows.filter((row) => row.typeId === where.typeId);
           if (where.areaId) rows = rows.filter((row) => row.areaId === where.areaId);
-          if (where.status) rows = rows.filter((row) => row.status === where.status);
+          if (where.status) rows = rows.filter((row) => matchesStatus(row.status, where.status));
+          for (const scope of (where.AND ?? []) as Array<Record<string, unknown>>) {
+            rows = rows.filter((row) => matchesStatus(row.status, scope.status));
+          }
           const skip = arguments_.skip as number;
           const take = arguments_.take as number;
           return rows.slice(skip, skip + take).map((row) => this.enrich(row));
         },
-        count: async ({ where }: { where: Record<string, unknown> }) => this.discoveries.filter((row) => row.deletedAt === null && (!where.typeId || row.typeId === where.typeId) && (!where.areaId || row.areaId === where.areaId) && (!where.status || row.status === where.status)).length,
+        count: async ({ where }: { where: Record<string, unknown> }) => this.discoveries.filter((row) => row.deletedAt === null && (!where.typeId || row.typeId === where.typeId) && (!where.areaId || row.areaId === where.areaId) && matchesStatus(row.status, where.status) && ((where.AND ?? []) as Array<Record<string, unknown>>).every((scope) => matchesStatus(row.status, scope.status))).length,
         findFirst: async ({ where }: { where: { id: string; deletedAt: null } }) => {
           const row = this.discoveries.find((candidate) => candidate.id === where.id && candidate.deletedAt === null);
           return row ? this.enrich(row) : null;
@@ -160,6 +178,7 @@ class FakeDiscoveryDatabase {
             fid: this.sequence,
             onboardingLikelihood: (data.onboardingLikelihood as number | null) ?? null,
             finalpointFid: (data.finalpointFid as string | null) ?? null,
+            sourceDiscoveryId: null,
             name: (data.name as string | null) ?? null,
             propertyName: (data.propertyName as string | null) ?? null,
             typeId: (data.typeId as string | null) ?? null,
@@ -168,6 +187,9 @@ class FakeDiscoveryDatabase {
             address: (data.address as string | null) ?? null,
             details: (data.details as string | null) ?? null,
             areaId: (data.areaId as string | null) ?? null,
+            areaAssignmentStatus: (data.areaAssignmentStatus as RecordRow["areaAssignmentStatus"]) ?? "UNASSIGNED",
+            areaAssignmentSource: (data.areaAssignmentSource as RecordRow["areaAssignmentSource"]) ?? null,
+            locationRevision: (data.locationRevision as number | undefined) ?? 0,
             trailRoutes: (data.trailRoutes as string[] | undefined) ?? [],
             photos: normalizeJson(data.photos),
             discoveryListingImages: normalizeJson(data.discoveryListingImages),
@@ -189,7 +211,10 @@ class FakeDiscoveryDatabase {
           const row = this.discoveries.find(({ id }) => id === where.id);
           if (!row) throw new Error("Fake Discovery missing.");
           for (const [key, value] of Object.entries(data)) {
-            if (key in row) (row as unknown as Record<string, unknown>)[key] = normalizeJson(value);
+            if (key in row) {
+              const increment = value && typeof value === "object" && "increment" in value ? Number((value as { increment: unknown }).increment) : null;
+              (row as unknown as Record<string, unknown>)[key] = increment === null ? normalizeJson(value) : Number((row as unknown as Record<string, unknown>)[key] ?? 0) + increment;
+            }
           }
           row.updatedAt = NOW;
           return { id: row.id };
@@ -229,6 +254,7 @@ class FakeDiscoveryDatabase {
       fid: 4,
       onboardingLikelihood: null,
       finalpointFid: "source-100",
+      sourceDiscoveryId: "6bb50297-395e-4d55-b818-9890a67e2c69",
       name: "Everest Stay",
       propertyName: "Everest Stay Pvt Ltd",
       typeId: TYPE_ID,
@@ -237,6 +263,9 @@ class FakeDiscoveryDatabase {
       address: "Thamel, Kathmandu",
       details: "Source details",
       areaId: AREA_ID,
+      areaAssignmentStatus: "VERIFIED",
+      areaAssignmentSource: "MANUAL",
+      locationRevision: 0,
       trailRoutes: [],
       photos: ["photo.jpg"],
       discoveryListingImages: [{ url: "listing.jpg" }],
@@ -269,8 +298,8 @@ class FakeDiscoveryDatabase {
     return { id: ACTOR_ID, name: "Discovery Manager", email: "manager@example.com", phone: null, isActive: true, mustChangePassword: false, userRoles: [{ role: { id: "role-1", name: "DISCOVERY_MANAGER", isActive: true, rolePermissions: this.actorPermissions.map((key) => ({ permission: { key } })) } }] };
   }
 
-  private snapshot() { return structuredClone({ links: this.links, discoveries: this.discoveries, locations: this.locations, audits: this.audits }); }
-  private restore(snapshot: ReturnType<FakeDiscoveryDatabase["snapshot"]>) { this.links = snapshot.links; this.discoveries = snapshot.discoveries; this.locations = snapshot.locations; this.audits = snapshot.audits; }
+  private snapshot() { return structuredClone({ links: this.links, discoveries: this.discoveries, locations: this.locations, audits: this.audits, areaHistory: this.areaHistory, detectionJobs: this.detectionJobs }); }
+  private restore(snapshot: ReturnType<FakeDiscoveryDatabase["snapshot"]>) { this.links = snapshot.links; this.discoveries = snapshot.discoveries; this.locations = snapshot.locations; this.audits = snapshot.audits; this.areaHistory = snapshot.areaHistory; this.detectionJobs = snapshot.detectionJobs; }
 }
 
 function normalizeJson(value: unknown): unknown {
@@ -281,19 +310,28 @@ function actor(permissions = [...PERMISSIONS]): AuthUser {
   return { id: ACTOR_ID, name: "Discovery Manager", email: "manager@example.com", phone: null, isActive: true, mustChangePassword: false, roles: [{ id: "role-1", name: "DISCOVERY_MANAGER" }], permissions };
 }
 
+function matchesStatus(status: DiscoveryStatus, filter: unknown): boolean {
+  if (!filter) return true;
+  if (typeof filter === "string") return status === filter;
+  return (filter as { in: DiscoveryStatus[] }).in.includes(status);
+}
+
 async function expectAuthError(promise: Promise<unknown>, code: AuthError["code"]) {
   await assert.rejects(promise, (error: unknown) => error instanceof AuthError && error.code === code);
 }
 
-test("Discovery list requires view permission and excludes deleted records", async () => {
+test("Discovery list requires view permission and excludes deleted and legacy records", async () => {
   const database = new FakeDiscoveryDatabase();
   database.addDiscovery();
   database.addDiscovery({ id: "00000000-0000-4000-8000-000000000099", deletedAt: NOW });
+  database.addDiscovery({ id: "00000000-0000-4000-8000-000000000098", status: DiscoveryStatus.FOLLOW_UP });
+  database.addDiscovery({ id: "00000000-0000-4000-8000-000000000097", status: DiscoveryStatus.REMOVED });
   await expectAuthError(listDiscoveries(database.client, actor([])), "NOT_AUTHORIZED");
   const result = await listDiscoveries(database.client, actor(), { page: 1, pageSize: 1 });
   assert.equal(result.discoveries.length, 1);
   assert.equal(result.pagination.total, 1);
   assert.deepEqual((database.lastFindMany!.where as Record<string, unknown>).deletedAt, null);
+  assert.equal((await listDiscoveries(database.client, actor(), { status: DiscoveryStatus.FOLLOW_UP })).pagination.total, 0);
 });
 
 test("Discovery list builds approved search fields, direct filters, stable sorting, and pagination", async () => {
@@ -371,6 +409,7 @@ test("details return relations, location, image JSON, status, and read-only owne
   assert.equal(detail.type?.name, "Hotel"); assert.equal(detail.area?.name, "Kathmandu");
   assert.deepEqual(detail.location, { latitude: 27.7172, longitude: 85.324 });
   assert.deepEqual(detail.photos, ["photo.jpg"]); assert.equal(detail.status, "DISCOVERED");
+  assert.equal(detail.sourceDiscoveryId, "6bb50297-395e-4d55-b818-9890a67e2c69");
   assert.equal(detail.ownerName, "Read Only Owner"); assert.equal(detail.ownerPhone, "+977-9800000000");
 });
 
@@ -403,8 +442,8 @@ test("image JSON accepts bounded arrays and rejects unapproved or excessive shap
   assert.throws(() => validateImageJson(Array.from({ length: 101 }, () => "image")), /at most 100 items/);
 });
 
-test("API schemas reject status, owner, actor, deletion, and security metadata", () => {
-  for (const forbidden of ["phoneContacts", "fid", "status", "ownerName", "ownerPhone", "createdById", "updatedById", "deletedAt", "deletedById", "purgeAfter"] as const) {
+test("API schemas reject read-only source, status, owner, actor, deletion, and security metadata", () => {
+  for (const forbidden of ["phoneContacts", "sourceDiscoveryId", "fid", "status", "ownerName", "ownerPhone", "createdById", "updatedById", "deletedAt", "deletedById", "purgeAfter"] as const) {
     assert.equal(createDiscoveryRequestSchema.safeParse({ [forbidden]: "value" }).success, false, forbidden);
     assert.equal(updateDiscoveryRequestSchema.safeParse({ [forbidden]: "value" }).success, false, forbidden);
   }

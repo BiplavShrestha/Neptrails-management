@@ -43,7 +43,7 @@ test("create, edit, approve, and reject controls use independent permissions", (
 
 test("review UI limits actions to pending Claims and exposes no delete controls", () => {
   assert.match(claimUi, /claim\.claimStatus === "PENDING"/);
-  assert.match(claimUi, /Move Discovery to Ownership Taken/);
+  assert.match(claimUi, /Move Discovery to Ownership Claim/);
   assert.doesNotMatch(claimUi, />Delete</);
   assert.doesNotMatch(verificationUi, />Delete</);
   assert.doesNotMatch(claimUi, />Cancel Claim</);

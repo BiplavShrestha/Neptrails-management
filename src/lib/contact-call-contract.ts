@@ -48,10 +48,12 @@ export const transcriptInputSchema = z.object({
   confirmed: z.literal(true),
   sourceTranscriptionId: z.string().uuid().optional(),
 }).strict();
+export const transcriptionLanguageSchema = z.enum(["ne", "en"]);
+export type TranscriptionLanguage = z.infer<typeof transcriptionLanguageSchema>;
 export const transcribeInputSchema = z.object({
   requestId: z.string().uuid(),
   expectedVersion: z.number().int().min(0),
-  language: z.enum(["auto", "ne", "en"]),
+  language: transcriptionLanguageSchema,
   externalProcessingConfirmed: z.literal(true),
 }).strict();
 export type CallTranscriptionView = {

@@ -1,3 +1,4 @@
+import { CURRENT_DISCOVERY_STATUSES, isCurrentDiscoveryStatus } from "@/lib/discovery-workflow";
 import {
   DiscoveryStatus,
   Prisma,
@@ -16,53 +17,9 @@ import { acquireDiscoveryLifecycleLock } from "@/server/deletion/lifecycle-lock"
 const MAX_STATUS_REASON_LENGTH = 10_000;
 const MAX_AUDIT_REASON_PREVIEW_LENGTH = 500;
 
-export const DISCOVERY_STATUS_TRANSITIONS = {
-  DISCOVERED: ["CONTACTED", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"],
-  VERIFIED: ["CONTACTED", "DISCOVERED", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"],
-  PUBLISHED: ["CONTACTED", "FOLLOW_UP", "INVALID", "DUPLICATE", "REMOVAL_REQUESTED"],
-  CONTACTED: ["FOLLOW_UP", "INTERESTED", "NOT_INTERESTED", "UNREACHABLE", "REMOVAL_REQUESTED"],
-  FOLLOW_UP: ["CONTACTED", "FOLLOW_UP", "INTERESTED", "NOT_INTERESTED", "UNREACHABLE", "REMOVAL_REQUESTED"],
-  INTERESTED: ["FOLLOW_UP", "OWNERSHIP_REQUESTED", "NOT_INTERESTED", "REMOVAL_REQUESTED"],
-  OWNERSHIP_REQUESTED: ["OWNERSHIP_TAKEN", "INTERESTED", "FOLLOW_UP", "NOT_INTERESTED", "REMOVAL_REQUESTED"],
-  OWNERSHIP_TAKEN: ["ONBOARDING", "FOLLOW_UP", "REMOVAL_REQUESTED"],
-  ONBOARDING: ["LISTED", "FOLLOW_UP", "REMOVAL_REQUESTED"],
-  LISTED: ["BOOKABLE", "ONBOARDING", "REMOVAL_REQUESTED"],
-  BOOKABLE: ["LISTED", "REMOVAL_REQUESTED"],
-  NOT_INTERESTED: ["CONTACTED", "FOLLOW_UP", "INTERESTED", "REMOVAL_REQUESTED"],
-  UNREACHABLE: ["CONTACTED", "FOLLOW_UP", "REMOVAL_REQUESTED"],
-  REMOVAL_REQUESTED: ["REMOVED", "CONTACTED", "INTERESTED", "OWNERSHIP_TAKEN", "ONBOARDING", "LISTED", "BOOKABLE"],
-  REMOVED: ["DISCOVERED"],
-  INVALID: ["DISCOVERED"],
-  DUPLICATE: ["DISCOVERED"],
-} as const satisfies Record<DiscoveryStatus, readonly DiscoveryStatus[]>;
-
-const ALWAYS_REASON_TARGETS = new Set<DiscoveryStatus>([
-  DiscoveryStatus.NOT_INTERESTED,
-  DiscoveryStatus.UNREACHABLE,
-  DiscoveryStatus.REMOVAL_REQUESTED,
-  DiscoveryStatus.REMOVED,
-  DiscoveryStatus.INVALID,
-  DiscoveryStatus.DUPLICATE,
-]);
-
-const REASON_REQUIRED_PAIRS = new Set<string>([
-  pair(DiscoveryStatus.VERIFIED, DiscoveryStatus.DISCOVERED),
-  pair(DiscoveryStatus.INTERESTED, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.OWNERSHIP_REQUESTED, DiscoveryStatus.INTERESTED),
-  pair(DiscoveryStatus.OWNERSHIP_REQUESTED, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.OWNERSHIP_TAKEN, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.ONBOARDING, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.LISTED, DiscoveryStatus.ONBOARDING),
-  pair(DiscoveryStatus.BOOKABLE, DiscoveryStatus.LISTED),
-  pair(DiscoveryStatus.NOT_INTERESTED, DiscoveryStatus.CONTACTED),
-  pair(DiscoveryStatus.NOT_INTERESTED, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.NOT_INTERESTED, DiscoveryStatus.INTERESTED),
-  pair(DiscoveryStatus.UNREACHABLE, DiscoveryStatus.CONTACTED),
-  pair(DiscoveryStatus.UNREACHABLE, DiscoveryStatus.FOLLOW_UP),
-  pair(DiscoveryStatus.REMOVED, DiscoveryStatus.DISCOVERED),
-  pair(DiscoveryStatus.INVALID, DiscoveryStatus.DISCOVERED),
-  pair(DiscoveryStatus.DUPLICATE, DiscoveryStatus.DISCOVERED),
-]);
+export const DISCOVERY_STATUS_TRANSITIONS = Object.fromEntries(
+  Object.values(DiscoveryStatus).map((status) => [status, isCurrentDiscoveryStatus(status) ? [...CURRENT_DISCOVERY_STATUSES] : []]),
+) as Record<DiscoveryStatus, DiscoveryStatus[]>;
 
 const statusHistorySelect = Prisma.validator<Prisma.DiscoveryStatusHistorySelect>()({
   id: true,
@@ -85,17 +42,19 @@ export type AllowedStatusTransition = {
 export type DiscoveryStatusOptions = {
   currentStatus: DiscoveryStatus;
   allowedTransitions: AllowedStatusTransition[];
+  previousTransition: (AllowedStatusTransition & { historyId: string }) | null;
 };
 
 export type ChangeDiscoveryStatusInput = {
   targetStatus: DiscoveryStatus;
   reason?: string | null;
+  previousHistoryId?: string;
 };
 
 export type ChangeDiscoveryStatusResult = {
   discoveryId: string;
   status: DiscoveryStatus;
-  history: ManagedStatusHistory;
+  history: ManagedStatusHistory | null;
 };
 
 export type TransactionalStatusTransitionResult = {
@@ -109,7 +68,6 @@ export function getAllowedStatusTransitions(
   currentStatus: DiscoveryStatus,
 ): AllowedStatusTransition[] {
   return DISCOVERY_STATUS_TRANSITIONS[currentStatus]
-    .filter((status) => status !== currentStatus)
     .map((status) => ({
       status,
       reasonRequired: isStatusReasonRequired(currentStatus, status),
@@ -120,11 +78,9 @@ export function isStatusReasonRequired(
   previousStatus: DiscoveryStatus,
   newStatus: DiscoveryStatus,
 ): boolean {
-  return (
-    ALWAYS_REASON_TARGETS.has(newStatus) ||
-    previousStatus === DiscoveryStatus.REMOVAL_REQUESTED ||
-    REASON_REQUIRED_PAIRS.has(pair(previousStatus, newStatus))
-  );
+  void previousStatus;
+  void newStatus;
+  return false;
 }
 
 export async function getDiscoveryStatusOptions(
@@ -137,7 +93,23 @@ export async function getDiscoveryStatusOptions(
   return {
     currentStatus: discovery.status,
     allowedTransitions: getAllowedStatusTransitions(discovery.status),
+    previousTransition: await getPreviousStatusTransition(client, discovery),
   };
+}
+
+async function getPreviousStatusTransition(
+  client: Pick<PrismaClient, "discoveryStatusHistory">,
+  discovery: { id: string; status: DiscoveryStatus },
+): Promise<DiscoveryStatusOptions["previousTransition"]> {
+  const latest = await client.discoveryStatusHistory.findFirst({
+    where: { discoveryId: discovery.id },
+    select: { id: true, previousStatus: true, newStatus: true },
+    orderBy: [{ changedAt: "desc" }, { id: "desc" }],
+  });
+  if (!latest || latest.newStatus !== discovery.status || !latest.previousStatus ||
+      latest.previousStatus === discovery.status ||
+      !isCurrentDiscoveryStatus(latest.previousStatus)) return null;
+  return { status: latest.previousStatus, reasonRequired: false, historyId: latest.id };
 }
 
 export async function listDiscoveryStatusHistory(
@@ -170,9 +142,6 @@ export async function changeDiscoveryStatus(
         discoveryId,
         input,
       );
-      if (!result.history) {
-        throw new Error("A direct status transition must create history.");
-      }
       return {
         discoveryId: result.discoveryId,
         status: result.status,
@@ -207,38 +176,27 @@ export async function transitionDiscoveryStatusInTransaction(
   const previousStatus = discovery.status;
   const newStatus = input.targetStatus;
 
-  if (newStatus === previousStatus) {
-    if (options.allowUnchanged) {
-      return {
-        discoveryId: discovery.id,
-        status: previousStatus,
-        history: null,
-        changed: false,
-      };
+  // Resolve returns under the same lock as the status write. A client cannot
+  // choose an arbitrary historical status or reuse a stale return option.
+  if (input.previousHistoryId !== undefined) {
+    const previous = await getPreviousStatusTransition(transaction, discovery);
+    if (!previous || previous.historyId !== input.previousHistoryId) {
+      throw new AuthError("STATUS_HISTORY_CHANGED", "The status history changed or no previous active status is available. Close and reopen Change Status to reload the options.", 409);
     }
-    const message =
-      previousStatus === DiscoveryStatus.FOLLOW_UP
-        ? "FOLLOW_UP is unchanged. Record a Contact Log or Follow-Up Task instead."
-        : "Discovery status is already set to the requested value.";
-    throw new AuthError("STATUS_UNCHANGED", message, 409);
-  }
-  const allowed: readonly DiscoveryStatus[] =
-    DISCOVERY_STATUS_TRANSITIONS[previousStatus];
-  if (!allowed.includes(newStatus)) {
-    throw new AuthError(
-      "STATUS_TRANSITION_NOT_ALLOWED",
-      `Transition from ${previousStatus} to ${newStatus} is not allowed.`,
-      409,
-    );
+    if (previous.status !== newStatus) {
+      throw new AuthError("STATUS_TRANSITION_NOT_ALLOWED", "Choose the previous status shown in Change Status.", 409);
+    }
   }
 
+  // Legacy/pending/excluded records can only enter the workflow through the
+  // administrator review service, never through generic status/contact APIs.
+  if (!isCurrentDiscoveryStatus(previousStatus) || !isCurrentDiscoveryStatus(newStatus)) {
+    throw new AuthError("STATUS_TRANSITION_NOT_ALLOWED", "This record requires administrator migration review or restoration.", 409);
+  }
+  void options; // Retained for callers that previously opted into no-op transitions.
   const reason = normalizeReason(input.reason);
-  if (isStatusReasonRequired(previousStatus, newStatus) && !reason) {
-    throw new AuthError(
-      "STATUS_REASON_REQUIRED",
-      "A reason is required for this status transition.",
-      400,
-    );
+  if (newStatus === previousStatus) {
+    return { discoveryId: discovery.id, status: previousStatus, history: null, changed: false };
   }
 
   await transaction.discovery.update({
@@ -274,6 +232,7 @@ export async function transitionDiscoveryStatusInTransaction(
         previousStatus,
         newStatus,
         reasonPresent: Boolean(reason),
+        ...(input.previousHistoryId ? { returnFromHistoryId: input.previousHistoryId } : {}),
         ...(reason
           ? { reasonPreview: reason.slice(0, MAX_AUDIT_REASON_PREVIEW_LENGTH) }
           : {}),
@@ -344,8 +303,4 @@ async function assertActorStillAuthorized(
     throw new AuthError("NOT_AUTHENTICATED", "Authentication is required.", 401);
   }
   authorize(toAuthUser(record), permission);
-}
-
-function pair(previousStatus: DiscoveryStatus, newStatus: DiscoveryStatus) {
-  return `${previousStatus}->${newStatus}`;
 }

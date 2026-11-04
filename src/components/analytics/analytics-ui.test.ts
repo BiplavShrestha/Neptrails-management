@@ -59,7 +59,7 @@ test("Dashboard and analytics UIs label Ever Contacted and distinguish current s
   assert.match(dashboard, /Ever Contacted/);
   assert.match(dashboard, /at least one Contact Log/);
   assert.match(analytics, /Current-state panels are independent of this range/);
-  assert.match(analytics, /attempt state and outcome remain separate/);
+  assert.match(analytics, /attempt state and feedback remain separate/);
   assert.match(analytics, /requestedAt/);
   assert.match(analytics, /reviewedAt/);
   assert.match(analytics, /verifiedAt/);
@@ -85,6 +85,18 @@ test("zero-data empty states and real API-backed date filtering are present", ()
   assert.match(analytics, /No dated operational events/);
   assert.match(analytics, /\/api\/analytics\/overview\?\$\{appliedQuery\}/);
   assert.doesNotMatch(`${dashboard}\n${analytics}`, /demo revenue|sample values|fake data/i);
+});
+
+test("dashboard attempt cards open their filtered contact-attempt lists", () => {
+  const dashboard = read("src/components/analytics/operational-dashboard.tsx");
+  const drilldown = read("src/components/analytics/dashboard-drilldown.tsx");
+  assert.match(dashboard, /label: "No Answer Attempts"[\s\S]*?href: "\/app\/dashboard\/noAnswerAttempts"/);
+  assert.match(dashboard, /label: "Wrong Number Attempts"[\s\S]*?href: "\/app\/dashboard\/wrongNumberAttempts"/);
+  for (const label of ["Discovery", "Phone", "Attempt State", "Contacted By", "Date/Time", "Remarks"]) {
+    assert.match(drilldown, new RegExp(`<th className=\\"px-4 py-3\\">${label}</th>`));
+  }
+  assert.match(drilldown, /href=\{`\/app\/discoveries\/\$\{record\.discovery\.id\}`\}/);
+  assert.match(drilldown, /Open discovery/);
 });
 
 function read(path: string) {

@@ -8,15 +8,17 @@ import { CALL_FIELD_LABELS, EXTRACTION_PROMPT, planCallChanges } from "@/lib/con
 import { DiscoveryForm } from "./discovery-form";
 import { TRAIL_ROUTE_LABEL } from "@/lib/trail-routes";
 import { ChangeTable } from "./contact-calls";
+import { DiscoveryIdValue } from "./discovery-detail";
 import type { DiscoveryDetailRecord } from "./discovery-record";
 
 const discovery: DiscoveryDetailRecord = {
   trailRoutes: ["Route A", "Route B"],
   assignedTrailRoutes: [{ id: "a", name: "Route A", slug: "a", isActive: true }, { id: "b", name: "Route B", slug: "b", isActive: false }],
-  id: "test", fid: 1, onboardingLikelihood: null, finalpointFid: null,
+  id: "test", fid: 1, onboardingLikelihood: null, finalpointFid: null, sourceDiscoveryId: "6bb50297-395e-4d55-b818-9890a67e2c69",
   propertyName: "Example Hotel", name: "Original business text", ownerContactName: "Example Contact",
   address: null, details: "Separate long description", phone: null,
   typeId: null, type: null, areaId: null, area: null, location: null,
+  areaAssignmentStatus: "UNASSIGNED", areaAssignmentSource: null, locationRevision: 0,
   photos: null, discoveryListingImages: null, informationImages: null,
   status: "DISCOVERED", ownerName: "Approved Person", ownerPhone: null,
   createdAt: "2026-10-14T00:00:00Z", updatedAt: "2026-10-14T00:00:00Z",
@@ -63,6 +65,27 @@ test("confirmation and history labels match table titles while updates keep orig
   assert.equal(discovery.ownerName, "Approved Person");
 });
 
+test("Discovery ID renders as a full-width copyable code value with accessible feedback", () => {
+  const html = renderToStaticMarkup(<DiscoveryIdValue value={discovery.sourceDiscoveryId} />);
+  assert.match(html, /class="sm:col-span-2"/);
+  assert.match(html, />Discovery ID<\/dt>/);
+  assert.match(html, /<code[^>]*font-mono[^>]*break-all|<code[^>]*break-all[^>]*font-mono/);
+  assert.match(html, /6bb50297-395e-4d55-b818-9890a67e2c69/);
+  assert.match(html, /aria-label="Copy Discovery ID"/);
+  assert.match(html, />Copy<\/button>/);
+  assert.match(html, /aria-live="polite"/);
+  assert.match(html, /role="status"/);
+
+  const empty = renderToStaticMarkup(<DiscoveryIdValue value={null} />);
+  assert.match(empty, /<code[^>]*>—<\/code>/);
+  assert.doesNotMatch(empty, /<button/);
+
+  const source = readFileSync(new URL("./discovery-detail.tsx", import.meta.url), "utf8");
+  assert.match(source, /navigator\.clipboard\.writeText\(value\)/);
+  assert.match(source, /Discovery ID copied\./);
+  assert.match(source, /Unable to copy Discovery ID\. Try again\./);
+});
+
 test("list, detail, Call info and extraction guidance consume the shared titles", () => {
   for (const filename of ["discovery-management.tsx", "discovery-detail.tsx", "discovery-call-info.tsx", "groq-extraction-panel.tsx"]) {
     const source = readFileSync(new URL(`./${filename}`, import.meta.url), "utf8");
@@ -71,5 +94,6 @@ test("list, detail, Call info and extraction guidance consume the shared titles"
   }
   const detail = readFileSync(new URL("./discovery-detail.tsx", import.meta.url), "utf8");
   assert.match(detail, /label=\{DISCOVERY_FIELD_LABELS\.name\} value=\{discovery\.name\}/);
+  assert.match(detail, /<DiscoveryIdValue value=\{discovery\.sourceDiscoveryId\} \/>/);
   assert.match(detail, /label="Approved Owner Name" value=\{discovery\.ownerName\}/);
 });
