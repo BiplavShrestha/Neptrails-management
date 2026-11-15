@@ -20,7 +20,7 @@ function invalidAudio() {
 }
 function configuredRoot() { return path.resolve(process.env.CONTACT_CALL_AUDIO_ROOT || path.join(process.cwd(), "storage", "calls")); }
 export async function storeCallAudio(bytes: Buffer) {
-  if (getPrivateStorageProvider() !== "local") throw new Error("Supabase call recordings must use the signed direct-upload flow.");
+  if (getPrivateStorageProvider() !== "local") throw new Error("Cloud call recordings must use the signed direct-upload flow.");
   const { mime, extension } = detectAudio(bytes);
   const root = configuredRoot();
   await mkdir(root, { recursive: true, mode: 0o700 });
@@ -35,7 +35,7 @@ function audioPath(storageKey: string) {
   return path.join(configuredRoot(), storageKey);
 }
 export async function readCallAudio(storageKey: string) {
-  if (getPrivateStorageProvider() === "supabase") {
+  if (getPrivateStorageProvider() !== "local") {
     if (!/^(?:[0-9a-f-]{36}\.(?:mp3|wav|m4a|ogg|webm)|staged\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/\d{13}-[0-9a-f-]{36}\.(?:mp3|wav|m4a|ogg|webm))$/.test(storageKey)) throw new Error("Invalid stored audio identifier.");
     return readPrivateObject(getCallAudioBucket(), storageKey, MAX_CALL_AUDIO_BYTES);
   }
@@ -50,7 +50,7 @@ export async function readCallAudio(storageKey: string) {
 }
 // Only used to clean up this request's unpublished upload if DB insertion fails.
 export async function discardUnpublishedAudio(storageKey: string) {
-  if (getPrivateStorageProvider() === "supabase") return removePrivateObject(getCallAudioBucket(), storageKey);
+  if (getPrivateStorageProvider() !== "local") return removePrivateObject(getCallAudioBucket(), storageKey);
   await unlink(audioPath(storageKey));
 }
 

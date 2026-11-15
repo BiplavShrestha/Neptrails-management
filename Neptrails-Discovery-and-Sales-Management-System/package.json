@@ -5,8 +5,8 @@
   "scripts": {
     "bootstrap-admin": "tsx scripts/bootstrap-admin.ts",
     "purge-deleted": "tsx scripts/purge-deleted.ts",
-    "migrate-private-media": "tsx scripts/migrate-private-media.ts",
-    "cleanup-staged-media": "tsx scripts/cleanup-staged-media.ts",
+    "migrate-private-media": "node --env-file=.env --import tsx scripts/migrate-private-media.ts",
+    "cleanup-staged-media": "node --env-file=.env --import tsx scripts/cleanup-staged-media.ts",
     "area-detection-worker": "node --env-file=.env --import tsx scripts/area-detection-worker.ts",
     "dev": "next dev",
     "build": "prisma generate && next build --webpack",
@@ -37,6 +37,8 @@
     "test:trail-routes": "tsx --test src/server/discovery-trail-routes/discovery-trail-route-management.test.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/s3-request-presigner": "^3.1169.0",
     "@hookform/resolvers": "^5.9.1",
     "@prisma/client": "^6.12.0",
     "argon2": "^0.45.1",

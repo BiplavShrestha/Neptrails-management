@@ -41,7 +41,7 @@ export async function GET(request: Request, context: Context) {
       const isDownload = new URL(request.url).searchParams.get("download") === "1";
       if (isDownload) assertPermission(actor, "EXPORT_DATA");
       const call = await getCallAudioMetadata(prisma, actor, discoveryId, callId);
-      if (getPrivateStorageProvider() === "supabase") {
+      if (getPrivateStorageProvider() !== "local") {
         const location = await createPrivateDownloadUrl(getCallAudioBucket(), call.storageKey, 900, isDownload);
         return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "private, no-store", Vary: "Cookie", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff" } });
       }
@@ -87,8 +87,10 @@ export async function POST(request: Request, context: Context) {
       await activeCallDiscovery(prisma, discoveryId);
       if (getPrivateStorageProvider() === "local") return noStoreJson({ provider: "local" });
       const storageKey = `staged/${discoveryId}/${actor.id}/${Date.now()}-${randomUUID()}.${parsed.data.extension}`;
-      const signedUrl = await createPrivateUploadUrl(getCallAudioBucket(), storageKey);
-      return noStoreJson({ provider: "supabase", storageKey, signedUrl, expiresInSeconds: 7_200 });
+      const contentTypeByExtension: Record<z.infer<typeof audioExtension>, string> = { mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", ogg: "audio/ogg", webm: "audio/webm" };
+      const provider = getPrivateStorageProvider();
+      const signedUrl = await createPrivateUploadUrl(getCallAudioBucket(), storageKey, contentTypeByExtension[parsed.data.extension], parsed.data.fileSize);
+      return noStoreJson({ provider, storageKey, signedUrl, expiresInSeconds: provider === "r2" ? 900 : 7_200 });
     }
     if (path.length === 2 && path[0] === "upload" && path[1] === "finalize") {
       const parsed = finalizeAudioSchema.safeParse(await readCallJson(request));

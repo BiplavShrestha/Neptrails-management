@@ -54,22 +54,22 @@ async function main() {
   console.log(`${apply ? "APPLY" : "DRY RUN"}: ${imageKeys.size} distinct image objects (${imageBytes} bytes), ${calls.length} call recordings including recoverable rows (${callBytes} bytes).`);
   if (!apply) return;
 
-  const imageBucket = getImageBucket();
-  const callBucket = getCallAudioBucket();
+  const imageBucket = getImageBucket("r2");
+  const callBucket = getCallAudioBucket("r2");
   for (const key of imageKeys) {
     const filename = await realpath(path.resolve(imageRoot, key));
     const bytes = await readFile(filename);
     const format = await sharp(bytes, { limitInputPixels: 268_402_689, animated: false }).metadata();
     const contentType = format.format === "jpeg" ? "image/jpeg" : format.format === "png" ? "image/png" : null;
     if (!contentType) throw new Error(`Image content is not JPEG or PNG: ${key}`);
-    await uploadPrivateObjectIfAbsent(imageBucket, key, bytes, contentType);
+    await uploadPrivateObjectIfAbsent(imageBucket, key, bytes, contentType, "r2");
   }
   for (const call of calls) {
     const bytes = await readCallAudio(call.storageKey);
     const detected = detectAudio(bytes);
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     if (detected.mime !== call.audioMime || bytes.length !== call.audioBytes || sha256 !== call.audioSha256) throw new Error(`Call recording metadata/checksum does not match source bytes: ${call.storageKey}`);
-    await uploadPrivateObjectIfAbsent(callBucket, call.storageKey, bytes, detected.mime);
+    await uploadPrivateObjectIfAbsent(callBucket, call.storageKey, bytes, detected.mime, "r2");
   }
   console.log("All referenced objects uploaded additively and compared byte-for-byte. Database rows and references were not changed.");
 }

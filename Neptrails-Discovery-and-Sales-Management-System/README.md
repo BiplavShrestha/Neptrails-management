@@ -183,15 +183,14 @@ local setup step. Run checks with `npm test`, `npm run lint`, and
 
 ## Hosting Preparation
 
-The selected hosting target is Vercel with a separate Supabase Postgres/PostGIS
-project. The app now supports optional private Supabase Storage for images and call
-recordings, including direct browser uploads that avoid routing large audio through
-a Vercel Function. Local storage remains available for development. No Vercel or
-Supabase projects have been connected, and no database or media has been migrated
-or deployed. See the [Vercel + Supabase deployment guide](reference/vercel-supabase-deployment-20261115.md)
-for the remaining project, bucket, migration, and launch prerequisites. Production
-storage uses a server-only `SUPABASE_SECRET_KEY` from the Supabase project; the
-legacy `SUPABASE_SERVICE_ROLE_KEY` remains supported for existing projects.
+The selected hosting target is Vercel for the app, Supabase Postgres/PostGIS for
+the database, and private Cloudflare R2 buckets for photos and call recordings.
+Local storage remains available for development. The user has created Vercel and
+Supabase projects; the database and existing private media have not yet been
+migrated. See the [deployment guide](reference/vercel-supabase-deployment-20261115.md)
+for R2 setup, reviewed data restore, media copy, and launch checks. Keep R2 access
+keys server-side as individual Vercel environment variables, never in Git or a
+hosted `.env` file. Supabase Storage buckets are not needed for this design.
 Area detection has a once-per-minute Vercel Cron route protected by `CRON_SECRET`;
 the local polling worker remains available for development. The schedule requires
 a Vercel plan that permits commercial use and once-per-minute cron cadence.

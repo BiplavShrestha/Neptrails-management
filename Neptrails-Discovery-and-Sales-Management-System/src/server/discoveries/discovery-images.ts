@@ -35,7 +35,7 @@ export async function readDiscoveryImage(
 
   try {
     let source: string | Buffer;
-    if (getPrivateStorageProvider() === "supabase") {
+    if (getPrivateStorageProvider() !== "local") {
       source = await readPrivateObject(getImageBucket(), reference, MAX_SOURCE_BYTES);
     } else {
       const root = await realpath(imageRoot);

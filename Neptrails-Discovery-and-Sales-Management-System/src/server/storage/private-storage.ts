@@ -1,12 +1,60 @@
 import "server-only";
+import { DeleteObjectCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { AuthError } from "@/server/auth/errors";
 
-export type PrivateStorageProvider = "local" | "supabase";
+export type PrivateStorageProvider = "local" | "supabase" | "r2";
 
 export function getPrivateStorageProvider(): PrivateStorageProvider {
   const value = process.env.STORAGE_PROVIDER?.trim() || "local";
-  if (value === "local" || value === "supabase") return value;
-  throw new Error("STORAGE_PROVIDER must be local or supabase.");
+  if (value === "local" || value === "supabase" || value === "r2") return value;
+  throw new Error("STORAGE_PROVIDER must be local, supabase, or r2.");
+}
+
+export type R2StorageConfig = {
+  accountId: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+  imageBucket: string;
+  callAudioBucket: string;
+};
+
+export function getR2StorageConfig(): R2StorageConfig {
+  if (typeof window !== "undefined") throw new Error("Private storage is server-only.");
+  const accountId = process.env.R2_ACCOUNT_ID?.trim();
+  const accessKeyId = process.env.R2_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY?.trim();
+  const imageBucket = process.env.R2_DISCOVERY_IMAGE_BUCKET?.trim();
+  const callAudioBucket = process.env.R2_CALL_AUDIO_BUCKET?.trim();
+  if (!accountId || !accessKeyId || !secretAccessKey || !imageBucket || !callAudioBucket) {
+    throw new Error("Cloudflare R2 private media storage is not configured.");
+  }
+  if (!/^[a-fA-F0-9]{32}$/.test(accountId)) throw new Error("R2_ACCOUNT_ID must be a 32-character hexadecimal account ID.");
+  if (![imageBucket, callAudioBucket].every((bucket) => /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket))) {
+    throw new Error("R2 bucket names contain unsupported characters.");
+  }
+  return { accountId, accessKeyId, secretAccessKey, imageBucket, callAudioBucket };
+}
+
+let cachedR2Client: S3Client | undefined;
+function r2Client() {
+  if (cachedR2Client) return cachedR2Client;
+  const config = getR2StorageConfig();
+  cachedR2Client = new S3Client({
+    region: "auto",
+    endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
+    forcePathStyle: true,
+    credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey },
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
+  });
+  return cachedR2Client;
+}
+
+function storageProvider(provider?: PrivateStorageProvider): PrivateStorageProvider {
+  const selected = provider ?? getPrivateStorageProvider();
+  if (selected === "local") throw new Error("A cloud storage provider is required for this operation.");
+  return selected;
 }
 
 export type SupabaseStorageConfig = {
@@ -51,8 +99,12 @@ export function getSupabaseStorageConfig(): SupabaseStorageConfig {
   };
 }
 
-export function getImageBucket() { return getSupabaseStorageConfig().imageBucket; }
-export function getCallAudioBucket() { return getSupabaseStorageConfig().callAudioBucket; }
+export function getImageBucket(provider?: PrivateStorageProvider) {
+  return storageProvider(provider) === "r2" ? getR2StorageConfig().imageBucket : getSupabaseStorageConfig().imageBucket;
+}
+export function getCallAudioBucket(provider?: PrivateStorageProvider) {
+  return storageProvider(provider) === "r2" ? getR2StorageConfig().callAudioBucket : getSupabaseStorageConfig().callAudioBucket;
+}
 
 export class PrivateStorageError extends Error {
   constructor(readonly status: number, message = "Private storage request failed.") {
@@ -62,6 +114,19 @@ export class PrivateStorageError extends Error {
 }
 
 const MAX_STORAGE_RESPONSE_BYTES = 64 * 1024 * 1024;
+
+function r2Status(error: unknown): number {
+  if (error && typeof error === "object" && "$metadata" in error) {
+    const metadata = error.$metadata;
+    if (metadata && typeof metadata === "object" && "httpStatusCode" in metadata && typeof metadata.httpStatusCode === "number") return metadata.httpStatusCode;
+  }
+  return 502;
+}
+
+function r2Error(error: unknown): PrivateStorageError {
+  const status = r2Status(error);
+  return new PrivateStorageError(status, status === 404 ? "Stored media was not found." : "Private storage request failed.");
+}
 
 function encodePath(value: string) {
   return value.split("/").map(encodeURIComponent).join("/");
@@ -105,7 +170,21 @@ async function boundedBytes(response: Response, maxBytes: number): Promise<Buffe
   return Buffer.concat(chunks, length);
 }
 
-export async function createPrivateUploadUrl(bucket: string, objectKey: string): Promise<string> {
+export async function createPrivateUploadUrl(bucket: string, objectKey: string, contentType?: string, contentLength?: number, provider?: PrivateStorageProvider): Promise<string> {
+  if (storageProvider(provider) === "r2") {
+    if (!contentType || !/^audio\/(?:mpeg|wav|mp4|ogg|webm)$/.test(contentType) || !Number.isSafeInteger(contentLength) || contentLength! < 16 || contentLength! > 30 * 1024 * 1024) {
+      throw new Error("R2 signed call uploads require an allowed audio type and size up to 30 MiB.");
+    }
+    try {
+      return await getSignedUrl(r2Client(), new PutObjectCommand({
+        Bucket: bucket, Key: objectKey, ContentType: contentType, ContentLength: contentLength, IfNoneMatch: "*",
+      }), {
+        expiresIn: 900,
+        signableHeaders: new Set(["content-type", "content-length", "if-none-match"]),
+        unhoistableHeaders: new Set(["if-none-match"]),
+      });
+    } catch (error) { throw r2Error(error); }
+  }
   const path = encodePath(objectKey);
   const response = await storageRequest(`object/upload/sign/${encodeURIComponent(bucket)}/${path}`, {
     method: "POST",
@@ -122,8 +201,15 @@ export async function createPrivateUploadUrl(bucket: string, objectKey: string):
   return url.toString();
 }
 
-export async function createPrivateDownloadUrl(bucket: string, objectKey: string, expiresInSeconds = 900, download = false): Promise<string> {
+export async function createPrivateDownloadUrl(bucket: string, objectKey: string, expiresInSeconds = 900, download = false, provider?: PrivateStorageProvider): Promise<string> {
   if (!Number.isInteger(expiresInSeconds) || expiresInSeconds < 1 || expiresInSeconds > 900) throw new Error("Private download URL lifetime must be between 1 and 900 seconds.");
+  if (storageProvider(provider) === "r2") {
+    try {
+      return await getSignedUrl(r2Client(), new GetObjectCommand({
+        Bucket: bucket, Key: objectKey, ResponseContentDisposition: download ? "attachment" : "inline",
+      }), { expiresIn: expiresInSeconds });
+    } catch (error) { throw r2Error(error); }
+  }
   const path = encodePath(objectKey);
   const response = await storageRequest(`object/sign/${encodeURIComponent(bucket)}/${path}`, {
     method: "POST",
@@ -141,7 +227,34 @@ export async function createPrivateDownloadUrl(bucket: string, objectKey: string
   return url.toString();
 }
 
-export async function readPrivateObject(bucket: string, objectKey: string, maxBytes: number): Promise<Buffer> {
+export async function readPrivateObject(bucket: string, objectKey: string, maxBytes: number, provider?: PrivateStorageProvider): Promise<Buffer> {
+  if (storageProvider(provider) === "r2") {
+    let response;
+    try { response = await r2Client().send(new GetObjectCommand({ Bucket: bucket, Key: objectKey })); }
+    catch (error) { throw r2Error(error); }
+    const limit = Math.min(maxBytes, MAX_STORAGE_RESPONSE_BYTES);
+    if (response.ContentLength !== undefined && response.ContentLength > limit) {
+      if (response.Body && "destroy" in response.Body && typeof response.Body.destroy === "function") response.Body.destroy();
+      throw new PrivateStorageError(413, "Stored media exceeds its size limit.");
+    }
+    if (!response.Body) throw new PrivateStorageError(502);
+    const chunks: Uint8Array[] = [];
+    let length = 0;
+    try {
+      for await (const chunk of response.Body as AsyncIterable<Uint8Array>) {
+        length += chunk.byteLength;
+        if (length > limit) {
+          if ("destroy" in response.Body && typeof response.Body.destroy === "function") response.Body.destroy();
+          throw new PrivateStorageError(413, "Stored media exceeds its size limit.");
+        }
+        chunks.push(chunk);
+      }
+    } catch (error) {
+      if (error instanceof PrivateStorageError) throw error;
+      throw r2Error(error);
+    }
+    return Buffer.concat(chunks, length);
+  }
   const response = await storageRequest(`object/authenticated/${encodeURIComponent(bucket)}/${encodePath(objectKey)}`);
   if (!response.ok) {
     if (response.status === 404) throw new PrivateStorageError(404, "Stored media was not found.");
@@ -150,9 +263,25 @@ export async function readPrivateObject(bucket: string, objectKey: string, maxBy
   return boundedBytes(response, Math.min(maxBytes, MAX_STORAGE_RESPONSE_BYTES));
 }
 
-export async function uploadPrivateObjectIfAbsent(bucket: string, objectKey: string, bytes: Buffer, contentType: string): Promise<"uploaded" | "already-matching"> {
+export async function uploadPrivateObjectIfAbsent(bucket: string, objectKey: string, bytes: Buffer, contentType: string, provider?: PrivateStorageProvider): Promise<"uploaded" | "already-matching"> {
+  if (storageProvider(provider) === "r2") {
+    if (bytes.length > MAX_STORAGE_RESPONSE_BYTES) throw new PrivateStorageError(413, "Stored media exceeds its size limit.");
+    try {
+      await r2Client().send(new PutObjectCommand({
+        Bucket: bucket, Key: objectKey, Body: new Uint8Array(bytes), ContentType: contentType, ContentLength: bytes.length, IfNoneMatch: "*",
+      }));
+    } catch (error) {
+      if (![409, 412].includes(r2Status(error))) throw r2Error(error);
+      const existing = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES, "r2");
+      if (existing.equals(bytes)) return "already-matching";
+      throw new Error("A private storage object already exists with different contents.");
+    }
+    const saved = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES, "r2");
+    if (!saved.equals(bytes)) throw new Error("Private storage checksum verification failed.");
+    return "uploaded";
+  }
   try {
-    const existing = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES);
+    const existing = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES, "supabase");
     if (existing.equals(bytes)) return "already-matching";
     throw new Error("A private storage object already exists with different contents.");
   } catch (error) {
@@ -167,17 +296,21 @@ export async function uploadPrivateObjectIfAbsent(bucket: string, objectKey: str
   if (!response.ok) {
     // A concurrent uploader may have won. Never overwrite; compare the object.
     if (response.status === 409 || response.status === 400) {
-      const existing = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES);
+      const existing = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES, "supabase");
       if (existing.equals(bytes)) return "already-matching";
     }
     throw new PrivateStorageError(response.status);
   }
-  const saved = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES);
+  const saved = await readPrivateObject(bucket, objectKey, MAX_STORAGE_RESPONSE_BYTES, "supabase");
   if (!saved.equals(bytes)) throw new Error("Private storage checksum verification failed.");
   return "uploaded";
 }
 
 export async function removePrivateObject(bucket: string, objectKey: string): Promise<void> {
+  if (getPrivateStorageProvider() === "r2") {
+    try { await r2Client().send(new DeleteObjectCommand({ Bucket: bucket, Key: objectKey })); return; }
+    catch (error) { throw r2Error(error); }
+  }
   const response = await storageRequest(`object/${encodeURIComponent(bucket)}`, {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
@@ -189,6 +322,7 @@ export async function removePrivateObject(bucket: string, objectKey: string): Pr
 export type ListedStorageObject = { name: string; id: string | null; metadata?: unknown };
 
 export async function listPrivateObjects(bucket: string, prefix: string): Promise<ListedStorageObject[]> {
+  if (getPrivateStorageProvider() === "r2") throw new Error("Use recursive listing for R2 object keys.");
   const results: ListedStorageObject[] = [];
   const pageSize = 100;
   for (let offset = 0; ; offset += pageSize) {
@@ -207,6 +341,19 @@ export async function listPrivateObjects(bucket: string, prefix: string): Promis
 }
 
 export async function listPrivateObjectsRecursively(bucket: string, prefix: string): Promise<string[]> {
+  if (getPrivateStorageProvider() === "r2") {
+    const keys: string[] = [];
+    let continuationToken: string | undefined;
+    do {
+      let result;
+      try { result = await r2Client().send(new ListObjectsV2Command({ Bucket: bucket, Prefix: `${prefix.replace(/\/$/, "")}/`, ContinuationToken: continuationToken })); }
+      catch (error) { throw r2Error(error); }
+      for (const item of result.Contents ?? []) if (item.Key) keys.push(item.Key);
+      continuationToken = result.IsTruncated ? result.NextContinuationToken : undefined;
+      if (result.IsTruncated && !continuationToken) throw new PrivateStorageError(502);
+    } while (continuationToken);
+    return keys;
+  }
   const keys: string[] = [];
   const pending = [prefix.replace(/\/$/, "")];
   while (pending.length) {

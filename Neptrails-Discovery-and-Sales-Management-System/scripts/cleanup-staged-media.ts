@@ -4,7 +4,7 @@ import { getCallAudioBucket, getPrivateStorageProvider, listPrivateObjectsRecurs
 const apply = process.argv.includes("--apply");
 if (process.argv.some((arg) => !["--apply", "--dry-run"].includes(arg) && arg.startsWith("--"))) throw new Error("Use --dry-run or --apply.");
 if (process.argv.includes("--apply") && process.argv.includes("--dry-run")) throw new Error("Choose only one cleanup mode.");
-if (getPrivateStorageProvider() !== "supabase") throw new Error("Staged-object cleanup requires STORAGE_PROVIDER=supabase.");
+if (getPrivateStorageProvider() === "local") throw new Error("Staged-object cleanup requires a cloud STORAGE_PROVIDER.");
 
 async function main() {
   const referenced = new Set((await prisma.contactCall.findMany({ select: { storageKey: true } })).map((call) => call.storageKey));

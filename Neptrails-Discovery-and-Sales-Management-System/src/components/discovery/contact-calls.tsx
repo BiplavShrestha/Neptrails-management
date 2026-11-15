@@ -132,14 +132,14 @@ export function ContactCalls({ discoveryId, listHref, permissions, actorId, onDa
       const metadata = { calledAt: toIso(String(values.get("calledAt"))), contactName: String(values.get("contactName")), direction: values.get("direction"), consentConfirmed: values.get("consent") === "on", consentNote: String(values.get("consentNote")), consentAt: toIso(String(values.get("consentAt"))) };
       const extension = selectedAudio.name.split(".").at(-1)?.toLowerCase();
       if (!extension || !["mp3", "wav", "m4a", "ogg", "webm"].includes(extension)) throw new Error("Use a WAV, MP3, M4A, Ogg or Opus WebM recording.");
-      const prepared = await requestJson<{ provider: "local" | "supabase"; storageKey?: string; signedUrl?: string }>(`${endpoint}/upload/prepare`, {
+      const prepared = await requestJson<{ provider: "local" | "supabase" | "r2"; storageKey?: string; signedUrl?: string }>(`${endpoint}/upload/prepare`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ metadata, fileSize: selectedAudio.size, extension }),
       });
       let result: { id: string };
-      if (prepared.provider === "supabase" && prepared.storageKey && prepared.signedUrl) {
+      if (prepared.provider !== "local" && prepared.storageKey && prepared.signedUrl) {
         const contentTypeByExtension: Record<string, string> = { mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", ogg: "audio/ogg", webm: "audio/webm" };
-        const uploaded = await fetch(prepared.signedUrl, { method: "PUT", headers: { "Content-Type": contentTypeByExtension[extension] }, body: selectedAudio });
+        const uploaded = await fetch(prepared.signedUrl, { method: "PUT", headers: { "Content-Type": contentTypeByExtension[extension], ...(prepared.provider === "r2" ? { "If-None-Match": "*" } : {}) }, body: selectedAudio });
         if (!uploaded.ok) throw new Error("The private recording upload did not complete. You can retry the upload.");
         result = await requestJson<{ id: string }>(`${endpoint}/upload/finalize`, {
           method: "POST", headers: { "Content-Type": "application/json" },
