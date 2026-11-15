@@ -9,7 +9,7 @@
     "cleanup-staged-media": "tsx scripts/cleanup-staged-media.ts",
     "area-detection-worker": "node --env-file=.env --import tsx scripts/area-detection-worker.ts",
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "prisma generate && next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "test": "npm run test:bootstrap && npm run test:auth && npm run test:password-change && npm run test:user-management && npm run test:task8 && npm run test:task9 && npm run test:task10 && npm run test:task11 && npm run test:task12 && npm run test:task13 && npm run test:task14 && npm run test:task15 && npm run test:task16 && npm run test:task17 && npm run test:sales-import && npm run test:calls && npm run test:marketing && npm run test:trail-routes",

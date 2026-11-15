@@ -172,6 +172,8 @@ credential-free template for new local installs. Vercel Production does not read
 your local `.env`: set its values in the Vercel project's Environment Variables
 settings. Production `DATABASE_URL` and `DIRECT_URL` must point to the Supabase
 project, not local PostgreSQL. Do not copy `NODE_ENV=development` into Vercel.
+`npm run build` generates Prisma Client before the Next.js build, including on
+Vercel when its default Build Command is used.
 
 The bootstrap prompts for the first administrator; no default credentials are
 provided. Do not run migrations or the seed against a production database as a
