@@ -9,7 +9,7 @@ Updated November 15, 2026.
 - Keep the application's existing email/password, Argon2id, database sessions, and role checks. Supabase Auth is not part of this design.
 - Use private Supabase Storage for images and call recordings in production. The application supports this backend while retaining local-file mode for development; production still requires bucket setup, environment configuration, and reviewed media migration.
 
-This is a local deployment plan, not a deployed application. No Vercel or Supabase account was connected, no project or bucket was created, no database was migrated, and no data or media was uploaded.
+This remains a deployment plan, not a live application. The hosting code is in [draft PR #2](https://github.com/BiplavShrestha/Neptrails-Discovery-and-Sales-Management-System/pull/2). A Vercel project and a Supabase project have been created, but the Vercel build shown so far used the older `main` revision and failed. PostGIS setup is in progress; bucket creation, environment configuration, database restore, and media copy have not been verified. No source records or media have been removed.
 
 ## What needs to change before production
 
@@ -53,7 +53,7 @@ Do not point Vercel Preview deployments at production data. Either disable Previ
 
 This app uses Prisma and its own authorization; it does not use Supabase Auth or the Supabase Data API. Supabase recommends disabling the Data API when Prisma is the only database interface; confirm that choice against any future Storage integration before applying it. [Supabase Prisma guide](https://supabase.com/docs/guides/database/prisma).
 
-Enable PostGIS in the Supabase Dashboard under **Database → Extensions**, in a dedicated non-public schema such as `extensions` or `gis`, before running migrations. Supabase recommends keeping PostGIS out of `public`. The existing initial migration contains `CREATE EXTENSION IF NOT EXISTS postgis;`, and the application uses unqualified `geography`, `geometry`, and `ST_*` names. Pre-enabling the extension prevents that migration from installing it into `public`. Verify the selected schema is on the actual application database role's search path; Supabase documents `extensions` in the default `postgres` role's search path, but a custom login role or a different dedicated schema needs explicit setup and testing. Do not relocate an installed extension on a database with dependent spatial columns as a setup shortcut. See [Supabase PostGIS setup](https://supabase.com/docs/guides/database/extensions/postgis).
+Enable PostGIS in the Supabase Dashboard under **Database → Extensions**, in the dedicated `extensions` schema before creating the app schema. Supabase recommends keeping PostGIS out of `public`. The existing initial migration contains `CREATE EXTENSION IF NOT EXISTS postgis;`, and the application uses unqualified `geography`, `geometry`, and `ST_*` names. Pre-enabling the extension prevents that migration from installing it into `public` on a fresh install. Verify `extensions` is on the actual application database role's search path; a custom login role needs explicit setup and testing. Do not relocate an installed extension on a database with dependent spatial columns as a setup shortcut. See [Supabase PostGIS setup](https://supabase.com/docs/guides/database/extensions/postgis).
 
 Use the connection strings copied from the Supabase Dashboard's **Connect** panel; do not construct the pooler host by hand. For this Prisma 6 application, the current `prisma/schema.prisma` already has a `directUrl` field:
 
@@ -80,35 +80,48 @@ Set `STORAGE_PROVIDER=supabase`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABAS
 
 Set `CRON_SECRET` in the Vercel Production environment for the area-detection schedule. Vercel adds it as the Bearer authorization header; keep it server-side. Configure `NOMINATIM_ENABLED`, `NOMINATIM_BASE_URL`, and a descriptive `NOMINATIM_USER_AGENT` plus contact email as required by the configured provider. Keep `NOMINATIM_ENABLED=false` until provider policy and contact details are reviewed. Leave `AREA_BACKFILL_ENABLED=false` and `AREA_BACKFILL_PUBLIC_CONFIRMED=false` unless a separately reviewed backfill is deliberately enabled.
 
-### 4. Validate a blank staging database
+### 4. Choose the database setup route
 
-On a new, empty staging project, enable PostGIS first, then run the existing reviewed migrations with `npx prisma migrate deploy` using `DIRECT_URL`. Inspect the migration SQL before applying it, and verify the extension schema, geography/geometry columns, and GIST indexes. Run the existing seed only for roles, permissions, and Discovery Types. Create the initial Super Admin separately with `npm run bootstrap-admin` against the intended database; no default credentials are provided.
+**Fresh install only, with no existing records to move:** Enable PostGIS first, inspect the migration SQL, and run `npx prisma migrate deploy` using `DIRECT_URL` against an empty database. Then run the seed for roles, permissions, and Discovery Types and create the first Super Admin with `npm run bootstrap-admin`. This route creates a new, empty app. **Do not use it for the existing local Discovery records.**
 
-Run the application's build and relevant authentication, GIS, call, media, and data-preservation checks against staging before connecting staff. Do not run `prisma migrate reset`, point local integration tests at production, or use a Vercel build as a place to mutate the database.
+**Existing local records, selected for this deployment:** Preserve the complete source database, including users, roles, call records and transcripts, deletion/recovery history, workflow migration history, and the generated `fid` sequence. The local source has been backed up to a protected, Git-ignored custom-format PostgreSQL archive. Pause source writes for the final snapshot; refresh the backup if records changed after the first one. Do not run the seed, `bootstrap-admin`, or all Prisma migrations on the empty Supabase target before this restore. Two existing migrations derive trail-route relationships and workflow/status history from rows present at migration time; applying them to an empty target would skip that work, and the installed status trigger can reject a later data-only load. See `20261014210000_managed_trail_routes` and `20261101101000_four_state_workflow_data` under `prisma/migrations/`.
 
-### 5. Plan data and media migration separately
+Prepare a reviewed, app-only restore from the protected archive. First inspect its `pg_restore --list` table of contents and select only the application's `public` objects and data, including `_prisma_migrations` and `Discovery_fid_seq`. Save the reviewed selection as a `--use-list` file, render each section to a private SQL preview, and review the selected objects and SQL before applying that section. Exclude source PostGIS extension entries, `spatial_ref_sys` data, any `tiger`/`topology` objects, and every Supabase-managed schema (`auth`, `storage`, and others). Review any source `public` schema creation or grants against Supabase's existing `public` schema. Never use `--clean`, `--create`, or a whole-database restore against Supabase. Keep owner and ACL commands out with `--no-owner --no-acl`, and stop on errors with `--exit-on-error`. [PostgreSQL `pg_restore` reference](https://www.postgresql.org/docs/16/app-pgrestore.html).
 
-The README records 261 development Discovery rows imported from a reviewed handover and 583 private local images. It does not establish which database or records the user wants promoted to production. Before data migration, identify the approved source database and media root; make a protected database backup and media inventory; test an additive restore into separate Supabase staging; compare row IDs/counts and media checksums; then keep the source available for rollback until the destination is reviewed. Run `npm run migrate-private-media -- --dry-run` before the reviewed `--apply` copy. Preserve call transcripts, deletion history, and the media associated with recoverable recordings.
+Restore the selected application objects in three reviewed phases:
+
+1. **Pre-data schema:** Generate SQL for `--section=pre-data` from the reviewed selection file and inspect its full diff before applying it. The local dump currently qualifies three spatial columns as `public.geography` or `public.geometry`; the Supabase target places PostGIS in `extensions`. Change those three type references to `extensions.geography` or `extensions.geometry` in the reviewed copy. Confirm any other qualified PostGIS references and the target role's `search_path` explicitly; do not make a broad text replacement in the private archive.
+2. **Data:** Load only selected app table data and sequence values with `--section=data` after the tables exist. Include the source `_prisma_migrations` history, users, roles, records, and `Discovery_fid_seq` value. Inspect the selected data objects and row-count plan before applying; keep raw data and SQL outputs in a private, Git-ignored location. Do not use `--disable-triggers` to bypass constraints; PostgreSQL requires superuser privileges for that option.
+3. **Post-data schema:** Review and apply the selected `--section=post-data` indexes, foreign keys, constraints, and triggers after the rows are loaded. Check every error rather than continuing a partial restore. PostgreSQL defines the three sections so the data is loaded before most constraints and triggers. [PostgreSQL restore sections](https://www.postgresql.org/docs/16/app-pgrestore.html).
+
+Rehearse this on the separate staging project before any production cutover. Compare counts and stable IDs for every application table with the final source snapshot; inspect `_prisma_migrations` with `prisma migrate status` before running any future migration; verify `Discovery_fid_seq` would allocate a value above the highest existing `fid`; and exercise spatial types, GIST indexes, and representative `ST_*` queries through the actual Prisma runtime role. Confirm at least one active Super Admin can sign in. Do not run `prisma migrate reset`, point local integration tests at production, or use a Vercel build to mutate the database.
+
+### 5. Copy and verify existing private media
+
+The user selected the existing local records and media for hosting. The inspected local snapshot had 266 Discovery rows, 583 photos, 24 call rows, and 24 call audio files; these counts may change before the final snapshot. A private media archive and a 607-file SHA-256 manifest have been made locally. Keep these and the original files available for rollback. After creating the two private Supabase buckets, run `npm run migrate-private-media -- --dry-run` against the approved source database and local media. Review its references, missing-file findings, and target-bucket plan before the additive `--apply` copy. Verify the destination objects and checksums, including recoverable calls, while preserving database media keys and source files.
 
 ## Launch checklist
 
-- [ ] Confirm the approved source database and which current records belong in production.
+- [x] User selected the existing local Discovery records and photos for hosting; confirm a final source snapshot before cutover.
 - [ ] Choose Supabase project region, Vercel project/team, production domain, and staging strategy.
 - [ ] Choose a Vercel plan whose terms permit commercial use and confirm the account owner accepts any associated cost.
 - [ ] Create staging projects and configure server-side variables without exposing secrets.
-- [ ] Enable PostGIS in `extensions`, then verify all migrations and GIS queries on empty staging.
+- [ ] Enable PostGIS in `extensions`; for the selected existing-data route, review and rehearse the selective app-only pre-data, data, and post-data restore instead of migrating an empty target first.
+- [ ] Verify restored table counts/IDs, `_prisma_migrations`, the `Discovery_fid_seq` next value, Super Admin access, and GIS queries through the runtime role.
 - [ ] Create private buckets and configure project-wide and bucket upload limits to at least 64 MiB for images and 30 MiB for audio.
 - [ ] Run and review `npm run migrate-private-media -- --dry-run`; only then run the checksum-verified additive `--apply` copy against the approved source and destination.
 - [ ] Verify call uploads, finalization, private playback, 15-minute signed URL expiry, and recovery behavior in staging.
 - [ ] Set a random Production `CRON_SECRET`, review Nominatim provider settings, and confirm the once-per-minute `/api/cron/area-detection` schedule is supported by the selected commercial Vercel plan.
 - [ ] Keep the local polling worker for development and leave purge cleanup unscheduled.
-- [ ] Review and test a backed-up data migration into staging; confirm source data and recovery history.
+- [ ] Review and test the backed-up database restore into staging; confirm source data and recovery history remain intact.
 - [ ] Review the production environment, access controls, backups, and rollback before first production deploy.
 
 ## Local evidence reviewed
 
 - `prisma/schema.prisma` uses PostgreSQL and PostGIS types and has `DATABASE_URL` + `DIRECT_URL`.
 - `prisma/migrations/20261005131313_init/migration.sql` enables PostGIS without an explicit schema and creates spatial indexes.
+- `prisma/migrations/20261014210000_managed_trail_routes/migration.sql` derives route relationships from existing rows; `20261101101000_four_state_workflow_data/migration.sql` derives workflow/status history and adds the current-status trigger.
+- The protected source dump's reviewed schema view qualifies three spatial columns with `public.geometry`/`public.geography`; this must be adapted to target `extensions` before restore.
 - `src/lib/db/prisma.ts` creates one module-scoped Prisma client.
 - `src/server/discoveries/discovery-images.ts` reads private Supabase objects or local originals and uses Sharp to make private previews.
 - `src/server/calls/audio-storage.ts` supports local files and bounded reads from private Storage; call uploads retain the 30 MiB limit.
@@ -121,6 +134,7 @@ The README records 261 development Discovery rows imported from a reviewed hando
 - [Supabase Prisma](https://supabase.com/docs/guides/database/prisma)
 - [Supabase database connection methods](https://supabase.com/docs/guides/database/connecting-to-postgres)
 - [Supabase PostGIS](https://supabase.com/docs/guides/database/extensions/postgis)
+- [PostgreSQL 16 `pg_restore` options and sections](https://www.postgresql.org/docs/16/app-pgrestore.html)
 - [Supabase private Storage downloads](https://supabase.com/docs/guides/storage/serving/downloads)
 - [Supabase signed upload URLs](https://supabase.com/docs/reference/javascript/storage-from-createsigneduploadurl)
 - [Supabase signed download URLs](https://supabase.com/docs/reference/javascript/storage-from-createsignedurl)
