@@ -5,8 +5,8 @@
   "scripts": {
     "bootstrap-admin": "tsx scripts/bootstrap-admin.ts",
     "purge-deleted": "tsx scripts/purge-deleted.ts",
-    "migrate-private-media": "node --env-file=.env --import tsx scripts/migrate-private-media.ts",
-    "cleanup-staged-media": "node --env-file=.env --import tsx scripts/cleanup-staged-media.ts",
+    "migrate-private-media": "NODE_PATH=./node_modules/next/dist/compiled NODE_OPTIONS=--conditions=react-server node --env-file=.env --import tsx scripts/migrate-private-media.ts",
+    "cleanup-staged-media": "NODE_PATH=./node_modules/next/dist/compiled NODE_OPTIONS=--conditions=react-server node --env-file=.env --import tsx scripts/cleanup-staged-media.ts",
     "area-detection-worker": "node --env-file=.env --import tsx scripts/area-detection-worker.ts",
     "dev": "next dev",
     "build": "prisma generate && next build --webpack",
