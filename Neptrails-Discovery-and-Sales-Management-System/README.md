@@ -191,9 +191,12 @@ migrated. See the [deployment guide](reference/vercel-supabase-deployment-202611
 for R2 setup, reviewed data restore, media copy, and launch checks. Keep R2 access
 keys server-side as individual Vercel environment variables, never in Git or a
 hosted `.env` file. Supabase Storage buckets are not needed for this design.
-Area detection has a once-per-minute Vercel Cron route protected by `CRON_SECRET`;
-the local polling worker remains available for development. The schedule requires
-a Vercel plan that permits commercial use and once-per-minute cron cadence.
+Area detection has a protected cron route, but no Vercel Cron schedule is
+configured for the current Hobby Preview. Queued automatic area suggestions and
+retries will wait until a supported scheduler is configured; manual area
+assignment remains available. The local polling worker remains available for
+development. A production schedule needs a plan that supports its cadence and
+commercial use.
 
 ## Custom Data
 
