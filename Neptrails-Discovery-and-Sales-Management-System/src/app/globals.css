@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page-background: #f8fafc;
+  --page-foreground: #0f172a;
+  --chart-discoveries: #0284c7;
+  --chart-contacts: #047857;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-background: #020617;
+  --page-foreground: #f1f5f9;
+  --chart-discoveries: #38bdf8;
+  --chart-contacts: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--page-background);
+  color: var(--page-foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+input, select, textarea {
+  accent-color: #059669;
+}
+
+::selection {
+  background: #059669;
+  color: white;
+}
