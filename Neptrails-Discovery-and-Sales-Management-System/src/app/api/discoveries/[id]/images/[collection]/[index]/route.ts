@@ -2,9 +2,9 @@ import "@/server/storage/private-storage.server";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { IMAGE_COLLECTIONS } from "@/lib/discovery-fields";
-import { authErrorResponse } from "@/server/auth/api-response";
+import { authErrorResponse, noStoreJson } from "@/server/auth/api-response";
 import { getAuthenticatedRequestUser } from "@/server/auth/request-user";
-import { readDiscoveryImage } from "@/server/discoveries/discovery-images";
+import { DiscoveryImageSourceError, readDiscoveryImage } from "@/server/discoveries/discovery-images";
 import { validationError } from "../../../../request";
 
 export const runtime = "nodejs";
@@ -33,6 +33,16 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       "Content-Disposition": 'inline; filename="discovery-image.webp"',
     } });
   } catch (error) {
+    if (error instanceof DiscoveryImageSourceError) {
+      // Do not log the record ID, object key, credentials, or decoder details.
+      console.error("Discovery image preview failed", {
+        stage: error.stage,
+        storageStatus: error.storageStatus ?? null,
+      });
+      return noStoreJson({
+        error: { code: "DISCOVERY_IMAGE_UNAVAILABLE", message: "Image is temporarily unavailable." },
+      }, 500);
+    }
     return authErrorResponse(error);
   }
 }

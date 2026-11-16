@@ -8,7 +8,7 @@ import type { PrismaClient } from "@prisma/client";
 import { GET } from "@/app/api/discoveries/[id]/images/[collection]/[index]/route";
 import { AuthError } from "@/server/auth/errors";
 import type { AuthUser } from "@/server/auth/types";
-import { readDiscoveryImage } from "./discovery-images";
+import { DiscoveryImageSourceError, readDiscoveryImage } from "./discovery-images";
 import { firstDiscoveryImage, localImageReference } from "@/lib/discovery-fields";
 
 const id = "00000000-0000-4000-8000-000000000004";
@@ -60,4 +60,22 @@ test("image service returns bounded previews and safely rejects missing files, s
     await large.truncate(64 * 1024 * 1024 + 1); await large.close();
     await assert.rejects(readDiscoveryImage(clientFor(["Photos/large.jpg"]), actor, id, "photos", 0, "thumb", root), isError("DISCOVERY_IMAGE_NOT_FOUND"));
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test("cloud image configuration failures are distinct from missing images", async () => {
+  const previousProvider = process.env.STORAGE_PROVIDER;
+  const previousAccountId = process.env.R2_ACCOUNT_ID;
+  process.env.STORAGE_PROVIDER = "r2";
+  process.env.R2_ACCOUNT_ID = "";
+  try {
+    await assert.rejects(
+      readDiscoveryImage(clientFor(["Photos/a.jpg"]), actor, id, "photos", 0, "thumb"),
+      (error: unknown) => error instanceof DiscoveryImageSourceError && error.stage === "storage-config",
+    );
+  } finally {
+    if (previousProvider === undefined) delete process.env.STORAGE_PROVIDER;
+    else process.env.STORAGE_PROVIDER = previousProvider;
+    if (previousAccountId === undefined) delete process.env.R2_ACCOUNT_ID;
+    else process.env.R2_ACCOUNT_ID = previousAccountId;
+  }
 });

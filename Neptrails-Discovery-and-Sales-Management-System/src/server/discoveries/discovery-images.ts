@@ -5,10 +5,20 @@ import sharp from "sharp";
 import { IMAGE_COLLECTIONS, localImageReference, type ImageCollection } from "@/lib/discovery-fields";
 import { assertPasswordChangeState, assertPermission } from "@/server/auth/current-user";
 import { AuthError } from "@/server/auth/errors";
-import { getImageBucket, getPrivateStorageProvider, readPrivateObject } from "@/server/storage/private-storage";
+import { getImageBucket, getPrivateStorageProvider, PrivateStorageError, readPrivateObject, type PrivateStorageProvider } from "@/server/storage/private-storage";
 import type { AuthUser } from "@/server/auth/types";
 
 const MAX_SOURCE_BYTES = 64 * 1024 * 1024; // The reviewed handover includes a 48 MB PNG.
+
+export class DiscoveryImageSourceError extends Error {
+  constructor(
+    readonly stage: "storage-config" | "storage-read" | "render",
+    readonly storageStatus?: number,
+  ) {
+    super("Discovery image source is unavailable.");
+    this.name = "DiscoveryImageSourceError";
+  }
+}
 
 export async function readDiscoveryImage(
   client: Pick<PrismaClient, "discovery">,
@@ -33,10 +43,15 @@ export async function readDiscoveryImage(
   const reference = Array.isArray(entries) ? localImageReference(entries[index]) : null;
   if (!reference) throw imageNotFound();
 
+  let provider: PrivateStorageProvider | undefined;
+  let stage: DiscoveryImageSourceError["stage"] = "storage-config";
   try {
+    provider = getPrivateStorageProvider();
     let source: string | Buffer;
-    if (getPrivateStorageProvider() !== "local") {
-      source = await readPrivateObject(getImageBucket(), reference, MAX_SOURCE_BYTES);
+    if (provider !== "local") {
+      const bucket = getImageBucket();
+      stage = "storage-read";
+      source = await readPrivateObject(bucket, reference, MAX_SOURCE_BYTES);
     } else {
       const root = await realpath(imageRoot);
       const filename = await realpath(path.resolve(root, reference));
@@ -46,14 +61,22 @@ export async function readDiscoveryImage(
       if (!info.isFile() || info.size > MAX_SOURCE_BYTES) throw imageNotFound();
       source = filename;
     }
+    stage = "render";
     const image = sharp(source, { limitInputPixels: 268_402_689, animated: false });
     const metadata = await image.metadata();
     if (metadata.format !== "jpeg" && metadata.format !== "png") throw imageNotFound();
     // Small previews strip EXIF and other metadata; original bytes stay private.
     return await image.rotate().resize({ width: size === "thumb" ? 320 : 1600, height: size === "thumb" ? 320 : 1600, fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
-  } catch {
-    // Do not expose absolute paths, decoder internals, or source contents.
-    throw imageNotFound();
+  } catch (error) {
+    if (error instanceof AuthError && error.code === "DISCOVERY_IMAGE_NOT_FOUND") throw error;
+    if (error instanceof PrivateStorageError && error.status === 404) throw imageNotFound();
+    // Keep local path and file failures private, as before. Cloud failures are
+    // distinguishable from genuinely missing objects without exposing details.
+    if (provider === "local") throw imageNotFound();
+    throw new DiscoveryImageSourceError(
+      stage,
+      error instanceof PrivateStorageError ? error.status : undefined,
+    );
   }
 }
 
