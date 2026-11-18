@@ -1,5 +1,7 @@
 import { AuthError } from "./errors";
 
+const PRODUCTION_APP_ORIGIN = "https://management.neptrails.com";
+
 export function requireSameOrigin(request: Request): void {
   const origin = request.headers.get("origin");
 
@@ -19,17 +21,21 @@ export function requireSameOrigin(request: Request): void {
     // Vercel supplies these exact hostnames at runtime, without a scheme.
     addVercelPreviewOrigin(allowedOrigins, process.env.VERCEL_URL);
     addVercelPreviewOrigin(allowedOrigins, process.env.VERCEL_BRANCH_URL);
-  } else if (configuredUrl) {
-    try {
-      allowedOrigins.add(new URL(configuredUrl).origin);
-    } catch {
-      // Invalid configuration must not expand the allowlist.
-    }
   } else {
-    try {
-      allowedOrigins.add(new URL(request.url).origin);
-    } catch {
-      // An invalid request URL is rejected below.
+    allowedOrigins.add(PRODUCTION_APP_ORIGIN);
+
+    if (configuredUrl) {
+      try {
+        allowedOrigins.add(new URL(configuredUrl).origin);
+      } catch {
+        // Invalid configuration must not expand the allowlist.
+      }
+    } else {
+      try {
+        allowedOrigins.add(new URL(request.url).origin);
+      } catch {
+        // An invalid request URL is rejected below.
+      }
     }
   }
 
