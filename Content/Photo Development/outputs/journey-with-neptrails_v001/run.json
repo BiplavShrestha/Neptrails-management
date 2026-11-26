@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "topic": "journey with neptrails",
+  "jobs": [
+    {
+      "id": "story-poster",
+      "code": "Original",
+      "name": "Trail Junction Story",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "story-poster",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/outputs/trail-junction-map-guide_v002/photo.png",
+          "sha256": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3"
+        }
+      ],
+      "prompt_file": "story-poster/prompt.txt"
+    },
+    {
+      "id": "a-cinematic-full-bleed",
+      "code": "A",
+      "name": "Cinematic Full Bleed",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "a-cinematic-full-bleed",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/a-cinematic-full-bleed.jpg",
+          "sha256": "68faf6f7e57e2b90ad4aec742da1526b4100df8ada287daa48254dfa46611944"
+        }
+      ],
+      "prompt_file": "a-cinematic-full-bleed/prompt.txt"
+    },
+    {
+      "id": "b-phone-hero",
+      "code": "B",
+      "name": "Phone Hero",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "b-phone-hero",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/b-phone-hero.jpg",
+          "sha256": "c26da40a2a5c7cda294bcf0a832098465a592c83b39ba164de6c50bef63b7764"
+        }
+      ],
+      "prompt_file": "b-phone-hero/prompt.txt"
+    },
+    {
+      "id": "d-three-panel-comic",
+      "code": "D",
+      "name": "Three-Panel Comic",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "d-three-panel-comic",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/d-three-panel-comic.jpg",
+          "sha256": "a46718a40ad3929ae5a4bdc50a25f4dd750408fe2d0853e1567c0e9fbb36dcd5"
+        }
+      ],
+      "prompt_file": "d-three-panel-comic/prompt.txt"
+    },
+    {
+      "id": "g-topo-map-diorama",
+      "code": "G",
+      "name": "Topo Map Diorama",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "g-topo-map-diorama",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/g-topo-map-diorama.jpg",
+          "sha256": "424e33d0d88e609322a5914b3ea8da2a09d361f965ba9a2f47733685d1b9686e"
+        }
+      ],
+      "prompt_file": "g-topo-map-diorama/prompt.txt"
+    },
+    {
+      "id": "h-split-screen",
+      "code": "H",
+      "name": "Split Screen",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "h-split-screen",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/h-split-screen.jpg",
+          "sha256": "685c9a5a4ef3a0660eff117690acf5f1dae156697db00d7eb6cdc78da8da57ff"
+        }
+      ],
+      "prompt_file": "h-split-screen/prompt.txt"
+    },
+    {
+      "id": "i-sticker-poster",
+      "code": "I",
+      "name": "Sticker Poster",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "i-sticker-poster",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/i-sticker-poster.jpg",
+          "sha256": "18108a9cf2b6ed96b3a32dedce4df80d78301c9124cd20213f2b295cb341aa1b"
+        }
+      ],
+      "prompt_file": "i-sticker-poster/prompt.txt"
+    },
+    {
+      "id": "j-misty-minimalist",
+      "code": "J",
+      "name": "Misty Minimalist",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "j-misty-minimalist",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+          "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+        }
+      ],
+      "prompt_file": "j-misty-minimalist/prompt.txt"
+    },
+    {
+      "id": "01-plan-the-hike",
+      "code": "01",
+      "name": "Plan the Hike",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "01-plan-the-hike",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/01-plan-the-hike.jpg",
+          "sha256": "29c5498e08bacbafce16f6846661c830ff4a4f61de9a64085b6638441e7168ca"
+        }
+      ],
+      "prompt_file": "01-plan-the-hike/prompt.txt"
+    },
+    {
+      "id": "02-trail-sign-close-up",
+      "code": "02",
+      "name": "Trail Sign Close-up",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "02-trail-sign-close-up",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/02-trail-sign-close-up.jpg",
+          "sha256": "a85624fe72ae60ccf2a11a60a94f6632abacff56cc4ecc011ade226fa4a8c443"
+        }
+      ],
+      "prompt_file": "02-trail-sign-close-up/prompt.txt"
+    },
+    {
+      "id": "04-whats-in-the-pack",
+      "code": "04",
+      "name": "What's in the Pack?",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte identity master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting character artwork",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "horizontal",
+          "role": "user-supplied NepTrails brand artwork",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "04-whats-in-the-pack",
+          "role": "approved layout reference",
+          "path": "Content/Photo Development/themes/references/04-whats-in-the-pack.jpg",
+          "sha256": "da726f6d3f5bbe3844ee27b9da57c441a0feb4b70d4ef9af5cc5ae8a5bf7862f"
+        }
+      ],
+      "prompt_file": "04-whats-in-the-pack/prompt.txt"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "theme": "feed",
+  "review": "Director visually matched the rendered Nepali headline, supporting copy, footer and mascot designs to the brief. Illustrative landscape. Square layout without cropped text.",
+  "generator": "Built-in ImageGen (Content production)",
+  "prompt_sha256": "490268423b5c972cda8b81c1e318fc4fd7376f91d3f7dd6dde79242ad33b6fe8",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "06a88259599741f622d0ad2b493a71754157cbf2f5a7cedc7f84d17da64894a9",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-icon",
+      "role": "supporting reference",
+      "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+    }
+  ],
+  "exports": {
+    "photo.png": "25f4e18b470f505e243e620ea062505cfe5e0824b7d1c3c371e82d93477b78aa",
+    "photo.jpg": "130ddede997107ca4bc1a9355e11ba9009cd4f318ecdb4423e5dcb2cfbafe6a1"
+  }
+}

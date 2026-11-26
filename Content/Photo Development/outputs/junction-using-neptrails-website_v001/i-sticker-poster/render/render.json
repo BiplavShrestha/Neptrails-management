@@ -1,0 +1,53 @@
+{
+  "theme": "i-sticker-poster",
+  "review": "Visual review: only Nepte and Nepti, fictional junction, illustrative website map, legible draft Nepali, theme layout; exact supplied horizontal logo composited. Fluent Nepali signoff remains pending.",
+  "generator": "Built-in ImageGen + exact supplied logo overlay",
+  "prompt_sha256": "9946e365ad1ab714d4941b35af7bdefd042d09b7d1930b0e0f9d7cacdaf7a614",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "618b0f25eac0237705bd093284ff889ca00c731c35f807b30e779344d6059d0c",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "i-sticker-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/i-sticker-poster.jpg",
+      "sha256": "18108a9cf2b6ed96b3a32dedce4df80d78301c9124cd20213f2b295cb341aa1b"
+    }
+  ],
+  "exports": {
+    "photo.png": "bce4252fa92b23a6e3fb6ca7030a4ae2c1f12e6fcce428bbd54acd56033c3df8",
+    "photo.jpg": "c7d57ec8a9ba0b970e68bc5aef6a6edad53e1e841a10288900e305a1cb029a8a"
+  },
+  "brand_overlay": {
+    "asset": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "placement": "top-left badge"
+  },
+  "imagegen_source_sha256": "716e2373794ee7f8455f839b6ffa5fab1b3f64f0cfca566b8b6b9d0348cd37dc"
+}

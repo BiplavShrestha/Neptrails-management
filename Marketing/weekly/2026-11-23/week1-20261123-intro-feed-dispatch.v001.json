@@ -1,0 +1,62 @@
+{
+  "release_id": "rel-aba025f64fd07db8c863ff1e",
+  "release_digest": "aba025f64fd07db8c863ff1ef851b0aaa5e46b5e0ce89362656b674393c06c90",
+  "approved": true,
+  "mode": "executed",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c18d66aa1659191153ce2e97aa0ef137351f044e7b7ed7bc6be881519cff19db",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-aba025f64fd07db8c863ff1e",
+        "target_id": "c18d66aa1659191153ce2e97aa0ef137351f044e7b7ed7bc6be881519cff19db",
+        "channel_id": "6afd430bece6dfde5f0674d7",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:02:08.294391+00:00",
+        "buffer_post": {
+          "id": "6b03d6e1d864a0110525ef85",
+          "status": "scheduled",
+          "dueAt": "2026-11-23T06:15:00.000Z"
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "232ef5d9824f394450e363f66b6dd9f71d4258cfcfedf92233155decfa3662b2",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-aba025f64fd07db8c863ff1e",
+        "target_id": "232ef5d9824f394450e363f66b6dd9f71d4258cfcfedf92233155decfa3662b2",
+        "channel_id": "6b03b7688541f09ecb6f9c7f",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:02:09.572322+00:00",
+        "buffer_post": {
+          "id": "6b03d6e2846b0ee907e971a9",
+          "status": "scheduled",
+          "dueAt": "2026-11-23T06:15:00.000Z"
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "5837122d4ef912ed9b57e99b8d4585a2a64dea031c70fc5688fa15df65380bc1",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-aba025f64fd07db8c863ff1e",
+        "target_id": "5837122d4ef912ed9b57e99b8d4585a2a64dea031c70fc5688fa15df65380bc1",
+        "channel_id": "6b03ca728541f09ecb708058",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:02:10.587486+00:00",
+        "buffer_post": {
+          "id": "6b03d6e3c72676f5e98db422",
+          "status": "scheduled",
+          "dueAt": "2026-11-23T06:15:00.000Z"
+        }
+      }
+    }
+  ]
+}

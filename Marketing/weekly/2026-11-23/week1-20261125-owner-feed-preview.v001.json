@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-d1228379f3e645e5ede2a9e3",
+  "release_digest": "d1228379f3e645e5ede2a9e3b686f4096b25f6ca022e71e7737e6fb9b597ba49",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "9365ac794f977166dd5b819fe97643a7b0786b1e1eb1b9e1eecd8df934bbc771",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईं आफ्नो व्यवसायलाई कसरी चिनाउनुहुन्छ?\n\nहोटल, लज, होमस्टे वा क्याम्पसाइट—तपाईंको ठाउँ र तपाईंले दिने सेवाबारे छोटो परिचयबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र एउटा खास कुरा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-owner/ac0760d44f166a6c9dae47a8bb3ddc1c6b415fb86266db58e2a1523fb06ae618.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "7a1c994369e35da9efaded6d1c929489101c1100b0b3b7acf528f88768ea2d33",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईं आफ्नो व्यवसायलाई कसरी चिनाउनुहुन्छ?\n\nहोटल, लज, होमस्टे वा क्याम्पसाइट—तपाईंको ठाउँ र तपाईंले दिने सेवाबारे छोटो परिचयबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र एउटा खास कुरा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-owner/ac0760d44f166a6c9dae47a8bb3ddc1c6b415fb86266db58e2a1523fb06ae618.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "1c0787dd0f3eb12c5ffb28197848445ba3b49e0d636bd4fc2fae5d43779ea31c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईं आफ्नो व्यवसायलाई कसरी चिनाउनुहुन्छ?\n\nहोटल, लज, होमस्टे वा क्याम्पसाइट—तपाईंको ठाउँ र तपाईंले दिने सेवाबारे छोटो परिचयबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र एउटा खास कुरा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-owner/ac0760d44f166a6c9dae47a8bb3ddc1c6b415fb86266db58e2a1523fb06ae618.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "तपाईंको व्यवसायबारे कुरा गर्न चाहनुहुन्छ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

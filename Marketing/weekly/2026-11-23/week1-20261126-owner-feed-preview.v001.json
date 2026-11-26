@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-d0174d5d6e8c577c747f7bf5",
+  "release_digest": "d0174d5d6e8c577c747f7bf56ef8065c0b4f697dfdfdffb07881b14a71603d76",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "fbbed3dfff6c59c73ff02e41386b79695827faecc37d98d766c8888cb2929917",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको व्यवसायबारे यात्रुले के थाहा पाऊन् भन्ने चाहनुहुन्छ?\n\nआफ्नो ठाउँ, सेवाको विशेषता वा व्यवसायको कथा—तपाईंले रोजेको कुरा सुन्न चाहन्छौँ।\n\nकमेन्टमा आफ्नो व्यवसायको परिचय दिनुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-owner/25f4e18b470f505e243e620ea062505cfe5e0824b7d1c3c371e82d93477b78aa.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "9e837b8fd59159fbdc3d70126606a476f1a46ec3cbf1748f2fe1ea7638061923",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको व्यवसायबारे यात्रुले के थाहा पाऊन् भन्ने चाहनुहुन्छ?\n\nआफ्नो ठाउँ, सेवाको विशेषता वा व्यवसायको कथा—तपाईंले रोजेको कुरा सुन्न चाहन्छौँ।\n\nकमेन्टमा आफ्नो व्यवसायको परिचय दिनुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-owner/25f4e18b470f505e243e620ea062505cfe5e0824b7d1c3c371e82d93477b78aa.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "77bc71df982d0fe969f4a8ed18710ea2c057ee9ec04c95377353b348efed7f1c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको व्यवसायबारे यात्रुले के थाहा पाऊन् भन्ने चाहनुहुन्छ?\n\nआफ्नो ठाउँ, सेवाको विशेषता वा व्यवसायको कथा—तपाईंले रोजेको कुरा सुन्न चाहन्छौँ।\n\nकमेन्टमा आफ्नो व्यवसायको परिचय दिनुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-owner/25f4e18b470f505e243e620ea062505cfe5e0824b7d1c3c371e82d93477b78aa.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

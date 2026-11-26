@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-23T05:59:07.795630+00:00",
+  "approver": "user",
+  "response": "ok than approve",
+  "source": "Director reported user instruction after today’s exact caption/title discussion and introduction image preview; Director inspected all four final PNGs",
+  "scope": "User explicitly instructed Director to proceed with today’s content. This record does not claim the user saw a hash or each final channel payload. Director will present exact local preview and execute applicable release approval under that instruction.",
+  "prior_caption_approvals": "caption-approvals.v001.json",
+  "campaign_ids": [
+    "week1-20261123-intro",
+    "week1-20261123-owner"
+  ],
+  "pipeline_approval_executed_by_marketing": false
+}

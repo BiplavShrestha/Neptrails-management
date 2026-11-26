@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { PageContainer, PageHeader } from "@/components/app-shell/page-primitives";
+import { LoadingSkeleton, PageLoadingSkeleton } from "@/components/app-shell/loading-states";
 import { DISCOVERY_FIELD_LABELS, ONBOARDING_LEVELS, onboardingLabel } from "@/lib/discovery-fields";
 import type { ActiveDiscoveryStatus } from "@/lib/discovery-workflow";
 import {
   discoveryListHref,
   discoveryPageHref,
+  normalizeDiscoveryListHref,
+  parseDiscoveryListState,
   type DiscoveryListState,
 } from "@/lib/discovery-list-state";
 import { TRAIL_ROUTE_LABEL } from "@/lib/trail-routes";
+import { readViewState, useHydrated, useRememberedScroll, writeViewState } from "@/lib/view-state";
 
 import { DiscoveryForm } from "./discovery-form";
 import {
@@ -69,28 +73,36 @@ type ListResponse = {
 type DiscoveryManagementProps = {
   permissions: readonly string[];
   initialState: DiscoveryListState;
+  userId: string;
 };
 
-export function DiscoveryManagement({ permissions, initialState }: DiscoveryManagementProps) {
+export function DiscoveryManagement({ permissions, initialState, userId }: DiscoveryManagementProps) {
+  const viewKey = `neptrails:view:${userId}:discoveries`;
+  const hydrated = useHydrated();
+  const [rememberedInitial] = useState(() => {
+    if (typeof window === "undefined" || window.location.search) return initialState;
+    const savedHref = readViewState(`${viewKey}:list`, "", (value) => typeof value === "string" ? normalizeDiscoveryListHref(value) : "");
+    return savedHref ? parseDiscoveryListState(new URL(savedHref, window.location.origin).searchParams) : initialState;
+  });
   const permissionSet = useMemo(() => new Set(permissions), [permissions]);
   const canCreate = permissionSet.has("DISCOVERY_CREATE");
   const canEdit = permissionSet.has("DISCOVERY_EDIT");
   const [discoveries, setDiscoveries] = useState<DiscoverySummary[]>([]);
   const [options, setOptions] = useState<DiscoveryOptions>({ types: [], areas: [] });
   const [pagination, setPagination] = useState({ page: 1, pageSize: PAGE_SIZE, total: 0, totalPages: 0 });
-  const [page, setPage] = useState(initialState.page);
-  const [searchDraft, setSearchDraft] = useState(initialState.searchDraft);
-  const [search, setSearch] = useState(initialState.search);
-  const [searchMode, setSearchMode] = useState<DiscoveryListState["searchMode"]>(initialState.searchMode);
-  const [onboardingFilter, setOnboardingFilter] = useState(initialState.onboardingLikelihood);
+  const [page, setPage] = useState(rememberedInitial.page);
+  const [searchDraft, setSearchDraft] = useState(rememberedInitial.searchDraft);
+  const [search, setSearch] = useState(rememberedInitial.search);
+  const [searchMode, setSearchMode] = useState<DiscoveryListState["searchMode"]>(rememberedInitial.searchMode);
+  const [onboardingFilter, setOnboardingFilter] = useState(rememberedInitial.onboardingLikelihood);
   const [ratingBusy, setRatingBusy] = useState<string | null>(null);
-  const [typeId, setTypeId] = useState(initialState.typeId);
-  const [areaIds, setAreaIds] = useState(initialState.areaIds);
+  const [typeId, setTypeId] = useState(rememberedInitial.typeId);
+  const [areaIds, setAreaIds] = useState(rememberedInitial.areaIds);
   const [areaSearch, setAreaSearch] = useState("");
-  const [areaAssignmentStatus, setAreaAssignmentStatus] = useState(initialState.areaAssignmentStatus);
-  const [trailRouteId, setTrailRouteId] = useState(initialState.trailRouteId);
-  const [status, setStatus] = useState(initialState.status);
-  const [sort, setSort] = useState<DiscoveryListState["sort"]>(initialState.sort);
+  const [areaAssignmentStatus, setAreaAssignmentStatus] = useState(rememberedInitial.areaAssignmentStatus);
+  const [trailRouteId, setTrailRouteId] = useState(rememberedInitial.trailRouteId);
+  const [status, setStatus] = useState(rememberedInitial.status);
+  const [sort, setSort] = useState<DiscoveryListState["sort"]>(rememberedInitial.sort);
   const [refreshKey, setRefreshKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
@@ -114,13 +126,28 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
     sort,
   }), [areaAssignmentStatus, areaId, areaIds, onboardingFilter, page, search, searchDraft, searchMode, sort, status, trailRouteId, typeId]);
   const listHref = useMemo(() => discoveryListHref(listState), [listState]);
+  const appliedListHref = useMemo(() => discoveryListHref({ ...listState, searchDraft: search }), [listState, search]);
+  const previousListHref = useRef(appliedListHref);
+  useRememberedScroll(`${viewKey}:${appliedListHref}`, hydrated && !isLoading);
 
   useEffect(() => {
+    if (hydrated) writeViewState(`${viewKey}:list`, listHref);
+  }, [hydrated, viewKey, listHref]);
+
+  useEffect(() => {
+    if (previousListHref.current !== appliedListHref) {
+      previousListHref.current = appliedListHref;
+      window.scrollTo(0, 0);
+    }
+  }, [appliedListHref]);
+
+  useEffect(() => {
+    if (!hydrated) return;
     const currentHref = `${window.location.pathname}${window.location.search}`;
     if (currentHref !== listHref) {
-      window.history.replaceState(null, "", listHref);
+      window.history.replaceState(window.history.state, "", listHref);
     }
-  }, [listHref]);
+  }, [hydrated, listHref]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -134,6 +161,7 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
   }, [refreshKey]);
 
   useEffect(() => {
+    if (!hydrated) return;
     const controller = new AbortController();
     const [sortBy, sortOrder] = sort.split(":");
     const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE), sortBy, sortOrder });
@@ -165,7 +193,7 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
     }
     void loadDiscoveries();
     return () => controller.abort();
-  }, [areaAssignmentStatus, areaIds, trailRouteId, page, refreshKey, search, searchMode, onboardingFilter, sort, status, typeId]);
+  }, [hydrated, areaAssignmentStatus, areaIds, trailRouteId, page, refreshKey, search, searchMode, onboardingFilter, sort, status, typeId]);
 
   function applySearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -211,6 +239,8 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
 
   const activeFilters = Boolean(search || typeId || areaIds.length || areaAssignmentStatus || trailRouteId || status || onboardingFilter || searchMode !== "auto" || sort !== "updatedAt:desc");
 
+  if (!hydrated) return <PageLoadingSkeleton label="Restoring Discoveries view…" />;
+
   return (
     <PageContainer>
       <PageHeader
@@ -221,7 +251,7 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
       />
       {notice ? <p aria-live="polite" className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-300" role="status">{notice}</p> : null}
       {pageError ? <div className="mt-6"><InlineError message={pageError} /></div> : null}
-      <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+      <section aria-busy={isLoading} className="mt-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <form className="grid gap-4 border-b border-slate-200 dark:border-slate-800 p-4 md:grid-cols-2 xl:grid-cols-6 xl:items-end" onSubmit={applySearch}>
           <label className="xl:col-span-2"><span className="text-sm font-medium text-slate-800 dark:text-slate-200">Search</span><input className={inputClassName} onChange={(event) => setSearchDraft(event.target.value)} placeholder={searchMode === "phone" ? "Phone number" : `FID or ${DISCOVERY_FIELD_LABELS.propertyName}`} type="search" value={searchDraft} /></label>
           <FilterSelect label="Search in" value={searchMode} onChange={(value) => { setSearchMode(value as DiscoveryListState["searchMode"]); setPage(1); }}><option value="auto">FID or text</option><option value="fid">FID (exact)</option><option value="phone">Phone</option><option value="text">All text fields</option><option value="sourceFid">Source FID (exact)</option></FilterSelect>
@@ -237,7 +267,7 @@ export function DiscoveryManagement({ permissions, initialState }: DiscoveryMana
           </FilterSelect>
           <div className="flex gap-2 xl:col-span-6"><button className={primaryButtonClassName} type="submit">Apply search</button><button className={secondaryButtonClassName} disabled={!activeFilters && !searchDraft} onClick={resetFilters} type="button">Reset</button></div>
         </form>
-        {isLoading ? <p className="p-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading Discoveries…</p> : discoveries.length === 0 ? (
+        {isLoading ? <LoadingSkeleton className="p-8" label="Loading Discoveries…" rows={6} /> : discoveries.length === 0 ? (
           <div className="px-6 py-14 text-center"><h2 className="text-xl font-semibold text-slate-950 dark:text-slate-100">No discoveries yet.</h2><p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Create the first Discovery or adjust the current filters.</p>{canCreate ? <button className={`${primaryButtonClassName} mt-5`} onClick={() => setCreating(true)} type="button">Create Discovery</button> : null}</div>
         ) : (
           <div className="overflow-x-auto"><table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm"><thead className="bg-slate-50 dark:bg-slate-950 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400"><tr><th className="px-4 py-3">FID</th><th className="px-4 py-3">{DISCOVERY_FIELD_LABELS.propertyName}</th><th className="px-4 py-3">{DISCOVERY_FIELD_LABELS.name}</th><th className="px-4 py-3">{DISCOVERY_FIELD_LABELS.ownerContactName}</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Area</th><th className="px-4 py-3">{TRAIL_ROUTE_LABEL}</th><th className="px-4 py-3">Primary phone</th><th className="px-4 py-3">Call info</th><th className="px-4 py-3">Onboarding likelihood</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Updated</th><th className="px-4 py-3">Actions</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">

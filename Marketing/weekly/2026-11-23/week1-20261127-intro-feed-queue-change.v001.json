@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "recorded_at": "2026-11-25T05:22:50.532962+00:00",
+  "campaign_id": "week1-20261127-intro",
+  "scheduler_enabled_at_verification": true,
+  "status": "replacement_feed_queued_locally; no Buffer submission",
+  "authorization_record": "Marketing/weekly/2026-11-23/weekend-user-approval-ledger.v002.json",
+  "media_receipt": "Marketing/campaigns/week1-20261127-intro/history/hosted-media-38a40302691886e4.v000001.json",
+  "release_id": "rel-f8f8c42f599c71b23bb8aeca",
+  "release_digest": "f8f8c42f599c71b23bb8aecaa24f85e82f8515b8b585d2459d1fe353b1266a57",
+  "canceled_old_feed_queue_ids": [
+    "82ee1bad43fc7ba6802192845ddb9700e119ab89e14a5a2e785ef8b98837c849",
+    "9888ed5a3a2c0ff2789b6036fb3ff53aa0b296df8ce69b591c50ab8ed36f9add",
+    "4bb76b84c95aa9d2f7b3bbcdbb8ef9b8770f5378198efb9d4be756ace646f7ae"
+  ],
+  "active_new_feed_queue_ids": [
+    "d6b04b1870d7addc2b37cf0896d2d619565eb963223347b814f1bf4a6a7ec557",
+    "85a95a94e5a91adfa63c125be3de103a67a5acbe515a8e3931cef310a3f769db",
+    "5d4a01d207f499082d1d04c53a9b87ef96c3799c08c46789dbc326ab96a05c62"
+  ],
+  "story_queue_ids_unchanged": [
+    "6d9d3be472a9dd9c51d12dde4ad859c3c8914a60b928f789eb92ab4da4205c21",
+    "82866c47460a5eb09a1636c717b5f860a41635aa5e413ee9661bc68deee58648"
+  ],
+  "queue_totals": {
+    "historical_entries": 63,
+    "canceled": 33,
+    "active_waiting": 30,
+    "active_channel_counts": {
+      "6afd430bece6dfde5f0674d7": 12,
+      "6b03b7688541f09ecb6f9c7f": 12,
+      "6b03ca728541f09ecb708058": 6
+    }
+  },
+  "dispatch_receipts": 0,
+  "buffer_submissions": 0
+}

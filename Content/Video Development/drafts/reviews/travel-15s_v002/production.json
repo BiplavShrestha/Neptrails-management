@@ -1,0 +1,169 @@
+{
+  "timestamp_nst": "2026-11-14T21:21:40+05:45",
+  "status": "Rendered for user review",
+  "render_authorization": "User requested a 15-second travel video, with free/open-source tools only.",
+  "method": "Local macOS CoreGraphics/CoreImage camera montage; free FFmpeg/libx264 H.264 and AAC export",
+  "encoder": {
+    "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/agent/tools/python/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0",
+    "version": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+    "sha256": "591260c945d0eef150e3bf82b0ef988bd36a9cecc18ff05d6679617159f0a95e"
+  },
+  "paid_services_used": false,
+  "network_generation_used": false,
+  "source_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "source_asset_manifest_sha256": "858eeca119c5fcf69e9b9615fd72aa94fe05053c4a75defe598c2c44f65c5650",
+  "render_plan": {
+    "duration": 15,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "title": "हिँडौँ, सँगै।",
+    "eyebrow": "NEPTE & NEPTI",
+    "tagline": "यात्राका कथा, आत्मीय साथ",
+    "brand": "NepTrails",
+    "scenes": [
+      {
+        "asset_id": "nepte-master-v1",
+        "caption": "यात्रा सुरु गरौँ"
+      },
+      {
+        "asset_id": "nepte-sample",
+        "caption": "नयाँ बाटो, नयाँ कथा"
+      },
+      {
+        "asset_id": "nepti-sample",
+        "caption": "सँगै हिँड्दा अझ रमाइलो"
+      },
+      {
+        "asset_id": "nepte-nepti-sample",
+        "caption": "स्थानीय बाटो, आत्मीय साथ"
+      }
+    ]
+  },
+  "renderer_sha256": "01eb3b7f3de5bc6b9d74bc284ab3d155d2edadfd6cbdc8a939fe51ee38ba0676",
+  "music": {
+    "duration_seconds": 15,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak": 0.649993896484375,
+    "rms": 0.17592480784907924,
+    "source": "Original local sine-wave/plucked-note synthesis; no external samples",
+    "midi_notes": [
+      62,
+      66,
+      69,
+      74,
+      69,
+      66,
+      59,
+      62,
+      66,
+      71,
+      66,
+      62,
+      55,
+      59,
+      62,
+      67,
+      71,
+      69,
+      57,
+      61,
+      64,
+      69,
+      74,
+      62
+    ],
+    "tempo_bpm": 96,
+    "path": "outputs/travel-15s-v001/original-instrumental.wav",
+    "sha256": "57829f297da28de5bbd3d13e1014da90b068bfe4b1c497b2c438f389e8a55075"
+  },
+  "video": {
+    "duration_seconds": 15.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 450,
+    "path": "outputs/travel-15s-v001/neptrails-travel-15s.mp4",
+    "sha256": "0d277164cdf7a950a71921b3764998af3358e8fb57960027668ca65c23ea7433",
+    "bytes": 10089395
+  },
+  "written_review": "drafts/reviews/travel-15s_v002",
+  "visual_review": "pending inspection of decoded preview frames",
+  "character_motion": "camera animation over original pictures; no newly generated character actions",
+  "publication_authorized": false,
+  "publication_record": null
+}

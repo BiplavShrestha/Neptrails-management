@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "topic": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+  "date": "2026-11-27",
+  "lane": "intro",
+  "scope": "Replacement of the first Nov 27 Feed export, on user request",
+  "master": "nepte-master-v1",
+  "master_file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070",
+  "status": "Content reviewed; pending user approval",
+  "user_approved": false,
+  "supersedes": "Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/feed/render/photo.png",
+  "matching_story": "Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/story/render/photo.png",
+  "source_credit": "Original illustrative ImageGen artwork based on the approved Nepte master and supplied Nepti reference. No real location is depicted. Final type and asset placement by Content.",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "caption": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  }
+}

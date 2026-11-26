@@ -1,0 +1,18 @@
+{
+  "revision": 1,
+  "recorded_at": "2026-11-23T05:54:10.529934+00:00",
+  "data": {
+    "campaign_id": "week1-20261125-owner",
+    "version": "week1-20261125-owner_v001",
+    "request_dir": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261125-owner/requests/week1-20261125-owner_v001",
+    "request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261125-owner/requests/week1-20261125-owner_v001/content-request.json",
+    "request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261125-owner/requests/week1-20261125-owner_v001/content-request.md",
+    "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261125-owner/requests/week1-20261125-owner_v001/photo-brief.json",
+    "photo_command": "/opt/anaconda3/bin/python3.12 '/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/agent/photo_run.py' start /Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261125-owner/requests/week1-20261125-owner_v001/photo-brief.json --output-dir '/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs'",
+    "photo_runtime_note": "Verified Python 3.11+ with Pillow >=10,<14 for Photo Development.",
+    "video_request": null,
+    "video_workflow": null,
+    "publication_action_executed": false,
+    "brief_ref": "history/brief.v000002.json"
+  }
+}

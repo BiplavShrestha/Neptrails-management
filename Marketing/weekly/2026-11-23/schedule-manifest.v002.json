@@ -1,0 +1,574 @@
+{
+  "version": 2,
+  "status": "drafts_ready_for_caption_review",
+  "authorization": "Production authorized; user retained individual caption review before scheduling. No release approval recorded.",
+  "timezone": "Asia/Kathmandu",
+  "feed_count": 8,
+  "story_variant_count": 8,
+  "queue_limit": {
+    "value": 10,
+    "scope": "per_channel_at_once",
+    "source": "https://support.buffer.com/articles/how-many-posts-can-i-schedule-in-advance-Kmy2IEecqm",
+    "verified": true,
+    "verification": "Director checked current official Free-plan documentation 2026-11-23; user reports this limit for their account."
+  },
+  "queue_strategy": "Instagram and Facebook each require 16 placements; plan first 10 chronologically (through Nov25 07:00 Feed + Story), then refill remaining 6 after earlier items publish and capacity is confirmed. TikTok requires 8 photo posts. No background refill is configured. Preserve any other queued items and refresh occupancy immediately before scheduling.",
+  "late_slot_policy": "If approval or preparation runs past a requested slot, keep it unscheduled and obtain a replacement time; do not silently backdate or publish now.",
+  "channel_policy": "Prepare exact previews for all three verified channels. Facebook and Instagram each receive eight Feed posts plus eight Story variants. TikTok receives eight photo posts; no TikTok Story support was verified. Verify Instagram automatic Story delivery and required TikTok metadata at release.",
+  "posts": [
+    {
+      "campaign_id": "week1-20261123-intro",
+      "date": "2026-11-23",
+      "lane": "intro",
+      "title": "NepTrails के हो?",
+      "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+      "title_status": "user_supplied",
+      "feed_on_image": {
+        "headline": "NepTrails के हो?",
+        "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+        "footer": "neptrails.com",
+        "features": [
+          "ट्रेल र नक्सा",
+          "होटल, लज र होमस्टे",
+          "क्याम्पिङ र क्याम्पसाइट",
+          "अनुभव, सेवा र बुकिङ"
+        ]
+      },
+      "story_on_image": {
+        "headline": "NepTrails के हो?",
+        "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+        "footer": "neptrails.com",
+        "features": [
+          "ट्रेल र नक्सा",
+          "होटल, लज र होमस्टे",
+          "क्याम्पिङ र क्याम्पसाइट",
+          "अनुभव, सेवा र बुकिङ"
+        ]
+      },
+      "feed_caption": "नेपाल घुम्ने योजना कहाँबाट सुरु गर्ने? 🏔️\n\nNepTrails मा ट्रेल र नक्सा हेर्नुहोस्, होटल, लज, होमस्टे र क्याम्पसाइट खोज्नुहोस्, अनि अनुभव, सेवा र बुकिङका विकल्पबारे जानकारी लिनुहोस्।\n\nआफ्नो अर्को यात्राको खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-23T12:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "NepTrails के हो?"
+    },
+    {
+      "campaign_id": "week1-20261123-owner",
+      "date": "2026-11-23",
+      "lane": "owner",
+      "title": "स्थानीय पर्यटन व्यवसायी, परिचय गरौँ",
+      "subtitle": "तपाईंको व्यवसाय, तपाईंको शब्दमा",
+      "title_status": "previous_planning_draft",
+      "feed_on_image": {
+        "headline": "स्थानीय पर्यटन व्यवसायी, परिचय गरौँ",
+        "subtitle": "तपाईंको व्यवसाय, तपाईंको शब्दमा",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "story_on_image": {
+        "headline": "स्थानीय पर्यटन व्यवसायी, परिचय गरौँ",
+        "subtitle": "तपाईंको व्यवसाय, तपाईंको शब्दमा",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "feed_caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails तपाईंको व्यवसायबारे सुन्न चाहन्छ। तपाईं कहाँ हुनुहुन्छ, कस्तो बसाइँ वा अनुभव दिनुहुन्छ—परिचय तपाईंकै शब्दमा सुरु गरौँ।\n\nआफ्नो व्यवसायको नाम र ठाउँ कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-23T14:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "स्थानीय पर्यटन व्यवसायी, परिचय गरौँ"
+    },
+    {
+      "campaign_id": "week1-20261124-intro",
+      "date": "2026-11-24",
+      "lane": "intro",
+      "title": "यात्रा सोच्दै हुनुहुन्छ?",
+      "subtitle": "ट्रेल र बसाइँको खोजी NepTrails बाट सुरु गर्नुहोस्",
+      "title_status": "proposed_continuation_draft",
+      "feed_on_image": {
+        "headline": "यात्रा सोच्दै हुनुहुन्छ?",
+        "subtitle": "ट्रेल र बसाइँको खोजी NepTrails बाट सुरु गर्नुहोस्",
+        "footer": "neptrails.com"
+      },
+      "story_on_image": {
+        "headline": "यात्रा सोच्दै हुनुहुन्छ?",
+        "subtitle": "ट्रेल र बसाइँको खोजी NepTrails बाट सुरु गर्नुहोस्",
+        "footer": "neptrails.com"
+      },
+      "feed_caption": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-24T07:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "यात्रा सोच्दै हुनुहुन्छ?"
+    },
+    {
+      "campaign_id": "week1-20261124-owner",
+      "date": "2026-11-24",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ",
+      "subtitle": "तपाईंको ठाउँको खास कुरा के हो?",
+      "title_status": "previous_planning_draft",
+      "feed_on_image": {
+        "headline": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ",
+        "subtitle": "तपाईंको ठाउँको खास कुरा के हो?",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "story_on_image": {
+        "headline": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ",
+        "subtitle": "तपाईंको ठाउँको खास कुरा के हो?",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "feed_caption": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-24T10:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ"
+    },
+    {
+      "campaign_id": "week1-20261125-intro",
+      "date": "2026-11-25",
+      "lane": "intro",
+      "title": "NepTrails कहिले हेर्ने?",
+      "subtitle": "यात्राको योजना बनाउँदा",
+      "title_status": "proposed_continuation_draft",
+      "feed_on_image": {
+        "headline": "NepTrails कहिले हेर्ने?",
+        "subtitle": "यात्राको योजना बनाउँदा",
+        "footer": "neptrails.com"
+      },
+      "story_on_image": {
+        "headline": "NepTrails कहिले हेर्ने?",
+        "subtitle": "यात्राको योजना बनाउँदा",
+        "footer": "neptrails.com"
+      },
+      "feed_caption": "अर्को यात्राको योजना बनाउँदै हुनुहुन्छ? 🏕️\n\nट्रेल र नक्सा हेर्दा, बस्ने ठाउँ खोज्दा वा क्याम्पिङका विकल्पबारे बुझ्दा NepTrails हेर्नुहोस्। यात्राअघि आफ्नो रुचिका ठाउँबारे जानकारी जुटाउन सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-25T07:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "NepTrails कहिले हेर्ने?"
+    },
+    {
+      "campaign_id": "week1-20261125-owner",
+      "date": "2026-11-25",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायबारे कुरा गर्न चाहनुहुन्छ?",
+      "subtitle": "परिचयबाट सुरु गरौँ",
+      "title_status": "previous_planning_draft",
+      "feed_on_image": {
+        "headline": "तपाईंको व्यवसायबारे कुरा गर्न चाहनुहुन्छ?",
+        "subtitle": "परिचयबाट सुरु गरौँ",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "story_on_image": {
+        "headline": "तपाईंको व्यवसायबारे कुरा गर्न चाहनुहुन्छ?",
+        "subtitle": "परिचयबाट सुरु गरौँ",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "feed_caption": "तपाईं आफ्नो व्यवसायलाई कसरी चिनाउनुहुन्छ?\n\nहोटल, लज, होमस्टे वा क्याम्पसाइट—तपाईंको ठाउँ र तपाईंले दिने सेवाबारे छोटो परिचयबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र एउटा खास कुरा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-25T10:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "तपाईंको व्यवसायबारे कुरा गर्न चाहनुहुन्छ?"
+    },
+    {
+      "campaign_id": "week1-20261126-intro",
+      "date": "2026-11-26",
+      "lane": "intro",
+      "title": "तपाईंको अर्को यात्रा कहाँ?",
+      "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+      "title_status": "proposed_continuation_draft",
+      "feed_on_image": {
+        "headline": "तपाईंको अर्को यात्रा कहाँ?",
+        "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+        "footer": "neptrails.com"
+      },
+      "story_on_image": {
+        "headline": "तपाईंको अर्को यात्रा कहाँ?",
+        "subtitle": "नेपालका ट्रेल र बसाइँ खोज्नुहोस्",
+        "footer": "neptrails.com"
+      },
+      "feed_caption": "पहाडको ट्रेल, शान्त बसाइँ वा क्याम्पिङ—तपाईंको अर्को यात्राको सोच के छ? 🏔️\n\nNepTrails मा नेपालका ट्रेल र बसाइँका विकल्पहरू खोज्नुहोस्। नक्सा हेर्नुहोस् र मन पर्ने ठाउँबारे थप जान्नुहोस्।\n\nआजै खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #YourNextTrip",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-26T07:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "तपाईंको अर्को यात्रा कहाँ?"
+    },
+    {
+      "campaign_id": "week1-20261126-owner",
+      "date": "2026-11-26",
+      "lane": "owner",
+      "title": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+      "subtitle": "तपाईंको कुरा सुन्न चाहन्छौँ",
+      "title_status": "previous_planning_draft",
+      "feed_on_image": {
+        "headline": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+        "subtitle": "तपाईंको कुरा सुन्न चाहन्छौँ",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "story_on_image": {
+        "headline": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+        "subtitle": "तपाईंको कुरा सुन्न चाहन्छौँ",
+        "footer": "NepTrails सँग परिचय गरौँ"
+      },
+      "feed_caption": "तपाईंको व्यवसायबारे यात्रुले के थाहा पाऊन् भन्ने चाहनुहुन्छ?\n\nआफ्नो ठाउँ, सेवाको विशेषता वा व्यवसायको कथा—तपाईंले रोजेको कुरा सुन्न चाहन्छौँ।\n\nकमेन्टमा आफ्नो व्यवसायको परिचय दिनुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "story_caption": "",
+      "desired_publish_at": "2026-11-26T10:00:00+05:45",
+      "timezone": "Asia/Kathmandu",
+      "placements": [
+        "feed",
+        "story"
+      ],
+      "channel_ids": [
+        "6b03ca728541f09ecb708058",
+        "6b03b7688541f09ecb6f9c7f",
+        "6afd430bece6dfde5f0674d7"
+      ],
+      "status": "caption_review_pending",
+      "approval": null,
+      "scheduled": false,
+      "asset_paths": [],
+      "destinations": [
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "service": "tiktok",
+          "formats": [
+            "photo"
+          ]
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "service": "facebook",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        },
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "service": "instagram",
+          "formats": [
+            "feed",
+            "story"
+          ]
+        }
+      ],
+      "story_caption_note": "Use short text embedded in artwork. Facebook Stories do not display a normal post caption; exact API text requirements and Instagram Story metadata checked in release preview.",
+      "tiktok_title": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?"
+    }
+  ],
+  "channels": [
+    {
+      "id": "6b03ca728541f09ecb708058",
+      "name": "neptrail",
+      "service": "tiktok",
+      "formats": [
+        "photo"
+      ],
+      "story_status": "not_verified_no_story_submission_planned",
+      "queue_occupancy": 0,
+      "planned_items": 8
+    },
+    {
+      "id": "6b03b7688541f09ecb6f9c7f",
+      "name": "NepTrails",
+      "service": "facebook",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "queue_occupancy": 0,
+      "planned_items": 16,
+      "story_caption_displayed": false
+    },
+    {
+      "id": "6afd430bece6dfde5f0674d7",
+      "name": "neptrails_morning",
+      "service": "instagram",
+      "formats": [
+        "feed",
+        "story"
+      ],
+      "queue_occupancy": 0,
+      "planned_items": 16,
+      "story_automatic_delivery": "channel_configuration_requires_release_check"
+    }
+  ],
+  "planned_channel_submission_count": 40,
+  "readiness_sources": [
+    "Director/buffer-readiness-20261123.json",
+    "https://support.buffer.com/articles/how-many-posts-can-i-schedule-in-advance-Kmy2IEecqm",
+    "https://developers.buffer.com/types/TikTokPostMetadataInput.html",
+    "https://support.buffer.com/articles/attaching-images-videos-and-other-media-to-your-posts-eudySt0TnS",
+    "https://developers.buffer.com/types/FacebookPostMetadataInput.html",
+    "https://support.buffer.com/articles/using-facebook-with-buffer-jY1AM9fz2G"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "theme": "h-split-screen",
+  "review": "Visual review: clear left character journey and right three-step information card; only approved Nepte and Nepti, readable Nepali heading and rows, no unsupported claims. Exact supplied logo overlaid. Fluent Nepali signoff pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "72071c3b5d98ab2b3738862e40c94adfe31b24beef986dd93dfbc525ec0db8e7",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "e5ecf985ac0af37627d1e310c3037365e5868bd06a619a9924ae7088d8636e1c",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "h-split-screen",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/h-split-screen.jpg",
+      "sha256": "685c9a5a4ef3a0660eff117690acf5f1dae156697db00d7eb6cdc78da8da57ff"
+    }
+  ],
+  "exports": {
+    "photo.png": "f8a3406e42ca19a8a8c199623b56ead7780bb50e600e5e80fd3d5f7f9a3de97a",
+    "photo.jpg": "b068b97d8cf69a8f4c8de73190212f36046df763446f8e4952851e0e479faa97"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/h-split-screen.png",
+    "imagegen_sha256": "8bcaab76ffa1cc886adc25879dfe45eabbfe689a0ff0a0cf376fa33997bfa80f",
+    "composited_input_path": "source/composited/h-split-screen.png",
+    "composited_sha256": "e5ecf985ac0af37627d1e310c3037365e5868bd06a619a9924ae7088d8636e1c",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite with cream cover plate; uniform Lanczos scaling",
+      "plate": [
+        345,
+        3,
+        909,
+        132
+      ],
+      "x": 417,
+      "y": 24,
+      "width": 420,
+      "height": 75
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

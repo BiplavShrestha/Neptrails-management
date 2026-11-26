@@ -1,0 +1,122 @@
+{
+  "batch_ref": "history/batch.v000001.json",
+  "reviewer": "Marketing — visually inspected all 12 rendered PNGs",
+  "reviews": [
+    {
+      "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+      "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+      "platform": "instagram",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the assigned slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative; the image asserts no real location, named business, availability, booking result, or owner outcome.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "4:5 portrait Feed composition, clear text hierarchy, all copy in frame."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+      "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+      "platform": "facebook",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the assigned slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative; the image asserts no real location, named business, availability, booking result, or owner outcome.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "4:5 portrait Feed composition, clear text hierarchy, all copy in frame."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+      "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the assigned slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative; the image asserts no real location, named business, availability, booking result, or owner outcome.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "4:5 portrait Feed composition, clear text hierarchy, all copy in frame."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261129-intro--photo--story--29-intro",
+      "asset_sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+      "platform": "instagram",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the assigned slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative; the image asserts no real location, named business, availability, booking result, or owner outcome.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "9:16 vertical Story composition; key copy stays within the central interface-safe band."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261129-intro--photo--story--29-intro",
+      "asset_sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+      "platform": "facebook",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the assigned slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative; the image asserts no real location, named business, availability, booking result, or owner outcome.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "9:16 vertical Story composition; key copy stays within the central interface-safe band."
+      },
+      "revision_request": ""
+    }
+  ],
+  "posting_slots": []
+}

@@ -1,0 +1,71 @@
+{
+  "release_id": "rel-7dc08755c4870ff28e288cb1",
+  "release_digest": "7dc08755c4870ff28e288cb1b1c2c3ef9d380c72fd454f8fe4f847491b729105",
+  "approved": true,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "31c3dfd72f70cc6bb50e6c371806dfefb075afeee8be738a7d2aa665ef5b8705",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-29T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "story",
+                "shouldShareToFeed": false
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "b04bdc988308692ec5fb46691d42050dfca34e440de75be4ca05be8be42d2e88",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-29T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "story"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

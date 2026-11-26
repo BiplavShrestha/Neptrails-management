@@ -93,7 +93,7 @@ export function DiscoveryStageQuestions({ stage }: { stage: GuideStage }) {
       </div>
     </div>
     {error ? <div className="mt-4"><InlineError message={error} /><button className={`${secondaryButtonClassName} mt-2`} onClick={() => { void reload().catch((cause) => setError(getErrorMessage(cause, "Unable to load questions."))); }} type="button">Retry</button></div> : null}
-    {!guide && !error ? <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading questions…</p> : null}
+    {!guide && !error ? <p role="status" className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading questions…</p> : null}
     {guide ? <StageQuestionList questions={guide.questions} onEdit={guide.canEdit ? (q) => openEditor("edit", q) : undefined} onDelete={guide.canEdit ? (q) => openEditor("delete", q) : undefined} busy={busy} /> : null}
     {guide && !hasActiveGuide ? <p className="mt-4 rounded-xl bg-amber-50 dark:bg-amber-950 p-5 text-sm text-amber-900 dark:text-amber-200" role="status">An administrator must review or explicitly restore this record through Migration Review before it can enter the current workflow.</p> : null}
     {notice ? <p className="mt-3 text-sm text-emerald-800 dark:text-emerald-300" role="status">{notice}</p> : null}
@@ -138,7 +138,7 @@ function StageQuestionsPreview({ stage }: { stage: CurrentGuideStage }) {
   return <div className="mt-5" aria-live="polite">
     <h3 className="text-base font-semibold text-slate-950 dark:text-slate-100">Questions to ask · {formatDiscoveryStatus(stage)}</h3>
     {error ? <div className="mt-3"><InlineError message={error} /><button className={`${secondaryButtonClassName} mt-2`} onClick={() => { setError(null); setAttempt((value) => value + 1); }} type="button">Retry</button></div> : null}
-    {!guide && !error ? <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading questions…</p> : null}
+    {!guide && !error ? <p role="status" className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading questions…</p> : null}
     {guide ? <StageQuestionList questions={guide.questions} /> : null}
   </div>;
 }

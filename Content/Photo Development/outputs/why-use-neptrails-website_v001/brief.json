@@ -1,0 +1,60 @@
+{
+  "slug": "why-use-neptrails-website",
+  "topic": "Why use the NepTrails website?",
+  "prompt": "Make the seven approved NepTrails photo themes on why to use https://www.neptrails.com/. Show Nepte and Nepti helping travelers find Nepal's trails and browse campsites before setting out. Use a square social poster for each theme to match the approved series, with the theme's composition adapted to the square. Write the user-facing copy in Nepali as specified below. Show www.neptrails.com once on the artwork as a small readable web address, unless already present in the illustrated phone's browser bar. Where the theme includes a phone, show it as a browser and an illustrative Nepal trails/campsites landing screen, never a factual screenshot. Use a polished mascot-led scene suited to each theme. Keep the action on planning, with no booking confirmation, invented listing names, fabricated ratings, price, GPS/turn-by-turn or availability claims. Use only the two mascots. If a badge is needed for illustrative UI, use दृष्टान्त चित्र.",
+  "facts": [
+    "NepTrails' official website identifies its service as discovering Nepal's trails and browsing campsites. Use these two benefits as the factual basis for the campaign.",
+    "Official website address is www.neptrails.com. Avoid suggesting a separate app download."
+  ],
+  "sources": [
+    {
+      "role": "Official website supplied by the user",
+      "url": "https://www.neptrails.com/"
+    },
+    {
+      "role": "Official public listing page and service description",
+      "url": "https://www.neptrails.com/listing/6790d8afee0a1cef32b01740"
+    }
+  ],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "किन NepTrails?",
+      "caption": "नेपालका पदमार्ग र क्याम्पसाइट एकै ठाउँमा खोज्नुहोस्।"
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "यात्रा सुरु हुनुअघि।",
+      "caption": "पदमार्ग र क्याम्पसाइट खोज्नुहोस्।"
+    },
+    "b-phone-hero": {
+      "headline": "किन NepTrails?",
+      "caption": "पदमार्ग र क्याम्पसाइट हेर्नुहोस्।",
+      "labels": [
+        "पदमार्ग",
+        "क्याम्पसाइट",
+        "दृष्टान्त चित्र"
+      ]
+    },
+    "d-three-panel-comic": {
+      "headline": "किन NepTrails?",
+      "labels": [
+        "पदमार्ग खोजौँ।",
+        "क्याम्पसाइट हेरौँ।",
+        "यात्राको योजना बनाऔँ।"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "यात्राका ठाउँ चिनौँ।",
+      "labels": [
+        "पदमार्ग",
+        "क्याम्पसाइट"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "यात्राको योजना छ?",
+      "caption": "पदमार्ग र क्याम्पसाइट खोजौँ!"
+    },
+    "j-misty-minimalist": {
+      "headline": "पदमार्ग र क्याम्पसाइट, एकै ठाउँमा।"
+    }
+  }
+}

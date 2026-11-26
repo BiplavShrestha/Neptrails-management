@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-11-23T06:05:20.403698+00:00",
+  "scheduled": [
+    {
+      "id": "6b03d799cc364169c1b5962a",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-24T01:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79ac72676f5e98e1bc4",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-24T01:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79bd5eabfb8cc0d4a76",
+      "channelId": "6b03ca728541f09ecb708058",
+      "dueAt": "2026-11-24T01:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79ec72676f5e98e1da6",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-24T01:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79e846b0ee907e9eaf6",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-24T01:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d799cc364169c1b59655",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-24T04:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79ad5eabfb8cc0d4a10",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-24T04:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79bd864a011052666c1",
+      "channelId": "6b03ca728541f09ecb708058",
+      "dueAt": "2026-11-24T04:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79ea6de38de9ec2a940",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-24T04:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d79fa6de38de9ec2a976",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-24T04:15:00.000Z",
+      "status": "scheduled"
+    }
+  ]
+}

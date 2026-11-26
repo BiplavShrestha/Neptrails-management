@@ -1,0 +1,1121 @@
+{
+  "version": 1,
+  "created_at": "2026-11-25T04:48:19.277940+00:00",
+  "source": "User explicitly requested time changes to the existing approved Nov 27–29 batch in chat.",
+  "previous_schedule": "Intro 07:00; owner invitation 10:00 Asia/Kathmandu.",
+  "replacement_schedule": "Intro 10:00; owner invitation 12:00 noon Asia/Kathmandu; all six dates Nov 27–29.",
+  "scope": "Only publish_at changed in the exact approved 12 releases; captions, artwork hashes, formats, destinations, media URLs and metadata retained.",
+  "user_approval": "The user explicitly authorized replacement digests without another approval request.",
+  "releases": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "date": "2026-11-27",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "feed",
+      "previous_release_id": "rel-5a35cc6377e3c06867d54205",
+      "previous_digest": "5a35cc6377e3c06867d54205ce12c4fd27674abf3d0745f98ee414ba3c78ffe3",
+      "release_id": "rel-a16adc386c1dc18d6989d870",
+      "digest": "a16adc386c1dc18d6989d8708b4a87faca1fe1214275105e191619b3491c820d",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "asset_version": "27-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/feed/render/photo.png",
+          "asset_sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "asset_version": "27-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/feed/render/photo.png",
+          "asset_sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "asset_version": "27-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/feed/render/photo.png",
+          "asset_sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T04:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "82ee1bad43fc7ba6802192845ddb9700e119ab89e14a5a2e785ef8b98837c849",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T04:15:00+00:00",
+          "effective_publish_at": "2026-11-27T04:15:00+00:00",
+          "next_check_at": "2026-11-27T04:00:00+00:00",
+          "state": "waiting"
+        },
+        {
+          "queue_id": "9888ed5a3a2c0ff2789b6036fb3ff53aa0b296df8ce69b591c50ab8ed36f9add",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T04:15:00+00:00",
+          "effective_publish_at": "2026-11-27T04:15:00+00:00",
+          "next_check_at": "2026-11-27T04:00:00+00:00",
+          "state": "waiting"
+        },
+        {
+          "queue_id": "4bb76b84c95aa9d2f7b3bbcdbb8ef9b8770f5378198efb9d4be756ace646f7ae",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T04:15:00+00:00",
+          "effective_publish_at": "2026-11-27T04:15:00+00:00",
+          "next_check_at": "2026-11-27T04:00:00+00:00",
+          "state": "waiting"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261127-intro",
+      "date": "2026-11-27",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "story",
+      "previous_release_id": "rel-797a3874fa0d59c5e77019a2",
+      "previous_digest": "797a3874fa0d59c5e77019a2c01166409d73643c3ea454ade4eca1d5d6c89910",
+      "release_id": "rel-69541131859fb78823173eef",
+      "digest": "69541131859fb78823173eeffd6bb9dd8da2f5b2a055a7f82a6c53af67ecf7ab",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261127-intro-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261127-intro-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261127-intro--photo--story--27-intro",
+          "asset_version": "27-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/story/render/photo.png",
+          "asset_sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+          "publish_at": "2026-11-27T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-intro--photo--story--27-intro",
+          "asset_version": "27-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/story/render/photo.png",
+          "asset_sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+          "publish_at": "2026-11-27T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "6d9d3be472a9dd9c51d12dde4ad859c3c8914a60b928f789eb92ab4da4205c21",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-27T04:15:00+00:00",
+          "effective_publish_at": "2026-11-27T04:15:00+00:00",
+          "next_check_at": "2026-11-27T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "82866c47460a5eb09a1636c717b5f860a41635aa5e413ee9661bc68deee58648",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-27T04:15:00+00:00",
+          "effective_publish_at": "2026-11-27T04:15:00+00:00",
+          "next_check_at": "2026-11-27T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "date": "2026-11-27",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "feed",
+      "previous_release_id": "rel-0c81e8d4ee2e14870fb4188f",
+      "previous_digest": "0c81e8d4ee2e14870fb4188ff200fe6ed569a55e034411b582625c3db720d8ab",
+      "release_id": "rel-40b041cd1185e7e0e85df3e5",
+      "digest": "40b041cd1185e7e0e85df3e530a9be7d98a13fe8c565dedf08da1c5755143b43",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261127-owner-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261127-owner-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "asset_version": "27-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-owner/feed/render/photo.png",
+          "asset_sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nतपाईंको व्यवसाय कसरी सुरु भयो? तपाईंको ठाउँको खास कुरा वा तपाईंले दिने सेवा—तपाईंको कथा आफ्नै शब्दमा सुनाउन सक्नुहुन्छ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र छोटो कथा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "asset_version": "27-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-owner/feed/render/photo.png",
+          "asset_sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nतपाईंको व्यवसाय कसरी सुरु भयो? तपाईंको ठाउँको खास कुरा वा तपाईंले दिने सेवा—तपाईंको कथा आफ्नै शब्दमा सुनाउन सक्नुहुन्छ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र छोटो कथा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "asset_version": "27-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-owner/feed/render/photo.png",
+          "asset_sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nतपाईंको व्यवसाय कसरी सुरु भयो? तपाईंको ठाउँको खास कुरा वा तपाईंले दिने सेवा—तपाईंको कथा आफ्नै शब्दमा सुनाउन सक्नुहुन्छ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र छोटो कथा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T06:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "edad80df3a08bf955bfbb295d67d245abc64f9bc1455ebc89aa0deaf4422c529",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T06:15:00+00:00",
+          "effective_publish_at": "2026-11-27T06:15:00+00:00",
+          "next_check_at": "2026-11-27T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "0c2d79b53298470aed32a9e32b05bed49f40e52441d10020961a4be73bf98c87",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T06:15:00+00:00",
+          "effective_publish_at": "2026-11-27T06:15:00+00:00",
+          "next_check_at": "2026-11-27T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "961dd114f2d6b18a557bde24e0c01f217756bb900236fbfcc76d76ab3e74d325",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-27T06:15:00+00:00",
+          "effective_publish_at": "2026-11-27T06:15:00+00:00",
+          "next_check_at": "2026-11-27T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "date": "2026-11-27",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "story",
+      "previous_release_id": "rel-bb32bfb28b9682a5ef7fea08",
+      "previous_digest": "bb32bfb28b9682a5ef7fea08f034121a0303c96756da2078a692ad5f74a045dd",
+      "release_id": "rel-f1827cf521a14889d375f7a7",
+      "digest": "f1827cf521a14889d375f7a7baaeb670e11c0574dfac5de40c9961d04e334147",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261127-owner-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261127-owner-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261127-owner--photo--story--27-owner",
+          "asset_version": "27-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-owner/story/render/photo.png",
+          "asset_sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+          "publish_at": "2026-11-27T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261127-owner--photo--story--27-owner",
+          "asset_version": "27-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-owner/story/render/photo.png",
+          "asset_sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+          "publish_at": "2026-11-27T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "f389f827f45b5940a39603099bf611ad884394588c15909e8c3ee0ec6faafa95",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-27T06:15:00+00:00",
+          "effective_publish_at": "2026-11-27T06:15:00+00:00",
+          "next_check_at": "2026-11-27T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "968288bb24f66abb68024316ee4fccf5a24d443cd2c5c095f902468d3b8dc694",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-27T06:15:00+00:00",
+          "effective_publish_at": "2026-11-27T06:15:00+00:00",
+          "next_check_at": "2026-11-27T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "date": "2026-11-28",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "feed",
+      "previous_release_id": "rel-c3f46830faf2bc08f443ffa2",
+      "previous_digest": "c3f46830faf2bc08f443ffa250b930dc2b0a6cee2184b8df9702896958878f4c",
+      "release_id": "rel-9e2159e814420b41976ec063",
+      "digest": "9e2159e814420b41976ec063b1af7dffb42244490cdae01740416b980a2eeab5",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261128-intro-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261128-intro-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "asset_version": "28-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-intro/feed/render/photo.png",
+          "asset_sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "asset_version": "28-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-intro/feed/render/photo.png",
+          "asset_sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "asset_version": "28-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-intro/feed/render/photo.png",
+          "asset_sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T04:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "d28f9ed6cabbb5746f84c16ec1a0b0b35cd078c325c9cf1c8550a1cb4d1fd68c",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T04:15:00+00:00",
+          "effective_publish_at": "2026-11-28T04:15:00+00:00",
+          "next_check_at": "2026-11-28T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "2e68f3acedb3a8573b2a639c6675787a36dfb7b7b11f8147f135b24fda025296",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T04:15:00+00:00",
+          "effective_publish_at": "2026-11-28T04:15:00+00:00",
+          "next_check_at": "2026-11-28T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "ec180460b7db245f50701676656f97989df2941e289d112cbc469755fe251eda",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T04:15:00+00:00",
+          "effective_publish_at": "2026-11-28T04:15:00+00:00",
+          "next_check_at": "2026-11-28T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "date": "2026-11-28",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "story",
+      "previous_release_id": "rel-03f0f508e0fe3bd1aa8da775",
+      "previous_digest": "03f0f508e0fe3bd1aa8da77588032643205da2836a7cfa4a7ce26c8d0f2882e4",
+      "release_id": "rel-6831fda4d2b2707b0343862e",
+      "digest": "6831fda4d2b2707b0343862e70d378ef38af6e2c297afaaeef7fbfe0c6abee4e",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261128-intro-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261128-intro-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261128-intro--photo--story--28-intro",
+          "asset_version": "28-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-intro/story/render/photo.png",
+          "asset_sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+          "publish_at": "2026-11-28T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-intro--photo--story--28-intro",
+          "asset_version": "28-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-intro/story/render/photo.png",
+          "asset_sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+          "publish_at": "2026-11-28T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "2e20b611898cd5a6349681c49ad42981497e3b4c296b8c83568ff6721397b99a",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-28T04:15:00+00:00",
+          "effective_publish_at": "2026-11-28T04:15:00+00:00",
+          "next_check_at": "2026-11-28T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "6fbdbc5ddcb7bda520040a6f68aec20936df50bcb37838f18dcee5f3fb3086c8",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-28T04:15:00+00:00",
+          "effective_publish_at": "2026-11-28T04:15:00+00:00",
+          "next_check_at": "2026-11-28T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "date": "2026-11-28",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "feed",
+      "previous_release_id": "rel-bb617c88d92d8f0371a7b584",
+      "previous_digest": "bb617c88d92d8f0371a7b584661bd73d0fa58eb84be4d455e22a40f6ec2b6668",
+      "release_id": "rel-44b8dcabcefd2b3e85199a86",
+      "digest": "44b8dcabcefd2b3e85199a86515a74bf1a35b1d68d96a9d802bb94d578546d19",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261128-owner-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261128-owner-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "asset_version": "28-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-owner/feed/render/photo.png",
+          "asset_sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "asset_version": "28-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-owner/feed/render/photo.png",
+          "asset_sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "asset_version": "28-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-owner/feed/render/photo.png",
+          "asset_sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T06:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "तपाईंको व्यवसायको एक झलक"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "2b0d6bd0456b78440828cf56d670b9c9b012866e60b5670c4e467db1a9be35b7",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T06:15:00+00:00",
+          "effective_publish_at": "2026-11-28T06:15:00+00:00",
+          "next_check_at": "2026-11-28T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "1e95f4d613dfca95ba78b37cbe18067d90877c608eb380961d10c11efa8c0383",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T06:15:00+00:00",
+          "effective_publish_at": "2026-11-28T06:15:00+00:00",
+          "next_check_at": "2026-11-28T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "4c3278ca14613e640a0245c2aa8fc17bf7846a165e389e2faab58eeba76fa5b5",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-28T06:15:00+00:00",
+          "effective_publish_at": "2026-11-28T06:15:00+00:00",
+          "next_check_at": "2026-11-28T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "date": "2026-11-28",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "story",
+      "previous_release_id": "rel-d69f0795537926dbe5a65050",
+      "previous_digest": "d69f0795537926dbe5a6505006fcedf3e7766a3529b9f37b60529df02bc02996",
+      "release_id": "rel-7a4b04c494919c660d8b86de",
+      "digest": "7a4b04c494919c660d8b86de8c6bc9bdc8f59f957f2b1f14fec04223f87494e5",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261128-owner-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261128-owner-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261128-owner--photo--story--28-owner",
+          "asset_version": "28-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-owner/story/render/photo.png",
+          "asset_sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+          "publish_at": "2026-11-28T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261128-owner--photo--story--28-owner",
+          "asset_version": "28-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/28-owner/story/render/photo.png",
+          "asset_sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+          "publish_at": "2026-11-28T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "be710356bd380f69fa9b1850b86887109216958904a451b6cf975b6ea3dee6d8",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-28T06:15:00+00:00",
+          "effective_publish_at": "2026-11-28T06:15:00+00:00",
+          "next_check_at": "2026-11-28T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "eff4dbf7c653a0c09bb1d079c978364284fb9264a985b212698f2b659c88d578",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-28T06:15:00+00:00",
+          "effective_publish_at": "2026-11-28T06:15:00+00:00",
+          "next_check_at": "2026-11-28T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "date": "2026-11-29",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "feed",
+      "previous_release_id": "rel-0363b8d62a5f59fef6c8f4b1",
+      "previous_digest": "0363b8d62a5f59fef6c8f4b111e2d0b33a0073dac2735213ed1be2b363903d56",
+      "release_id": "rel-a364de7231f94f7189ff257c",
+      "digest": "a364de7231f94f7189ff257c66fe29a6ee2378f49dcbbffbf499c45f2f3dabf3",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261129-intro-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261129-intro-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "asset_version": "29-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-intro/feed/render/photo.png",
+          "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "asset_version": "29-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-intro/feed/render/photo.png",
+          "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "asset_version": "29-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-intro/feed/render/photo.png",
+          "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T04:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "0fe82ba00cf6594987776355ddd88ebb046cebecd3e6c28ef7043e1a595f0043",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T04:15:00+00:00",
+          "effective_publish_at": "2026-11-29T04:15:00+00:00",
+          "next_check_at": "2026-11-29T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "8644875352ce40c04d2f9633744ed8012cd5126a30f1adcda46e13edc3eababd",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T04:15:00+00:00",
+          "effective_publish_at": "2026-11-29T04:15:00+00:00",
+          "next_check_at": "2026-11-29T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "bebde2c84c97e9e31df9349442a5b26b1c39e5d9602b766955615c72a9e96841",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T04:15:00+00:00",
+          "effective_publish_at": "2026-11-29T04:15:00+00:00",
+          "next_check_at": "2026-11-29T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "date": "2026-11-29",
+      "time_nepal": "10:00",
+      "lane": "intro",
+      "format": "story",
+      "previous_release_id": "rel-7dc08755c4870ff28e288cb1",
+      "previous_digest": "7dc08755c4870ff28e288cb1b1c2c3ef9d380c72fd454f8fe4f847491b729105",
+      "release_id": "rel-93b78501efd76777b7e6ad5f",
+      "digest": "93b78501efd76777b7e6ad5faab08dd1dc19071ecc8392bbf0eedba85b095ac7",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261129-intro-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261129-intro-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261129-intro--photo--story--29-intro",
+          "asset_version": "29-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-intro/story/render/photo.png",
+          "asset_sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+          "publish_at": "2026-11-29T04:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-intro--photo--story--29-intro",
+          "asset_version": "29-intro",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-intro/story/render/photo.png",
+          "asset_sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+          "publish_at": "2026-11-29T04:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "5bb44e4491cf1e6ec8c76bcf09a18a4fdfe21181281a9e53bc6ef5ad5909212b",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-29T04:15:00+00:00",
+          "effective_publish_at": "2026-11-29T04:15:00+00:00",
+          "next_check_at": "2026-11-29T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "3c99181940e59f05d7bfaeaecf0eb2080ab959ac9b32f5ba1310430373ce9655",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-29T04:15:00+00:00",
+          "effective_publish_at": "2026-11-29T04:15:00+00:00",
+          "next_check_at": "2026-11-29T04:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "date": "2026-11-29",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "feed",
+      "previous_release_id": "rel-fd706c17abdb3c3be0cdeab0",
+      "previous_digest": "fd706c17abdb3c3be0cdeab0c1e27ad19f6093e4c3c1e4dd4b50dd2a9b860092",
+      "release_id": "rel-9d00c3b0685e63f832b96a6b",
+      "digest": "9d00c3b0685e63f832b96a6b9044d5e7b5a785fe8f7f1cc595e9f551a1cbc3b3",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261129-owner-feed-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261129-owner-feed-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "asset_version": "29-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-owner/feed/render/photo.png",
+          "asset_sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "feed",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "पर्यटन व्यवसाय चलाउनुहुन्छ?\n\nतपाईंको ठाउँ, सेवा वा व्यवसायसँग जोडिएको खास पक्षबारे कुरा गरौँ। तपाईंको अनुभव आफ्नै शब्दमा सुन्न चाहन्छौँ।\n\nआफ्नो व्यवसायको नाम, स्थान र एउटा खास कुरा कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "post",
+              "shouldShareToFeed": true
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "asset_version": "29-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-owner/feed/render/photo.png",
+          "asset_sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "feed",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "पर्यटन व्यवसाय चलाउनुहुन्छ?\n\nतपाईंको ठाउँ, सेवा वा व्यवसायसँग जोडिएको खास पक्षबारे कुरा गरौँ। तपाईंको अनुभव आफ्नै शब्दमा सुन्न चाहन्छौँ।\n\nआफ्नो व्यवसायको नाम, स्थान र एउटा खास कुरा कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "post"
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "asset_version": "29-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-owner/feed/render/photo.png",
+          "asset_sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_type": "photo",
+          "platform": "tiktok",
+          "post_format": "feed",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "caption": "पर्यटन व्यवसाय चलाउनुहुन्छ?\n\nतपाईंको ठाउँ, सेवा वा व्यवसायसँग जोडिएको खास पक्षबारे कुरा गरौँ। तपाईंको अनुभव आफ्नै शब्दमा सुन्न चाहन्छौँ।\n\nआफ्नो व्यवसायको नाम, स्थान र एउटा खास कुरा कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T06:15:00+00:00",
+          "metadata": {
+            "tiktok": {
+              "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "f26c11a3912b39f4b34940afeeb75d78ac12a3444d4dc96e7d0261833382551a",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T06:15:00+00:00",
+          "effective_publish_at": "2026-11-29T06:15:00+00:00",
+          "next_check_at": "2026-11-29T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "b0bcb84a3206b40ecc83e223c180e58eff4cda686374a4a7e637c457f4a64df7",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T06:15:00+00:00",
+          "effective_publish_at": "2026-11-29T06:15:00+00:00",
+          "next_check_at": "2026-11-29T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "bb28619d16333f77a2d04dcf36dd7bb2750431dfacc1c5fa53ab1fe6d920e288",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "post_format": "feed",
+          "planned_publish_at": "2026-11-29T06:15:00+00:00",
+          "effective_publish_at": "2026-11-29T06:15:00+00:00",
+          "next_check_at": "2026-11-29T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "date": "2026-11-29",
+      "time_nepal": "12:00",
+      "lane": "owner",
+      "format": "story",
+      "previous_release_id": "rel-38f602b09dd4885c19961ad6",
+      "previous_digest": "38f602b09dd4885c19961ad62222b35dfec061d4a73711b71f91b8e7636291a3",
+      "release_id": "rel-5f707cd1d9101c3dc7d78047",
+      "digest": "5f707cd1d9101c3dc7d78047b105b23e51f5f0fa2a60c566b3fee989e634c75a",
+      "selection": "Marketing/weekly/2026-11-23/week1-20261129-owner-story-selection.v002.json",
+      "preview": "Marketing/weekly/2026-11-23/week1-20261129-owner-story-preview.v004.json",
+      "targets": [
+        {
+          "asset_id": "week1-20261129-owner--photo--story--29-owner",
+          "asset_version": "29-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-owner/story/render/photo.png",
+          "asset_sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+          "media_type": "photo",
+          "platform": "instagram",
+          "post_format": "story",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+          "publish_at": "2026-11-29T06:15:00+00:00",
+          "metadata": {
+            "instagram": {
+              "type": "story",
+              "shouldShareToFeed": false
+            }
+          },
+          "ai_assisted": true
+        },
+        {
+          "asset_id": "week1-20261129-owner--photo--story--29-owner",
+          "asset_version": "29-owner",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend_v001/29-owner/story/render/photo.png",
+          "asset_sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+          "media_type": "photo",
+          "platform": "facebook",
+          "post_format": "story",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "caption": "",
+          "action": "schedule",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+          "publish_at": "2026-11-29T06:15:00+00:00",
+          "metadata": {
+            "facebook": {
+              "type": "story"
+            }
+          },
+          "ai_assisted": true
+        }
+      ],
+      "approved": false,
+      "scheduler_enqueued": false,
+      "queue_entries": [
+        {
+          "queue_id": "63dde8e066d6dc8cae7ae530fd16435bf4f6e51de3fe1c4539e9ed9d276315c2",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-29T06:15:00+00:00",
+          "effective_publish_at": "2026-11-29T06:15:00+00:00",
+          "next_check_at": "2026-11-29T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        },
+        {
+          "queue_id": "ab672390117d6ac95990a7955a9f329fad2af1db109251357980bfa1cc3f8488",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "post_format": "story",
+          "planned_publish_at": "2026-11-29T06:15:00+00:00",
+          "effective_publish_at": "2026-11-29T06:15:00+00:00",
+          "next_check_at": "2026-11-29T06:00:00+00:00",
+          "state": "waiting_for_predecessor"
+        }
+      ]
+    }
+  ]
+}

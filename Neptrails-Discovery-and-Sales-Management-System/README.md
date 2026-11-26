@@ -232,6 +232,12 @@ all rows and a bounded audit summary commit or none do. Export streams active
 Records using visible, non-deleted Field keys as headers and escapes spreadsheet
 formula prefixes. It excludes deleted Fields, deleted Records, and hidden data.
 
+## Discovery sheet sources
+
+Discovery accepts both GIS sheets and website listing sheets. Keep the origin on each profile under Sources. The earlier GIS handover uses its original source labels and Source FID. For a website sheet, record the source type as `WEBSITE` and map the sheet’s Listing ID to the profile’s Discovery ID (`sourceDiscoveryId`). PostgreSQL generates the internal profile UUID and system FID.
+
+The November 20 website export used private gallery copies of the linked images. Each gallery entry retains the source URL alongside its private image reference. When a website listing and an earlier GIS profile share a name or phone, review the identity before merging. For this batch, the exclusions and follow-up wording came from the import request.
+
 ## Sales handover (development data)
 
 The reviewed 261-row Sales handover was imported once into the dedicated local

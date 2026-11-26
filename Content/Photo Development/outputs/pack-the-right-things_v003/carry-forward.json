@@ -1,0 +1,19 @@
+{
+  "from": "outputs/pack-the-right-things_v002",
+  "reused": [
+    "a-cinematic-full-bleed",
+    "b-phone-hero",
+    "d-three-panel-comic",
+    "g-topo-map-diorama",
+    "h-split-screen",
+    "i-sticker-poster",
+    "j-misty-minimalist",
+    "01-plan-the-hike",
+    "02-trail-sign-close-up"
+  ],
+  "revised": [
+    "story-poster",
+    "04-whats-in-the-pack"
+  ],
+  "verification": "For each reused theme, prompt.txt, render/photo.png, render/photo.jpg, and render/render.json were copied byte-for-byte and SHA-256 compared."
+}

@@ -1,0 +1,41 @@
+{
+  "theme": "j-misty-minimalist",
+  "review": "Reviewed spacious misty scene, one Nepali title, a recognizable sign silhouette and two characters comparing it with a map.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "504b72dc32d1eef564730847a3c482bacb32fa4088de83c87e3952ef5d796f75",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "349dd4f9a26b6f05ab729f6681fc0b9ed8a6b02227a44bdd79d48393ece0894e",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "j-misty-minimalist",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+      "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+    }
+  ],
+  "exports": {
+    "photo.png": "54a3e2026a873d92f79831dfffdb6bf5d8912bd65830ccb3b835d28f6232932f",
+    "photo.jpg": "407c03df9456632468f7edfa0e03002d8f319da9218cc21d2f27ee66927f2639"
+  }
+}

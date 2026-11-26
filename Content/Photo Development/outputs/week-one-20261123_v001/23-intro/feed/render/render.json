@@ -1,0 +1,35 @@
+{
+  "theme": "feed",
+  "review": "Visually checked: rounded white Nepte matches master; Nepti braid/outfit; only two mascots; readable headline and four feature labels; illustrative map; no shopping/guarantees. Draft awaiting caption/release approval.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "b65ea5bf39b1ad92b240227d30ef158a1033da6f0440d98c1ead90941793604c",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "f254d4e5ac8360118e43feaab56f7248cf7c2db5f5bcaa0493c714b58174b4fb",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-icon",
+      "role": "supporting reference",
+      "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+    }
+  ],
+  "exports": {
+    "photo.png": "b2e8daf0468c71cc00136368ab4a66a487879b0ab8cfd6ae62bd579fc75aee67",
+    "photo.jpg": "e2dcceb6c25ae56a1cb3edaa5bcc96383d0a242e152ef98899ad7679afee8c07"
+  }
+}

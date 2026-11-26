@@ -1,0 +1,198 @@
+{
+  "verified_at": "2026-11-23T06:07:36.792755+00:00",
+  "queue_counts": {
+    "6b03ca728541f09ecb708058": 8,
+    "6b03b7688541f09ecb6f9c7f": 10,
+    "6afd430bece6dfde5f0674d7": 10
+  },
+  "posts": [
+    {
+      "campaign_id": "week1-20261125-intro",
+      "format": "feed",
+      "publish_at": "2026-11-25T07:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d82ca6de38de9ec2ec15",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T01:15:00.000Z"
+          }
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d82dcc364169c1b5d577",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T01:15:00.000Z"
+          }
+        },
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d82e846b0ee907ea2e7f",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T01:15:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261125-intro",
+      "format": "story",
+      "publish_at": "2026-11-25T07:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d830a6de38de9ec2ecfc",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T01:15:00.000Z"
+          }
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d831d864a0110526a061",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T01:15:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261125-owner",
+      "format": "feed",
+      "publish_at": "2026-11-25T10:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d834a6de38de9ec2f190",
+            "status": "scheduled",
+            "dueAt": "2026-11-25T04:15:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261125-owner",
+      "format": "story",
+      "publish_at": "2026-11-25T10:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261126-intro",
+      "format": "feed",
+      "publish_at": "2026-11-26T07:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d837846b0ee907ea337c",
+            "status": "scheduled",
+            "dueAt": "2026-11-26T01:15:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261126-intro",
+      "format": "story",
+      "publish_at": "2026-11-26T07:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261126-owner",
+      "format": "feed",
+      "publish_at": "2026-11-26T10:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03ca728541f09ecb708058",
+          "state": "accepted",
+          "buffer_post": {
+            "id": "6b03d83ba6de38de9ec2f2d0",
+            "status": "scheduled",
+            "dueAt": "2026-11-26T04:15:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "week1-20261126-owner",
+      "format": "story",
+      "publish_at": "2026-11-26T10:00:00+05:45",
+      "placements": [
+        {
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "state": "ready",
+          "buffer_post": null
+        },
+        {
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "state": "ready",
+          "buffer_post": null
+        }
+      ]
+    }
+  ]
+}

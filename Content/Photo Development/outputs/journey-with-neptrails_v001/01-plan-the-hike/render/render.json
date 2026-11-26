@@ -1,0 +1,63 @@
+{
+  "theme": "01-plan-the-hike",
+  "review": "Visual review: over-shoulder planning composition, only Nepte and Nepti, a paper map and readable route/weather/time checklist. The map is illustrative and no real product screen is shown. Exact supplied logo placed in clean upper area. Fluent Nepali signoff pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "5826d9db575f49cfcc441cf2a04e0afc452cd7c05bd4b69b7a9f2c6e83e688bd",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "7838002ac57fd87c2ff5ee29ca9333b3de366889f9e4f7b87eceb26b875b6640",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "01-plan-the-hike",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/01-plan-the-hike.jpg",
+      "sha256": "29c5498e08bacbafce16f6846661c830ff4a4f61de9a64085b6638441e7168ca"
+    }
+  ],
+  "exports": {
+    "photo.png": "cd43e3bc012aad6f7fe2f1b8eea207d779b09730493304592b288d5ca76e5017",
+    "photo.jpg": "3ae37cb0174d8e7b0bff318d42caf99082850777c29d03b4752b353c16bf3e05"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/01-plan-the-hike.png",
+    "imagegen_sha256": "c944d25680185f2ce39504e772e9b1bd6e9d8b6d3b85a314c09669187158c76c",
+    "composited_input_path": "source/composited/01-plan-the-hike.png",
+    "composited_sha256": "7838002ac57fd87c2ff5ee29ca9333b3de366889f9e4f7b87eceb26b875b6640",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite; uniform Lanczos scaling",
+      "x": 417,
+      "y": 10,
+      "width": 420,
+      "height": 75
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

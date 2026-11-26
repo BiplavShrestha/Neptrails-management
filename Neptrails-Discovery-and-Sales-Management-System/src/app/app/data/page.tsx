@@ -3,5 +3,5 @@ import { requireAppSection } from "@/server/auth/page-access";
 
 export default async function DataManagementPage() {
   const actor = await requireAppSection("data");
-  return <DataManagement permissions={actor.permissions} />;
+  return <DataManagement key={actor.id} permissions={actor.permissions} userId={actor.id} />;
 }

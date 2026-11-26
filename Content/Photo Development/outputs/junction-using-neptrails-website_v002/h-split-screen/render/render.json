@@ -1,0 +1,47 @@
+{
+  "theme": "h-split-screen",
+  "review": "Carried forward visually reviewed v001 export unchanged; only Nepte and Nepti, fictional junction, draft Nepali, exact supplied horizontal asset.",
+  "generator": "Carried forward from v001",
+  "prompt_sha256": "6f993842ed2766684cc6e412c5d80ce875d1c2f73a785e9f8785134b742dbb7b",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "067b6787b4b0092f251f0e5e26de913b342ca76100f309d0bfad24a2e1b4d87b",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "h-split-screen",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/h-split-screen.jpg",
+      "sha256": "685c9a5a4ef3a0660eff117690acf5f1dae156697db00d7eb6cdc78da8da57ff"
+    }
+  ],
+  "exports": {
+    "photo.png": "e5a2dde39b774d57cb5edd9d15f2a5488a2c59a6efe7bfefed23631600a8c683",
+    "photo.jpg": "6342dbc48c6f8ff963cd7802a3f198ebe3f332b2b9cd25b7c48aba6dbdaa3aa3"
+  }
+}

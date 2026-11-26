@@ -1,0 +1,548 @@
+{
+  "version": 1,
+  "approved_at": "2026-11-25T04:33:57+00:00",
+  "approved_by": "NepTrails user via chat",
+  "source": "User replied “approve” in chat to the combined Nov 27–29 caption and exact Feed/Story artwork review request.",
+  "scope": "All six Feed captions and their twelve exact Feed/Story images; approve public marketing R2 hosting and scheduler enqueue of the exact releases listed here.",
+  "campaigns": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "date": "2026-11-27",
+      "time_nepal": "07:00"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "date": "2026-11-27",
+      "time_nepal": "10:00"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "date": "2026-11-28",
+      "time_nepal": "07:00"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "date": "2026-11-28",
+      "time_nepal": "10:00"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "date": "2026-11-29",
+      "time_nepal": "07:00"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "date": "2026-11-29",
+      "time_nepal": "10:00"
+    }
+  ],
+  "release_approvals": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "feed",
+      "release_id": "rel-5a35cc6377e3c06867d54205",
+      "digest": "5a35cc6377e3c06867d54205ce12c4fd27674abf3d0745f98ee414ba3c78ffe3",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+          "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+          "publish_at": "2026-11-27T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-27T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "story",
+      "release_id": "rel-797a3874fa0d59c5e77019a2",
+      "digest": "797a3874fa0d59c5e77019a2c01166409d73643c3ea454ade4eca1d5d6c89910",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261127-intro--photo--story--27-intro",
+          "sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+          "publish_at": "2026-11-27T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261127-intro--photo--story--27-intro",
+          "sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+          "publish_at": "2026-11-27T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-27T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "feed",
+      "release_id": "rel-0c81e8d4ee2e14870fb4188f",
+      "digest": "0c81e8d4ee2e14870fb4188ff200fe6ed569a55e034411b582625c3db720d8ab",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+          "publish_at": "2026-11-27T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-27T10:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "story",
+      "release_id": "rel-bb32bfb28b9682a5ef7fea08",
+      "digest": "bb32bfb28b9682a5ef7fea08f034121a0303c96756da2078a692ad5f74a045dd",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261127-owner--photo--story--27-owner",
+          "sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+          "publish_at": "2026-11-27T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261127-owner--photo--story--27-owner",
+          "sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+          "publish_at": "2026-11-27T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-27T10:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "feed",
+      "release_id": "rel-c3f46830faf2bc08f443ffa2",
+      "digest": "c3f46830faf2bc08f443ffa250b930dc2b0a6cee2184b8df9702896958878f4c",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+          "publish_at": "2026-11-28T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-28T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "story",
+      "release_id": "rel-03f0f508e0fe3bd1aa8da775",
+      "digest": "03f0f508e0fe3bd1aa8da77588032643205da2836a7cfa4a7ce26c8d0f2882e4",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261128-intro--photo--story--28-intro",
+          "sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+          "publish_at": "2026-11-28T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261128-intro--photo--story--28-intro",
+          "sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+          "publish_at": "2026-11-28T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-28T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "feed",
+      "release_id": "rel-bb617c88d92d8f0371a7b584",
+      "digest": "bb617c88d92d8f0371a7b584661bd73d0fa58eb84be4d455e22a40f6ec2b6668",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+          "publish_at": "2026-11-28T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-28T10:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "story",
+      "release_id": "rel-d69f0795537926dbe5a65050",
+      "digest": "d69f0795537926dbe5a6505006fcedf3e7766a3529b9f37b60529df02bc02996",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261128-owner--photo--story--28-owner",
+          "sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+          "publish_at": "2026-11-28T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261128-owner--photo--story--28-owner",
+          "sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+          "publish_at": "2026-11-28T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-28T10:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "feed",
+      "release_id": "rel-0363b8d62a5f59fef6c8f4b1",
+      "digest": "0363b8d62a5f59fef6c8f4b111e2d0b33a0073dac2735213ed1be2b363903d56",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+          "publish_at": "2026-11-29T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-29T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "story",
+      "release_id": "rel-7dc08755c4870ff28e288cb1",
+      "digest": "7dc08755c4870ff28e288cb1b1c2c3ef9d380c72fd454f8fe4f847491b729105",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261129-intro--photo--story--29-intro",
+          "sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+          "publish_at": "2026-11-29T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261129-intro--photo--story--29-intro",
+          "sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+          "publish_at": "2026-11-29T07:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-29T07:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "feed",
+      "release_id": "rel-fd706c17abdb3c3be0cdeab0",
+      "digest": "fd706c17abdb3c3be0cdeab0c1e27ad19f6093e4c3c1e4dd4b50dd2a9b860092",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "tiktok",
+          "channel_id": "6b03ca728541f09ecb708058",
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+          "publish_at": "2026-11-29T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-29T10:00:00+05:45"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "story",
+      "release_id": "rel-38f602b09dd4885c19961ad6",
+      "digest": "38f602b09dd4885c19961ad62222b35dfec061d4a73711b71f91b8e7636291a3",
+      "targets": [
+        {
+          "platform": "instagram",
+          "channel_id": "6afd430bece6dfde5f0674d7",
+          "asset_id": "week1-20261129-owner--photo--story--29-owner",
+          "sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+          "publish_at": "2026-11-29T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        },
+        {
+          "platform": "facebook",
+          "channel_id": "6b03b7688541f09ecb6f9c7f",
+          "asset_id": "week1-20261129-owner--photo--story--29-owner",
+          "sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+          "media_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+          "publish_at": "2026-11-29T10:00:00+05:45",
+          "state": "ready_pending_joint_approval"
+        }
+      ],
+      "scheduled_publish_at": "2026-11-29T10:00:00+05:45"
+    }
+  ],
+  "media_upload_approvals": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "feed",
+      "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+      "asset_sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+      "approval_template": "Marketing/campaigns/week1-20261127-intro/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "story",
+      "asset_id": "week1-20261127-intro--photo--story--27-intro",
+      "asset_sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+      "approval_template": "Marketing/campaigns/week1-20261127-intro/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "feed",
+      "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+      "asset_sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+      "approval_template": "Marketing/campaigns/week1-20261127-owner/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "story",
+      "asset_id": "week1-20261127-owner--photo--story--27-owner",
+      "asset_sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+      "approval_template": "Marketing/campaigns/week1-20261127-owner/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "feed",
+      "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+      "asset_sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+      "approval_template": "Marketing/campaigns/week1-20261128-intro/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "story",
+      "asset_id": "week1-20261128-intro--photo--story--28-intro",
+      "asset_sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+      "approval_template": "Marketing/campaigns/week1-20261128-intro/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "feed",
+      "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+      "asset_sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+      "approval_template": "Marketing/campaigns/week1-20261128-owner/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "story",
+      "asset_id": "week1-20261128-owner--photo--story--28-owner",
+      "asset_sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+      "approval_template": "Marketing/campaigns/week1-20261128-owner/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "feed",
+      "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+      "asset_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+      "approval_template": "Marketing/campaigns/week1-20261129-intro/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "story",
+      "asset_id": "week1-20261129-intro--photo--story--29-intro",
+      "asset_sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+      "approval_template": "Marketing/campaigns/week1-20261129-intro/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "feed",
+      "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+      "asset_sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+      "approval_template": "Marketing/campaigns/week1-20261129-owner/r2-media-approval-template-feed.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "story",
+      "asset_id": "week1-20261129-owner--photo--story--29-owner",
+      "asset_sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+      "expected_public_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+      "approval_template": "Marketing/campaigns/week1-20261129-owner/r2-media-approval-template-story.v001.json",
+      "approved_by": "NepTrails user via chat",
+      "approved_at": "2026-11-25T04:33:57+00:00"
+    }
+  ],
+  "constraints": "Exact reviewed captions, image bytes, channel targets, and publish times only; scheduler queue only; no direct Buffer writes."
+}

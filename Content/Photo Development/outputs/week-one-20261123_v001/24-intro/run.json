@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "topic": "यात्रा सोच्दै हुनुहुन्छ?",
+  "jobs": [
+    {
+      "id": "feed",
+      "code": "Feed",
+      "name": "यात्रा सोच्दै हुनुहुन्छ? — feed",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting reference",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "brand-icon",
+          "role": "supporting reference",
+          "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+          "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+        }
+      ],
+      "prompt_file": "feed/prompt.txt"
+    },
+    {
+      "id": "story",
+      "code": "Story",
+      "name": "यात्रा सोच्दै हुनुहुन्छ? — story",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte master",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supporting reference",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "brand-icon",
+          "role": "supporting reference",
+          "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+          "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+        }
+      ],
+      "prompt_file": "story/prompt.txt"
+    }
+  ]
+}

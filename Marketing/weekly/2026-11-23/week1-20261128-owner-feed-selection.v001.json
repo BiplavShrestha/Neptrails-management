@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+      "metadata": {
+        "tiktok": {
+          "title": "तपाईंको व्यवसायको एक झलक"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

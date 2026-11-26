@@ -9,5 +9,5 @@ export default async function AnalyticsPage() {
   const range = resolveAnalyticsDateRange({ preset: "last30" });
   const initialData = await getOperationalAnalytics(prisma, actor, range);
 
-  return <AnalyticsDashboard initialData={initialData} />;
+  return <AnalyticsDashboard key={actor.id} initialData={initialData} userId={actor.id} />;
 }

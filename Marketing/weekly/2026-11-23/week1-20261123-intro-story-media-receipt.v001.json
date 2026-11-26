@@ -1,0 +1,15 @@
+{
+  "campaign_id": "week1-20261123-intro",
+  "asset_id": "week1-20261123-intro--photo--story--23-intro",
+  "asset_sha256": "272257be2a25ffd58ba7a930d344697f2fa3fd6189cd2f32b73c07ac30b06d3c",
+  "bucket": "neptrails-marketing-media",
+  "key": "campaigns/week1-20261123-intro/272257be2a25ffd58ba7a930d344697f2fa3fd6189cd2f32b73c07ac30b06d3c.png",
+  "public_url": "https://media.neptrails.com/campaigns/week1-20261123-intro/272257be2a25ffd58ba7a930d344697f2fa3fd6189cd2f32b73c07ac30b06d3c.png",
+  "content_type": "image/png",
+  "approved_by": "NepTrails user via chat",
+  "approved_at": "2026-11-23T05:59:07.795630+00:00",
+  "state": "verified_public_media",
+  "upload_disposition": "created",
+  "verified_at": "2026-11-23T06:01:49.381509+00:00",
+  "batch_ref": "history/batch.v000001.json"
+}

@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-3785f9a468bf11a0fee39ee5",
+  "release_digest": "3785f9a468bf11a0fee39ee5825f192dcfdb25bad15f367817d1eb4e839899bb",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "64f53b6ab7548e1344db8a9cc2c5678383d32ea650f5e7ebad62828be001353a",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "493500f93400702a9e06ef1a5db50ad263379417ec5b9c9d537c3db4fe69e682",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "f2c2f9be9159129c8755a1219a271d20fb657054ed49055934e999f6f7f88129",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

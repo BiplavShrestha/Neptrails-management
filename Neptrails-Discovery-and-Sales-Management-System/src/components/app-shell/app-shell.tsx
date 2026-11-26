@@ -18,7 +18,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -137,7 +137,7 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-slate-100">
+    <div className="app-shell-frame min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-slate-100">
       <DeletionUndoBanner />
       <a
         className="sr-only z-[60] rounded-lg bg-white dark:bg-slate-900 px-4 py-2 font-semibold text-slate-950 dark:text-slate-100 shadow focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
@@ -146,7 +146,7 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
         Skip to main content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 lg:flex lg:flex-col">
+      <aside className="app-sidebar fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 lg:flex lg:flex-col">
         <SidebarContent
           navigation={navigation}
           pathname={pathname}
@@ -164,7 +164,7 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
           <aside
             aria-labelledby="mobile-navigation-title"
             aria-modal="true"
-            className="relative flex h-full w-[min(20rem,88vw)] flex-col bg-white dark:bg-slate-950 shadow-2xl"
+            className="app-sidebar relative flex h-full w-[min(18rem,88vw)] flex-col bg-white dark:bg-slate-950 shadow-2xl"
             id="mobile-navigation"
             ref={mobileNavigationRef}
             role="dialog"
@@ -197,9 +197,9 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
         </div>
       ) : null}
 
-      <div className="min-h-screen lg:pl-72">
-        <header className="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
-          <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="app-shell-main min-h-screen min-w-0 lg:pl-64">
+        <header className="app-topbar sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+          <div className="app-topbar-inner flex min-h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
               aria-controls="mobile-navigation"
               aria-expanded={isMobileNavigationOpen}
@@ -222,7 +222,7 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
             </div>
 
             {canSearchDiscoveries ? <GlobalDiscoverySearch /> : null}
-            {user.permissions?.includes("DISCOVERY_VIEW") ? <AreaNotifications /> : null}
+            {canSearchDiscoveries ? <AreaNotifications /> : null}
             <ThemeSwitcher />
             <div className="hidden min-w-0 items-center gap-4 sm:flex">
               <div className="hidden min-w-0 text-right xl:block">
@@ -244,7 +244,7 @@ export function AppShell({ canSearchDiscoveries, children, navigation, user }: A
           </div>
         </header>
 
-        <div id="main-content" tabIndex={-1}>
+        <div className="app-main-content min-w-0" id="main-content" tabIndex={-1}>
           {children}
         </div>
       </div>
@@ -271,7 +271,7 @@ function SidebarContent({
 
   return (
     <>
-      <div className="border-b border-slate-200 dark:border-white/10 px-6 py-6">
+      <div className="border-b border-slate-200 dark:border-white/10 px-6 py-5">
         <Link
           className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           href="/app"
@@ -289,7 +289,7 @@ function SidebarContent({
 
       <nav
         aria-label="Application navigation"
-        className="flex-1 space-y-7 overflow-y-auto px-4 py-6"
+        className="app-navigation flex-1 space-y-7 overflow-y-auto px-4 py-6"
       >
         {navigation.map((group) => (
           <div key={group.id}>
@@ -350,7 +350,7 @@ function NavigationEntry({
         <div
           className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm ${
             isActive
-              ? "bg-slate-100 dark:bg-white/5 font-semibold text-slate-900 dark:text-white shadow-[inset_3px_0_0_0_#34d399]"
+              ? "bg-slate-100 dark:bg-white/5 font-semibold text-slate-900 dark:text-white shadow-[inset_3px_0_0_0_#286146]"
               : "font-medium text-slate-600 dark:text-slate-300"
           }`}
         >
@@ -396,14 +396,15 @@ function NavigationEntry({
           className={`h-4 w-4 shrink-0 ${isActive ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300"}`}
         />
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
-        {isActive ? (
-          <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-            Current
-          </span>
-        ) : null}
+        <NavigationPendingIndicator />
       </Link>
     </li>
   );
+}
+
+function NavigationPendingIndicator() {
+  const { pending } = useLinkStatus();
+  return <span aria-hidden="true" className={`h-3 w-3 shrink-0 rounded-full border-2 border-emerald-600 border-t-transparent transition-opacity ${pending ? "delay-100 opacity-100 motion-safe:animate-spin" : "opacity-0"}`} />;
 }
 
 function isItemActive(

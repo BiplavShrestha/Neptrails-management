@@ -1,0 +1,47 @@
+{
+  "theme": "d-three-panel-comic",
+  "review": "Carried forward visually reviewed v001 export unchanged; only Nepte and Nepti, fictional junction, draft Nepali, exact supplied horizontal asset.",
+  "generator": "Carried forward from v001",
+  "prompt_sha256": "58f5465a2eea199534a86f7adad7fa55add7602d036b883e78aef3542d58345c",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "dfec63d1fd2728ce9e6d57272f4762ee9a5247156be5a442d42916690b3230a4",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "d-three-panel-comic",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/d-three-panel-comic.jpg",
+      "sha256": "a46718a40ad3929ae5a4bdc50a25f4dd750408fe2d0853e1567c0e9fbb36dcd5"
+    }
+  ],
+  "exports": {
+    "photo.png": "1ef1b741f616d65c11f0d9b9b2e05e1348816c473a5b3b843e9abdfcf167ee4c",
+    "photo.jpg": "cc68174b39035f576551321b9d070f0dc142868afb4fe0ccbc93ff56a2d57472"
+  }
+}

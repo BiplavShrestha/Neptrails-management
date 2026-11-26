@@ -1,0 +1,26 @@
+{
+  "release_id": "rel-a5baf0754b02d76af0eb2243",
+  "release_digest": "a5baf0754b02d76af0eb22439122b786bd40f3c0701813d3b53f5b95dcb9a234",
+  "approved": true,
+  "mode": "executed",
+  "targets": [
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "1c0787dd0f3eb12c5ffb28197848445ba3b49e0d636bd4fc2fae5d43779ea31c",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-a5baf0754b02d76af0eb2243",
+        "target_id": "1c0787dd0f3eb12c5ffb28197848445ba3b49e0d636bd4fc2fae5d43779ea31c",
+        "channel_id": "6b03ca728541f09ecb708058",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:07:47.668570+00:00",
+        "buffer_post": {
+          "id": "6b03d834a6de38de9ec2f190",
+          "status": "scheduled",
+          "dueAt": "2026-11-25T04:15:00.000Z"
+        }
+      }
+    }
+  ]
+}

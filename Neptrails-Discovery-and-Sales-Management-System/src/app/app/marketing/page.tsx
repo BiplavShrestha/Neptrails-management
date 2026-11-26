@@ -8,5 +8,5 @@ export default async function MarketingPage() {
   const actor = await requireAppSection("marketing");
   const now = new Date();
   const initialData = await getMarketingOverview(prisma, actor, resolveAnalyticsDateRange({ preset: "last30" }, now), now);
-  return <MarketingWorkspace initialData={initialData} />;
+  return <MarketingWorkspace key={actor.id} initialData={initialData} userId={actor.id} />;
 }

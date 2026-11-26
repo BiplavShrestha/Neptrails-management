@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "topic": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+  "date": "2026-11-29",
+  "lane": "intro",
+  "scope": "One Feed image and one native vertical Story",
+  "master": "nepte-master-v1",
+  "master_file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070",
+  "status": "Content reviewed; pending individual user review",
+  "claims_source": "Established introduction campaign copy; NepTrails.com",
+  "source_credit": "Illustration generated with ImageGen for NepTrails; based on the approved Nepte master, supplied Nepti image and brand assets. Fictional scenery.",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "caption": "ट्रेल, बसाइँ र क्याम्पसाइट खोज्नुहोस्",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "caption": "ट्रेल, बसाइँ र क्याम्पसाइट खोज्नुहोस्",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  }
+}

@@ -8,6 +8,9 @@ import {
   type ReactNode,
 } from "react";
 
+import { LoadingSkeleton, PageLoadingSkeleton } from "@/components/app-shell/loading-states";
+import { readViewState, useHydrated, useRememberedScroll, viewChoice, viewFields, viewPage, viewText, writeViewState } from "@/lib/view-state";
+
 const MINIMUM_PASSWORD_LENGTH = 12;
 const DEFAULT_PAGE_SIZE = 20;
 
@@ -91,6 +94,12 @@ const EMPTY_PAGINATION: Pagination = {
 };
 
 export function UserManagement({ actorId, permissions }: UserManagementProps) {
+  const viewKey = `neptrails:view:${actorId}:users`;
+  const hydrated = useHydrated();
+  const [rememberedView] = useState(() => readViewState(viewKey, { page: 1, pageSize: DEFAULT_PAGE_SIZE, searchDraft: "", search: "", status: "all" as StatusFilter, roleId: "", sortBy: "createdAt" as SortBy, sortOrder: "desc" as SortOrder }, (value) => {
+    const saved = viewFields(value);
+    return { page: viewPage(saved.page), pageSize: saved.pageSize === 10 || saved.pageSize === 20 || saved.pageSize === 50 ? saved.pageSize : DEFAULT_PAGE_SIZE, searchDraft: viewText(saved.searchDraft), search: viewText(saved.search), status: viewChoice(saved.status, ["all", "active", "inactive"], "all"), roleId: viewText(saved.roleId), sortBy: viewChoice(saved.sortBy, ["createdAt", "name", "email", "lastLoginAt", "isActive"], "createdAt"), sortOrder: viewChoice(saved.sortOrder, ["asc", "desc"], "desc") };
+  }));
   const permissionSet = useMemo(() => new Set(permissions), [permissions]);
   const canCreate = permissionSet.has("USER_CREATE");
   const canEdit = permissionSet.has("USER_EDIT");
@@ -102,14 +111,14 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
   const [pagination, setPagination] =
     useState<Pagination>(EMPTY_PAGINATION);
   const [roleOptions, setRoleOptions] = useState<ManagedRole[]>([]);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [searchDraft, setSearchDraft] = useState("");
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [roleId, setRoleId] = useState("");
-  const [sortBy, setSortBy] = useState<SortBy>("createdAt");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
+  const [page, setPage] = useState(rememberedView.page);
+  const [pageSize, setPageSize] = useState(rememberedView.pageSize);
+  const [searchDraft, setSearchDraft] = useState(rememberedView.searchDraft);
+  const [search, setSearch] = useState(rememberedView.search);
+  const [status, setStatus] = useState<StatusFilter>(rememberedView.status);
+  const [roleId, setRoleId] = useState(rememberedView.roleId);
+  const [sortBy, setSortBy] = useState<SortBy>(rememberedView.sortBy);
+  const [sortOrder, setSortOrder] = useState<SortOrder>(rememberedView.sortOrder);
   const [refreshKey, setRefreshKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingRoles, setIsLoadingRoles] = useState(true);
@@ -120,6 +129,11 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [isMutating, setIsMutating] = useState(false);
   const [loadingUserId, setLoadingUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (hydrated) writeViewState(viewKey, { page, pageSize, searchDraft, search, status, roleId, sortBy, sortOrder });
+  }, [hydrated, viewKey, page, pageSize, searchDraft, search, status, roleId, sortBy, sortOrder]);
+  useRememberedScroll(viewKey, hydrated && !isLoading && !isLoadingRoles);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -406,6 +420,8 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
 
   const displayedTotalPages = Math.max(1, pagination.totalPages);
 
+  if (!hydrated) return <PageLoadingSkeleton label="Restoring Users view…" />;
+
   return (
     <main className="bg-slate-50 dark:bg-slate-950 px-4 py-6 text-slate-950 dark:text-slate-100 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -613,7 +629,7 @@ export function UserManagement({ actorId, permissions }: UserManagementProps) {
                 {isLoading ? (
                   <tr>
                     <td className="px-5 py-10 text-center text-slate-600 dark:text-slate-400" colSpan={6}>
-                      Loading Users…
+                      <LoadingSkeleton label="Loading Users…" rows={3} />
                     </td>
                   </tr>
                 ) : users.length === 0 ? (

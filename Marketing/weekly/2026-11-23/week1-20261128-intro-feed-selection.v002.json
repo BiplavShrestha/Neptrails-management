@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-28T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+      "metadata": {
+        "tiktok": {
+          "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "campaign_id": "week1-20261123-owner",
+  "asset_id": "week1-20261123-owner--photo--story--23-owner",
+  "asset_sha256": "a9460ee2a7576bc78f3bfbf7471afbda0f6655dc5c93638d27d7590ad792851a",
+  "bucket": "neptrails-marketing-media",
+  "key": "campaigns/week1-20261123-owner/a9460ee2a7576bc78f3bfbf7471afbda0f6655dc5c93638d27d7590ad792851a.png",
+  "public_url": "https://media.neptrails.com/campaigns/week1-20261123-owner/a9460ee2a7576bc78f3bfbf7471afbda0f6655dc5c93638d27d7590ad792851a.png",
+  "content_type": "image/png",
+  "approved_by": "NepTrails user via chat",
+  "approved_at": "2026-11-23T05:59:07.795630+00:00",
+  "state": "verified_public_media",
+  "upload_disposition": "created",
+  "verified_at": "2026-11-23T06:01:50.889395+00:00",
+  "batch_ref": "history/batch.v000001.json"
+}

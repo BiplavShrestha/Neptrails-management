@@ -1,0 +1,122 @@
+{
+  "batch_ref": "history/batch.v000001.json",
+  "reviewer": "Marketing agent — actual render review; Director independently inspected exact PNGs",
+  "reviews": [
+    {
+      "asset_id": "week1-20261123-owner--photo--feed--23-owner",
+      "asset_sha256": "75391f6cb0a7a0ed8c3015501b6d93ba53a496bda86f18846ddcd8c2d1950954",
+      "platform": "instagram",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The graphic directly invites tourism-business owners to introduce themselves.",
+        "hook": "The large question/invitation headline makes the intended topic immediately visible; it is a broad introduction, not a proven conversion hook.",
+        "message_clarity": "Nepali headline and supporting copy are readable. One invitation and a short support line keep the message focused.",
+        "factual_accuracy": "No availability, instant booking, shopping or onboarding-result claims. Fictional lodge/campsite artwork does not identify or endorse an actual property.",
+        "brand_fit": "White rounded Nepte, braided Nepti, green/saffron palette and NepTrails branding match supplied reference direction; artwork is a generated illustration.",
+        "platform_fit": "Square 1254px export, clear hierarchy and no cropped text for instagram photo/feed placement."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261123-owner--photo--feed--23-owner",
+      "asset_sha256": "75391f6cb0a7a0ed8c3015501b6d93ba53a496bda86f18846ddcd8c2d1950954",
+      "platform": "facebook",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The graphic directly invites tourism-business owners to introduce themselves.",
+        "hook": "The large question/invitation headline makes the intended topic immediately visible; it is a broad introduction, not a proven conversion hook.",
+        "message_clarity": "Nepali headline and supporting copy are readable. One invitation and a short support line keep the message focused.",
+        "factual_accuracy": "No availability, instant booking, shopping or onboarding-result claims. Fictional lodge/campsite artwork does not identify or endorse an actual property.",
+        "brand_fit": "White rounded Nepte, braided Nepti, green/saffron palette and NepTrails branding match supplied reference direction; artwork is a generated illustration.",
+        "platform_fit": "Square 1254px export, clear hierarchy and no cropped text for facebook photo/feed placement."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261123-owner--photo--feed--23-owner",
+      "asset_sha256": "75391f6cb0a7a0ed8c3015501b6d93ba53a496bda86f18846ddcd8c2d1950954",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The graphic directly invites tourism-business owners to introduce themselves.",
+        "hook": "The large question/invitation headline makes the intended topic immediately visible; it is a broad introduction, not a proven conversion hook.",
+        "message_clarity": "Nepali headline and supporting copy are readable. One invitation and a short support line keep the message focused.",
+        "factual_accuracy": "No availability, instant booking, shopping or onboarding-result claims. Fictional lodge/campsite artwork does not identify or endorse an actual property.",
+        "brand_fit": "White rounded Nepte, braided Nepti, green/saffron palette and NepTrails branding match supplied reference direction; artwork is a generated illustration.",
+        "platform_fit": "Square 1254px export, clear hierarchy and no cropped text for tiktok photo/feed placement."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261123-owner--photo--story--23-owner",
+      "asset_sha256": "a9460ee2a7576bc78f3bfbf7471afbda0f6655dc5c93638d27d7590ad792851a",
+      "platform": "instagram",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 4
+      },
+      "reasons": {
+        "objective_fit": "The graphic directly invites tourism-business owners to introduce themselves.",
+        "hook": "The large question/invitation headline makes the intended topic immediately visible; it is a broad introduction, not a proven conversion hook.",
+        "message_clarity": "Nepali headline and supporting copy are readable. One invitation and a short support line keep the message focused.",
+        "factual_accuracy": "No availability, instant booking, shopping or onboarding-result claims. Fictional lodge/campsite artwork does not identify or endorse an actual property.",
+        "brand_fit": "White rounded Nepte, braided Nepti, green/saffron palette and NepTrails branding match supplied reference direction; artwork is a generated illustration.",
+        "platform_fit": "Vertical 941x1672 image with top/bottom breathing room; key copy and footer moved into central viewing band for instagram Story. Exact platform overlays may vary."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261123-owner--photo--story--23-owner",
+      "asset_sha256": "a9460ee2a7576bc78f3bfbf7471afbda0f6655dc5c93638d27d7590ad792851a",
+      "platform": "facebook",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 4
+      },
+      "reasons": {
+        "objective_fit": "The graphic directly invites tourism-business owners to introduce themselves.",
+        "hook": "The large question/invitation headline makes the intended topic immediately visible; it is a broad introduction, not a proven conversion hook.",
+        "message_clarity": "Nepali headline and supporting copy are readable. One invitation and a short support line keep the message focused.",
+        "factual_accuracy": "No availability, instant booking, shopping or onboarding-result claims. Fictional lodge/campsite artwork does not identify or endorse an actual property.",
+        "brand_fit": "White rounded Nepte, braided Nepti, green/saffron palette and NepTrails branding match supplied reference direction; artwork is a generated illustration.",
+        "platform_fit": "Vertical 941x1672 image with top/bottom breathing room; key copy and footer moved into central viewing band for facebook Story. Exact platform overlays may vary."
+      },
+      "revision_request": ""
+    }
+  ],
+  "posting_slots": []
+}

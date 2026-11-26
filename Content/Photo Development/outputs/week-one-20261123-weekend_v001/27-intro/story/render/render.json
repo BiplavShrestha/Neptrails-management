@@ -1,0 +1,49 @@
+{
+  "theme": "story",
+  "review": "Content visually checked the final mobile preview against the approved mascot refs and recovered brief. The scene shows the rounded light Nepte and braided Nepti only. Exact headline was typeset in Nepali, the official wordmark is placed separately, and the characters, lettering and focal props are legible and in frame. Important content remains between the Story interface reserves. Scenery and any small maps or properties are illustrative.",
+  "generator": "Built-in ImageGen (hero); Swift CoreGraphics / CoreText (exact branded layout)",
+  "prompt_sha256": "4c16752c2a1b299fa3c86eab963370adb85eb4ff0b11b5392c5ae19570a1b41f",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "input_sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+  "illustration_sha256": "6c78036f1d0fa9026334488659c0f549f0978ad5c5e91b7bb66b140f6e4e35b5",
+  "illustration_file_id": "exec-230df311-99b1-4c83-b679-1fc62ee43667",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-icon",
+      "role": "supporting reference",
+      "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official horizontal logo placed in the finished composition",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "weekend-hero",
+      "role": "new background illustration made with the listed references; fiction",
+      "path": "hero.png",
+      "sha256": "6c78036f1d0fa9026334488659c0f549f0978ad5c5e91b7bb66b140f6e4e35b5"
+    }
+  ],
+  "exports": {
+    "photo.png": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+    "photo.jpg": "50c297894cdaf75aee5bcdb8b416dcab245e99cf7b4e8488ad248042f2681ecd"
+  }
+}

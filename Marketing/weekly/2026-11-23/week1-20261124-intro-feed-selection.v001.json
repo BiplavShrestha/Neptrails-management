@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261124-intro--photo--feed--24-intro",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-24T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png",
+      "metadata": {
+        "tiktok": {
+          "title": "यात्रा सोच्दै हुनुहुन्छ?"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261124-intro--photo--feed--24-intro",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-24T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261124-intro--photo--feed--24-intro",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "action": "schedule",
+      "publish_at": "2026-11-24T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

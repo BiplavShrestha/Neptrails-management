@@ -8,6 +8,8 @@ import {
   type FormEvent,
 } from "react";
 
+import { LoadingSkeleton, PageLoadingSkeleton } from "@/components/app-shell/loading-states";
+import { readViewState, useHydrated, useRememberedScroll, viewChoice, viewFields, viewPage, viewText, writeViewState } from "@/lib/view-state";
 import {
   PageContainer,
   PageHeader,
@@ -70,11 +72,19 @@ type DialogState =
 
 type DiscoveryTypeManagementProps = {
   permissions: readonly string[];
+  userId: string;
 };
 
 export function DiscoveryTypeManagement({
   permissions,
+  userId,
 }: DiscoveryTypeManagementProps) {
+  const viewKey = `neptrails:view:${userId}:discovery-types`;
+  const hydrated = useHydrated();
+  const [rememberedView] = useState(() => readViewState(viewKey, { page: 1, searchDraft: "", search: "", status: "all", sort: "name:asc" }, (value) => {
+    const saved = viewFields(value);
+    return { page: viewPage(saved.page), searchDraft: viewText(saved.searchDraft), search: viewText(saved.search), status: viewChoice(saved.status, ["all", "active", "inactive"], "all"), sort: viewChoice(saved.sort, ["name:asc", "name:desc", "createdAt:desc", "updatedAt:desc", "isActive:desc"], "name:asc") };
+  }));
   const permissionSet = useMemo(() => new Set(permissions), [permissions]);
   const canCreate = permissionSet.has("TYPE_CREATE");
   const canEdit = permissionSet.has("TYPE_EDIT");
@@ -87,11 +97,11 @@ export function DiscoveryTypeManagement({
     total: 0,
     totalPages: 0,
   });
-  const [page, setPage] = useState(1);
-  const [searchDraft, setSearchDraft] = useState("");
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("all");
-  const [sort, setSort] = useState("name:asc");
+  const [page, setPage] = useState(rememberedView.page);
+  const [searchDraft, setSearchDraft] = useState(rememberedView.searchDraft);
+  const [search, setSearch] = useState(rememberedView.search);
+  const [status, setStatus] = useState(rememberedView.status);
+  const [sort, setSort] = useState(rememberedView.sort);
   const [refreshKey, setRefreshKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
@@ -99,6 +109,11 @@ export function DiscoveryTypeManagement({
   const [dialog, setDialog] = useState<DialogState>(null);
   const [dialogError, setDialogError] = useState<unknown>(null);
   const [isMutating, setIsMutating] = useState(false);
+
+  useEffect(() => {
+    if (hydrated) writeViewState(viewKey, { page, searchDraft, search, status, sort });
+  }, [hydrated, viewKey, page, searchDraft, search, status, sort]);
+  useRememberedScroll(viewKey, hydrated && !isLoading);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -222,6 +237,8 @@ export function DiscoveryTypeManagement({
     }
   }
 
+  if (!hydrated) return <PageLoadingSkeleton label="Restoring Discovery Types view…" />;
+
   return (
     <PageContainer>
       <PageHeader
@@ -331,7 +348,7 @@ export function DiscoveryTypeManagement({
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {isLoading ? (
-                <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>Loading Discovery Types…</td></tr>
+                <tr><td className="px-4 py-10" colSpan={5}><LoadingSkeleton label="Loading Discovery Types…" rows={3} /></td></tr>
               ) : types.length === 0 ? (
                 <tr><td className="px-4 py-10 text-center text-slate-500 dark:text-slate-400" colSpan={5}>No Discovery Types match the current filters.</td></tr>
               ) : (

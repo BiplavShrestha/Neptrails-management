@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useEffect, type FormEvent, type ReactNode } from "react";
+import { useState, useEffect, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, CheckCircle2, Lightbulb, MapPinned, ShieldCheck, Target, TrendingUp } from "lucide-react";
+import { PageLoadingSkeleton } from "@/components/app-shell/loading-states";
 import { PageContainer, PageHeader } from "@/components/app-shell/page-primitives";
 import { AnalyticsSection, BreakdownChart, EmptyState, MetricCard } from "@/components/analytics/analytics-visuals";
 import { getErrorMessage, InlineError, inputClassName, requestJson } from "@/components/discovery/management-shared";
 import { buildMarketingInsights, formatMarketingStatus, type MarketingData } from "@/lib/marketing";
+import { readViewState, useHydrated, useRememberedScroll, viewDate, writeViewState } from "@/lib/view-state";
 import type { AnalyticsRangePreset, CountBreakdown } from "@/server/analytics/analytics-types";
 import { MarketingPlanner } from "./marketing-planner";
 
@@ -18,36 +20,83 @@ const tabs = [
   { key: "handoffs", label: "Teams & data roadmap", icon: ShieldCheck },
 ] as const;
 
-export function MarketingWorkspace({ initialData }: { initialData: MarketingData }) {
+type MarketingTab = (typeof tabs)[number]["key"];
+type MarketingView = { tab: MarketingTab; preset: AnalyticsRangePreset; from: string; to: string; appliedQuery: string };
+
+function parseMarketingView(value: unknown, fallback: MarketingView): MarketingView {
+  if (!value || typeof value !== "object") return fallback;
+  const saved = value as Record<string, unknown>;
+  const tab = tabs.some((item) => item.key === saved.tab) ? saved.tab as MarketingTab : fallback.tab;
+  const presets: AnalyticsRangePreset[] = ["last7", "last30", "last90", "thisYear", "custom"];
+  const preset = presets.includes(saved.preset as AnalyticsRangePreset) ? saved.preset as AnalyticsRangePreset : fallback.preset;
+  const from = viewDate(saved.from) || fallback.from;
+  const to = viewDate(saved.to) || fallback.to;
+  const query = new URLSearchParams(typeof saved.appliedQuery === "string" ? saved.appliedQuery : "");
+  const queryPreset = query.get("preset") as AnalyticsRangePreset | null;
+  const queryFrom = viewDate(query.get("from"));
+  const queryTo = viewDate(query.get("to"));
+  const days = (Date.parse(`${queryTo}T00:00:00Z`) - Date.parse(`${queryFrom}T00:00:00Z`)) / 86_400_000 + 1;
+  const appliedQuery = queryPreset === "custom" && queryFrom && queryTo && queryFrom <= queryTo && days <= 366
+    ? new URLSearchParams({ preset: "custom", from: queryFrom, to: queryTo }).toString()
+    : queryPreset && queryPreset !== "custom" && presets.includes(queryPreset) ? new URLSearchParams({ preset: queryPreset }).toString() : fallback.appliedQuery;
+  return { tab, preset, from, to, appliedQuery };
+}
+
+export function MarketingWorkspace({ initialData, userId }: { initialData: MarketingData; userId: string }) {
+  const viewKey = `neptrails:view:${userId}:marketing`;
+  const hydrated = useHydrated();
+  const initialQuery = new URLSearchParams({ preset: initialData.analytics.range.preset }).toString();
+  const [rememberedView] = useState(() => {
+    const fallback: MarketingView = { tab: "overview", preset: initialData.analytics.range.preset, from: initialData.analytics.range.from.slice(0, 10), to: initialData.analytics.range.toExclusive.slice(0, 10), appliedQuery: initialQuery };
+    return readViewState(viewKey, fallback, (value) => parseMarketingView(value, fallback));
+  });
   const [data, setData] = useState(initialData);
-  const [tab, setTab] = useState<(typeof tabs)[number]["key"]>("overview");
-  const [preset, setPreset] = useState<AnalyticsRangePreset>(initialData.analytics.range.preset);
-  const [from, setFrom] = useState(initialData.analytics.range.from.slice(0, 10));
-  const [to, setTo] = useState(initialData.analytics.range.toExclusive.slice(0, 10));
+  const [tab, setTab] = useState<MarketingTab>(rememberedView.tab);
+  const [preset, setPreset] = useState<AnalyticsRangePreset>(rememberedView.preset);
+  const [from, setFrom] = useState(rememberedView.from);
+  const [to, setTo] = useState(rememberedView.to);
+  const [appliedQuery, setAppliedQuery] = useState(rememberedView.appliedQuery);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [firstRestorePending, setFirstRestorePending] = useState(rememberedView.appliedQuery !== initialQuery);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const pending = useRef<AbortController | null>(null);
-  useEffect(() => () => pending.current?.abort(), []);
 
-  async function refresh(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    pending.current?.abort();
+  useEffect(() => {
+    if (hydrated) writeViewState(viewKey, { tab, preset, from, to, appliedQuery } satisfies MarketingView);
+  }, [hydrated, viewKey, tab, preset, from, to, appliedQuery]);
+  useRememberedScroll(viewKey, hydrated && !firstRestorePending && !loading);
+
+  useEffect(() => {
+    if (!hydrated || (appliedQuery === initialQuery && refreshKey === 0)) return;
     const controller = new AbortController();
-    pending.current = controller;
-    setLoading(true);
-    setError(null);
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const result = await requestJson<{ marketing: MarketingData }>(`/api/marketing/overview?${appliedQuery}`, { cache: "no-store", signal: controller.signal });
+        if (!controller.signal.aborted) setData(result.marketing);
+      } catch (cause) {
+        if (!controller.signal.aborted) setError(getErrorMessage(cause, "Unable to refresh Marketing."));
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+          setFirstRestorePending(false);
+        }
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [hydrated, appliedQuery, refreshKey, initialQuery]);
+
+  function refresh(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const query = new URLSearchParams({ preset });
     if (preset === "custom") { query.set("from", from); query.set("to", to); }
-    try {
-      const result = await requestJson<{ marketing: MarketingData }>(`/api/marketing/overview?${query}`, { cache: "no-store", signal: controller.signal });
-      if (!controller.signal.aborted) setData(result.marketing);
-    } catch (cause) {
-      if (!controller.signal.aborted) setError(getErrorMessage(cause, "Unable to refresh Marketing."));
-    } finally {
-      if (!controller.signal.aborted) setLoading(false);
-    }
+    setAppliedQuery(query.toString());
+    setRefreshKey((value) => value + 1);
   }
 
+  if (!hydrated || firstRestorePending) return <PageLoadingSkeleton label="Restoring Marketing view…" />;
   const a = data.analytics;
   return <PageContainer>
     <PageHeader eyebrow="Workspace / Partner growth" title="Marketing" description="Turn sales evidence into better targeting, clearer messages, and measurable experiments. Your standalone partner-marketing workspace." />

@@ -1,0 +1,106 @@
+{
+  "batch_ref": "history/batch.v000002.json",
+  "reviewer": "Marketing",
+  "reviews": [
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--27-intro",
+      "asset_sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+      "platform": "Instagram, Facebook and TikTok",
+      "post_format": "photo feed",
+      "skip_reason": "Superseded for the Nov 27 10:00 Nepal time Feed release by the new Feed render with SHA-256 38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6; retained in batch history."
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--story--27-intro",
+      "asset_sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+      "platform": "Instagram, Facebook and TikTok",
+      "post_format": "photo feed and Story variants",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The headline and scene support the assigned website introduction.",
+        "hook": "The prominent Nepali headline matches the approved slate title and is readable at a glance; performance is not inferred.",
+        "message_clarity": "The headline and supporting line are distinct and legible; the website footer or comment invitation is visible.",
+        "factual_accuracy": "The rendered scenery/property is illustrative and no real location, named business, availability, booking result, or owner outcome is asserted by the artwork.",
+        "brand_fit": "Official NepTrails wordmark and green/saffron palette are clear; Nepte and Nepti match supplied reference direction.",
+        "platform_fit": "9:16 vertical Story composition; key copy stays within the central interface-safe band."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "asset_sha256": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6",
+      "platform": "instagram",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The unchanged approved headline and website CTA serve the introduction post objective; the revised fictional campsite scene supports outdoor discovery.",
+        "hook": "The Nepali headline is prominent and legible across two lines; this rates editorial clarity, not expected performance.",
+        "message_clarity": "Headline, supporting line, logo, and website URL are distinct and readable in the 4:5 layout.",
+        "factual_accuracy": "The landscape is illustrative and does not name a real destination, property, or availability. Caption is unchanged and makes no specific booking or outcome promise.",
+        "brand_fit": "Official NepTrails wordmark and palette are present; Nepte and Nepti are recognizable with the supplied character references.",
+        "platform_fit": "Portrait 4:5 Feed image with legible copy and characters fully composed in frame."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "asset_sha256": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6",
+      "platform": "facebook",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The unchanged approved headline and website CTA serve the introduction post objective; the revised fictional campsite scene supports outdoor discovery.",
+        "hook": "The Nepali headline is prominent and legible across two lines; this rates editorial clarity, not expected performance.",
+        "message_clarity": "Headline, supporting line, logo, and website URL are distinct and readable in the 4:5 layout.",
+        "factual_accuracy": "The landscape is illustrative and does not name a real destination, property, or availability. Caption is unchanged and makes no specific booking or outcome promise.",
+        "brand_fit": "Official NepTrails wordmark and palette are present; Nepte and Nepti are recognizable with the supplied character references.",
+        "platform_fit": "Portrait 4:5 Feed image with legible copy and characters fully composed in frame."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "asset_sha256": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 5,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The unchanged approved headline and website CTA serve the introduction post objective; the revised fictional campsite scene supports outdoor discovery.",
+        "hook": "The Nepali headline is prominent and legible across two lines; this rates editorial clarity, not expected performance.",
+        "message_clarity": "Headline, supporting line, logo, and website URL are distinct and readable in the 4:5 layout.",
+        "factual_accuracy": "The landscape is illustrative and does not name a real destination, property, or availability. Caption is unchanged and makes no specific booking or outcome promise.",
+        "brand_fit": "Official NepTrails wordmark and palette are present; Nepte and Nepti are recognizable with the supplied character references.",
+        "platform_fit": "Portrait 4:5 Feed image with legible copy and characters fully composed in frame."
+      },
+      "revision_request": ""
+    }
+  ],
+  "posting_slots": []
+}

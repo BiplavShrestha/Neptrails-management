@@ -1,0 +1,69 @@
+{
+  "theme": "i-sticker-poster",
+  "review": "Visual review: bright sticker design with only Nepte and Nepti, a legible playful Nepali hook, mountain/trail motifs and no real-world claim. Exact supplied logo placed in cream header. Fluent Nepali signoff pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "66dc4b976ad33389ef41f4821d496e10b75273fdb5212baf62dba01e2c53f329",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "bab902837bf77ccc7d51d8f7d4935708ebe21d22d2107e109f9ac7cb04be2207",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "i-sticker-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/i-sticker-poster.jpg",
+      "sha256": "18108a9cf2b6ed96b3a32dedce4df80d78301c9124cd20213f2b295cb341aa1b"
+    }
+  ],
+  "exports": {
+    "photo.png": "02ff6a6d28101cc6bcbd334149bb80bee04b253414956b778dbd769843ea8364",
+    "photo.jpg": "38093c6edaebdf38f3a7a780af7ac5ed82140cb010cd17c52035b00950fcde1c"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/i-sticker-poster.png",
+    "imagegen_sha256": "8eb31ce8d8535afb557e61edf1472d773d00a9bc33f40310516aca9af6243fed",
+    "composited_input_path": "source/composited/i-sticker-poster.png",
+    "composited_sha256": "bab902837bf77ccc7d51d8f7d4935708ebe21d22d2107e109f9ac7cb04be2207",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite; uniform Lanczos scaling",
+      "x": 417,
+      "y": 30,
+      "width": 420,
+      "height": 75,
+      "plate": [
+        300,
+        0,
+        954,
+        150
+      ]
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

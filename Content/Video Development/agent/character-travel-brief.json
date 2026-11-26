@@ -1,0 +1,26 @@
+{
+  "campaign_id": "character-travel-15s",
+  "campaign": "A short walk with Nepte and Nepti",
+  "objective": "Animate the supplied characters themselves in a 15-second travel scene, correcting the earlier poster montage.",
+  "audience": "Nepali-speaking viewers interested in travel stories",
+  "platform": "facebook",
+  "language": "ne",
+  "duration_seconds": 15,
+  "publication_authorized": false,
+  "sources": {
+    "video-script.md": "scripts/03-character-travel-15s.md",
+    "storyboard.md": "drafts/05-character-travel-storyboard.md",
+    "posts.md": "drafts/06-character-travel-caption.md"
+  },
+  "context_sources": ["references/CODEX_HANDOVER.md", "references/NepTrails-Marketing-Visual-Continuity.md"],
+  "asset_ids": ["nepte-master-v1", "nepte-nepti-sample", "nepti-sample"],
+  "factual_claims": [],
+  "sales_handoff": null,
+  "constraints": [
+    "Use free local tools only; no paid generation service.",
+    "Separate the characters from poster backgrounds and animate their limbs.",
+    "Preserve original character files and approved Nepte identity.",
+    "Use a fictional mountain-trail setting with no named-place claims.",
+    "Keep all changes inside Content/Video Development; no publication."
+  ]
+}

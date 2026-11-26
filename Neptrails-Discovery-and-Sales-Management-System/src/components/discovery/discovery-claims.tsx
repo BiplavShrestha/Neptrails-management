@@ -142,7 +142,7 @@ export function DiscoveryClaims({
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Create Claim</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Ownership Claims…</p> : claims.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Ownership Claims recorded.</p> : (
+      {isLoading ? <p role="status" className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Ownership Claims…</p> : claims.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Ownership Claims recorded.</p> : (
         <div className="mt-5 space-y-4">
           {claims.map((claim) => <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4" key={claim.id}>
             <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold text-slate-950 dark:text-slate-100">{claim.requestedOwnerName}</h3><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Requested {formatDateTime(claim.requestedAt)} by {claim.createdBy?.name ?? "Former or unavailable user"}</p></div><ClaimBadge status={claim.claimStatus} /></div>

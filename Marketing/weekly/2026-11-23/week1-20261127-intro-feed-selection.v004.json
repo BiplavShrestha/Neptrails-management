@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "action": "schedule",
+      "publish_at": "2026-11-27T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png?check=20261125T0517",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "action": "schedule",
+      "publish_at": "2026-11-27T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png?check=20261125T0517",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "action": "schedule",
+      "publish_at": "2026-11-27T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png?check=20261125T0517",
+      "metadata": {
+        "tiktok": {
+          "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

@@ -104,9 +104,11 @@ test("insights have count evidence and actions without inferring hidden data", (
   data.analytics.tasks = null; data.signals!.warmWithoutTask = null; data.signals!.missingOutcomes = null; data.signals!.withoutSource = null;
   assert.ok(buildMarketingInsights(data).every((i) => !["warm", "outcomes", "sources", "overdue"].includes(i.key)));
 });
-test("workspace renders actual metrics and keeps stages distinct from conversion", () => {
-  const html = renderToStaticMarkup(<MarketingWorkspace initialData={fixture()} />);
-  for (const text of ["Marketing", "Audience &amp; channels", "Forecast &amp; experiments", "30", "No campaign sending", "Not a conversion funnel", "manually recorded internal states"]) assert.ok(html.includes(text), text);
+test("workspace shows restoration feedback and overview keeps stages distinct from conversion", () => {
+  const loading = renderToStaticMarkup(<MarketingWorkspace initialData={fixture()} userId="tester" />);
+  assert.match(loading, /Restoring Marketing view/);
+  const html = renderToStaticMarkup(<MarketingOverview data={fixture()} />);
+  for (const text of ["30", "Not a conversion funnel", "manually recorded internal states"]) assert.ok(html.includes(text), text);
 });
 test("audience and forecast respect missing permissions and do not invent data", () => {
   const data = fixture(); data.analytics.contacts = null; data.analytics.sources = null; data.analytics.tasks = null;

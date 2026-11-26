@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { PageLoadingSkeleton } from "@/components/app-shell/loading-states";
+import { readViewState, useHydrated, useRememberedScroll, viewChoice, viewDate, viewFields, viewPage, viewText, writeViewState } from "@/lib/view-state";
 
 import {
   PageContainer,
@@ -82,14 +84,36 @@ const EMPTY_RESPONSE: AuditListResponse = {
   filterOptions: { actions: [], entityTypes: [], actors: [] },
 };
 
-export function AuditViewer() {
+function parseAuditFilters(value: unknown): Filters {
+  const saved = viewFields(value);
+  return {
+    search: viewText(saved.search), action: viewText(saved.action), entityType: viewText(saved.entityType),
+    actorId: viewText(saved.actorId), entityId: viewText(saved.entityId),
+    dateFrom: viewDate(saved.dateFrom), dateTo: viewDate(saved.dateTo),
+    sortBy: viewChoice(saved.sortBy, ["createdAt", "action", "entityType"], "createdAt"),
+    sortOrder: viewChoice(saved.sortOrder, ["asc", "desc"], "desc"),
+  };
+}
+
+export function AuditViewer({ userId }: { userId: string }) {
+  const viewKey = `neptrails:view:${userId}:audit`;
+  const hydrated = useHydrated();
+  const [rememberedView] = useState(() => readViewState(viewKey, { draft: DEFAULT_FILTERS, filters: DEFAULT_FILTERS, page: 1, pageSize: 20 }, (value) => {
+    const saved = viewFields(value);
+    return { draft: parseAuditFilters(saved.draft), filters: parseAuditFilters(saved.filters), page: viewPage(saved.page), pageSize: saved.pageSize === 50 || saved.pageSize === 100 ? saved.pageSize : 20 };
+  }));
   const [response, setResponse] = useState<AuditListResponse>(EMPTY_RESPONSE);
-  const [draft, setDraft] = useState<Filters>(DEFAULT_FILTERS);
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
+  const [draft, setDraft] = useState<Filters>(rememberedView.draft);
+  const [filters, setFilters] = useState<Filters>(rememberedView.filters);
+  const [page, setPage] = useState(rememberedView.page);
+  const [pageSize, setPageSize] = useState(rememberedView.pageSize);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (hydrated) writeViewState(viewKey, { draft, filters, page, pageSize });
+  }, [hydrated, viewKey, draft, filters, page, pageSize]);
+  useRememberedScroll(viewKey, hydrated && !isLoading);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -155,6 +179,8 @@ export function AuditViewer() {
     setFilters(DEFAULT_FILTERS);
     setPage(1);
   }
+
+  if (!hydrated) return <PageLoadingSkeleton label="Restoring Audit view…" />;
 
   return (
     <PageContainer>
@@ -335,7 +361,7 @@ export function AuditViewer() {
           </table>
         </div>
         {isLoading ? (
-          <p className="border-t border-slate-200 dark:border-slate-800 px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400">
+          <p className="border-t border-slate-200 dark:border-slate-800 px-4 py-8 text-center text-sm text-slate-600 dark:text-slate-400" role="status">
             Loading Audit entries…
           </p>
         ) : response.auditLogs.length === 0 ? (

@@ -1,0 +1,101 @@
+{
+  "date_verified": "2026-11-25T04:13:15Z",
+  "timezone": "Asia/Kathmandu",
+  "source": "Buffer queue read after submissions; all 8 post IDs matched scheduled status and requested dueAt",
+  "placements": [
+    {
+      "date": "2026-11-26",
+      "time_nepal": "07:00",
+      "topic": "तपाईंको अर्को यात्रा कहाँ?",
+      "format": "feed",
+      "platform": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "buffer_post_id": "6b06603e9cddd8483aa9927d",
+      "due_at": "2026-11-26T01:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "07:00",
+      "topic": "तपाईंको अर्को यात्रा कहाँ?",
+      "format": "story",
+      "platform": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "buffer_post_id": "6b06604622dfb7833a7b8a51",
+      "due_at": "2026-11-26T01:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "07:00",
+      "topic": "तपाईंको अर्को यात्रा कहाँ?",
+      "format": "feed",
+      "platform": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "buffer_post_id": "6b06603f5d949f6c2a70c5b1",
+      "due_at": "2026-11-26T01:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "07:00",
+      "topic": "तपाईंको अर्को यात्रा कहाँ?",
+      "format": "story",
+      "platform": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "buffer_post_id": "6b0660479cddd8483aa9939f",
+      "due_at": "2026-11-26T01:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "10:00",
+      "topic": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+      "format": "feed",
+      "platform": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "buffer_post_id": "6b06604e608549ccf25ebdfa",
+      "due_at": "2026-11-26T04:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "10:00",
+      "topic": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+      "format": "story",
+      "platform": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "buffer_post_id": "6b066057608549ccf25ec1ef",
+      "due_at": "2026-11-26T04:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "10:00",
+      "topic": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+      "format": "feed",
+      "platform": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "buffer_post_id": "6b066050b6204bca46c56d15",
+      "due_at": "2026-11-26T04:15:00Z",
+      "status": "scheduled"
+    },
+    {
+      "date": "2026-11-26",
+      "time_nepal": "10:00",
+      "topic": "आफ્નो व्यवसायबारे के बताउन चाहनुहुन्छ?",
+      "format": "story",
+      "platform": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "buffer_post_id": "6b066058b6204bca46c5711a",
+      "due_at": "2026-11-26T04:15:00Z",
+      "status": "scheduled"
+    }
+  ],
+  "channel_counts": {
+    "instagram": 4,
+    "facebook": 4,
+    "tiktok": 3
+  },
+  "tiktok_note": "Existing Nov 26 Feed posts left unchanged; no duplicates submitted."
+}

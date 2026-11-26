@@ -1,0 +1,63 @@
+{
+  "theme": "story-poster",
+  "review": "Visual review: only official Nepte and Nepti; both plan a fictional journey with a map. Original story layout, readable Nepali headline and supporting line, no claimed real route or live interface. Exact supplied horizontal logo composited in clean upper area. Fluent human Nepali review remains pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "6b20852ae75a4194e847f524f23e29bf071010319285b671d7c8b4d3062c1aa9",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "b7878fc1ffeaf3efb16e9847be1b4b6fbaf3bcc7008eeab8a476d1c34f55c1bd",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "story-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/outputs/trail-junction-map-guide_v002/photo.png",
+      "sha256": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3"
+    }
+  ],
+  "exports": {
+    "photo.png": "1cd720e8d813867336e4eaef4391a11773522e734d29a5c3622c2f330be7213a",
+    "photo.jpg": "6e5748aa5c7967472b95db2a2da788cd71cbb757f72cd01d63b7a7618089e0f6"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/story-poster.png",
+    "imagegen_sha256": "89b085a0c382a55c418c643a190034d4a9bbc3a68a8d7c0cefcaedf9c1c3455d",
+    "composited_input_path": "source/composited/story-poster.png",
+    "composited_sha256": "b7878fc1ffeaf3efb16e9847be1b4b6fbaf3bcc7008eeab8a476d1c34f55c1bd",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite, uniform Lanczos scaling",
+      "x": 417,
+      "y": 10,
+      "width": 420,
+      "height": 75
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

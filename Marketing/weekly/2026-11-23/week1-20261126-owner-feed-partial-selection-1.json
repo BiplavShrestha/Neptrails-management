@@ -1,0 +1,20 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261126-owner--photo--feed--26-owner",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "तपाईंको व्यवसायबारे यात्रुले के थाहा पाऊन् भन्ने चाहनुहुन्छ?\n\nआफ्नो ठाउँ, सेवाको विशेषता वा व्यवसायको कथा—तपाईंले रोजेको कुरा सुन्न चाहन्छौँ।\n\nकमेन्टमा आफ्नो व्यवसायको परिचय दिनुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-26T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261126-owner/25f4e18b470f505e243e620ea062505cfe5e0824b7d1c3c371e82d93477b78aa.png",
+      "metadata": {
+        "tiktok": {
+          "title": "आफ्नो व्यवसायबारे के बताउन चाहनुहुन्छ?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

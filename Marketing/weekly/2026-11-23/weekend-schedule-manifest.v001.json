@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "calendar": "Nov 27-29, 2026",
+  "timezone": "Asia/Kathmandu",
+  "status": "Drafts and campaign handoffs prepared. Awaiting Content photo exports and individual joint caption/photo review. No approvals, uploads, Buffer releases, or scheduler entries.",
+  "authorization": "User requested photo campaign preparation; user requires both caption and photo approval before publication.",
+  "channel_policy": {
+    "instagram": [
+      "feed",
+      "story"
+    ],
+    "facebook": [
+      "feed",
+      "story"
+    ],
+    "tiktok": [
+      "feed"
+    ],
+    "tiktok_story": "not planned"
+  },
+  "scheduler_policy": "After user approves exact captions and artwork and exact Buffer previews, enqueue approved releases in the local scheduler. Worker targets Buffer handoff about 15 minutes before planned posting time; full Buffer queues may shift per configured policy. Do not configure or change scheduler here.",
+  "posts": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "date": "2026-11-27",
+      "time_nepal": "07:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "intro",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "on_image_copy": "Headline: अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्\nSubtitle: ट्रेल, नक्सा र बसाइँका विकल्प खोज्नुहोस्\nFooter: neptrails.com",
+      "feed_caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-27T07:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261127-intro",
+      "cta_type": "Website visit",
+      "success_metric": "Verified website clicks per post within seven days; impressions and denominator reported separately"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "date": "2026-11-27",
+      "time_nepal": "10:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "on_image_copy": "Headline: तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ\nSubtitle: तपाईंको कथा, तपाईंको शब्दमा\nFooter: NepTrails सँग परिचय गरौँ",
+      "feed_caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nतपाईंको व्यवसाय कसरी सुरु भयो? तपाईंको ठाउँको खास कुरा वा तपाईंले दिने सेवा—तपाईंको कथा आफ्नै शब्दमा सुनाउन सक्नुहुन्छ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र छोटो कथा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-27T10:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261127-owner",
+      "cta_type": "Comment with business name, location and short introduction",
+      "success_metric": "Attributed owner conversations or inquiries per post within seven days; impressions reported separately"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "date": "2026-11-28",
+      "time_nepal": "07:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "intro",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "on_image_copy": "Headline: नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ\nSubtitle: नेपालको यात्राका लागि खोज सुरु गरौँ\nFooter: neptrails.com",
+      "feed_caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-28T07:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261128-intro",
+      "cta_type": "Website visit",
+      "success_metric": "Verified website clicks per post within seven days; impressions and denominator reported separately"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "date": "2026-11-28",
+      "time_nepal": "10:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "on_image_copy": "Headline: तपाईंको व्यवसायको एक झलक\nSubtitle: तपाईंको ठाउँ र सेवाबारे छोटो परिचय\nFooter: NepTrails सँग परिचय गरौँ",
+      "feed_caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-28T10:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261128-owner",
+      "cta_type": "Comment with business name and location",
+      "success_metric": "Attributed owner conversations or inquiries per post within seven days; impressions reported separately"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "date": "2026-11-29",
+      "time_nepal": "07:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "intro",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "on_image_copy": "Headline: तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?\nSubtitle: आफ्नो रुचिको ठाउँ खोज्नुहोस्\nFooter: neptrails.com",
+      "feed_caption": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-29T07:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261129-intro",
+      "cta_type": "Website visit",
+      "success_metric": "Verified website clicks per post within seven days; impressions and denominator reported separately"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "date": "2026-11-29",
+      "time_nepal": "10:00",
+      "timezone": "Asia/Kathmandu",
+      "lane": "owner",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "on_image_copy": "Headline: NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ\nSubtitle: तपाईंको कुरा, तपाईंको शब्दमा\nFooter: NepTrails",
+      "feed_caption": "पर्यटन व्यवसाय चलाउनुहुन्छ?\n\nतपाईंको ठाउँ, सेवा वा व्यवसायसँग जोडिएको खास पक्षबारे कुरा गरौँ। तपाईंको अनुभव आफ्नै शब्दमा सुन्न चाहन्छौँ।\n\nआफ्नो व्यवसायको नाम, स्थान र एउटा खास कुरा कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "story_caption": "",
+      "placements": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "desired_publish_at": "2026-11-29T10:00:00+05:45",
+      "scheduler_handoff_at": null,
+      "scheduler_lead_minutes": 15,
+      "status": "draft_pending_joint_user_review_and_assets",
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release_created": false,
+      "scheduler_enqueued": false,
+      "content_campaign_id": "week1-20261129-owner",
+      "cta_type": "Comment with business name, location and one detail",
+      "success_metric": "Attributed owner conversations or inquiries per post within seven days; impressions reported separately"
+    }
+  ],
+  "source_notes": [
+    "Director’s fixed Nov 27–29 slate supplied 2026-11-25",
+    "Prior caption-review.v002.md and approved Nov 23–26 captions for tone and CTA patterns",
+    "Official NepTrails homepage https://www.neptrails.com/; prior Director review on 2026-11-23; current homepage observed 2026-11-25; no live inventory, booking completion, or owner-outcome claim"
+  ]
+}

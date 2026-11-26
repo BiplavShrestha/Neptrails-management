@@ -1,0 +1,41 @@
+{
+  "theme": "j-misty-minimalist",
+  "review": "Reviewed a quiet misty layout with two short Nepali lines, and water, map and warm layer visible around the pack.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "5e5ad63394aefbeacad89386e40e5c643048962032d995d073de5e541b60eb78",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "4e9cf7fed5a0e97227a7c10d0349fa6917b2f28cd101b0f9d473b2bca7a31d6a",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "j-misty-minimalist",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+      "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+    }
+  ],
+  "exports": {
+    "photo.png": "e4e8964bb1e55f5c85401294949fa4ed74d672b63fc5b49d0b3840f058b912d4",
+    "photo.jpg": "ccee4c2f03508ec455f9731d852bb2b8ffd912fd1f64b9779aa7ab58be91de24"
+  }
+}

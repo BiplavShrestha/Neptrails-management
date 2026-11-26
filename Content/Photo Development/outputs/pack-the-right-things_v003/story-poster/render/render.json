@@ -1,0 +1,46 @@
+{
+  "theme": "story-poster",
+  "review": "Visual review: preserved headline and four readable gear labels; both mascots remain recognizable and visibly pack the open bag. The two-line qualifier says these are selected day-hike items, not a complete list. Exact horizontal logo PNG composited in the header. Nepali received an editorial text check only; fluent human signoff remains pending.",
+  "generator": "Built-in ImageGen edit + Pillow exact-logo overlay",
+  "prompt_sha256": "31b015c0d4e290f3dfa0e0131aed6330666b1d796478bfc40e8761feb5f4188f",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "57ddbbc32629a0ace5306eac559ee54bd3d5ccbe85cf2134569e231d33446503",
+  "references": [
+    {
+      "name": "story-poster-v002",
+      "role": "source image for visual revision",
+      "path": "Content/Photo Development/outputs/pack-the-right-things_v002/story-poster/render/photo.png",
+      "sha256": "05a0b3709046bbce1103914c5fc8d2327979678a33cc9c9a2df6a27c597c5995"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork supplied to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied exact NepTrails logo artwork composited after ImageGen",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    }
+  ],
+  "exports": {
+    "photo.png": "f7c27254c375ae4f04f3ff7acfd93d7ba8939e24342c9eb313b4cbc61b55d038",
+    "photo.jpg": "ebd6a1e78311671b9c90b840b4b93f6dc0d0748de612a6000bfc490f7993446f"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "revision-source/imagegen/story-poster.png",
+    "imagegen_source_sha256": "f0f823ee7ce64dfc88fd86d9f1b312a6142165feb600f50c453a288a943ece89",
+    "composited_input_path": "revision-source/composited/story-poster.png",
+    "composited_input_sha256": "57ddbbc32629a0ace5306eac559ee54bd3d5ccbe85cf2134569e231d33446503",
+    "brand_asset": "horizontal",
+    "brand_asset_path": "assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": "Pillow RGBA alpha composite; exact supplied artwork uniformly scaled with Lanczos to 420x75 px and placed at x=417, y=5 on a 1254x1254 canvas."
+  },
+  "language_review": "Editorial check of visible Nepali copy only; fluent human language signoff remains pending."
+}

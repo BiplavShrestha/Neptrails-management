@@ -1,0 +1,116 @@
+{
+  "slug": "journey-with-neptrails",
+  "topic": "journey with neptrails",
+  "title": "journey with neptrails",
+  "area": null,
+  "focus": "A fictional, character-led NepTrails hiking journey from preparation to a scenic viewpoint",
+  "prompt": "Create the requested NepTrails content. Preserve the topic and supplied title verbatim.\nTopic: journey with neptrails\nTitle: journey with neptrails\nFocus: A fictional, character-led NepTrails hiking journey from preparation to a scenic viewpoint\nObjective: Introduce Nepte and Nepti through a coherent journey that connects planning, setting out, and enjoying the trail, while making NepTrails recognizable.\nAudience: Nepali-speaking people exploring a hike with NepTrails\nKey message: Follow Nepte and Nepti on a NepTrails journey from the first plan to a mountain viewpoint.\nCall to action: Save the journey and tell us what kind of trail scene you want to see next.\nLanguage: ne\nPlatform: instagram\nUse only verified supplied claims as factual assertions; identify missing verification.\nCreative direction for this photo-only run: A fictional NepTrails mountain journey with only Nepte and Nepti, moving from planning and setting out to a scenic viewpoint. Each theme is a standalone moment in the same visual world, with distinct props and composition. Use the approved character references. Show a stylized map or phone only as an illustration, never as a claimed live NepTrails interface. Do not name a real route, property, price, weather forecast, distance, accessibility condition or availability. Reserve a light clean brand space for exact supplied horizontal NepTrails artwork. Do not invent alternate characters or substitute a different logo.",
+  "facts": [],
+  "sources": [],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "यात्रा सुरु गरौँ",
+      "caption": "योजना, बाटो र नयाँ दृश्य"
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "नयाँ दृश्यतिर"
+    },
+    "b-phone-hero": {
+      "headline": "यात्राअघि योजना",
+      "caption": "नक्सा चित्रात्मक हो।"
+    },
+    "d-three-panel-comic": {
+      "headline": "सँगै अघि बढौँ",
+      "labels": [
+        "योजना",
+        "बाटो",
+        "दृश्य"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "यात्राको बाटो",
+      "caption": "चित्रात्मक दृश्य",
+      "labels": [
+        "सुरु",
+        "बीचको बाटो",
+        "दृश्य"
+      ]
+    },
+    "h-split-screen": {
+      "headline": "यात्राका तीन पल",
+      "labels": [
+        "योजना बनाऔँ",
+        "बाटोमा निस्कौँ",
+        "दृश्यमा रमाऔँ"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "हिँडौँ, खोजौँ!"
+    },
+    "j-misty-minimalist": {
+      "headline": "यात्राले कथा बनाउँछ।"
+    },
+    "01-plan-the-hike": {
+      "headline": "पहिले योजना",
+      "labels": [
+        "बाटो",
+        "मौसम",
+        "समय"
+      ]
+    },
+    "02-trail-sign-close-up": {
+      "headline": "चिह्न हेरेर अघि बढौँ",
+      "caption": "काल्पनिक बाटोको दृश्य"
+    },
+    "04-whats-in-the-pack": {
+      "headline": "यात्राअघि झोला जाँचौँ",
+      "caption": "केही उदाहरण मात्र",
+      "labels": [
+        "पानी",
+        "खाजा",
+        "न्यानो कपडा",
+        "प्राथमिक उपचार"
+      ]
+    }
+  },
+  "brand_asset": "horizontal",
+  "character_asset_ids": [
+    "nepte-master-v1",
+    "nepte-nepti-sample",
+    "nepti-sample"
+  ],
+  "character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "role": "master",
+      "approval": "explicitly approved master v1",
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "role": "sample",
+      "approval": "post sample, not master",
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "role": "sample",
+      "approval": "post sample; master status unverified",
+      "publication_rights": "unverified"
+    }
+  ],
+  "source": "direct_topic",
+  "requested_outputs": [
+    "photo"
+  ],
+  "requested_publication_action": "social_post",
+  "publication_authorized": false,
+  "creative_review_notes": "All geography, map/screen art and trail signs are fictional; promotional product functionality is not asserted. Nepali copy is draft pending fluent human signoff.",
+  "marketing_request": "Marketing/campaigns/journey-with-neptrails/requests/journey-with-neptrails_v003/content-request.md"
+}

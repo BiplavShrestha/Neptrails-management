@@ -16,6 +16,7 @@ export default async function DiscoveriesPage({
   return (
     <DiscoveryManagement
       key={discoveryListHref(initialState)}
+      userId={user.id}
       permissions={user.permissions}
       initialState={initialState}
     />

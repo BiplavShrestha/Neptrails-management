@@ -1,0 +1,13 @@
+Create one finished NepTrails still, without a gallery, board labels, letter badge or neighboring themes.
+Topic: Why use the NepTrails website?
+Brief: Make the seven approved NepTrails photo themes on why to use https://www.neptrails.com/. Show Nepte and Nepti helping travelers find Nepal's trails and browse campsites before setting out. Use a square social poster for each theme to match the approved series, with the theme's composition adapted to the square. Write the user-facing copy in Nepali as specified below. Show www.neptrails.com once on the artwork as a small readable web address, unless already present in the illustrated phone's browser bar. Where the theme includes a phone, show it as a browser and an illustrative Nepal trails/campsites landing screen, never a factual screenshot. Use a polished mascot-led scene suited to each theme. Keep the action on planning, with no booking confirmation, invented listing names, fabricated ratings, price, GPS/turn-by-turn or availability claims. Use only the two mascots. If a badge is needed for illustrative UI, use दृष्टान्त चित्र.
+Theme: Misty Minimalist
+Composition: Use a muted atmosphere and large open space with a small, low focal scene. Place the characters and one topic-specific cue in the landscape and reserve open sky for centered type.
+Copy guidance: Use one calm Nepali line with generous breathing room. Add a small detail only when the brief needs it.
+Keep the subjects' identities, proportions, outfits and NepTrails branding true to the attached original references. The final attached reference governs the layout, palette and visual emphasis. Its old subject, props and text are examples and must not carry over unless the current brief calls for them. Hold the topic and verified facts steady; adapt the setting, action and typography to this theme. Use the following image copy verbatim when provided, with correct Devanagari shaping for Nepali. Treat any map, room or app screen without supplied documentation as illustrative.
+Verified factual material:
+- NepTrails' official website identifies its service as discovering Nepal's trails and browsing campsites. Use these two benefits as the factual basis for the campaign.
+- Official website address is www.neptrails.com. Avoid suggesting a separate app download.
+Exact image copy:
+Headline: पदमार्ग र क्याम्पसाइट, एकै ठाउँमा।
+Execution for this topic: Minimal pale lavender and ivory fog, tiny mascots from behind near bottom third looking toward a campsite nestled in soft landscape, one curving path against the fog. Leave more than half the frame quiet. One short centered dark-green Nepali line above, tiny two-color logo and web address neatly below. No contours behind text, signs, arrows, frames, or caption paragraphs.

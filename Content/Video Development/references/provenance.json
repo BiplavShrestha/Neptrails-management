@@ -1,0 +1,26 @@
+{
+  "source_bundle": "/Users/biplavshrestha_office/Documents/Github/Internship/Task/2026-11-04_marketing-content-agent-creation/NepTrails_Codex_Marketing_Handover_with_Images",
+  "copied_on": "2026-11-14",
+  "documents": [
+    {
+      "source_file": "CODEX_HANDOVER.md",
+      "local_path": "references/CODEX_HANDOVER.md",
+      "sha256": "ab96c1f93d4fc69e6097a925241279a003438d72dd8ffde2ec40f2fcd645116c"
+    },
+    {
+      "source_file": "assets/NepTrails-Marketing-Visual-Continuity.md",
+      "local_path": "references/NepTrails-Marketing-Visual-Continuity.md",
+      "sha256": "6a87c88f547ed5e08b3aa5207a30d761231c39a7560d6607f8e56d7137a5257e"
+    },
+    {
+      "source_file": "sources/CONTENT_MARKETING.md",
+      "local_path": "references/CONTENT_MARKETING.md",
+      "sha256": "29f28ae9f9bda8b4cfe54e0e6080652f6dc5587097b22ded08c5dc906f1ca6ec"
+    },
+    {
+      "source_file": "ASSET_MANIFEST.json",
+      "local_path": "references/ASSET_MANIFEST.source.json",
+      "sha256": "5a4f41d3acd15f62270e3fac9aa37076452dc98189522e3aea7af09d253b2e36"
+    }
+  ]
+}

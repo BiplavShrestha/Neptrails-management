@@ -1,0 +1,46 @@
+{
+  "theme": "04-whats-in-the-pack",
+  "review": "Visual review: retained the overhead layout with eight readable gear groups around the open bag; the two mascots remain cropped at the lower corners and the bag now holds a folded layer and map. The two-line qualifier identifies selected day-hike items, not a complete list. The shelter label now reads आपत्कालीन आश्रय. Exact horizontal logo PNG composited in the header. Nepali received an editorial text check only; fluent human signoff remains pending.",
+  "generator": "Built-in ImageGen edit + Pillow exact-logo overlay",
+  "prompt_sha256": "d9c28f537f5a87c2755fc3acd3c0762a326497971114d1d0b07456a911e6a35c",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "1b7d3c7deb5166b1507810df52bfb6754cc46702c18e16f1eb561c29c1745453",
+  "references": [
+    {
+      "name": "04-whats-in-the-pack-v002",
+      "role": "source image for visual revision",
+      "path": "Content/Photo Development/outputs/pack-the-right-things_v002/04-whats-in-the-pack/render/photo.png",
+      "sha256": "97b97da2340d9ff8430fde274e2a059d9a2b709214121c821fead83020380b19"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork supplied to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied exact NepTrails logo artwork composited after ImageGen",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    }
+  ],
+  "exports": {
+    "photo.png": "8e1b43cce191abdd5e475858d1c0f9ceadff2b309af935c843e7a62b6c6da0ae",
+    "photo.jpg": "c9968a75beec2afa7ca4bb28ff45a84fc2a96dc0cd5c303e6966eae92bab50c2"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "revision-source/imagegen/04-whats-in-the-pack.png",
+    "imagegen_source_sha256": "de36cd1905637851f24404151b1e5042ccbb5b83a7cc87177f3d9e74761296c4",
+    "composited_input_path": "revision-source/composited/04-whats-in-the-pack.png",
+    "composited_input_sha256": "1b7d3c7deb5166b1507810df52bfb6754cc46702c18e16f1eb561c29c1745453",
+    "brand_asset": "horizontal",
+    "brand_asset_path": "assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": "Pillow RGBA alpha composite; exact supplied artwork uniformly scaled with Lanczos to 420x75 px and placed at x=417, y=5 on a 1254x1254 canvas."
+  },
+  "language_review": "Editorial check of visible Nepali copy only; fluent human language signoff remains pending."
+}

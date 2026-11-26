@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-b9edbb209ed4af7a03969074",
+  "release_digest": "b9edbb209ed4af7a03969074ba0c48c9695c37c6e785052893a40171447afc3d",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c0271c4ec06d546e93c62256f7e7977d5b8dfb3c1739eb3f7c080450b488b8c4",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "अर्को यात्राको योजना बनाउँदै हुनुहुन्छ? 🏕️\n\nट्रेल र नक्सा हेर्दा, बस्ने ठाउँ खोज्दा वा क्याम्पिङका विकल्पबारे बुझ्दा NepTrails हेर्नुहोस्। यात्राअघि आफ्नो रुचिका ठाउँबारे जानकारी जुटाउन सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-intro/532f420f8a580084d76c819dfdfdaf3534c0aaa6941231e5bdbaeb008228680c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "9c63770b317a1d65731bd7e12ce1543c8ae2a21517017c301c459052ff31ea78",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "अर्को यात्राको योजना बनाउँदै हुनुहुन्छ? 🏕️\n\nट्रेल र नक्सा हेर्दा, बस्ने ठाउँ खोज्दा वा क्याम्पिङका विकल्पबारे बुझ्दा NepTrails हेर्नुहोस्। यात्राअघि आफ्नो रुचिका ठाउँबारे जानकारी जुटाउन सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-intro/532f420f8a580084d76c819dfdfdaf3534c0aaa6941231e5bdbaeb008228680c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "db711177b51b5d422a2c584cd0a49edef327cc1fa2ef6d4700869814b5ade4b8",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "अर्को यात्राको योजना बनाउँदै हुनुहुन्छ? 🏕️\n\nट्रेल र नक्सा हेर्दा, बस्ने ठाउँ खोज्दा वा क्याम्पिङका विकल्पबारे बुझ्दा NepTrails हेर्नुहोस्। यात्राअघि आफ्नो रुचिका ठाउँबारे जानकारी जुटाउन सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-25T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261125-intro/532f420f8a580084d76c819dfdfdaf3534c0aaa6941231e5bdbaeb008228680c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "NepTrails कहिले हेर्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

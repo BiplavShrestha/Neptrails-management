@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "junction-using-neptrails-website-story",
+  "topic": "juction using neptrails website to solve the problem",
+  "prompt": "Adapt the approved NepTrails trail junction Feed artwork to a 9:16 Instagram Story, using only Nepte and Nepti, the NepTrails logo, an illustrative Explore map, and the short Nepali headline. Remove the bottom marketing message and printed website address.",
+  "copy_by_theme": {
+    "instagram-story": {
+      "headline": "दोबाटोमा? नक्सा हेरौँ"
+    }
+  }
+}

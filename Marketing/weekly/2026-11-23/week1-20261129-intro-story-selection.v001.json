@@ -1,0 +1,37 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261129-intro--photo--story--29-intro",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "story",
+      "caption": "",
+      "action": "schedule",
+      "publish_at": "2026-11-29T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261129-intro--photo--story--29-intro",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "story",
+      "caption": "",
+      "action": "schedule",
+      "publish_at": "2026-11-29T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+      "metadata": {
+        "facebook": {
+          "type": "story"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

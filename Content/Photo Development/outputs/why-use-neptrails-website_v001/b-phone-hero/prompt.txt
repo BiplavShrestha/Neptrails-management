@@ -1,0 +1,17 @@
+Create one finished NepTrails still, without a gallery, board labels, letter badge or neighboring themes.
+Topic: Why use the NepTrails website?
+Brief: Make the seven approved NepTrails photo themes on why to use https://www.neptrails.com/. Show Nepte and Nepti helping travelers find Nepal's trails and browse campsites before setting out. Use a square social poster for each theme to match the approved series, with the theme's composition adapted to the square. Write the user-facing copy in Nepali as specified below. Show www.neptrails.com once on the artwork as a small readable web address, unless already present in the illustrated phone's browser bar. Where the theme includes a phone, show it as a browser and an illustrative Nepal trails/campsites landing screen, never a factual screenshot. Use a polished mascot-led scene suited to each theme. Keep the action on planning, with no booking confirmation, invented listing names, fabricated ratings, price, GPS/turn-by-turn or availability claims. Use only the two mascots. If a badge is needed for illustrative UI, use दृष्टान्त चित्र.
+Theme: Phone Hero
+Composition: Make the phone the central object and frame it with Nepte and Nepti. Use a contrasting diagonal background, leave clear space above, and put the topic's most relevant screen or illustration on the phone. Use real interface artwork for factual product details.
+Copy guidance: Use a short Nepali headline that says what the viewer can do or learn. Keep any supporting copy compact so the screen stays legible.
+Keep the subjects' identities, proportions, outfits and NepTrails branding true to the attached original references. The final attached reference governs the layout, palette and visual emphasis. Its old subject, props and text are examples and must not carry over unless the current brief calls for them. Hold the topic and verified facts steady; adapt the setting, action and typography to this theme. Use the following image copy verbatim when provided, with correct Devanagari shaping for Nepali. Treat any map, room or app screen without supplied documentation as illustrative.
+Verified factual material:
+- NepTrails' official website identifies its service as discovering Nepal's trails and browsing campsites. Use these two benefits as the factual basis for the campaign.
+- Official website address is www.neptrails.com. Avoid suggesting a separate app download.
+Exact image copy:
+Headline: किन NepTrails?
+Caption: पदमार्ग र क्याम्पसाइट हेर्नुहोस्।
+Label: पदमार्ग
+Label: क्याम्पसाइट
+Label: दृष्टान्त चित्र
+Execution for this topic: Use oversized central diagonal phone as dominant foreground object with two crisp illustrated web category tiles: a mountain path labelled पदमार्ग and a tent meadow labelled क्याम्पसाइट. Exact address www.neptrails.com in its browser bar. Place a legible दृष्टान्त चित्र under the mockup. A brand-green diagonal wedge meets cream-green space at top; characters on either side of phone. Move the copy away from their faces. No map arrows, star ratings, download prompt or real booking.

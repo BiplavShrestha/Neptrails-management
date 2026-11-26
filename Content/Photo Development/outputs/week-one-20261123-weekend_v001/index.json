@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "date": "2026-11-27",
+      "lane": "intro",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "27-intro",
+      "file": "27-intro/feed/render/photo.png",
+      "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db"
+    },
+    {
+      "date": "2026-11-27",
+      "lane": "intro",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "27-intro",
+      "file": "27-intro/story/render/photo.png",
+      "sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1"
+    },
+    {
+      "date": "2026-11-27",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "27-owner",
+      "file": "27-owner/feed/render/photo.png",
+      "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db"
+    },
+    {
+      "date": "2026-11-27",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "27-owner",
+      "file": "27-owner/story/render/photo.png",
+      "sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c"
+    },
+    {
+      "date": "2026-11-28",
+      "lane": "intro",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "28-intro",
+      "file": "28-intro/feed/render/photo.png",
+      "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d"
+    },
+    {
+      "date": "2026-11-28",
+      "lane": "intro",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "28-intro",
+      "file": "28-intro/story/render/photo.png",
+      "sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e"
+    },
+    {
+      "date": "2026-11-28",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "28-owner",
+      "file": "28-owner/feed/render/photo.png",
+      "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d"
+    },
+    {
+      "date": "2026-11-28",
+      "lane": "owner",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "28-owner",
+      "file": "28-owner/story/render/photo.png",
+      "sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc"
+    },
+    {
+      "date": "2026-11-29",
+      "lane": "intro",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "29-intro",
+      "file": "29-intro/feed/render/photo.png",
+      "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca"
+    },
+    {
+      "date": "2026-11-29",
+      "lane": "intro",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "29-intro",
+      "file": "29-intro/story/render/photo.png",
+      "sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f"
+    },
+    {
+      "date": "2026-11-29",
+      "lane": "owner",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "format": "feed",
+      "dimensions": [
+        1080,
+        1350
+      ],
+      "run": "29-owner",
+      "file": "29-owner/feed/render/photo.png",
+      "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5"
+    },
+    {
+      "date": "2026-11-29",
+      "lane": "owner",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "format": "story",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "run": "29-owner",
+      "file": "29-owner/story/render/photo.png",
+      "sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad"
+    }
+  ]
+}

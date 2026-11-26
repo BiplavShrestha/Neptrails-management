@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import { PageContainer, PageHeader } from "@/components/app-shell/page-primitives";
+import { PageLoadingSkeleton } from "@/components/app-shell/loading-states";
 import { DISCOVERY_FIELD_LABELS, onboardingLabel } from "@/lib/discovery-fields";
 import { discoveryPageHref } from "@/lib/discovery-list-state";
 import { DiscoveryImageGallery } from "./discovery-images";
@@ -157,7 +158,7 @@ export function DiscoveryDetail({
   }
 
   if (isLoading) {
-    return <PageContainer><p className="py-16 text-center text-sm text-slate-600 dark:text-slate-400">Loading Discovery…</p></PageContainer>;
+    return <PageLoadingSkeleton label="Loading Discovery…" />;
   }
   if (error || !discovery) {
     return <PageContainer><InlineError message={error ?? "Discovery was not found."} /><Link className={`${secondaryButtonClassName} mt-5 inline-flex`} href={listHref}>Back to Discoveries</Link></PageContainer>;

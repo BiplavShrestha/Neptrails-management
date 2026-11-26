@@ -1,0 +1,41 @@
+{
+  "theme": "i-sticker-poster",
+  "review": "Reviewed bright background, die-cut outlines, short Nepali hook and response, both mascots and correct browser address. Browser cards are illustrative.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "c1dad582e14814174ec6820ab264b77d5b63d3c77e0d36c4a2d074472c8bf3d0",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "a8ae6c3aaf977f70abb178440ce6f707d4990da6e90f6ed43126e3a6715ed062",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "i-sticker-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/i-sticker-poster.jpg",
+      "sha256": "18108a9cf2b6ed96b3a32dedce4df80d78301c9124cd20213f2b295cb341aa1b"
+    }
+  ],
+  "exports": {
+    "photo.png": "67701035da01e91bc62401eee129fcaf621d63ac3e5b0863d043e99ebf75cd1d",
+    "photo.jpg": "14a8ef91214f4063b9291c08925e1ecf0d48d59571b2250a6da6e310b46c16ef"
+  }
+}

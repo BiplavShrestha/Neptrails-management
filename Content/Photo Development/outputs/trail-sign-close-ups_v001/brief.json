@@ -1,0 +1,51 @@
+{
+  "slug": "trail-sign-close-ups",
+  "topic": "Trail Sign Close-ups",
+  "prompt": "Create a campaign image about looking closely at a trail sign, featuring the original Nepte and Nepti mascots. Focus on noticing the sign and matching it to a map. Make the wooden sign, painted arrow, hiking symbol, or trail marker large and easy to recognize. This is illustrative, not real navigational guidance for a specific route; use no trail names, distances, universal color meanings, official markings, or implied NepTrails sign-scanning feature. Use the approved brand and correct short Nepali wording. The art is the main event. Use a square social poster, except that the three-panel comic should be landscape to keep each panel readable. Keep copies separate by theme.",
+  "facts": [
+    "Maps can help hikers orient themselves. The example teaches checking a sign against one's planned route and map."
+  ],
+  "sources": [
+    {
+      "role": "General official hiking map guidance",
+      "url": "https://www.nps.gov/articles/10essentials.htm"
+    }
+  ],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "बाटोको चिन्ह चिनौँ।",
+      "caption": "संकेत हेरेर नक्सासँग मिलाऔँ।"
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "बाटो देखाउने चिन्ह।"
+    },
+    "b-phone-hero": {
+      "headline": "चिन्ह र नक्सा मिलाऔँ।",
+      "labels": [
+        "दृष्टान्त चित्र"
+      ]
+    },
+    "d-three-panel-comic": {
+      "headline": "बाटोको चिन्ह कसरी पढ्ने?",
+      "labels": [
+        "रोकिऔँ।",
+        "चिन्ह हेरौँ।",
+        "नक्सासँग मिलाऔँ।"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "चिन्ह कहाँ छ?",
+      "labels": [
+        "संकेतपाटी",
+        "पदमार्ग"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "चिन्ह देख्नुभयो?",
+      "caption": "नक्सासँग मिलाऔँ।"
+    },
+    "j-misty-minimalist": {
+      "headline": "बाटोको चिन्ह हेरौँ।"
+    }
+  }
+}

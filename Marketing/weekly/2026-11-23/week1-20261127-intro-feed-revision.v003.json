@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "created_at": "2026-11-25T11:18:00+05:45",
+  "campaign_id": "week1-20261127-intro",
+  "scope": "Nov 27 introduction Feed only; Story unchanged.",
+  "status": "approved_and_queued_locally; scheduler state owned by Director; no Buffer submission",
+  "previous_feed_release": {
+    "release_id": "rel-a16adc386c1dc18d6989d870",
+    "digest": "a16adc386c1dc18d6989d8708b4a87faca1fe1214275105e191619b3491c820d",
+    "scheduler_mutated": false
+  },
+  "replacement": {
+    "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+    "asset_sha256": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6",
+    "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123-weekend-27-intro-feed_v002/feed/render/photo.png",
+    "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png",
+    "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+    "publish_at": "2026-11-27T10:00:00+05:45",
+    "destinations": [
+      {
+        "platform": "instagram",
+        "channel_id": "6afd430bece6dfde5f0674d7"
+      },
+      {
+        "platform": "facebook",
+        "channel_id": "6b03b7688541f09ecb6f9c7f"
+      },
+      {
+        "platform": "tiktok",
+        "channel_id": "6b03ca728541f09ecb708058"
+      }
+    ],
+    "release_id": "rel-88d9c05d3cd7dae86b595e51",
+    "release_digest": "88d9c05d3cd7dae86b595e5169930959d16d8ac9451785fc8409b0074466d4f7",
+    "selection": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-selection.v003.json",
+    "preview": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-preview.v005.json",
+    "media_approval_template": "Marketing/campaigns/week1-20261127-intro/r2-media-approval-template-feed.v002.json",
+    "media_uploaded": false,
+    "buffer_submission": false,
+    "scheduler_enqueued": false
+  },
+  "story": "Existing approved Story image, caption status, release, and schedule were not changed.",
+  "technical_media_url_revision": {
+    "from_release_id": "rel-88d9c05d3cd7dae86b595e51",
+    "to_release_id": "rel-f8f8c42f599c71b23bb8aeca",
+    "to_digest": "f8f8c42f599c71b23bb8aecaa24f85e82f8515b8b585d2459d1fe353b1266a57",
+    "media_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png?check=20261125T0517",
+    "verified_media_receipt": "Marketing/campaigns/week1-20261127-intro/history/hosted-media-38a40302691886e4.v000001.json",
+    "only_changed_field": "media_url query string; exact PNG SHA, caption, targets, metadata, time unchanged"
+  },
+  "queue_change_record": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-queue-change.v001.json",
+  "preview": "Marketing/weekly/2026-11-23/week1-20261127-intro-feed-preview.v007.json",
+  "approval_ledger": "Marketing/weekly/2026-11-23/weekend-user-approval-ledger.v003.json",
+  "queue_ids": [
+    "d6b04b1870d7addc2b37cf0896d2d619565eb963223347b814f1bf4a6a7ec557",
+    "85a95a94e5a91adfa63c125be3de103a67a5acbe515a8e3931cef310a3f769db",
+    "5d4a01d207f499082d1d04c53a9b87ef96c3799c08c46789dbc326ab96a05c62"
+  ],
+  "buffer_submission": false
+}

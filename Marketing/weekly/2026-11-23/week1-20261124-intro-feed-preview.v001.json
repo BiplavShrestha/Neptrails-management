@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-351292b32019d7a5a6a85761",
+  "release_digest": "351292b32019d7a5a6a857618913f924fdd69b64f2777987594d3e75b539a535",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "9963d0f95941d6c7c9cfd2a077175bdc5fbb04fcc69d64d3cdf9633227c5f01c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "61e2dcbb486727d2eefef492e945d39d053f0db516732a60a13cc09b849ef6d0",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "3864178fbf7ef0ffa1ae315050e744f9df6809718fb32e609ca3597a3a22dc12",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "घुम्न जाने मन छ, तर खोजी कहाँबाट सुरु गर्ने? 🗺️\n\nNepTrails मा नेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न सक्नुहुन्छ। आफ्नो रुचिअनुसार ठाउँहरू खोज्दै यात्राको योजना अघि बढाउनुहोस्।\n\nसुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-24T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261124-intro/92b86701b5ab1e731c10a300d5339d70f916eaffa36c05d1b1f238855f1336fe.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "यात्रा सोच्दै हुनुहुन्छ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

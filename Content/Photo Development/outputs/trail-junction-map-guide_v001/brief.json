@@ -1,0 +1,31 @@
+{
+  "prompt": "Make the guide related to mapping when there are multiple paths, using Photo Development and Nepte and Nepti.",
+  "slug": "trail-junction-map-guide",
+  "width": 1080,
+  "height": 1920,
+  "background": "sources/background.png",
+  "background_credit": {
+    "photographer": "Abdul Kayum",
+    "source": "https://unsplash.com/photos/a-narrow-mountain-path-winds-through-lush-green-vegetation-KQY3nR9j-lk",
+    "license": "https://unsplash.com/license",
+    "use": "Cropped trail photograph in an original guide layout. The route diagram is an example."
+  },
+  "guidance_sources": [
+    "https://www.nps.gov/articles/10essentials.htm",
+    "https://home.nps.gov/articles/gtgemergencyplan.htm"
+  ],
+  "characters": [
+    {
+      "name": "nepti",
+      "x": 715,
+      "ground_y": 661,
+      "height": 268
+    },
+    {
+      "name": "nepte",
+      "x": 536,
+      "ground_y": 688,
+      "height": 283
+    }
+  ]
+}

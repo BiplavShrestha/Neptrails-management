@@ -1,0 +1,5 @@
+/campaigns/
+__pycache__/
+/.env.local
+/.env.r2.local
+/.env.cloudflare.local

@@ -1,0 +1,61 @@
+{
+  "campaign_id": "meet-nepte-and-nepti",
+  "revision": 1,
+  "timestamp_nst": "2026-11-14T20:51:27+05:45",
+  "status": "Ready for user review",
+  "scope": "written review package",
+  "inputs": [
+    {
+      "path": "agent/example-brief.json",
+      "sha256": "a89ff7884cdc7a0ebd5bdeb7a51f77d220a2c2059db9a9a49f60efe4c1137b9f"
+    },
+    {
+      "path": "drafts/02-facebook-posts.md",
+      "sha256": "02172f1bc47859de98008476564cb4f803f689d5f34f0f644849f895e1b73697"
+    },
+    {
+      "path": "drafts/01-storyboard.md",
+      "sha256": "4dd68ca8ce44dbc25af0e2ebde9e4baafb3968d223ab380501abb5fa16264a90"
+    },
+    {
+      "path": "scripts/01-meet-nepte-and-nepti.md",
+      "sha256": "d899934417266e4e4f4d182ff0c7befc0b2dbb475a7c49b0d21cc7a4f068b11a"
+    },
+    {
+      "path": "references/CODEX_HANDOVER.md",
+      "sha256": "ab96c1f93d4fc69e6097a925241279a003438d72dd8ffde2ec40f2fcd645116c"
+    },
+    {
+      "path": "references/NepTrails-Marketing-Visual-Continuity.md",
+      "sha256": "6a87c88f547ed5e08b3aa5207a30d761231c39a7560d6607f8e56d7137a5257e"
+    }
+  ],
+  "issues": [],
+  "capabilities": {
+    "drafting": "assistant/manual; helper snapshots supplied text",
+    "asset_hash_checks": "available",
+    "review_snapshots": "available",
+    "image_generation": "unconfigured; no image input sent by this helper",
+    "video_rendering": "unconfigured; no video produced",
+    "voice_generation": "unconfigured",
+    "publishing": "disabled",
+    "sales_connection": "disabled; validation-only file stub",
+    "executables_on_path": {
+      "ffmpeg": null,
+      "blender": null
+    }
+  },
+  "publication_authorized": false,
+  "approval_record": null,
+  "publication_record": null,
+  "reference_image_attachment_evidence": null,
+  "generated_media": [],
+  "human_review_pending": [
+    "factual accuracy including undeclared claims",
+    "Nepali dialogue and typography",
+    "script/format/voice choices",
+    "character consistency after production",
+    "Nepti master designation",
+    "publication rights"
+  ]
+}

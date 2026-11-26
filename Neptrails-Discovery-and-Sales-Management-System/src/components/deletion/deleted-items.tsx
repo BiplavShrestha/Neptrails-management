@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { PageLoadingSkeleton } from "@/components/app-shell/loading-states";
+import { readViewState, useHydrated, useRememberedScroll, viewChoice, viewDate, viewFields, viewPage, viewText, writeViewState } from "@/lib/view-state";
 
 import {
   PageContainer,
@@ -56,18 +58,24 @@ const EMPTY_RESPONSE: DeletedItemsResponse = {
   serverNow: new Date(0).toISOString(),
 };
 
-export function DeletedItems() {
+export function DeletedItems({ userId }: { userId: string }) {
+  const viewKey = `neptrails:view:${userId}:deleted-items`;
+  const hydrated = useHydrated();
+  const [rememberedView] = useState(() => readViewState(viewKey, { page: 1, searchDraft: "", search: "", entityType: "", deletedById: "", dateFrom: "", dateTo: "", recoveryState: "all" }, (value) => {
+    const saved = viewFields(value);
+    return { page: viewPage(saved.page), searchDraft: viewText(saved.searchDraft), search: viewText(saved.search), entityType: viewText(saved.entityType), deletedById: viewText(saved.deletedById), dateFrom: viewDate(saved.dateFrom), dateTo: viewDate(saved.dateTo), recoveryState: viewChoice(saved.recoveryState, ["all", "recoverable", "expired"], "all") };
+  }));
   const [response, setResponse] = useState(EMPTY_RESPONSE);
   const [responseReceivedAt, setResponseReceivedAt] = useState(0);
   const [clock, setClock] = useState(0);
-  const [page, setPage] = useState(1);
-  const [searchDraft, setSearchDraft] = useState("");
-  const [search, setSearch] = useState("");
-  const [entityType, setEntityType] = useState("");
-  const [deletedById, setDeletedById] = useState("");
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
-  const [recoveryState, setRecoveryState] = useState("all");
+  const [page, setPage] = useState(rememberedView.page);
+  const [searchDraft, setSearchDraft] = useState(rememberedView.searchDraft);
+  const [search, setSearch] = useState(rememberedView.search);
+  const [entityType, setEntityType] = useState(rememberedView.entityType);
+  const [deletedById, setDeletedById] = useState(rememberedView.deletedById);
+  const [dateFrom, setDateFrom] = useState(rememberedView.dateFrom);
+  const [dateTo, setDateTo] = useState(rememberedView.dateTo);
+  const [recoveryState, setRecoveryState] = useState(rememberedView.recoveryState);
   const [refreshKey, setRefreshKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +83,11 @@ export function DeletedItems() {
   const [restoreError, setRestoreError] = useState<string | null>(null);
   const [isRestoring, setIsRestoring] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (hydrated) writeViewState(viewKey, { page, searchDraft, search, entityType, deletedById, dateFrom, dateTo, recoveryState });
+  }, [hydrated, viewKey, page, searchDraft, search, entityType, deletedById, dateFrom, dateTo, recoveryState]);
+  useRememberedScroll(viewKey, hydrated && !isLoading);
 
   useEffect(() => {
     const timer = window.setInterval(() => setClock(Date.now()), 1_000);
@@ -177,6 +190,8 @@ export function DeletedItems() {
     }
   }
 
+  if (!hydrated) return <PageLoadingSkeleton label="Restoring Deleted Items view…" />;
+
   return (
     <PageContainer>
       <PageHeader
@@ -210,7 +225,7 @@ export function DeletedItems() {
             })}</tbody>
           </table>
         </div>
-        {isLoading ? <p className="border-t border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading Deleted Items…</p> : displayedItems.length === 0 ? <p className="border-t border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-600 dark:text-slate-400">No Deleted Items match these filters.</p> : null}
+        {isLoading ? <p role="status" className="border-t border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-600 dark:text-slate-400">Loading Deleted Items…</p> : displayedItems.length === 0 ? <p className="border-t border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-600 dark:text-slate-400">No Deleted Items match these filters.</p> : null}
         <PaginationControls disabled={isLoading} onPageChange={setPage} page={response.pagination.page} total={response.pagination.total} totalPages={response.pagination.totalPages} />
       </section>
 

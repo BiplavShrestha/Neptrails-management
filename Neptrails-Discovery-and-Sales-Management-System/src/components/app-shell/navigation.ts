@@ -84,7 +84,6 @@ export type AppShellUser = {
   name: string;
   email: string;
   roles: readonly { name: string }[];
-  permissions: readonly string[];
 };
 
 type NavigationDefinition = Omit<NavigationItem, "children"> & {
@@ -266,7 +265,6 @@ export function toAppShellUser(
     name: user.name,
     email: user.email,
     roles: user.roles.map(({ name }) => ({ name })),
-    permissions: user.permissions,
   };
 }
 

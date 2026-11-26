@@ -1,0 +1,16 @@
+{
+  "duration": 15,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "title": "हिँडौँ, सँगै।",
+  "eyebrow": "NEPTE & NEPTI",
+  "tagline": "यात्राका कथा, आत्मीय साथ",
+  "brand": "NepTrails",
+  "scenes": [
+    {"asset_id": "nepte-master-v1", "caption": "यात्रा सुरु गरौँ"},
+    {"asset_id": "nepte-sample", "caption": "नयाँ बाटो, नयाँ कथा"},
+    {"asset_id": "nepti-sample", "caption": "सँगै हिँड्दा अझ रमाइलो"},
+    {"asset_id": "nepte-nepti-sample", "caption": "स्थानीय बाटो, आत्मीय साथ"}
+  ]
+}

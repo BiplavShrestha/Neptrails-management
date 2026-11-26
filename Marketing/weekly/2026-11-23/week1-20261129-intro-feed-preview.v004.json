@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-a364de7231f94f7189ff257c",
+  "release_digest": "a364de7231f94f7189ff257c66fe29a6ee2378f49dcbbffbf499c45f2f3dabf3",
+  "approved": true,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "0fe82ba00cf6594987776355ddd88ebb046cebecd3e6c28ef7043e1a595f0043",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-29T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "8644875352ce40c04d2f9633744ed8012cd5126a30f1adcda46e13edc3eababd",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-29T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "bebde2c84c97e9e31df9349442a5b26b1c39e5d9602b766955615c72a9e96841",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-29T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

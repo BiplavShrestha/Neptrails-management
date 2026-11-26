@@ -19,6 +19,21 @@ standard and white wordmarks from the other project's frontend public assets.
 The standard logo appears in light mode and the white wordmark in dark mode.
 No external logo fetch or connection to the main NepTrails service is needed.
 
+## Visual System and Responsive Layout
+
+Use a restrained operations-console style: neutral light and dark surfaces, clear
+system typography, fine borders, compact controls, and a quiet forest-green accent.
+Keep the existing NepTrails wordmark and domain language; avoid decorative gradients,
+floating effects, and illustration that does not help staff complete a task.
+
+Shared page containers use fluid spacing and a wide desktop maximum. Page headings
+stack with their actions on narrower screens. Dashboard metrics and chart panels
+auto-fit the available width. The desktop sidebar becomes a mobile navigation drawer,
+and wide data tables scroll horizontally on small screens without hiding columns.
+Sign-in and password pages keep the form as the focus and remain usable on short
+screens and narrow viewports. These presentation rules do not change workflows,
+permissions, or data.
+
 ## Role Administration
 
 `/app/admin/roles` is visible only to Users with `ROLE_MANAGE`. It lists
@@ -71,6 +86,12 @@ Used for:
 ## Dashboard
 
 Show factual operational summaries only.
+
+The first row shows up to four available operational metrics. Other permitted
+metrics remain available under More operational metrics. Users with
+`DISCOVERY_VIEW` also see the eight most recently updated Discoveries, with
+their Area, current Status, and update date. This table uses real saved records
+and links to each Discovery and the complete list.
 
 Possible initial cards:
 

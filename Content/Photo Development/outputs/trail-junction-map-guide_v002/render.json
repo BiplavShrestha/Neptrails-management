@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-16",
+  "timezone": "Asia/Kathmandu",
+  "status": "Rendered and visually reviewed",
+  "generator": "Built-in ImageGen, reference-based generation",
+  "reason": "Match the approved theme and show both mascots looking at the map on a phone, with a short Nepali explanation.",
+  "master_file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070",
+  "references": [
+    {
+      "asset_id": "nepte-master-v1",
+      "path_from_workspace": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "approval": "explicitly approved master v1"
+    },
+    {
+      "asset_id": "nepte-nepti-sample",
+      "path_from_workspace": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "approval": "post sample, not master"
+    },
+    {
+      "asset_id": "nepti-sample",
+      "path_from_workspace": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "approval": "post sample; master status unverified"
+    }
+  ],
+  "prompt": "prompt.txt",
+  "exports": {
+    "photo.png": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3",
+    "photo.jpg": "cb56b5a1bd0b096386773133446db0d9b6358b9ee23ce0a1f101c1468b4edc57"
+  },
+  "review": "Both characters lean in toward the same phone at the fork. The map is a mockup; the caption and illustration label read in Nepali. Green and gold lettering, warm Himalayan setting and costume details were compared with the visual master."
+}

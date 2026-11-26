@@ -1,0 +1,34 @@
+{
+  "campaign_id": "meet-nepte-and-nepti",
+  "campaign": "Meet Nepte and Nepti",
+  "objective": "Introduce the two NepTrails characters through a short video and three supporting Facebook draft captions.",
+  "audience": "Nepali-speaking viewers interested in local trails and travel stories",
+  "platform": "facebook",
+  "language": "ne",
+  "duration_seconds": 30,
+  "publication_authorized": false,
+  "sources": {
+    "video-script.md": "scripts/01-meet-nepte-and-nepti.md",
+    "storyboard.md": "drafts/01-storyboard.md",
+    "posts.md": "drafts/02-facebook-posts.md"
+  },
+  "context_sources": [
+    "references/CODEX_HANDOVER.md",
+    "references/NepTrails-Marketing-Visual-Continuity.md"
+  ],
+  "asset_ids": [
+    "nepte-master-v1",
+    "nepte-sample",
+    "nepti-sample",
+    "nepte-nepti-sample"
+  ],
+  "factual_claims": [],
+  "sales_handoff": null,
+  "constraints": [
+    "Use original approved images as actual visual references; do not replace the Nepte master.",
+    "Treat Nepti as a supplied sample reference, not an independently approved master.",
+    "Use a generic illustrated setting without named-location or booking claims.",
+    "Thirty seconds and vertical framing are draft choices, pending user review.",
+    "No publishing, account access, outreach or live Sales integration."
+  ]
+}

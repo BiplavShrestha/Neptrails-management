@@ -1,0 +1,112 @@
+{
+  "method": "Original reference pixels, hand-traced antialiased cutouts and separate limb layers",
+  "master_asset_id": "nepte-master-v1",
+  "paid_services_used": false,
+  "rigs": [
+    {
+      "name": "nepte",
+      "width": 498,
+      "height": 500,
+      "anchor": [
+        250,
+        484
+      ],
+      "nominal_height": 480,
+      "body": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepte-body.png",
+      "parts": [
+        {
+          "name": "left_leg",
+          "pivot": [
+            198,
+            329
+          ],
+          "rest_degrees": 0,
+          "length_scale": 1,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepte-left_leg.png"
+        },
+        {
+          "name": "right_leg",
+          "pivot": [
+            258,
+            335
+          ],
+          "rest_degrees": 0,
+          "length_scale": 1,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepte-right_leg.png"
+        },
+        {
+          "name": "arm",
+          "pivot": [
+            320,
+            253
+          ],
+          "rest_degrees": 0,
+          "length_scale": 1,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepte-arm.png"
+        }
+      ],
+      "source_asset_id": "nepte-master-v1",
+      "source_path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "source_sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "source_crop": [
+        310,
+        567,
+        808,
+        1067
+      ]
+    },
+    {
+      "name": "nepti",
+      "width": 420,
+      "height": 630,
+      "anchor": [
+        210,
+        607
+      ],
+      "nominal_height": 585,
+      "body": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepti-body.png",
+      "parts": [
+        {
+          "name": "left_leg",
+          "pivot": [
+            164,
+            407
+          ],
+          "rest_degrees": 0,
+          "length_scale": 1,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepti-left_leg.png"
+        },
+        {
+          "name": "right_leg",
+          "pivot": [
+            231,
+            411
+          ],
+          "rest_degrees": 8,
+          "length_scale": 1.28,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepti-right_leg.png"
+        },
+        {
+          "name": "arm",
+          "pivot": [
+            275,
+            311
+          ],
+          "rest_degrees": 0,
+          "length_scale": 1,
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/assets/rigs/character-travel-v001/nepti-arm.png"
+        }
+      ],
+      "source_asset_id": "nepte-nepti-sample",
+      "source_path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "source_sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "source_crop": [
+        620,
+        410,
+        1040,
+        1040
+      ]
+    }
+  ],
+  "builder_sha256": "80d0a397b14fb880e390c39668246100ec80a122b7638b29215673095715f114"
+}

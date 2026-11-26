@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "recorded_at": "2026-11-23T05:57:33.784438+00:00",
+  "source": "Director handoff of user responses to exact caption previews during current active chat",
+  "scope": "caption_only",
+  "release_digest_approval": false,
+  "artwork_approval": false,
+  "approvals": [
+    {
+      "campaign_id": "week1-20261123-intro",
+      "response": "ok but whta is title today",
+      "status": "caption_approved_with_title_question",
+      "title_clarification": "Director answered: NepTrails के हो?",
+      "approver": "user",
+      "caption_source": "caption-review.v002.md"
+    },
+    {
+      "campaign_id": "week1-20261123-owner",
+      "response": "Approve this caption",
+      "status": "caption_approved",
+      "approver": "user",
+      "caption_source": "caption-review.v002.md"
+    }
+  ]
+}

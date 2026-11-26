@@ -1,0 +1,49 @@
+{
+  "theme": "feed",
+  "review": "Content visually checked the final mobile preview against the approved mascot refs and recovered brief. The scene shows the rounded light Nepte and braided Nepti only. Exact headline was typeset in Nepali, the official wordmark is placed separately, and the characters, lettering and focal props are legible and in frame. Scenery and any small maps or properties are illustrative.",
+  "generator": "Built-in ImageGen (hero); Swift CoreGraphics / CoreText (exact branded layout)",
+  "prompt_sha256": "b1fd671c080742e22dddccb9079a28170f02f6eb7d558cecb94c20a749ce5f7f",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "input_sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+  "illustration_sha256": "90a505e33ab8b5bec93788faa75b70b98f168a224c4df9be616b1d1e50435f9e",
+  "illustration_file_id": "exec-4e52079b-d34b-470a-b23d-3d5a65955e54",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-icon",
+      "role": "supporting reference",
+      "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official horizontal logo placed in the finished composition",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "weekend-hero",
+      "role": "new background illustration made with the listed references; fiction",
+      "path": "hero.png",
+      "sha256": "90a505e33ab8b5bec93788faa75b70b98f168a224c4df9be616b1d1e50435f9e"
+    }
+  ],
+  "exports": {
+    "photo.png": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+    "photo.jpg": "4f6dcec2d1277479ce9d6903375e8fd9bb37b149e55a2daaa45a78b7e5af690d"
+  }
+}

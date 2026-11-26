@@ -123,7 +123,7 @@ export function DiscoveryStatusWorkflow({
       </div>
       <div className={`mt-4 rounded-xl px-4 py-3 text-sm ${displayedStatus === "REJECTED" ? "bg-rose-50 text-rose-900 dark:bg-rose-950 dark:text-rose-200" : "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"}`}><span className="font-semibold">Current Status:</span> {formatDiscoveryStatus(displayedStatus)}{displayedStatus === "REJECTED" && !isLoading && !error ? <p className="mt-1">{options?.previousTransition ? `Rejected after ${formatDiscoveryStatus(options.previousTransition.status)}` : "Previous phase unavailable"}</p> : null}</div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading current status…</p> : null}
+      {isLoading ? <p role="status" className="mt-4 text-sm text-slate-500 dark:text-slate-400">Loading current status…</p> : null}
       {!isLoading && allowedTransitions.length === 0 ? <p className="mt-3 text-sm text-amber-700">This legacy record requires administrator migration review or restoration.</p> : null}
       {displayedStatus === "REJECTED"
         ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">This Discovery is rejected. Change its status to a workflow phase to resume work.</p>

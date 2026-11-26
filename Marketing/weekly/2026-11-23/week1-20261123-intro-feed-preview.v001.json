@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-aba025f64fd07db8c863ff1e",
+  "release_digest": "aba025f64fd07db8c863ff1ef851b0aaa5e46b5e0ce89362656b674393c06c90",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c18d66aa1659191153ce2e97aa0ef137351f044e7b7ed7bc6be881519cff19db",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने योजना कहाँबाट सुरु गर्ने? 🏔️\n\nNepTrails मा ट्रेल र नक्सा हेर्नुहोस्, होटल, लज, होमस्टे र क्याम्पसाइट खोज्नुहोस्, अनि अनुभव, सेवा र बुकिङका विकल्पबारे जानकारी लिनुहोस्।\n\nआफ्नो अर्को यात्राको खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-23T06:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261123-intro/b2e8daf0468c71cc00136368ab4a66a487879b0ab8cfd6ae62bd579fc75aee67.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "232ef5d9824f394450e363f66b6dd9f71d4258cfcfedf92233155decfa3662b2",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने योजना कहाँबाट सुरु गर्ने? 🏔️\n\nNepTrails मा ट्रेल र नक्सा हेर्नुहोस्, होटल, लज, होमस्टे र क्याम्पसाइट खोज्नुहोस्, अनि अनुभव, सेवा र बुकिङका विकल्पबारे जानकारी लिनुहोस्।\n\nआफ्नो अर्को यात्राको खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-23T06:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261123-intro/b2e8daf0468c71cc00136368ab4a66a487879b0ab8cfd6ae62bd579fc75aee67.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "5837122d4ef912ed9b57e99b8d4585a2a64dea031c70fc5688fa15df65380bc1",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने योजना कहाँबाट सुरु गर्ने? 🏔️\n\nNepTrails मा ट्रेल र नक्सा हेर्नुहोस्, होटल, लज, होमस्टे र क्याम्पसाइट खोज्नुहोस्, अनि अनुभव, सेवा र बुकिङका विकल्पबारे जानकारी लिनुहोस्।\n\nआफ्नो अर्को यात्राको खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-23T06:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261123-intro/b2e8daf0468c71cc00136368ab4a66a487879b0ab8cfd6ae62bd579fc75aee67.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "NepTrails के हो?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

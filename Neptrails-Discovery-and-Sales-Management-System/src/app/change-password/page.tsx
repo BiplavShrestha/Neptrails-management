@@ -14,9 +14,9 @@ export default async function ChangePasswordPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950 px-6 py-24 text-slate-950 dark:text-slate-100">
+    <main className="auth-screen relative flex min-h-screen items-center justify-center text-slate-950 dark:text-slate-100">
       <div className="absolute right-6 top-6"><ThemeSwitcher /></div>
-      <section className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm">
+      <section className="auth-card auth-card-wide w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm">
         <NeptrailsLogo />
         <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
           Account security

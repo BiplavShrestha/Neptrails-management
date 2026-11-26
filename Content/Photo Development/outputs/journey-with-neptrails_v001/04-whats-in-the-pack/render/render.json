@@ -1,0 +1,63 @@
+{
+  "theme": "04-whats-in-the-pack",
+  "review": "Visual review: true overhead open backpack with four correctly matched Nepali gear labels and selected-items qualifier; only official mascots are represented at the lower corners by hats/hands. No complete-kit claim. Exact supplied logo placed in clean header. Fluent Nepali signoff pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "49c20c57f305d891bd0bd8f0186700df2537d6df512cb331d6370f6e24b1e3b3",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "57c3e72c935a2842c9ceec78aff587f8ed2151ca70e4f447afafab8fa0163028",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "04-whats-in-the-pack",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/04-whats-in-the-pack.jpg",
+      "sha256": "da726f6d3f5bbe3844ee27b9da57c441a0feb4b70d4ef9af5cc5ae8a5bf7862f"
+    }
+  ],
+  "exports": {
+    "photo.png": "cd304f3d913aff0c79d86fc65672041f996cdb5fbf2d26c7f9f41e169ddb57c8",
+    "photo.jpg": "476e22e274c18ac198ef4bfe5506ab1da805d2acbc4b48a655c3297a65b8e3bd"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/04-whats-in-the-pack.png",
+    "imagegen_sha256": "1833e9283f40501b1acb78692d20c07281135812c1bd243944d81b6b3124a178",
+    "composited_input_path": "source/composited/04-whats-in-the-pack.png",
+    "composited_sha256": "57c3e72c935a2842c9ceec78aff587f8ed2151ca70e4f447afafab8fa0163028",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite; uniform Lanczos scaling",
+      "x": 417,
+      "y": 10,
+      "width": 420,
+      "height": 75
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

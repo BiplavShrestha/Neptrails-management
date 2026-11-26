@@ -1,0 +1,88 @@
+{
+  "slug": "pack-the-right-things",
+  "topic": "Pack the right things in your hiking backpack",
+  "prompt": "Make a more informative NepTrails educational photo set about what to pack for a day hike. Nepte and Nepti from the original assets pack an olive backpack; visually connect each item shown to why it helps. Maintain the distinct eight approved themes. Use legible Nepali exactly as specified per theme, avoid translated extra English filler, and preserve the brand. The H Split Screen image is the detailed centerpiece; keep J spacious and put more detail into H, B and D. Render one standalone poster per theme. Use only the specified wording and a single NepTrails logo. The gear is illustrative. No claims that the small subset shown in one image is a complete kit. No outdoor fire shown, and no local rule or item guarantee. Do not repeat props or text from the older reference topics.",
+  "facts": [
+    "The National Park Service's Ten Essentials cover navigation, sun protection, extra layers, lighting, first aid, fire supplies subject to local rules, repair tools, extra food, water and emergency shelter.",
+    "The requirements should be adapted to the route, forecast, duration and needs of the group. Individual posters may show selected items."
+  ],
+  "sources": [
+    {
+      "role": "Hiking essentials and trip-specific advice from the National Park Service",
+      "url": "https://www.nps.gov/articles/10essentials.htm"
+    }
+  ],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "झोलामा के–के राख्ने?",
+      "caption": "हिँड्नुअघि आवश्यक सामान जाँचौँ।",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "न्यानो कपडा र रेनकोट",
+        "प्राथमिक उपचार किट"
+      ]
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "हाइकिङको झोला तयार गरौँ।",
+      "caption": "पानी, थप खाना र रेनकोट।"
+    },
+    "b-phone-hero": {
+      "headline": "झोला प्याक गर्नुअघि",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "न्यानो कपडा र रेनकोट",
+        "हेडल्याम्प र ब्याट्री",
+        "प्राथमिक उपचार किट",
+        "आपत्कालीन ओत"
+      ]
+    },
+    "d-three-panel-comic": {
+      "headline": "झोला कसरी तयार गर्ने?",
+      "labels": [
+        "बाटो",
+        "नक्सा र कम्पास",
+        "ऊर्जा",
+        "पानी र थप खाना",
+        "सुरक्षा",
+        "रेनकोट र उपचार किट"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "बाटोअनुसार झोला भरौँ।",
+      "labels": [
+        "नक्सा र कम्पास",
+        "रेनकोट",
+        "हेडल्याम्प"
+      ]
+    },
+    "h-split-screen": {
+      "headline": "झोलामा के–के राख्ने?",
+      "caption": "एकदिने हाइकको सूची",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "टोपी र सनस्क्रिन",
+        "न्यानो कपडा र रेनकोट",
+        "हेडल्याम्प र थप ब्याट्री",
+        "प्राथमिक उपचार किट",
+        "मर्मत किट",
+        "आपत्कालीन ओत"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "झोला तयार छ?",
+      "labels": [
+        "पानी",
+        "थप खाना",
+        "रेनकोट",
+        "हेडल्याम्प"
+      ]
+    },
+    "j-misty-minimalist": {
+      "headline": "झोला जाँचेर निस्कौँ।",
+      "caption": "पानी, नक्सा र न्यानो कपडा नबिर्सौँ।"
+    }
+  }
+}

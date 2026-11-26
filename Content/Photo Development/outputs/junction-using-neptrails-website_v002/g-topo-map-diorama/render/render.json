@@ -1,0 +1,47 @@
+{
+  "theme": "g-topo-map-diorama",
+  "review": "Carried forward visually reviewed v001 export unchanged; only Nepte and Nepti, fictional junction, draft Nepali, exact supplied horizontal asset.",
+  "generator": "Carried forward from v001",
+  "prompt_sha256": "7f9e31c77e4ba301629d1581b6db973c6881710402966a5a83e6da9ddf956e83",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "870eb3d14b8800419d8badf0d33519445e5539d9faea225bcfa3f3ed77b9d74d",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "g-topo-map-diorama",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/g-topo-map-diorama.jpg",
+      "sha256": "424e33d0d88e609322a5914b3ea8da2a09d361f965ba9a2f47733685d1b9686e"
+    }
+  ],
+  "exports": {
+    "photo.png": "d87e44a2911a9949b300b7cca41fb1a9560e781f09730555aae085eb39e6af1d",
+    "photo.jpg": "8229c11d2e2229eb0686193674c826091da69e44e26f803a4048e7025279e77f"
+  }
+}

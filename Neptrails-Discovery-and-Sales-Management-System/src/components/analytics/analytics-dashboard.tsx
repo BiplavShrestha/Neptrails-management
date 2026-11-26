@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
+import { PageLoadingSkeleton } from "@/components/app-shell/loading-states";
 import {
   PageContainer,
   PageHeader,
@@ -17,6 +18,7 @@ import type {
   CountBreakdown,
   OperationalAnalytics,
 } from "@/server/analytics/analytics-types";
+import { readViewState, useHydrated, useRememberedScroll, viewDate, writeViewState } from "@/lib/view-state";
 
 import {
   AnalyticsSection,
@@ -25,27 +27,51 @@ import {
   MetricCard,
 } from "./analytics-visuals";
 
-export function AnalyticsDashboard({ initialData }: { initialData: OperationalAnalytics }) {
+type AnalyticsView = { preset: AnalyticsRangePreset; customFrom: string; customTo: string; appliedQuery: string };
+
+function parseAnalyticsView(value: unknown, fallback: AnalyticsView): AnalyticsView {
+  if (!value || typeof value !== "object") return fallback;
+  const saved = value as Record<string, unknown>;
+  const presets: AnalyticsRangePreset[] = ["last7", "last30", "last90", "thisYear", "custom"];
+  const preset = presets.includes(saved.preset as AnalyticsRangePreset) ? saved.preset as AnalyticsRangePreset : fallback.preset;
+  const customFrom = viewDate(saved.customFrom) || fallback.customFrom;
+  const customTo = viewDate(saved.customTo) || fallback.customTo;
+  const query = new URLSearchParams(typeof saved.appliedQuery === "string" ? saved.appliedQuery : "");
+  const queryPreset = query.get("preset") as AnalyticsRangePreset | null;
+  const queryFrom = viewDate(query.get("from"));
+  const queryTo = viewDate(query.get("to"));
+  const customDays = (Date.parse(`${queryTo}T00:00:00Z`) - Date.parse(`${queryFrom}T00:00:00Z`)) / 86_400_000 + 1;
+  const appliedQuery = queryPreset === "custom" && queryFrom && queryTo && queryFrom <= queryTo && customDays <= 366
+    ? new URLSearchParams({ preset: "custom", from: queryFrom, to: queryTo }).toString()
+    : queryPreset && queryPreset !== "custom" && presets.includes(queryPreset) ? new URLSearchParams({ preset: queryPreset }).toString() : fallback.appliedQuery;
+  return { preset, customFrom, customTo, appliedQuery };
+}
+
+export function AnalyticsDashboard({ initialData, userId }: { initialData: OperationalAnalytics; userId: string }) {
+  const viewKey = `neptrails:view:${userId}:analytics`;
+  const hydrated = useHydrated();
+  const initialQuery = new URLSearchParams({ preset: initialData.range.preset }).toString();
+  const [rememberedView] = useState(() => {
+    const fallback: AnalyticsView = { preset: initialData.range.preset, customFrom: initialData.range.customFrom ?? initialData.range.from.slice(0, 10), customTo: initialData.range.customTo ?? inclusiveEndDate(initialData.range.toExclusive), appliedQuery: initialQuery };
+    return readViewState(viewKey, fallback, (value) => parseAnalyticsView(value, fallback));
+  });
   const [data, setData] = useState(initialData);
-  const [preset, setPreset] = useState<AnalyticsRangePreset>(initialData.range.preset);
-  const [customFrom, setCustomFrom] = useState(
-    initialData.range.customFrom ?? initialData.range.from.slice(0, 10),
-  );
-  const [customTo, setCustomTo] = useState(
-    initialData.range.customTo ?? inclusiveEndDate(initialData.range.toExclusive),
-  );
-  const [appliedQuery, setAppliedQuery] = useState(
-    new URLSearchParams({ preset: initialData.range.preset }).toString(),
-  );
+  const [preset, setPreset] = useState<AnalyticsRangePreset>(rememberedView.preset);
+  const [customFrom, setCustomFrom] = useState(rememberedView.customFrom);
+  const [customTo, setCustomTo] = useState(rememberedView.customTo);
+  const [appliedQuery, setAppliedQuery] = useState(rememberedView.appliedQuery);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [firstRestorePending, setFirstRestorePending] = useState(rememberedView.appliedQuery !== initialQuery);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const firstRender = useRef(true);
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (hydrated) writeViewState(viewKey, { preset, customFrom, customTo, appliedQuery } satisfies AnalyticsView);
+  }, [hydrated, viewKey, preset, customFrom, customTo, appliedQuery]);
+  useRememberedScroll(viewKey, hydrated && !firstRestorePending && !isLoading);
+
+  useEffect(() => {
+    if (!hydrated || (appliedQuery === initialQuery && refreshKey === 0)) return;
     const controller = new AbortController();
     async function load() {
       setIsLoading(true);
@@ -61,12 +87,15 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
           setError(getErrorMessage(loadError, "Unable to load analytics."));
         }
       } finally {
-        if (!controller.signal.aborted) setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+          setFirstRestorePending(false);
+        }
       }
     }
     void load();
     return () => controller.abort();
-  }, [appliedQuery]);
+  }, [hydrated, appliedQuery, refreshKey, initialQuery]);
 
   function applyRange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,11 +105,14 @@ export function AnalyticsDashboard({ initialData }: { initialData: OperationalAn
       query.set("to", customTo);
     }
     setAppliedQuery(query.toString());
+    setRefreshKey((value) => value + 1);
   }
 
   const hasAnySection = Boolean(
     data.discoveries || data.contacts || data.tasks || data.claims || data.verifications || data.sources,
   );
+
+  if (!hydrated || firstRestorePending) return <PageLoadingSkeleton label="Restoring Analytics view…" />;
 
   return (
     <PageContainer>

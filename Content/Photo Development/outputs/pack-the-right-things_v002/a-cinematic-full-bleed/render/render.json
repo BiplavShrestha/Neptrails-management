@@ -1,0 +1,41 @@
+{
+  "theme": "a-cinematic-full-bleed",
+  "review": "Reviewed panoramic blue and gold lighting, recognizable mascots, an open pack with the three named example items, and concise Nepali copy.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "ffa0c66ef0e48f7290f7468050013cbb07c1342ecdbdb60f2ed2a0fbc76f4a37",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "ec71313b7511f1357bc5f564a99dde37c245c9ab2bd3ed8beb8a98e845e9400b",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "a-cinematic-full-bleed",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/a-cinematic-full-bleed.jpg",
+      "sha256": "68faf6f7e57e2b90ad4aec742da1526b4100df8ada287daa48254dfa46611944"
+    }
+  ],
+  "exports": {
+    "photo.png": "9c88a59fa91eb3b39def9f46ee8484875a768346144e8083dc94c93c3dbebe3e",
+    "photo.jpg": "1d57eb895ef5cae673ffa008f22fd73c495ae1a940fefb9095d724d7b479de14"
+  }
+}

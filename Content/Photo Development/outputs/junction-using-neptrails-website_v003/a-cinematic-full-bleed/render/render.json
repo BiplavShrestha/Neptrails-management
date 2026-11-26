@@ -1,0 +1,53 @@
+{
+  "theme": "a-cinematic-full-bleed",
+  "review": "Visual check: corrected logo, large illustrative Explore mobile map, Nepali callout, only Nepte and Nepti, no real route claim.",
+  "generator": "Built-in ImageGen edit",
+  "prompt_sha256": "8dd4f2f14521f12f3de70a57c00a26583ae45c13d6f736f6654fd5f75d071f1f",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "490867b54e8709e12dd8c96aae21e1eebb6633008624ed96f631a074e18fbcf8",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "a-cinematic-full-bleed",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/a-cinematic-full-bleed.jpg",
+      "sha256": "68faf6f7e57e2b90ad4aec742da1526b4100df8ada287daa48254dfa46611944"
+    },
+    {
+      "name": "white-text",
+      "role": "user-supplied white-text NepTrails logo reference",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo_white_text.png",
+      "sha256": "ac17cb034ff58dd0a4cf8b60db9f1d57a937ac7130ebff0177a93d5187257143"
+    }
+  ],
+  "exports": {
+    "photo.png": "c91d1541ab5c8f298c7e20887cf02938564afb545b26f76d53c0833dceec41f9",
+    "photo.jpg": "e31c8c39e199d8602489b0b19fd36313a82d9431fb18514c4ee419f9ee291a9c"
+  }
+}

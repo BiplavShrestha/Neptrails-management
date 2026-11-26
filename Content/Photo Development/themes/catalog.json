@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "themes": [
+    {
+      "id": "story-poster",
+      "code": "Original",
+      "name": "Trail Junction Story",
+      "reference": "outputs/trail-junction-map-guide_v002/photo.png",
+      "composition": "Put the brand and headline in a clear upper area. Below it, use one immersive scene with Nepte and Nepti in the foreground and a topic-specific object or action that makes the story clear. A warm landscape and restrained contour texture can frame the scene.",
+      "copy": "Write a bold Nepali headline and, if useful, a short supporting sentence or call to action. Base the question, answer, and wording on the current topic."
+    },
+    {
+      "id": "a-cinematic-full-bleed",
+      "code": "A",
+      "name": "Cinematic Full Bleed",
+      "reference": "themes/references/a-cinematic-full-bleed.jpg",
+      "composition": "Fill the frame with a dramatic environment using strong directional light and foreground, middle, and distant layers. Give the characters room inside the scene. Reserve clear sky or shadow for the headline and place the brand opposite it.",
+      "copy": "Use one evocative Nepali headline. Add a small line only when the topic needs context and a quiet area has room for it."
+    },
+    {
+      "id": "b-phone-hero",
+      "code": "B",
+      "name": "Phone Hero",
+      "reference": "themes/references/b-phone-hero.jpg",
+      "composition": "Make the phone the central object and frame it with Nepte and Nepti. Use a contrasting diagonal background, leave clear space above, and put the topic's most relevant screen or illustration on the phone. Use real interface artwork for factual product details.",
+      "copy": "Use a short Nepali headline that says what the viewer can do or learn. Keep any supporting copy compact so the screen stays legible."
+    },
+    {
+      "id": "d-three-panel-comic",
+      "code": "D",
+      "name": "Three-Panel Comic",
+      "reference": "themes/references/d-three-panel-comic.jpg",
+      "composition": "Use three clearly bounded panels with a different framing or action in each. Build a readable sequence of setup, demonstration or discovery, and outcome. Emphasize the central beat with scale, color, or a change in camera distance.",
+      "copy": "Use short Nepali speech bubbles or captions where they help the story. Let the drawings carry any beats that read on their own."
+    },
+    {
+      "id": "g-topo-map-diorama",
+      "code": "G",
+      "name": "Topo Map Diorama",
+      "reference": "themes/references/g-topo-map-diorama.jpg",
+      "composition": "Build an angled miniature terrain block with contour lines, tactile features, and small characters. Use bright paths, pins, or nodes to show the relationships that matter to the topic. Keep a clear distinction between an illustrative map and verified geography.",
+      "copy": "Keep Nepali copy light. Use an optional short headline and a few labels or a legend only if they make the paths or relationships easier to follow."
+    },
+    {
+      "id": "h-split-screen",
+      "code": "H",
+      "name": "Split Screen",
+      "reference": "themes/references/h-split-screen.jpg",
+      "composition": "Divide the design into two clearly distinct panels. Show Nepte and Nepti taking part in a topic-specific scene on the left. Use a clean pale area on the right with a faint contour pattern, a simplified diagram, or a topic-specific information card. Adjust the split to give the information enough room while keeping the character action visible.",
+      "copy": "Use a clear Nepali headline and organize details as short rows in the right panel. When the topic calls for an eight-row checklist, keep each row brief and use one readable column with consistent spacing."
+    },
+    {
+      "id": "i-sticker-poster",
+      "code": "I",
+      "name": "Sticker Poster",
+      "reference": "themes/references/i-sticker-poster.jpg",
+      "composition": "Use a solid, energetic brand-colored background with thick light outlines around the characters, topic prop, and a few graphic accents. Group the elements as oversized stickers and keep the headline bubble distinct.",
+      "copy": "Use one playful Nepali hook in the speech bubble. Use short stickers or symbols only when the topic needs extra cues."
+    },
+    {
+      "id": "j-misty-minimalist",
+      "code": "J",
+      "name": "Misty Minimalist",
+      "reference": "themes/references/j-misty-minimalist.jpg",
+      "composition": "Use a muted atmosphere and large open space with a small, low focal scene. Place the characters and one topic-specific cue in the landscape and reserve open sky for centered type.",
+      "copy": "Use one calm Nepali line with generous breathing room. Add a small detail only when the brief needs it."
+    },
+    {
+      "id": "01-plan-the-hike",
+      "code": "01",
+      "name": "Plan the Hike",
+      "reference": "themes/references/01-plan-the-hike.jpg",
+      "composition": "Frame Nepte and Nepti from behind or over the shoulder. Draw the eye past them onto a phone, map, field notebook, or other handheld planning prop. Use the relevant destination or terrain beyond, and keep their shared task at the center.",
+      "copy": "Use a short Nepali planning headline or instruction tied to the current topic. Add a few practical checks only when the brief needs them, with enough space for the planning prop to remain legible."
+    },
+    {
+      "id": "02-trail-sign-close-up",
+      "code": "02",
+      "name": "Trail Sign Close-up",
+      "reference": "themes/references/02-trail-sign-close-up.jpg",
+      "composition": "Place a trail sign, marker, or other central topic object in close focus. Frame it with Nepte and Nepti on opposite sides, reacting to it or demonstrating what to notice. Use shallow depth of field to keep the surroundings secondary.",
+      "copy": "Use one clear Nepali cue that draws attention to the central object. Add a short explanation if it helps someone understand the object, and use verified wording if a real sign or marker is shown."
+    },
+    {
+      "id": "04-whats-in-the-pack",
+      "code": "04",
+      "name": "What's in the Pack?",
+      "reference": "themes/references/04-whats-in-the-pack.jpg",
+      "composition": "Use a true overhead view, without a horizon. Arrange an open pack and the topic's gear in a clear flat lay. Let the characters' hands or hat brims frame the edges and keep the contents prominent.",
+      "copy": "Use a simple Nepali question or headline. When the brief asks for gear guidance, add short Nepali item labels or a compact checklist in the open space around the pack."
+    }
+  ]
+}

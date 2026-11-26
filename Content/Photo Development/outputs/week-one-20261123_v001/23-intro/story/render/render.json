@@ -1,0 +1,41 @@
+{
+  "theme": "story",
+  "review": "Visually inspected after safe-area revision: all text/logo within central band, footer above bottom15%; correct white Nepte and braided Nepti, legible exact copy, no additional characters/claims. Vertical Story draft.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "f1b9ddc1604cae2ae02af64ddbdb2e89354eee07282991c5c9816bd784677f4a",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "input_sha256": "0c0a4d7c0a18273a6ad1534daa70fd26e6e35576a0c7156f54f477c7891e2797",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-icon",
+      "role": "supporting reference",
+      "path": "Content/Photo Development/assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7"
+    },
+    {
+      "name": "story-margin-revision-source",
+      "role": "original Story render for safe-margin correction",
+      "path": "Content/Photo Development/outputs/week-one-20261123_v001/23-intro/story/revisions/unsafe-margin-v001.png",
+      "sha256": "9b6eeae9d3d2c74efb8b36233653c5ac00492b569891819edd87310a35b31cb5"
+    }
+  ],
+  "exports": {
+    "photo.png": "272257be2a25ffd58ba7a930d344697f2fa3fd6189cd2f32b73c07ac30b06d3c",
+    "photo.jpg": "28434c41930ec1a69893e12ce8b57e5c4c42a72cce05569da934429ef8118e0f"
+  }
+}

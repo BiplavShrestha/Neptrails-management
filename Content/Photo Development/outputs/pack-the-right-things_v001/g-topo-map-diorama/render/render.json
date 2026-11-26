@@ -1,0 +1,41 @@
+{
+  "theme": "g-topo-map-diorama",
+  "review": "Reviewed evergreen isometric terrain, the three gear callouts, both mascots, and readable Nepali. Geography is illustrative.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "ef64d2ab82fad0be6be70370c5d859ac2228d3ecd5219f9cbccea8623f8d3510",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "75c91a03e44735ca229848fde3725fc7b651a9608f2a4fc32b40f9987e8633f9",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "g-topo-map-diorama",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/g-topo-map-diorama.jpg",
+      "sha256": "424e33d0d88e609322a5914b3ea8da2a09d361f965ba9a2f47733685d1b9686e"
+    }
+  ],
+  "exports": {
+    "photo.png": "1ad18964c7fe3f3307b37a66cbe5e296cd88db59b45908981f698a5580d49b6a",
+    "photo.jpg": "2d11ccc3328df789e618eddeaef321b34921e2b35d11271194f514a5e8319b30"
+  }
+}

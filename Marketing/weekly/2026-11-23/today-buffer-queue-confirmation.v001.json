@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-11-23T06:02:50.784251+00:00",
+  "scheduled": [
+    {
+      "id": "6b03d6e1d864a0110525ef85",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-23T06:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e2846b0ee907e971a9",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-23T06:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e3c72676f5e98db422",
+      "channelId": "6b03ca728541f09ecb708058",
+      "dueAt": "2026-11-23T06:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e4c72676f5e98db4fb",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-23T06:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e5c72676f5e98db5c3",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-23T06:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e1846b0ee907e970b6",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-23T08:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e2d5eabfb8cc0cd15c",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-23T08:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e2c72676f5e98db3fc",
+      "channelId": "6b03ca728541f09ecb708058",
+      "dueAt": "2026-11-23T08:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e4d864a0110525f138",
+      "channelId": "6afd430bece6dfde5f0674d7",
+      "dueAt": "2026-11-23T08:15:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "id": "6b03d6e5d864a0110525f1d0",
+      "channelId": "6b03b7688541f09ecb6f9c7f",
+      "dueAt": "2026-11-23T08:15:00.000Z",
+      "status": "scheduled"
+    }
+  ],
+  "channel_names": {
+    "6b03ca728541f09ecb708058": "neptrail",
+    "6b03b7688541f09ecb6f9c7f": "NepTrails",
+    "6afd430bece6dfde5f0674d7": "neptrails_morning"
+  }
+}

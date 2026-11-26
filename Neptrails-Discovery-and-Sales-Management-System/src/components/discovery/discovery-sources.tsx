@@ -107,7 +107,7 @@ export function DiscoverySources({
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Add Source</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Sources…</p> : sources.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Sources recorded.</p> : (
+      {isLoading ? <p role="status" className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Sources…</p> : sources.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Sources recorded.</p> : (
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {sources.map((source) => <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4" key={source.id}>
             <div className="flex items-start justify-between gap-4"><div><h3 className="font-semibold text-slate-950 dark:text-slate-100">{source.sourceType}</h3>{source.sourceUrl ? <a className="mt-1 block break-all text-sm font-medium text-emerald-700 dark:text-emerald-300 hover:text-emerald-900 dark:hover:text-emerald-200" href={source.sourceUrl} rel="noreferrer" target="_blank">Open source URL</a> : null}</div>{canEdit ? <button className={secondaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "edit", source }); }} type="button">Edit</button> : null}</div>

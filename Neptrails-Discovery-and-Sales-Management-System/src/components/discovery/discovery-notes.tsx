@@ -127,7 +127,7 @@ export function DiscoveryNotes({
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Add Note</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Internal Notes…</p> : notes.length === 0 ? <p className="mt-5 rounded-xl bg-white dark:bg-slate-900 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Internal Notes recorded.</p> : (
+      {isLoading ? <p role="status" className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Internal Notes…</p> : notes.length === 0 ? <p className="mt-5 rounded-xl bg-white dark:bg-slate-900 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Internal Notes recorded.</p> : (
         <div className="mt-5 space-y-4">
           {notes.map((note) => (
             <article className="rounded-xl border border-amber-100 dark:border-amber-900 bg-white dark:bg-slate-900 p-4" key={note.id}>

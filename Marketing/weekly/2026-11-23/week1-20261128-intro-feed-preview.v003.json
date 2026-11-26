@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-9e2159e814420b41976ec063",
+  "release_digest": "9e2159e814420b41976ec063b1af7dffb42244490cdae01740416b980a2eeab5",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "d28f9ed6cabbb5746f84c16ec1a0b0b35cd078c325c9cf1c8550a1cb4d1fd68c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "2e68f3acedb3a8573b2a639c6675787a36dfb7b7b11f8147f135b24fda025296",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "ec180460b7db245f50701676656f97989df2941e289d112cbc469755fe251eda",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

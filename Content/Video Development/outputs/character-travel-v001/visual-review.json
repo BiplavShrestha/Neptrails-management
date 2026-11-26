@@ -1,0 +1,20 @@
+{
+  "status": "Inspected for user review; publication approval pending",
+  "checked_at_nst": "2026-11-14T21:55:53+05:45",
+  "reference_comparison": "Compared with the approved Nepte master and supplied joint character image. Faces, hats, scarves, outfits and props use their original reference pixels. Original binaries pass their recorded hashes.",
+  "decoded_frames_inspected_seconds": [
+    1.0,
+    1.3,
+    1.6,
+    6.2,
+    6.45,
+    13.8
+  ],
+  "observed_motion": "Different leg positions at successive walking times; Nepti raised arm rotates between waving poses; Nepte gestures; characters remain separated from the scene background.",
+  "composition": "Character silhouettes remain within the portrait frame; the scene is full-frame with no poster card. Nepte retains the small route photograph he holds in the master reference.",
+  "media_checks": "15.000 seconds, 1080x1920, 30 fps, H.264; 450 frames and one AAC audio track decoded successfully.",
+  "review_helper_tests": "9 passed",
+  "scope_check": "Only the previously untracked Content/ directory is added relative to the initial outer Git status. No new status changes outside Content.",
+  "limits": "Simple 2D puppet motion with fixed faces and poses, not newly generated 3D footage or lip sync. Nepti reference and publication rights still need human approval before publishing.",
+  "contact_sheet": "outputs/character-travel-v001/motion-review-contact-sheet.png"
+}

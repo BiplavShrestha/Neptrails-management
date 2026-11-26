@@ -1,0 +1,121 @@
+{
+  "slug": "junction-using-neptrails-website",
+  "topic": "juction using neptrails website to solve the problem",
+  "title": "juction using neptrails website to solve the problem",
+  "area": null,
+  "focus": "At a fictional trail junction, Nepte and Nepti check trail information on the NepTrails Explore website and compare it with the on-site sign before choosing a path.",
+  "prompt": "Create the requested NepTrails content. Preserve the topic and supplied title verbatim.\nTopic: juction using neptrails website to solve the problem\nTitle: juction using neptrails website to solve the problem\nFocus: At a fictional trail junction, Nepte and Nepti check trail information on the NepTrails Explore website and compare it with the on-site sign before choosing a path.\nObjective: Help Nepali-speaking hikers remember to compare available route information with physical trail signs when they encounter multiple paths.\nAudience: Nepali-speaking hikers who may encounter a trail junction.\nKey message: दोबाटोमा पुगेपछि NepTrails Explore मा उपलब्ध बाटोको जानकारी हेर्नुहोस्, अनि बाटोको चिह्नसँग मिलाएर निर्णय गर्नुहोस्।\nCall to action: Save this reminder for your next hike.\nLanguage: ne\nPlatform: instagram\nUse only verified supplied claims as factual assertions; identify missing verification.\nCreative direction: A fictional Himalayan trail fork with two plausible paths. Only the original Nepte and Nepti characters, with their approved looks. They pause to inspect trail information in a browser at neptrails.com/explore and compare it with a physical sign before deciding. The Explore map and paths must be clearly illustrative, never represented as a screenshot or real trail geometry. Do not imply GPS/live location, turn-by-turn instructions, or that NepTrails selects the correct path. Every theme is a separate standalone Instagram-feed artwork, visually distinct but brand-consistent. Use the exact supplied horizontal NepTrails logo; leave a clean header area for an exact overlay. Make Nepali text clear and legible, with amount of copy suited to each theme. Do not depict a native app UI, booking, hotel, human hiker, other person, or extra mascot.",
+  "facts": [
+    "The NepTrails Explore page presents an interactive map for trails and places, with a Trails section and route-related filters."
+  ],
+  "sources": [
+    {
+      "role": "campaign claim source",
+      "url": "https://www.neptrails.com/explore?category=stay"
+    }
+  ],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "दोबाटोमा कुन बाटो?",
+      "caption": "वेबसाइटमा हेरेर चिह्नसँग मिलाऔँ।"
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "दोबाटोमा सोचेर अघि बढौँ",
+      "caption": "पहिले जानकारी, अनि निर्णय।"
+    },
+    "b-phone-hero": {
+      "headline": "Explore मा बाटोको जानकारी",
+      "caption": "चित्रात्मक वेबसाइट दृश्य"
+    },
+    "d-three-panel-comic": {
+      "headline": "निर्णयअघि तीन काम",
+      "labels": [
+        "दोबाटोमा रोकौँ",
+        "Explore मा हेरौँ",
+        "चिह्नसँग मिलाऔँ"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "बाटो तुलना गरौँ",
+      "caption": "चित्रात्मक नक्सा",
+      "labels": [
+        "दोबाटो",
+        "मार्ग क",
+        "मार्ग ख"
+      ]
+    },
+    "h-split-screen": {
+      "headline": "दोबाटोमा निर्णय कसरी?",
+      "labels": [
+        "१. Explore मा जानकारी हेरौँ",
+        "२. बाटोको चिह्न जाँचौँ",
+        "३. विवरण मिलाएर अघि बढौँ"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "कुन बाटो? पहिले हेरौँ!",
+      "caption": "Explore र बाटोको चिह्न"
+    },
+    "j-misty-minimalist": {
+      "headline": "हेरेर, मिलाएर, अघि बढौँ।"
+    },
+    "01-plan-the-hike": {
+      "headline": "दोबाटोमा पहिले जानकारी",
+      "caption": "वेबसाइटमा हेरेर चिह्नसँग मिलाऔँ।"
+    },
+    "02-trail-sign-close-up": {
+      "headline": "चिह्नसँग मिलाऔँ",
+      "caption": "वेबसाइटमा देखेको जानकारी जाँचौँ।"
+    },
+    "04-whats-in-the-pack": {
+      "headline": "दोबाटोको तयारी के–के?",
+      "caption": "बाटोमा पुग्दा यी कुरा काम लाग्न सक्छन्।",
+      "labels": [
+        "फोन",
+        "पावर बैंक",
+        "कागजी नक्सा",
+        "पानी"
+      ]
+    }
+  },
+  "brand_asset": "horizontal",
+  "character_asset_ids": [
+    "nepte-master-v1",
+    "nepte-nepti-sample",
+    "nepti-sample"
+  ],
+  "character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "role": "master",
+      "approval": "explicitly approved master v1",
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "role": "sample",
+      "approval": "post sample, not master",
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "role": "sample",
+      "approval": "post sample; master status unverified",
+      "publication_rights": "unverified"
+    }
+  ],
+  "source": "direct_topic",
+  "requested_outputs": [
+    "photo"
+  ],
+  "requested_publication_action": "social_post",
+  "publication_authorized": false,
+  "marketing_request": "Marketing/campaigns/junction-using-neptrails-website/requests/junction-using-neptrails-website_v001/content-request.md",
+  "creative_review_notes": "Official Explore page was checked on 2026-11-18. Its map shell and Trails section are verified; all depicted junctions, trail signs, paths, and browser map geometry are fictional/illustrative. Human Nepali editorial signoff and selection are pending."
+}

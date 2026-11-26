@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "topic": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+  "date": "2026-11-29",
+  "lane": "owner",
+  "scope": "One Feed image and one native vertical Story",
+  "master": "nepte-master-v1",
+  "master_file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070",
+  "status": "Content reviewed; pending individual user review",
+  "claims_source": "Established introduction campaign copy; NepTrails.com",
+  "source_credit": "Illustration generated with ImageGen for NepTrails; based on the approved Nepte master, supplied Nepti image and brand assets. Fictional scenery.",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "caption": "तपाईं के साझा गर्न चाहनुहुन्छ?",
+      "labels": [
+        "आफ्नो कुरा साझा गर्नुहोस्"
+      ]
+    },
+    "story": {
+      "headline": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "caption": "तपाईं के साझा गर्न चाहनुहुन्छ?",
+      "labels": [
+        "आफ्नो कुरा साझा गर्नुहोस्"
+      ]
+    }
+  }
+}

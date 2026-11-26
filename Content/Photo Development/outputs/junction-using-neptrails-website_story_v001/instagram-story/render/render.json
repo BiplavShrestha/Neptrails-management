@@ -1,0 +1,22 @@
+{
+  "theme": "instagram-story",
+  "review": "Viewed actual vertical render. Only the two established characters appear; NepTrails logo and illustrative phone map are visible. Nepali headline and URL are legible. Story image itself has no tappable link sticker.",
+  "generator": "Built-in ImageGen edit of approved A feed art",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "input_sha256": "c91d1541ab5c8f298c7e20887cf02938564afb545b26f76d53c0833dceec41f9",
+  "references": [
+    {
+      "name": "approved-feed-art",
+      "role": "campaign image used as reference",
+      "path": "Content/Photo Development/outputs/junction-using-neptrails-website_v003/a-cinematic-full-bleed/render/photo.png",
+      "sha256": "c91d1541ab5c8f298c7e20887cf02938564afb545b26f76d53c0833dceec41f9"
+    }
+  ],
+  "exports": {
+    "photo.png": "6b35b0f36afc6333b86c72a25d5f76a99ce4c51fee6391de7cb7ba31ccc74243",
+    "photo.jpg": "2bb93815bf94753e57fd4b67fa29e0779a789712ac4586443afa0e5d96b6104f"
+  }
+}

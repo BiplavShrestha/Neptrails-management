@@ -1,0 +1,84 @@
+{
+  "verified": true,
+  "manifest": {
+    "schema_version": 1,
+    "copied_on": "2026-11-14",
+    "timezone": "Asia/Kathmandu",
+    "source_project": "Internship",
+    "source_bundle": "/Users/biplavshrestha_office/Documents/Github/Internship/Task/2026-11-04_marketing-content-agent-creation/NepTrails_Codex_Marketing_Handover_with_Images",
+    "master_asset_id": "nepte-master-v1",
+    "source_manifest_sha256": "5a4f41d3acd15f62270e3fac9aa37076452dc98189522e3aea7af09d253b2e36",
+    "notes": "Original filenames and image bytes preserved. Nepti has a supplied sample, not an independently approved master. All source image hashes matched before copying.",
+    "assets": [
+      {
+        "id": "nepte-master-v1",
+        "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+        "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+        "bytes": 717627,
+        "width_px": 1254,
+        "height_px": 1254,
+        "role": "master",
+        "characters": [
+          "Nepte"
+        ],
+        "approval": "explicitly approved master v1",
+        "approval_date": "2026-10-28",
+        "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+        "immutable_reference": true,
+        "publication_rights": "unverified"
+      },
+      {
+        "id": "nepte-nepti-sample",
+        "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+        "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+        "bytes": 2380281,
+        "width_px": 1254,
+        "height_px": 1254,
+        "role": "sample",
+        "characters": [
+          "Nepte",
+          "Nepti"
+        ],
+        "approval": "post sample, not master",
+        "approval_date": null,
+        "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+        "immutable_reference": true,
+        "publication_rights": "unverified"
+      },
+      {
+        "id": "nepte-sample",
+        "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+        "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+        "bytes": 2272180,
+        "width_px": 1254,
+        "height_px": 1254,
+        "role": "sample",
+        "characters": [
+          "Nepte"
+        ],
+        "approval": "post sample, not master",
+        "approval_date": null,
+        "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+        "immutable_reference": true,
+        "publication_rights": "unverified"
+      },
+      {
+        "id": "nepti-sample",
+        "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+        "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+        "bytes": 2412298,
+        "width_px": 1254,
+        "height_px": 1254,
+        "role": "sample",
+        "characters": [
+          "Nepti"
+        ],
+        "approval": "post sample; master status unverified",
+        "approval_date": null,
+        "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+        "immutable_reference": true,
+        "publication_rights": "unverified"
+      }
+    ]
+  }
+}

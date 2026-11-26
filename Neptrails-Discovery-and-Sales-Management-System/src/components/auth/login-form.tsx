@@ -54,7 +54,7 @@ export function LoginForm() {
   }
 
   return (
-    <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+    <form className="auth-form mt-7 space-y-5" onSubmit={handleSubmit}>
       <div>
         <label className="block text-sm font-medium text-slate-800 dark:text-slate-200" htmlFor="email">
           Email

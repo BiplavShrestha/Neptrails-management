@@ -1,0 +1,41 @@
+{
+  "theme": "story-poster",
+  "review": "Reviewed the original brand layout, both mascots packing an open backpack, four matched gear labels, and clear Nepali copy.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "0548402baf672a9b8ca20bbcc924044b1128b1a41b5dbbe5c9ec0f6aaea2c986",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "b82652782689a5122ffb8fc8cf80472c82fd5fd02cdc19beab31003abddd15d4",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "story-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/outputs/trail-junction-map-guide_v002/photo.png",
+      "sha256": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3"
+    }
+  ],
+  "exports": {
+    "photo.png": "05a0b3709046bbce1103914c5fc8d2327979678a33cc9c9a2df6a27c597c5995",
+    "photo.jpg": "5098cb4915bccccf476f9e49d8c26ab91780c7eb8dafcfe2158fcb059d01fdc3"
+  }
+}

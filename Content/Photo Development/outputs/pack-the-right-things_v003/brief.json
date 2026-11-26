@@ -1,0 +1,132 @@
+{
+  "slug": "pack-the-right-things",
+  "topic": "Pack the right things in your hiking backpack",
+  "prompt": "Revise only Original (story-poster) and 04-whats-in-the-pack from pack-the-right-things_v002. Keep the existing poster geometry and topic, use only Nepte and Nepti, preserve existing item content, and clearly state that these are selected items for a one-day hike and not a complete kit. The Original poster should show both characters packing the open backpack; 04 should retain its overhead item arrangement around the pack. Apply the exact supplied horizontal NepTrails logo to these two revised outputs. The other nine existing images and render records are carried forward unchanged.",
+  "facts": [
+    "The National Park Service's Ten Essentials cover navigation, sun protection, extra layers, lighting, first aid, fire supplies subject to local rules, repair tools, extra food, water and emergency shelter.",
+    "The requirements should be adapted to the route, forecast, duration and needs of the group. Individual posters may show selected items."
+  ],
+  "sources": [
+    {
+      "role": "Hiking essentials and trip-specific advice from the National Park Service",
+      "url": "https://www.nps.gov/articles/10essentials.htm"
+    }
+  ],
+  "copy_by_theme": {
+    "story-poster": {
+      "headline": "झोलामा के–के राख्ने?",
+      "caption": "एकदिने हाइकका लागि छानिएका सामान\nयो पूरा सूची होइन।",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "न्यानो कपडा र रेनकोट",
+        "प्राथमिक उपचार किट"
+      ]
+    },
+    "a-cinematic-full-bleed": {
+      "headline": "हाइकिङको झोला तयार गरौँ।",
+      "caption": "पानी, थप खाना र रेनकोट।"
+    },
+    "b-phone-hero": {
+      "headline": "झोला प्याक गर्नुअघि",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "न्यानो कपडा र रेनकोट",
+        "हेडल्याम्प र ब्याट्री",
+        "प्राथमिक उपचार किट",
+        "आपत्कालीन ओत"
+      ]
+    },
+    "d-three-panel-comic": {
+      "headline": "झोला कसरी तयार गर्ने?",
+      "labels": [
+        "बाटो",
+        "नक्सा र कम्पास",
+        "ऊर्जा",
+        "पानी र थप खाना",
+        "सुरक्षा",
+        "रेनकोट र उपचार किट"
+      ]
+    },
+    "g-topo-map-diorama": {
+      "headline": "बाटोअनुसार झोला भरौँ।",
+      "labels": [
+        "नक्सा र कम्पास",
+        "रेनकोट",
+        "हेडल्याम्प"
+      ]
+    },
+    "h-split-screen": {
+      "headline": "झोलामा के–के राख्ने?",
+      "caption": "एकदिने हाइकको सूची",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "टोपी र सनस्क्रिन",
+        "न्यानो कपडा र रेनकोट",
+        "हेडल्याम्प र थप ब्याट्री",
+        "प्राथमिक उपचार किट",
+        "मर्मत किट",
+        "आपत्कालीन ओत"
+      ]
+    },
+    "i-sticker-poster": {
+      "headline": "झोला तयार छ?",
+      "labels": [
+        "पानी",
+        "थप खाना",
+        "रेनकोट",
+        "हेडल्याम्प"
+      ]
+    },
+    "j-misty-minimalist": {
+      "headline": "झोला जाँचेर निस्कौँ।",
+      "caption": "पानी, नक्सा र न्यानो कपडा नबिर्सौँ।"
+    },
+    "01-plan-the-hike": {
+      "headline": "यात्राअघि झोला जाँचौँ।",
+      "caption": "बाटो, मौसम र समय हेरेर सामान छानौँ।",
+      "labels": [
+        "नक्सा",
+        "मौसम",
+        "समय"
+      ]
+    },
+    "02-trail-sign-close-up": {
+      "headline": "चिन्ह पढौँ, झोला जाँचौँ।",
+      "caption": "नक्सा, पानी र हेडल्याम्प तयार राखौँ।",
+      "labels": [
+        "नक्सा",
+        "पानी",
+        "हेडल्याम्प"
+      ]
+    },
+    "04-whats-in-the-pack": {
+      "headline": "झोलामा के–के राख्ने?",
+      "caption": "एकदिने हाइकका लागि छानिएका सामान\nयो पूरा सूची होइन।",
+      "labels": [
+        "नक्सा र कम्पास",
+        "पानी र थप खाना",
+        "टोपी र सनस्क्रिन",
+        "न्यानो कपडा र रेनकोट",
+        "हेडल्याम्प र ब्याट्री",
+        "प्राथमिक उपचार किट",
+        "मर्मत किट",
+        "आपत्कालीन आश्रय"
+      ]
+    }
+  },
+  "extended_from": "outputs/pack-the-right-things_v001",
+  "brand_asset": "horizontal",
+  "revision_of": "outputs/pack-the-right-things_v002",
+  "revision_scope": [
+    "story-poster",
+    "04-whats-in-the-pack"
+  ],
+  "editorial_language_review": "Editorial review of the Nepali copy only; fluent human language signoff remains pending.",
+  "brand_asset_scope": [
+    "story-poster",
+    "04-whats-in-the-pack"
+  ]
+}

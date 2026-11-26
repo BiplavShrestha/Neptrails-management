@@ -1,0 +1,216 @@
+{
+  "version": 2,
+  "recorded_at": "2026-11-25T11:04:19+05:45",
+  "approved_by": "NepTrails user via chat",
+  "source": "After reviewing the six exact post sets individually, user said “all done now” and “you can procced.” Approval covers the exact captions and Feed/Story artwork in this ledger; post 1 Feed references the revised v002 image and release. The user then said “you can procced” after seeing the approved posts; Director authorized the technical cache-key recovery with no content changes.",
+  "scope": "Nov 27–29 only: six posts; each exact caption and Feed/Story images; 10:00 NPT introductions, 12:00 NPT owner invitations. No other dates/posts.",
+  "posts": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "date": "2026-11-27",
+      "time_nepal": "10:00",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "caption": "अर्को यात्राको सोच आउँदा, नेपालका ट्रेल, नक्सा र बसाइँका विकल्पबारे जानकारी खोज्न NepTrails सम्झनुहोस्। 🏔️\n\nआफ्नो रुचिका ठाउँ खोज्दै यात्राको योजना सुरु गर्नुहोस्।\n\nखोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelNepal",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261127-intro--photo--feed--week-one-20261123-weekend-27-intro-feed_v002",
+          "sha256": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6"
+        },
+        "story": {
+          "asset_id": "week1-20261127-intro--photo--story--27-intro",
+          "sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-f8f8c42f599c71b23bb8aeca",
+          "digest": "f8f8c42f599c71b23bb8aecaa24f85e82f8515b8b585d2459d1fe353b1266a57",
+          "state": "user approved exact content; technical media URL correction; pending scheduler enqueue"
+        },
+        "story": {
+          "release_id": "rel-69541131859fb78823173eef",
+          "digest": "69541131859fb78823173eeffd6bb9dd8da2f5b2a055a7f82a6c53af67ecf7ab",
+          "state": "approved"
+        }
+      }
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "date": "2026-11-27",
+      "time_nepal": "12:00",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "caption": "होटल, लज, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nतपाईंको व्यवसाय कसरी सुरु भयो? तपाईंको ठाउँको खास कुरा वा तपाईंले दिने सेवा—तपाईंको कथा आफ्नै शब्दमा सुनाउन सक्नुहुन्छ।\n\nआफ्नो व्यवसायको नाम, ठाउँ र छोटो कथा कमेन्टमा साझा गर्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261127-owner--photo--feed--27-owner",
+          "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db"
+        },
+        "story": {
+          "asset_id": "week1-20261127-owner--photo--story--27-owner",
+          "sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-40b041cd1185e7e0e85df3e5",
+          "digest": "40b041cd1185e7e0e85df3e530a9be7d98a13fe8c565dedf08da1c5755143b43",
+          "state": "approved"
+        },
+        "story": {
+          "release_id": "rel-f1827cf521a14889d375f7a7",
+          "digest": "f1827cf521a14889d375f7a7baaeb670e11c0574dfac5de40c9961d04e334147",
+          "state": "approved"
+        }
+      }
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "date": "2026-11-28",
+      "time_nepal": "10:00",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "caption": "नेपाल घुम्ने सोच छ? 🗺️\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्न NepTrails बाट खोज सुरु गर्नुहोस्। आफ्नो रुचिका ठाउँहरूबाट यात्राको योजना बनाउनुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #ExploreNepal #TravelPlanning",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261128-intro--photo--feed--28-intro",
+          "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d"
+        },
+        "story": {
+          "asset_id": "week1-20261128-intro--photo--story--28-intro",
+          "sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-9e2159e814420b41976ec063",
+          "digest": "9e2159e814420b41976ec063b1af7dffb42244490cdae01740416b980a2eeab5",
+          "state": "approved"
+        },
+        "story": {
+          "release_id": "rel-6831fda4d2b2707b0343862e",
+          "digest": "6831fda4d2b2707b0343862e70d378ef38af6e2c297afaaeef7fbfe0c6abee4e",
+          "state": "approved"
+        }
+      }
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "date": "2026-11-28",
+      "time_nepal": "12:00",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "caption": "तपाईंको व्यवसायको एक झलक साझा गर्नुहोस्।\n\nहोटल, लज, होमस्टे, क्याम्पसाइट वा अर्को पर्यटन व्यवसाय चलाउनुहुन्छ? आफ्नो ठाउँ, सेवा वा व्यवसायको विशेषताबारे छोटो परिचय दिनुहोस्।\n\nआफ्नो व्यवसायको नाम र स्थान कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261128-owner--photo--feed--28-owner",
+          "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d"
+        },
+        "story": {
+          "asset_id": "week1-20261128-owner--photo--story--28-owner",
+          "sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-44b8dcabcefd2b3e85199a86",
+          "digest": "44b8dcabcefd2b3e85199a86515a74bf1a35b1d68d96a9d802bb94d578546d19",
+          "state": "approved"
+        },
+        "story": {
+          "release_id": "rel-7a4b04c494919c660d8b86de",
+          "digest": "7a4b04c494919c660d8b86de8c6bc9bdc8f59f957f2b1f14fec04223f87494e5",
+          "state": "approved"
+        }
+      }
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "date": "2026-11-29",
+      "time_nepal": "10:00",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "caption": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ? 🧭\n\nनेपालका ट्रेल, नक्सा र बसाइँका विकल्पहरू हेर्दै आफ्नो रुचिको ठाउँ खोज्नुहोस्। NepTrails बाट यात्राको खोजी सुरु गर्नुहोस्।\n\nhttps://www.neptrails.com/\n\n#NepTrails #TravelNepal #PlanYourTrip",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261129-intro--photo--feed--29-intro",
+          "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca"
+        },
+        "story": {
+          "asset_id": "week1-20261129-intro--photo--story--29-intro",
+          "sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-a364de7231f94f7189ff257c",
+          "digest": "a364de7231f94f7189ff257c66fe29a6ee2378f49dcbbffbf499c45f2f3dabf3",
+          "state": "approved"
+        },
+        "story": {
+          "release_id": "rel-93b78501efd76777b7e6ad5f",
+          "digest": "93b78501efd76777b7e6ad5faab08dd1dc19071ecc8392bbf0eedba85b095ac7",
+          "state": "approved"
+        }
+      }
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "date": "2026-11-29",
+      "time_nepal": "12:00",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "caption": "पर्यटन व्यवसाय चलाउनुहुन्छ?\n\nतपाईंको ठाउँ, सेवा वा व्यवसायसँग जोडिएको खास पक्षबारे कुरा गरौँ। तपाईंको अनुभव आफ्नै शब्दमा सुन्न चाहन्छौँ।\n\nआफ्नो व्यवसायको नाम, स्थान र एउटा खास कुरा कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "user_review_state": "approved_exact_caption_and_artwork_via_chat",
+      "assets": {
+        "feed": {
+          "asset_id": "week1-20261129-owner--photo--feed--29-owner",
+          "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5"
+        },
+        "story": {
+          "asset_id": "week1-20261129-owner--photo--story--29-owner",
+          "sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad"
+        }
+      },
+      "release_approvals": {
+        "feed": {
+          "release_id": "rel-9d00c3b0685e63f832b96a6b",
+          "digest": "9d00c3b0685e63f832b96a6b9044d5e7b5a785fe8f7f1cc595e9f551a1cbc3b3",
+          "state": "approved"
+        },
+        "story": {
+          "release_id": "rel-5f707cd1d9101c3dc7d78047",
+          "digest": "5f707cd1d9101c3dc7d78047b105b23e51f5f0fa2a60c566b3fee989e634c75a",
+          "state": "approved"
+        }
+      }
+    }
+  ],
+  "constraints": {
+    "scheduler_must_remain_disabled_until_director_enables": true,
+    "buffer_submission_now": false,
+    "public_media_upload": "Only the exact user-approved post 1 revised Feed; its exact canonical URL must pass byte verification before scheduler mutation.",
+    "post1_story": "Preserve existing approved Story image/release; do not replace it.",
+    "other_five": "Existing exact releases/digests and approved media remain unchanged."
+  },
+  "technical_recovery": {
+    "reason": "Canonical SHA URL had a cached CDN 404. The exact same bytes were verified at the stable query-key URL; only the media_url query was changed to bypass negative cache.",
+    "prior_local_preview_release_id": "rel-88d9c05d3cd7dae86b595e51",
+    "prior_local_preview_digest": "88d9c05d3cd7dae86b595e5169930959d16d8ac9451785fc8409b0074466d4f7",
+    "replacement_release_id": "rel-f8f8c42f599c71b23bb8aeca",
+    "replacement_digest": "f8f8c42f599c71b23bb8aecaa24f85e82f8515b8b585d2459d1fe353b1266a57",
+    "verified_media_receipt": "Marketing/campaigns/week1-20261127-intro/history/hosted-media-38a40302691886e4.v000001.json",
+    "exact_verified_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6.png?check=20261125T0517",
+    "changed_fields": [
+      "media_url query string only"
+    ],
+    "unchanged_fields": [
+      "image bytes",
+      "caption",
+      "channel destinations",
+      "post format",
+      "metadata",
+      "10:00 Asia/Kathmandu slot"
+    ]
+  }
+}

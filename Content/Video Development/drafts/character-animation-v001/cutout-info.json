@@ -1,0 +1,46 @@
+[
+  {
+    "name": "nepte",
+    "source": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+    "source_sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+    "source_crop": [
+      310,
+      560,
+      850,
+      1150
+    ],
+    "alpha_crop": [
+      0,
+      7,
+      498,
+      507
+    ],
+    "size": [
+      498,
+      500
+    ],
+    "model_sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  },
+  {
+    "name": "nepti",
+    "source": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+    "source_sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+    "source_crop": [
+      290,
+      380,
+      1090,
+      1180
+    ],
+    "alpha_crop": [
+      92,
+      0,
+      589,
+      720
+    ],
+    "size": [
+      497,
+      720
+    ],
+    "model_sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  }
+]

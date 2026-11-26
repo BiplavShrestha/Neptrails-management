@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "default": "icon",
+  "assets": {
+    "icon": {
+      "path": "assets/brand/neptrails-icon.png",
+      "sha256": "ead0224b32943eb22eec49f536a04508f25394ae04c26a5676c853c8b5cef0c7",
+      "dimensions": [
+        352,
+        256
+      ],
+      "source_filename": "codex-clipboard-5741de75-ce77-4c3b-9bc2-92716cda1bf3.png",
+      "use": "Default icon"
+    },
+    "horizontal": {
+      "path": "assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+      "dimensions": [
+        541,
+        96
+      ],
+      "source_filename": "neptrails_logo.png",
+      "use": "Wide logo for light backgrounds"
+    },
+    "white-text": {
+      "path": "assets/brand/neptrails_logo_white_text.png",
+      "sha256": "ac17cb034ff58dd0a4cf8b60db9f1d57a937ac7130ebff0177a93d5187257143",
+      "dimensions": [
+        1026,
+        969
+      ],
+      "source_filename": "neptrails_logo_white_text.png",
+      "use": "White text logo for dark backgrounds"
+    }
+  }
+}

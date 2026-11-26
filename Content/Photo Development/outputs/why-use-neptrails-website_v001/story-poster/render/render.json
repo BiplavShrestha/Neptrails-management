@@ -1,0 +1,41 @@
+{
+  "theme": "story-poster",
+  "review": "Reviewed approved story framing, Nepali title and explanation, both mascots, public site address, and the illustrative browser artwork. The address appears in the browser and in the footer.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "362bef00f40318c09fc17074991d9496ff829843a1439e5d463b6cbd2db878a4",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "27bb43b9fcd173b61285dec30aeeaf6287cae535e973ef173178812b58b3c5a7",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "story-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/outputs/trail-junction-map-guide_v002/photo.png",
+      "sha256": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3"
+    }
+  ],
+  "exports": {
+    "photo.png": "4de2bb316a1369719b3ea082288b3bef7e0f3c63d06ab8dba28fefb0e1875b42",
+    "photo.jpg": "0fa0be5962420e2c13bfe1255d3fc75dd7fd888af6e700aa865e63c4dc0e770e"
+  }
+}

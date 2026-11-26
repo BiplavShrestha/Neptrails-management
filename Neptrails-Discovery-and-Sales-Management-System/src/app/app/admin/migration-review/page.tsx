@@ -7,5 +7,5 @@ export default async function MigrationReviewPage({ searchParams }: { searchPara
   if (!canReviewWorkflowMigration(actor)) redirect("/app/unauthorized");
   const { state } = await searchParams;
   const initialState = state === "EXCLUDED" || state === "REVIEWED" || state === "AUTOMATIC" ? state : "PENDING";
-  return <WorkflowMigrationReview initialState={initialState} />;
+  return <WorkflowMigrationReview initialState={initialState} key={actor.id} userId={actor.id} />;
 }

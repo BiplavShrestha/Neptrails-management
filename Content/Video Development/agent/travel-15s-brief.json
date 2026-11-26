@@ -1,0 +1,29 @@
+{
+  "campaign_id": "travel-15s",
+  "campaign": "A little journey with Nepte and Nepti",
+  "objective": "Render an actual 15-second travel video using only free local tools and the supplied character pictures.",
+  "audience": "Nepali-speaking viewers interested in travel and local trail stories",
+  "platform": "facebook",
+  "language": "ne",
+  "duration_seconds": 15,
+  "publication_authorized": false,
+  "sources": {
+    "video-script.md": "scripts/02-travel-15s.md",
+    "storyboard.md": "drafts/03-travel-15s-storyboard.md",
+    "posts.md": "drafts/04-travel-15s-caption.md"
+  },
+  "context_sources": [
+    "references/CODEX_HANDOVER.md",
+    "references/NepTrails-Marketing-Visual-Continuity.md"
+  ],
+  "asset_ids": ["nepte-master-v1", "nepte-sample", "nepti-sample", "nepte-nepti-sample"],
+  "factual_claims": [],
+  "sales_handoff": null,
+  "constraints": [
+    "Free local tools only; no paid generation or external account access.",
+    "Use the existing original character images without replacing the master.",
+    "Animate the camera and transitions, preserving the supplied poster artwork.",
+    "Make a 15-second portrait MP4 with Nepali captions and locally synthesized instrumental music.",
+    "Do not publish or modify the main application folder."
+  ]
+}

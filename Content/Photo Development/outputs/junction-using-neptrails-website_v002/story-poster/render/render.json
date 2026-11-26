@@ -1,0 +1,47 @@
+{
+  "theme": "story-poster",
+  "review": "Carried forward visually reviewed v001 export unchanged; only Nepte and Nepti, fictional junction, draft Nepali, exact supplied horizontal asset.",
+  "generator": "Carried forward from v001",
+  "prompt_sha256": "8614a95b43d82b2a5cd557beb8dab1c5414bad0dc016d13df4e8797c4ca6cf0b",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "bd069499925dbb2e4cb5626d411709ecd9262c4b0da6e381c7a733de913558ed",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "story-poster",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/outputs/trail-junction-map-guide_v002/photo.png",
+      "sha256": "9ded1cadd4cff1678e85c66ee801c5aeddc7e6f2be7452299f947f6409519bc3"
+    }
+  ],
+  "exports": {
+    "photo.png": "86e68b68f9200c71fb9be61771be350b2c194050b049de4d1d863a099babb04c",
+    "photo.jpg": "edefe60b2417385f025a0fe7a878f0d047f1a150e79dd1ce7f24a0fc6bc7140c"
+  }
+}

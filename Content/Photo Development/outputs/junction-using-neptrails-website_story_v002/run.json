@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "topic": "juction using neptrails website to solve the problem — Instagram Story adaptation",
+  "jobs": [
+    {
+      "id": "instagram-story",
+      "code": "Story",
+      "name": "Vertical Instagram Story",
+      "prompt_file": "instagram-story/prompt.txt",
+      "references": [
+        {
+          "name": "approved-feed-art",
+          "role": "approved campaign image used as reference",
+          "path": "Content/Photo Development/outputs/junction-using-neptrails-website_v003/a-cinematic-full-bleed/render/photo.png",
+          "sha256": "c91d1541ab5c8f298c7e20887cf02938564afb545b26f76d53c0833dceec41f9"
+        }
+      ]
+    }
+  ]
+}

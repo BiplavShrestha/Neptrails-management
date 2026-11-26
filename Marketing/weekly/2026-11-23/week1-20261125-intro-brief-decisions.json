@@ -1,0 +1,14 @@
+{
+  "publication_action": "social_post",
+  "rationale": "User authorized starting four-day production on 2026-11-23; exact captions remain subject to individual human review. Slots are user chosen, not evidence-backed optimum times. Later introduction titles are proposed continuation drafts. Story adaptation required for each feed post.",
+  "message": "NepTrails कहिले हेर्ने? — यात्राको योजना बनाउँदा",
+  "call_to_action": "https://www.neptrails.com/",
+  "measurement_window": "seven days after publication",
+  "claims": [
+    {
+      "claim": "The public NepTrails homepage presents trails/maps, stay search including hotels/lodges/homestays/camping, and experiences/services/booking.",
+      "verified": true,
+      "source": "https://www.neptrails.com/ — Director public-page review 2026-11-23 supplied in handoff; no transaction or availability verification."
+    }
+  ]
+}

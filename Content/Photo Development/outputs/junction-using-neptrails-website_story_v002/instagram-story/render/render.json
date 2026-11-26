@@ -1,0 +1,22 @@
+{
+  "theme": "instagram-story",
+  "review": "Viewed revised vertical render. Bottom marketing message and URL banner are gone. Only Nepte and Nepti appear; logo, headline, illustrative map and sign remain. No real route or GPS claim.",
+  "generator": "Built-in ImageGen edit of Story v001",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "input_sha256": "6b35b0f36afc6333b86c72a25d5f76a99ce4c51fee6391de7cb7ba31ccc74243",
+  "references": [
+    {
+      "name": "approved-feed-art",
+      "role": "campaign image used as reference",
+      "path": "Content/Photo Development/outputs/junction-using-neptrails-website_v003/a-cinematic-full-bleed/render/photo.png",
+      "sha256": "c91d1541ab5c8f298c7e20887cf02938564afb545b26f76d53c0833dceec41f9"
+    }
+  ],
+  "exports": {
+    "photo.png": "7c204adc1a10b5212607748aa24d4792db9b705ef798db3232aea881d0ba43ae",
+    "photo.jpg": "5453bd9e49afbd2673d79b1b8ed7261f22c692b5631607880933387ccf170804"
+  }
+}

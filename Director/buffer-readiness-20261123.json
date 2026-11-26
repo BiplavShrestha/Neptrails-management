@@ -1,0 +1,43 @@
+[
+  {
+    "organization": {
+      "id": "6afbf97ccb61b6a3427bcd26",
+      "name": "My organization"
+    },
+    "channels": {
+      "data": {
+        "channels": [
+          {
+            "id": "6b03ca728541f09ecb708058",
+            "name": "neptrail",
+            "service": "tiktok",
+            "isQueuePaused": false
+          },
+          {
+            "id": "6b03b7688541f09ecb6f9c7f",
+            "name": "NepTrails",
+            "service": "facebook",
+            "isQueuePaused": false
+          },
+          {
+            "id": "6afd430bece6dfde5f0674d7",
+            "name": "neptrails_morning",
+            "service": "instagram",
+            "isQueuePaused": false
+          }
+        ]
+      }
+    },
+    "scheduled_posts": {
+      "data": {
+        "posts": {
+          "edges": [],
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          }
+        }
+      }
+    }
+  }
+]

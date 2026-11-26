@@ -1,0 +1,41 @@
+{
+  "theme": "h-split-screen",
+  "review": "Reviewed the new H reference layout: actual packing action on left, eight separate correctly matched Nepali checklist rows and readable icons on right.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "8e6fb88872aded70ddbaa15e4ec5267adb2116d43df96f168fe9b88ecbe381e8",
+  "dimensions": [
+    1122,
+    1402
+  ],
+  "input_sha256": "99fec63197ff816e16e0532639c30aa459fc57da9b8bd268f34cd3bb56b057e3",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "h-split-screen",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/h-split-screen.jpg",
+      "sha256": "685c9a5a4ef3a0660eff117690acf5f1dae156697db00d7eb6cdc78da8da57ff"
+    }
+  ],
+  "exports": {
+    "photo.png": "aabd370f2d8bb7f60409e1597b5f18e4ebe92d1565a928696779b769d9bd329f",
+    "photo.jpg": "9be11731e9b6009996e9554bb6f86f724eb4e950148b00070c7676df8fdfb5b3"
+  }
+}

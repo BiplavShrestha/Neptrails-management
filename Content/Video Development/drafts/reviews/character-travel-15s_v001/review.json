@@ -1,0 +1,63 @@
+{
+  "campaign_id": "character-travel-15s",
+  "revision": 1,
+  "timestamp_nst": "2026-11-14T21:52:51+05:45",
+  "status": "Ready for user review",
+  "scope": "written review package",
+  "inputs": [
+    {
+      "path": "agent/character-travel-brief.json",
+      "sha256": "145d5187c9900ea40a13efb29689b12a39bf8ce299668b04733ad41ece9a1815"
+    },
+    {
+      "path": "drafts/06-character-travel-caption.md",
+      "sha256": "ab8bb14922d2132344160cd98b6f76e3511eff7d7b89813af052f02876ce90ac"
+    },
+    {
+      "path": "drafts/05-character-travel-storyboard.md",
+      "sha256": "6e5b2564c3729a8d8f1208b7eb3d21b8c4de7ceb6e00e5223ce584630f377514"
+    },
+    {
+      "path": "scripts/03-character-travel-15s.md",
+      "sha256": "389c481ad03a5d5dc43faefe4aaf668561180b92b354277a53e661b7228d4320"
+    },
+    {
+      "path": "references/CODEX_HANDOVER.md",
+      "sha256": "ab96c1f93d4fc69e6097a925241279a003438d72dd8ffde2ec40f2fcd645116c"
+    },
+    {
+      "path": "references/NepTrails-Marketing-Visual-Continuity.md",
+      "sha256": "6a87c88f547ed5e08b3aa5207a30d761231c39a7560d6607f8e56d7137a5257e"
+    }
+  ],
+  "issues": [],
+  "capabilities": {
+    "drafting": "assistant/manual; helper snapshots supplied text",
+    "asset_hash_checks": "available",
+    "review_snapshots": "available",
+    "image_generation": "unconfigured; no image input sent by this helper",
+    "video_rendering": "available separately via agent/render_travel.py; free local motion montage",
+    "character_animation": "available separately via agent/render_characters.py; 2D reference-image puppets with articulated limbs; Python with Pillow required",
+    "voice_generation": "unconfigured",
+    "publishing": "disabled",
+    "sales_connection": "disabled; validation-only file stub",
+    "executables_on_path": {
+      "ffmpeg": null,
+      "blender": null
+    },
+    "project_ffmpeg": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Discovery-and-Sales-Management-System/Content/Video Development/agent/tools/python/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0"
+  },
+  "publication_authorized": false,
+  "approval_record": null,
+  "publication_record": null,
+  "reference_image_attachment_evidence": null,
+  "generated_media": [],
+  "human_review_pending": [
+    "factual accuracy including undeclared claims",
+    "Nepali dialogue and typography",
+    "script/format/voice choices",
+    "character consistency after production",
+    "Nepti master designation",
+    "publication rights"
+  ]
+}

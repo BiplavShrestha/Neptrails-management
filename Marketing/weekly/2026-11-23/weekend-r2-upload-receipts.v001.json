@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "approved_by": "NepTrails user via chat",
+  "approved_at": "2026-11-25T04:33:57+00:00",
+  "results": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "feed",
+      "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png",
+      "verified_at": "2026-11-25T04:34:55.798182+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261127-intro/99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db.png"
+    },
+    {
+      "campaign_id": "week1-20261127-intro",
+      "format": "story",
+      "sha256": "c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png",
+      "verified_at": "2026-11-25T04:34:59.035139+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261127-intro/c02ebb43a3521fd4d1e417bf52235d339dddcfe4af8290aceef7e9b6d36f64f1.png"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "feed",
+      "sha256": "17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png",
+      "verified_at": "2026-11-25T04:35:00.489957+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261127-owner/17d801e2c24e9ff2bf848dc95443ca23c1c53ec5498e2a499cfd6b46b8c667db.png"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "format": "story",
+      "sha256": "22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png",
+      "verified_at": "2026-11-25T04:35:02.039264+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261127-owner/22bca3588a4e235d4b63b64fc8e7d1de501ecdc1cfcd4b717a7979cade95d32c.png"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "feed",
+      "sha256": "c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png",
+      "verified_at": "2026-11-25T04:35:03.777754+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261128-intro/c5009ba81b10ca41fc0d9dea49923a4f89eecb812d7c5735694bd7af3c74a77d.png"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "format": "story",
+      "sha256": "6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png",
+      "verified_at": "2026-11-25T04:35:05.389017+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261128-intro/6256f2bf4f93a1fcfb9131130bd4a1b5e29bf630ee7cbb5f96edf369aeab789e.png"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "feed",
+      "sha256": "60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png",
+      "verified_at": "2026-11-25T04:35:06.783421+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261128-owner/60b683ec3797d2e2dad38db2eafcb5cd6179c992f109edc443236962bcd5641d.png"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "format": "story",
+      "sha256": "aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png",
+      "verified_at": "2026-11-25T04:35:08.164998+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261128-owner/aeb34e3ea09546193377a35fdd05a5e7d43d9e79ac3f78cb8b03c8f6a1269ccc.png"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "feed",
+      "sha256": "dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png",
+      "verified_at": "2026-11-25T04:35:09.727729+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261129-intro/dac9e3fa07d94d2c4e5c1d0538e4ff7d0372992e2924832387c26d5a7f611cca.png"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "format": "story",
+      "sha256": "43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png",
+      "verified_at": "2026-11-25T04:35:11.154255+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261129-intro/43dc3e0f7ecd9c958d1c5153fd41d9fef53d529250a689e25bf8ef630687c47f.png"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "feed",
+      "sha256": "1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png",
+      "verified_at": "2026-11-25T04:35:12.458535+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261129-owner/1464783c67cfc9e38eb942adae2fee3897f00f9d35bde23215cdf7f1177c7ee5.png"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "format": "story",
+      "sha256": "57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad",
+      "state": "verified_public_media",
+      "upload_disposition": "created",
+      "public_url": "https://media.neptrails.com/campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png",
+      "verified_at": "2026-11-25T04:35:14.173615+00:00",
+      "bucket": "neptrails-marketing-media",
+      "key": "campaigns/week1-20261129-owner/57f3162c540678bcc335207a7065adb3013e92e3640dc599e545c42011bc91ad.png"
+    }
+  ],
+  "completed_at": "2026-11-25T04:35:14.173615+00:00",
+  "verified_at_range": {
+    "first": "2026-11-25T04:34:55.798182+00:00",
+    "last": "2026-11-25T04:35:14.173615+00:00"
+  },
+  "verification": "Each public HTTPS object fetched from the public media URL; Content-Type, byte length, and SHA-256 matched the approved local PNG."
+}

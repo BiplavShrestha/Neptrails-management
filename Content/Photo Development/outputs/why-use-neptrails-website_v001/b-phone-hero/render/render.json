@@ -1,0 +1,41 @@
+{
+  "theme": "b-phone-hero",
+  "review": "Reviewed the dominant diagonal phone, readable website and two category labels, both characters, and the दृष्टान्त चित्र label on the concept screen.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "a1f2be72b4492ec047cfe4d81be9df6813b5003fc3b6daa38073e9114d693a36",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "0f7ec254313c5004aa498494f417e3ee655fbda1cbfc7f1c1241d32ab8b113a1",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "b-phone-hero",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/b-phone-hero.jpg",
+      "sha256": "c26da40a2a5c7cda294bcf0a832098465a592c83b39ba164de6c50bef63b7764"
+    }
+  ],
+  "exports": {
+    "photo.png": "4a095607cb0570ed7254d6c2c11c5cf13ba46e2783bd20dc884efd7517458ec5",
+    "photo.jpg": "850390c77d91a8368d9465dda44fd68655903c10cef2b2d791f634ff9c14be85"
+  }
+}

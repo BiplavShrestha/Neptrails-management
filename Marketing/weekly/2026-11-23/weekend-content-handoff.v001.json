@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "created_at": "2026-11-25T04:22:00Z",
+  "status": "pending_content_assets_and_joint_user_review",
+  "campaigns": [
+    {
+      "campaign_id": "week1-20261127-intro",
+      "date": "2026-11-27",
+      "time_nepal": "07:00",
+      "title": "अर्को यात्राको सोच आउँदा NepTrails सम्झनुहोस्",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261127-intro-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261127-intro",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-intro/requests/week1-20261127-intro_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-intro/requests/week1-20261127-intro_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-intro/requests/week1-20261127-intro_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    },
+    {
+      "campaign_id": "week1-20261127-owner",
+      "date": "2026-11-27",
+      "time_nepal": "10:00",
+      "title": "तपाईंको व्यवसायको कथा सुन्न चाहन्छौँ",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261127-owner-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261127-owner",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-owner/requests/week1-20261127-owner_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-owner/requests/week1-20261127-owner_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261127-owner/requests/week1-20261127-owner_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    },
+    {
+      "campaign_id": "week1-20261128-intro",
+      "date": "2026-11-28",
+      "time_nepal": "07:00",
+      "title": "नेपाल घुम्ने सोच छ? NepTrails बाट खोज सुरु गरौँ",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261128-intro-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261128-intro",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-intro/requests/week1-20261128-intro_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-intro/requests/week1-20261128-intro_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-intro/requests/week1-20261128-intro_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    },
+    {
+      "campaign_id": "week1-20261128-owner",
+      "date": "2026-11-28",
+      "time_nepal": "10:00",
+      "title": "तपाईंको व्यवसायको एक झलक",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261128-owner-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261128-owner",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-owner/requests/week1-20261128-owner_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-owner/requests/week1-20261128-owner_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261128-owner/requests/week1-20261128-owner_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    },
+    {
+      "campaign_id": "week1-20261129-intro",
+      "date": "2026-11-29",
+      "time_nepal": "07:00",
+      "title": "तपाईंको अर्को यात्रा कहाँबाट सुरु हुन्छ?",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261129-intro-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261129-intro",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-intro/requests/week1-20261129-intro_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-intro/requests/week1-20261129-intro_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-intro/requests/week1-20261129-intro_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    },
+    {
+      "campaign_id": "week1-20261129-owner",
+      "date": "2026-11-29",
+      "time_nepal": "10:00",
+      "title": "NepTrails सँग आफ्नो व्यवसायबारे कुरा गरौँ",
+      "caption_review": "Marketing/weekly/2026-11-23/weekend-caption-review.v001.md",
+      "schedule_manifest": "Marketing/weekly/2026-11-23/weekend-schedule-manifest.v001.json",
+      "brief_decisions": "Marketing/weekly/2026-11-23/week1-20261129-owner-brief-decisions.v001.json",
+      "campaign_dir": "Marketing/campaigns/week1-20261129-owner",
+      "content_request_json": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-owner/requests/week1-20261129-owner_v001/content-request.json",
+      "content_request_markdown": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-owner/requests/week1-20261129-owner_v001/content-request.md",
+      "photo_brief": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/campaigns/week1-20261129-owner/requests/week1-20261129-owner_v001/photo-brief.json",
+      "asset_request": "One photo theme run producing square Feed and vertical Story exports for this post; retain user title in the graphic; use the caption-review file for proposed on-image copy; keep caption distinct from image text.",
+      "channels": {
+        "instagram": [
+          "feed",
+          "story"
+        ],
+        "facebook": [
+          "feed",
+          "story"
+        ],
+        "tiktok": [
+          "feed"
+        ]
+      },
+      "caption_approval": "pending",
+      "photo_approval": "pending",
+      "release": "not created"
+    }
+  ]
+}

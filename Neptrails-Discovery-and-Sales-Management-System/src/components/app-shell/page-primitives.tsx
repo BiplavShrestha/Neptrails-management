@@ -8,9 +8,7 @@ type PageContainerProps = {
 
 export function PageContainer({ children, className }: PageContainerProps) {
   return (
-    <main
-      className={`mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 ${className ?? ""}`}
-    >
+    <main className={`app-page-container ${className ?? ""}`}>
       {children}
     </main>
   );
@@ -30,24 +28,24 @@ export function PageHeader({
   actions,
 }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 border-b border-slate-200 dark:border-slate-800 pb-6 sm:flex-row sm:items-start sm:justify-between">
+    <header className="app-page-header flex flex-col border-b border-slate-200 dark:border-slate-800">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
+          <p className="app-page-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className={`${eyebrow ? "mt-2" : ""} text-2xl font-semibold tracking-tight text-slate-950 dark:text-slate-100 sm:text-3xl`}>
+        <h1 className={`app-page-title ${eyebrow ? "mt-2" : ""} font-semibold tracking-tight text-slate-950 dark:text-slate-100`}>
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base">
+          <p className="app-page-description mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base">
             {description}
           </p>
         ) : null}
       </div>
       {actions ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-3">{actions}</div>
+        <div className="app-page-header-actions flex shrink-0 flex-wrap items-center">{actions}</div>
       ) : null}
     </header>
   );

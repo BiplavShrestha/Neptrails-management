@@ -1,0 +1,41 @@
+{
+  "theme": "a-cinematic-full-bleed",
+  "review": "Reviewed edge-to-edge dark-blue and gold scene, both mascot identities, campsite and trail subject, readable Nepali and the correct address on the phone. Browser artwork is illustrative.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "3e6446115e92c5991dd4c813ad26a3ced9e3201acdaaece82e159ac0637a96a3",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "9b47917c21a900684b038feca5e1e521d665db99a301f57f98329580a22f4e5a",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "a-cinematic-full-bleed",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/a-cinematic-full-bleed.jpg",
+      "sha256": "68faf6f7e57e2b90ad4aec742da1526b4100df8ada287daa48254dfa46611944"
+    }
+  ],
+  "exports": {
+    "photo.png": "989ae658c934e920cd493620dad0fa6ca60b8bf9e23e88d3239eaf95d61fa09d",
+    "photo.jpg": "cfa70215faf25188d0943c0354edd3a68c546d7a7c7e1b5ebc4b9ba3a564ebf9"
+  }
+}

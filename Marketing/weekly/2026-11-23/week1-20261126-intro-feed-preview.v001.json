@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-c3e3d020180ddf3167b92813",
+  "release_digest": "c3e3d020180ddf3167b928139f5a82515319bd56501577935c83fe684b0ede60",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "94bd7bf5f1e9433221dc97c62c5b7df52675c4842396c65de7a015c48b2902f8",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पहाडको ट्रेल, शान्त बसाइँ वा क्याम्पिङ—तपाईंको अर्को यात्राको सोच के छ? 🏔️\n\nNepTrails मा नेपालका ट्रेल र बसाइँका विकल्पहरू खोज्नुहोस्। नक्सा हेर्नुहोस् र मन पर्ने ठाउँबारे थप जान्नुहोस्।\n\nआजै खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #YourNextTrip",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-intro/4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "b6662e4182c84894fba3f16b20aee369c65d28dd6740dd57333b05b8dcabb7a0",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पहाडको ट्रेल, शान्त बसाइँ वा क्याम्पिङ—तपाईंको अर्को यात्राको सोच के छ? 🏔️\n\nNepTrails मा नेपालका ट्रेल र बसाइँका विकल्पहरू खोज्नुहोस्। नक्सा हेर्नुहोस् र मन पर्ने ठाउँबारे थप जान्नुहोस्।\n\nआजै खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #YourNextTrip",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-intro/4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "0929979cc21aa2f5d981e7c66bafd5fe8c1028d5bc5f1000ca7550603ce4d826",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पहाडको ट्रेल, शान्त बसाइँ वा क्याम्पिङ—तपाईंको अर्को यात्राको सोच के छ? 🏔️\n\nNepTrails मा नेपालका ट्रेल र बसाइँका विकल्पहरू खोज्नुहोस्। नक्सा हेर्नुहोस् र मन पर्ने ठाउँबारे थप जान्नुहोस्।\n\nआजै खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #YourNextTrip",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-11-26T01:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/week1-20261126-intro/4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "तपाईंको अर्को यात्रा कहाँ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

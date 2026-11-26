@@ -1,0 +1,20 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261126-intro--photo--feed--26-intro",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "पहाडको ट्रेल, शान्त बसाइँ वा क्याम्पिङ—तपाईंको अर्को यात्राको सोच के छ? 🏔️\n\nNepTrails मा नेपालका ट्रेल र बसाइँका विकल्पहरू खोज्नुहोस्। नक्सा हेर्नुहोस् र मन पर्ने ठाउँबारे थप जान्नुहोस्।\n\nआजै खोजी सुरु गर्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #ExploreNepal #YourNextTrip",
+      "action": "schedule",
+      "publish_at": "2026-11-26T07:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261126-intro/4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a.png",
+      "metadata": {
+        "tiktok": {
+          "title": "तपाईंको अर्को यात्रा कहाँ?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

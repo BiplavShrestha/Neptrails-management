@@ -1,0 +1,63 @@
+{
+  "theme": "j-misty-minimalist",
+  "review": "Visual review: minimalist misty fictional journey with the official two mascots from behind, generous quiet space and one readable Nepali line. Exact supplied logo placed in clean sky. Fluent Nepali signoff pending.",
+  "generator": "Built-in ImageGen + exact supplied logo alpha composite",
+  "prompt_sha256": "d46b179c533b6cb16fe549d6a1ada19c49787cabed2025dadbd5c2e274a70821",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "c3d7a7b63abbb74785277e18604fe288ca022a346cc9d843f42e39098b608bbb",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "horizontal",
+      "role": "user-supplied NepTrails brand artwork",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "j-misty-minimalist",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+      "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+    }
+  ],
+  "exports": {
+    "photo.png": "60c33cc724b389b484bcae833a3cf6eeeb84ef064b0d44ed79dce04d56b3daf9",
+    "photo.jpg": "21b44840c797be9fce1eb9528a0497328afb7f8e481d73680b66f8b18394663a"
+  },
+  "source_provenance": {
+    "imagegen_source_path": "source/imagegen/j-misty-minimalist.png",
+    "imagegen_sha256": "bc17396e4ebd0646e970271ff99859802039f4e1d1df6a513fb1d329d9c963a0",
+    "composited_input_path": "source/composited/j-misty-minimalist.png",
+    "composited_sha256": "c3d7a7b63abbb74785277e18604fe288ca022a346cc9d843f42e39098b608bbb",
+    "brand_asset_path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+    "brand_asset_sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1",
+    "brand_overlay": {
+      "method": "Pillow RGBA alpha composite; uniform Lanczos scaling",
+      "x": 417,
+      "y": 10,
+      "width": 420,
+      "height": 75
+    }
+  },
+  "language_review": "Editorial visual check only; fluent human signoff pending."
+}

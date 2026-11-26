@@ -1,0 +1,49 @@
+{
+  "theme": "feed",
+  "review": "Content visually compared the complete 4:5 artwork with v001 and the official mascot references. The new moonlit lakeshore scene fills the lower panel. Nepte and Nepti are upright, walking with an amber lantern, with a campsite across the water. Copy, genuine wordmark and URL remain legible. No human, map, signs, real place or location claim. Content review only.",
+  "generator": "Built-in ImageGen (blue-hour hero); Swift CoreGraphics / CoreText (exact branded layout)",
+  "prompt_sha256": "7a5eee198be0dfcabedb5da923334c1e6e577f24484fc12929cd173fbb7cf08e",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "input_sha256": "8c7c330c5e7084d362c085a9a2c3312052caaca4decbce0028fdc418f71d235f",
+  "illustration_file_id": "exec-6f7c18ad-aeef-4169-aeec-3440d994169d",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting reference",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official horizontal logo placed in the finished composition",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "version-one-feed",
+      "role": "previous artwork for comparison; layout copy preserved",
+      "path": "Content/Photo Development/outputs/week-one-20261123-weekend_v001/27-intro/feed/render/photo.png",
+      "sha256": "99ee5248c29313e66faab4b0e677e0c1585ccb4e5a5d21bb6339fee38c3606db"
+    },
+    {
+      "name": "blue-hour-hero",
+      "role": "new ImageGen artwork; fictional landscape",
+      "path": "hero.png",
+      "sha256": "8c7c330c5e7084d362c085a9a2c3312052caaca4decbce0028fdc418f71d235f"
+    }
+  ],
+  "exports": {
+    "photo.png": "38a40302691886e4be8590dcc5d1d79a9a2e893993f7f0882a59032c30bafec6",
+    "photo.jpg": "c6416f0790026af634852fef70551e2824ef807e631a51ebe2b184a13ed8b05c"
+  },
+  "user_approved": false
+}

@@ -1,0 +1,44 @@
+{
+  "release_id": "rel-e997ce4d5c8c7a9efece119a",
+  "release_digest": "e997ce4d5c8c7a9efece119a95074b9fbd235cf6303e3e82f90a6f6feeb6d649",
+  "approved": true,
+  "mode": "executed",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "14132bbc6e633e0b0bd2531bb18dec9ec922e96e525f6332cfe17c66f2f261b5",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-e997ce4d5c8c7a9efece119a",
+        "target_id": "14132bbc6e633e0b0bd2531bb18dec9ec922e96e525f6332cfe17c66f2f261b5",
+        "channel_id": "6afd430bece6dfde5f0674d7",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:02:11.578174+00:00",
+        "buffer_post": {
+          "id": "6b03d6e4c72676f5e98db4fb",
+          "status": "scheduled",
+          "dueAt": "2026-11-23T06:15:00.000Z"
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "31a082d7f1ffbd9f6c2f45845d3219bb8e84996fcf577a814e04147e741420d3",
+      "state": "accepted",
+      "receipt": {
+        "release_id": "rel-e997ce4d5c8c7a9efece119a",
+        "target_id": "31a082d7f1ffbd9f6c2f45845d3219bb8e84996fcf577a814e04147e741420d3",
+        "channel_id": "6b03b7688541f09ecb6f9c7f",
+        "attempts": 1,
+        "state": "accepted",
+        "attempted_at": "2026-11-23T06:02:13.087749+00:00",
+        "buffer_post": {
+          "id": "6b03d6e5c72676f5e98db5c3",
+          "status": "scheduled",
+          "dueAt": "2026-11-23T06:15:00.000Z"
+        }
+      }
+    }
+  ]
+}

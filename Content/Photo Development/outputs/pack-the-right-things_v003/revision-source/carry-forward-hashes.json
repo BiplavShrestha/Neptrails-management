@@ -1,0 +1,70 @@
+{
+  "source_version": "outputs/pack-the-right-things_v002",
+  "verified_theme_ids": [
+    "a-cinematic-full-bleed",
+    "b-phone-hero",
+    "d-three-panel-comic",
+    "g-topo-map-diorama",
+    "h-split-screen",
+    "i-sticker-poster",
+    "j-misty-minimalist",
+    "01-plan-the-hike",
+    "02-trail-sign-close-up"
+  ],
+  "files": {
+    "a-cinematic-full-bleed": {
+      "prompt.txt": "ffa0c66ef0e48f7290f7468050013cbb07c1342ecdbdb60f2ed2a0fbc76f4a37",
+      "render/photo.png": "9c88a59fa91eb3b39def9f46ee8484875a768346144e8083dc94c93c3dbebe3e",
+      "render/photo.jpg": "1d57eb895ef5cae673ffa008f22fd73c495ae1a940fefb9095d724d7b479de14",
+      "render/render.json": "1a2e2d20bcb65296e8e34268e3e007ae443697f77872b683d13f331fb142de3d"
+    },
+    "b-phone-hero": {
+      "prompt.txt": "8f038fba65ceeda24b3effc74c334c1e4aaec49b15798d031974d9e96b13ea98",
+      "render/photo.png": "739632f667a615208ac29207c567f6f496b6926626ddc94bf0b56e15c091adab",
+      "render/photo.jpg": "235ad4c9cba74ec2eba4a2f8717c9440e55aa889fe1758ace29aa3c1ea729c43",
+      "render/render.json": "1234110f558c52e81ee3b28808478c5d9c0f153ea209475eed3885e4e5ea25e9"
+    },
+    "d-three-panel-comic": {
+      "prompt.txt": "6045b67c7393c5913583248866db1d3c37e35c4998f4db40f95e3470f8a902ef",
+      "render/photo.png": "67a7c6b034643258a251a3b50812df20556da6aca10c4fabbb7931465961d3f8",
+      "render/photo.jpg": "d7290182f956f45e38a5f4f23bdca63da1174c289e48eb824ce69cca271c0681",
+      "render/render.json": "24eee47c33acb8fd7e9254ec2dc7711542edc45cb460fc071918e12d18e8a9f3"
+    },
+    "g-topo-map-diorama": {
+      "prompt.txt": "ef64d2ab82fad0be6be70370c5d859ac2228d3ecd5219f9cbccea8623f8d3510",
+      "render/photo.png": "1ad18964c7fe3f3307b37a66cbe5e296cd88db59b45908981f698a5580d49b6a",
+      "render/photo.jpg": "2d11ccc3328df789e618eddeaef321b34921e2b35d11271194f514a5e8319b30",
+      "render/render.json": "e3f903910983ad266aa01733eb6c76dc4053131b4cebe5bcf972e9551afaf2a5"
+    },
+    "h-split-screen": {
+      "prompt.txt": "8e6fb88872aded70ddbaa15e4ec5267adb2116d43df96f168fe9b88ecbe381e8",
+      "render/photo.png": "aabd370f2d8bb7f60409e1597b5f18e4ebe92d1565a928696779b769d9bd329f",
+      "render/photo.jpg": "9be11731e9b6009996e9554bb6f86f724eb4e950148b00070c7676df8fdfb5b3",
+      "render/render.json": "72850e3a7c59a6a34f76e1411f0e501f08e036bfcb6d33a7e002521b838c2b42"
+    },
+    "i-sticker-poster": {
+      "prompt.txt": "ab0a7fe3a4aef363baf8d08b6735420b8a788e3ed54974c4d6d1cfede10c9b28",
+      "render/photo.png": "a01239f01ee50a86d42fc9306f95092327081ce4f22d9011ee361716e21df02d",
+      "render/photo.jpg": "b7790ae0a159f46acdf858ca7af8a0292cf1c4be9c0e7edd8109d8e5ad79a363",
+      "render/render.json": "d4c54d77736d45f625df07fc14fa87cf7cb1321bc5791e5a526ef4916fc6a48f"
+    },
+    "j-misty-minimalist": {
+      "prompt.txt": "5e5ad63394aefbeacad89386e40e5c643048962032d995d073de5e541b60eb78",
+      "render/photo.png": "e4e8964bb1e55f5c85401294949fa4ed74d672b63fc5b49d0b3840f058b912d4",
+      "render/photo.jpg": "ccee4c2f03508ec455f9731d852bb2b8ffd912fd1f64b9779aa7ab58be91de24",
+      "render/render.json": "ca10dca8447d8fd799ab7ff1d6de2fb56fa5750c201cf1feeecdab2003b3f099"
+    },
+    "01-plan-the-hike": {
+      "prompt.txt": "39f7da227b1d2af98c9120048f16b2d313fecf01ca8cb60227b214f54e18ab26",
+      "render/photo.png": "d329548ede43e291185806ba3ba0a156da66636a802efdad1c31ae11bfb1b168",
+      "render/photo.jpg": "89422ef56142624e008dd650fde53229193b90850406ae2d874a81d735fca6ab",
+      "render/render.json": "8095703605237f52102b32868f6f267f6fb032eb95aa16b659dba140ed6dbb65"
+    },
+    "02-trail-sign-close-up": {
+      "prompt.txt": "1549cf9043e07b910d44e6739cf65cf998f53b8afd9db5f45c6127c1a26faac5",
+      "render/photo.png": "a75625419e4575c0f903673a4c98fa01432af4519f79d44c6c3cf95159d2542e",
+      "render/photo.jpg": "77489be32a84b9ea2caee78be461a7beecba3624e2be04691b931807daf7d484",
+      "render/render.json": "f9cd8409023d4f79b40f5a9d76314de861f33aefdcb0ed3aa40961d2045f6061"
+    }
+  }
+}

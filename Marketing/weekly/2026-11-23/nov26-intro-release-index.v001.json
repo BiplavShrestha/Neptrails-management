@@ -1,0 +1,36 @@
+[
+  {
+    "campaign_id": "week1-20261126-intro",
+    "format": "feed",
+    "release_id": "rel-c3e3d020180ddf3167b92813",
+    "digest": "c3e3d020180ddf3167b928139f5a82515319bd56501577935c83fe684b0ede60",
+    "selection_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-11-23/week1-20261126-intro-feed-selection.v001.json",
+    "media_approval_template": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-11-23/week1-20261126-intro-feed-media-approval-template.json",
+    "asset_id": "week1-20261126-intro--photo--feed--26-intro",
+    "asset_sha256": "4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a",
+    "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123_v001/26-intro/feed/render/photo.png",
+    "media_url": "https://media.neptrails.com/campaigns/week1-20261126-intro/4efb4c1c4d1cc3f6a935acc74e23f9ca2cad4e0aeaa52ed29600de0d5be34f2a.png",
+    "publish_at": "2026-11-26T07:00:00+05:45",
+    "channel_count": 3,
+    "approved": false,
+    "uploaded": false,
+    "submitted": false
+  },
+  {
+    "campaign_id": "week1-20261126-intro",
+    "format": "story",
+    "release_id": "rel-d459095ddc31b174900e2f99",
+    "digest": "d459095ddc31b174900e2f9946826431afa4e91eb2b4790d315ace06c2e00eba",
+    "selection_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-11-23/week1-20261126-intro-story-selection.v001.json",
+    "media_approval_template": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-11-23/week1-20261126-intro-story-media-approval-template.json",
+    "asset_id": "week1-20261126-intro--photo--story--26-intro",
+    "asset_sha256": "b393c6f9005eee58c8b4f47c1495f8cb9914d174734aa45a7154471c0c32fd67",
+    "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/week-one-20261123_v001/26-intro/story/render/photo.png",
+    "media_url": "https://media.neptrails.com/campaigns/week1-20261126-intro/b393c6f9005eee58c8b4f47c1495f8cb9914d174734aa45a7154471c0c32fd67.png",
+    "publish_at": "2026-11-26T07:00:00+05:45",
+    "channel_count": 2,
+    "approved": false,
+    "uploaded": false,
+    "submitted": false
+  }
+]

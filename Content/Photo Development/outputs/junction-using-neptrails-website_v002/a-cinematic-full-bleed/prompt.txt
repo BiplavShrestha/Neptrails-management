@@ -1,0 +1,25 @@
+Create one finished NepTrails still, without a gallery, board labels, letter badge or neighboring themes.
+Topic: juction using neptrails website to solve the problem
+Brief: Create the requested NepTrails content. Preserve the topic and supplied title verbatim.
+Topic: juction using neptrails website to solve the problem
+Title: juction using neptrails website to solve the problem
+Focus: At a fictional trail junction, Nepte and Nepti check trail information on the NepTrails Explore website and compare it with the on-site sign before choosing a path.
+Objective: Help Nepali-speaking hikers remember to compare available route information with physical trail signs when they encounter multiple paths.
+Audience: Nepali-speaking hikers who may encounter a trail junction.
+Key message: दोबाटोमा पुगेपछि NepTrails Explore मा उपलब्ध बाटोको जानकारी हेर्नुहोस्, अनि बाटोको चिह्नसँग मिलाएर निर्णय गर्नुहोस्।
+Call to action: Save this reminder for your next hike.
+Language: ne
+Platform: instagram
+Use only verified supplied claims as factual assertions; identify missing verification.
+Creative direction: A fictional Himalayan trail fork with two plausible paths. Only the original Nepte and Nepti characters, with their approved looks. They pause to inspect trail information in a browser at neptrails.com/explore and compare it with a physical sign before deciding. The Explore map and paths must be clearly illustrative, never represented as a screenshot or real trail geometry. Do not imply GPS/live location, turn-by-turn instructions, or that NepTrails selects the correct path. Every theme is a separate standalone Instagram-feed artwork, visually distinct but brand-consistent. Use the exact supplied horizontal NepTrails logo; leave a clean header area for an exact overlay. Make Nepali text clear and legible, with amount of copy suited to each theme. Do not depict a native app UI, booking, hotel, human hiker, other person, or extra mascot.
+Theme: Cinematic Full Bleed
+Composition: Fill the frame with a dramatic environment using strong directional light and foreground, middle, and distant layers. Give the characters room inside the scene. Reserve clear sky or shadow for the headline and place the brand opposite it.
+Copy guidance: Use one evocative Nepali headline. Add a small line only when the topic needs context and a quiet area has room for it.
+Character rule for every theme: use only the official Nepte and Nepti mascots. Show both by default, or only the named mascot when the brief requests one. Preserve their identities, proportions and outfits from the attached artwork. Exclude the human hiker in the approved master and any other people or mascots in the references or background. Use the supplied NepTrails brand artwork as the logo or icon. Use that exact mark instead of any logo in the character or layout references. Ordinary noncharacter map and sign symbols may appear. The final attached reference governs the layout, palette and visual emphasis. Its old subject, props and text are examples and must not carry over unless the current brief calls for them. Hold the topic and verified facts steady; adapt the setting, action and typography to this theme. Use the following image copy verbatim when provided, with correct Devanagari shaping for Nepali. Treat any map, room or app screen without supplied documentation as illustrative.
+Verified factual material:
+- The NepTrails Explore page presents an interactive map for trails and places, with a Trails section and route-related filters.
+Exact image copy:
+Headline: दोबाटोमा सोचेर अघि बढौँ
+Caption: पहिले जानकारी, अनि निर्णय।
+
+Revision: Replace the prior neptrails.com badge with the user-supplied white-text NepTrails wordmark and mountain icon on dark sky; preserve the remaining poster.

@@ -29,7 +29,7 @@ export function MetricCard({
 
   return (
     <Link
-      className={`${className} block transition hover:-translate-y-0.5 hover:border-emerald-300 dark:hover:border-emerald-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900`}
+      className={`${className} block transition-colors hover:border-emerald-300 dark:hover:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900`}
       href={href}
     >
       {content}

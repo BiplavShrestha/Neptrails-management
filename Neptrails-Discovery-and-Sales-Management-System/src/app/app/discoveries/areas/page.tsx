@@ -4,5 +4,5 @@ import { requireAppSection } from "@/server/auth/page-access";
 export default async function DiscoveryAreasPage() {
   const user = await requireAppSection("discoveryAreas");
 
-  return <DiscoveryAreaManagement permissions={user.permissions} />;
+  return <DiscoveryAreaManagement key={user.id} permissions={user.permissions} userId={user.id} />;
 }

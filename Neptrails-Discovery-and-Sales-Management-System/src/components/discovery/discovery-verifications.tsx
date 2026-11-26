@@ -112,7 +112,7 @@ export function DiscoveryVerifications({
         {canCreate ? <button className={primaryButtonClassName} onClick={() => { setMutationError(null); setDialog({ kind: "create" }); }} type="button">Add Verification</button> : null}
       </div>
       {error ? <div className="mt-4"><InlineError message={error} /></div> : null}
-      {isLoading ? <p className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Verifications…</p> : verifications.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Verifications recorded.</p> : (
+      {isLoading ? <p role="status" className="mt-5 text-sm text-slate-600 dark:text-slate-400">Loading Verifications…</p> : verifications.length === 0 ? <p className="mt-5 rounded-xl bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">No Verifications recorded.</p> : (
         <div className="mt-5 space-y-4">
           {verifications.map((verification) => (
             <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4" key={verification.id}>

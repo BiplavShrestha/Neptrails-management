@@ -1,0 +1,41 @@
+{
+  "theme": "a-cinematic-full-bleed",
+  "review": "Reviewed full bleed evening lighting, prominent weathered sign, both mascots and legible short Nepali title.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "c295a85d56b183bb4d3fd30283d35a6e7030d093e22b9e03048979052e42e615",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "c05ba50f5ca1b4271808dea35b320456d3b5e30a2de25fae539213dfe967a01c",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "a-cinematic-full-bleed",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/a-cinematic-full-bleed.jpg",
+      "sha256": "68faf6f7e57e2b90ad4aec742da1526b4100df8ada287daa48254dfa46611944"
+    }
+  ],
+  "exports": {
+    "photo.png": "7a4ad2023a89191bc8971d633886c548c8dce9590300d84344f49238d22fcea1",
+    "photo.jpg": "b830f2baaa5ce09670e2d0c391c45ca0b4c42f379942071e114f7033b769f2d1"
+  }
+}

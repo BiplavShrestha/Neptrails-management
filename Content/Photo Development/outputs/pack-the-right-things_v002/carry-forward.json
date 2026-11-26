@@ -1,0 +1,18 @@
+{
+  "from": "outputs/pack-the-right-things_v001",
+  "reused": [
+    "story-poster",
+    "a-cinematic-full-bleed",
+    "b-phone-hero",
+    "d-three-panel-comic",
+    "g-topo-map-diorama",
+    "h-split-screen",
+    "i-sticker-poster",
+    "j-misty-minimalist"
+  ],
+  "new": [
+    "01-plan-the-hike",
+    "02-trail-sign-close-up",
+    "04-whats-in-the-pack"
+  ]
+}

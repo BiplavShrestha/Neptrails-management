@@ -1,0 +1,41 @@
+{
+  "theme": "02-trail-sign-close-up",
+  "review": "Revised the first draft to remove the human hiker and show Nepti on the left and Nepte on the right. Reviewed the close-up wooden sign, three matching gear labels and the exact Nepali packing message. The sign is illustrative.",
+  "generator": "Built-in ImageGen",
+  "prompt_sha256": "1549cf9043e07b910d44e6739cf65cf998f53b8afd9db5f45c6127c1a26faac5",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "input_sha256": "d40986249c956688b54e500a91dfa0f0561c80ce47fa8e5e212adfbe3aa32eb7",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte identity master",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supporting character artwork",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "02-trail-sign-close-up",
+      "role": "approved layout reference",
+      "path": "Content/Photo Development/themes/references/02-trail-sign-close-up.jpg",
+      "sha256": "a85624fe72ae60ccf2a11a60a94f6632abacff56cc4ecc011ade226fa4a8c443"
+    }
+  ],
+  "exports": {
+    "photo.png": "a75625419e4575c0f903673a4c98fa01432af4519f79d44c6c3cf95159d2542e",
+    "photo.jpg": "77489be32a84b9ea2caee78be461a7beecba3624e2be04691b931807daf7d484"
+  }
+}

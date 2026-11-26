@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "week1-20261124-owner--photo--feed--24-owner",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-24T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png",
+      "metadata": {
+        "tiktok": {
+          "title": "तपाईंको व्यवसाय, तपाईंको शब्दमा सुनौँ"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261124-owner--photo--feed--24-owner",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-24T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "week1-20261124-owner--photo--feed--24-owner",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "तपाईंको ठाउँको खास कुरा के हो?\n\nबसाइँको वातावरण, पाहुनालाई दिने सेवा वा तपाईंको व्यवसायको सुरुवात—जुन कुरा साझा गर्न मन लाग्छ, त्यहीँबाट सुरु गरौँ।\n\nआफ्नो व्यवसायको छोटो परिचय कमेन्टमा लेख्नुहोस्।\n\n#NepTrails #LocalBusiness #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-11-24T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/week1-20261124-owner/2e13e247b2763e868016d8fa67022af820e433e8c071b6bfe2f73c00d3fd14c6.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}
