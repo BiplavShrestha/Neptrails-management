@@ -1,0 +1,63 @@
+{
+  "campaign_id": "character-travel-15s",
+  "revision": 2,
+  "timestamp_nst": "2026-11-26T12:53:21+05:45",
+  "status": "Ready for user review",
+  "scope": "written review package",
+  "inputs": [
+    {
+      "path": "agent/character-travel-brief.json",
+      "sha256": "47fc07d63c76b123b7befcd2cde9ac3c8f1bb8f48602417860add992478df349"
+    },
+    {
+      "path": "drafts/06-character-travel-caption.md",
+      "sha256": "a777f0b16d7c941fe28f4b78fddc1b17b81a0ff5cc9cbc5cb7ff2f96f9bbc312"
+    },
+    {
+      "path": "drafts/05-character-travel-storyboard.md",
+      "sha256": "31e2771e4cdeda90d4a5a12840e64daaa5fe351bf81fd2ba4d6889b95d55c732"
+    },
+    {
+      "path": "scripts/03-character-travel-15s.md",
+      "sha256": "ac7af62d3ed6fc666c175fce3f6ea54a94fdd2eeb9587505ccb2a9940f800a04"
+    },
+    {
+      "path": "references/CODEX_HANDOVER.md",
+      "sha256": "2f77ff31d809b9bb8acb1871e0069cacd00d523690f9a1fffa76d196e09d96e6"
+    },
+    {
+      "path": "references/NepTrails-Marketing-Visual-Continuity.md",
+      "sha256": "92b3001bc2ffcdada03ac89176d8876335d3d980fba06197103cfce3e011bf20"
+    }
+  ],
+  "issues": [],
+  "capabilities": {
+    "drafting": "assistant/manual; helper snapshots supplied text",
+    "asset_hash_checks": "available",
+    "review_snapshots": "available",
+    "image_generation": "unconfigured; no image input sent by this helper",
+    "video_rendering": "unconfigured; no video produced",
+    "character_animation": "available separately via agent/render_characters.py; 2D reference-image puppets with articulated limbs; Python with Pillow required",
+    "voice_generation": "unconfigured",
+    "publishing": "disabled",
+    "sales_connection": "disabled; validation-only file stub",
+    "executables_on_path": {
+      "ffmpeg": "C:\\Users\\bibhu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+      "blender": null
+    },
+    "project_ffmpeg": null
+  },
+  "publication_authorized": false,
+  "approval_record": null,
+  "publication_record": null,
+  "reference_image_attachment_evidence": null,
+  "generated_media": [],
+  "human_review_pending": [
+    "factual accuracy including undeclared claims",
+    "Nepali dialogue and typography",
+    "script/format/voice choices",
+    "character consistency after production",
+    "Nepti master designation",
+    "publication rights"
+  ]
+}

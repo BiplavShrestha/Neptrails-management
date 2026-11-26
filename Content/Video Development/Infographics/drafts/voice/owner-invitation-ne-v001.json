@@ -1,0 +1,75 @@
+{
+  "timestamp_nst": "2026-11-26T14:23:20+05:45",
+  "model_repo": "ampixa/real-nepali-v0.2-kala",
+  "model_file": "agent/tools/models/kala-nepali/real_nepali_v02_kala.fp32.onnx",
+  "model_sha256": "ab85d482a61d9d76dad79b492f5ef3985698b24735497fe9646cd7a0c4b75ffd",
+  "license": "CC-BY-SA-4.0",
+  "offline_local": true,
+  "speaker": "kala",
+  "language": "ne",
+  "duration_seconds": 20.0,
+  "output_wav": "drafts/voice/owner-invitation-ne-v001.wav",
+  "output_sha256": "ac834aca98a23068fd24fe4b13588356be50d1bad46133a302a0ac8ce9af47d9",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.55
+      ],
+      "placed_start_seconds": 0.43,
+      "actual_duration_seconds": 2.293,
+      "speed": 1.02,
+      "original_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?",
+      "spoken_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.0,
+        8.05
+      ],
+      "placed_start_seconds": 4.0,
+      "actual_duration_seconds": 5.501,
+      "speed": 1.26,
+      "original_text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, यात्रुहरूसँग जोडिनुहोस्, र सहजै व्यवस्थापन गर्नुहोस्।",
+      "spoken_text": "अब नेप्ट्रेल्स मा आफ्नो व्यवसाय देखाउनुहोस्, यात्रुहरूसँग जोडिनुहोस्, र सहजै व्यवस्थापन गर्नुहोस्।"
+    },
+    {
+      "index": 3,
+      "window": [
+        8.55,
+        14.2
+      ],
+      "placed_start_seconds": 8.55,
+      "actual_duration_seconds": 6.138,
+      "speed": 1.26,
+      "original_text": "NepTrails Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, आम्दानी, र दैनिक गतिविधि एकै नजरमा हेर्नुहोस्।",
+      "spoken_text": "नेप्ट्रेल्स ओनर ड्यासबोर्ड बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, आम्दानी, र दैनिक गतिविधि एकै नजरमा हेर्नुहोस्।"
+    },
+    {
+      "index": 4,
+      "window": [
+        14.6,
+        17.4
+      ],
+      "placed_start_seconds": 14.601,
+      "actual_duration_seconds": 2.794,
+      "speed": 1.158,
+      "original_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।",
+      "spoken_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।"
+    },
+    {
+      "index": 5,
+      "window": [
+        17.75,
+        19.8
+      ],
+      "placed_start_seconds": 17.75,
+      "actual_duration_seconds": 3.153,
+      "speed": 1.26,
+      "original_text": "आजै NepTrails सँग जोडिनुहोस्, neptrails.com।",
+      "spoken_text": "आजै नेप्ट्रेल्स सँग जोडिनुहोस्, नेप्ट्रेल्स डट कम।"
+    }
+  ]
+}

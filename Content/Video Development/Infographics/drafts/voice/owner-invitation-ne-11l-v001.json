@@ -1,0 +1,74 @@
+{
+  "timestamp_nst": "2026-11-26T15:27:38+05:45",
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v3",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "offline_local": false,
+  "language": "ne",
+  "characters_billed_estimate": 283,
+  "duration_seconds": 22.4,
+  "output_wav": "drafts/voice/owner-invitation-ne-11l-v001.wav",
+  "output_sha256": "07c95aafc5950b6e05d5730e769598baa7d9ad4c4291612525c86eaa4ec4b942",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.65
+      ],
+      "placed_start_seconds": 0.4,
+      "actual_duration_seconds": 2.445,
+      "tempo_adjustment": 1.0,
+      "characters": 40,
+      "text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.0,
+        9.05
+      ],
+      "placed_start_seconds": 4.009,
+      "actual_duration_seconds": 5.014,
+      "tempo_adjustment": 1.035,
+      "characters": 74,
+      "text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्।"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.55,
+        15.25
+      ],
+      "placed_start_seconds": 9.563,
+      "actual_duration_seconds": 5.648,
+      "tempo_adjustment": 1.091,
+      "characters": 80,
+      "text": "Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्।"
+    },
+    {
+      "index": 4,
+      "window": [
+        15.65,
+        18.85
+      ],
+      "placed_start_seconds": 15.661,
+      "actual_duration_seconds": 3.158,
+      "tempo_adjustment": 1.0,
+      "characters": 45,
+      "text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।"
+    },
+    {
+      "index": 5,
+      "window": [
+        19.25,
+        22.3
+      ],
+      "placed_start_seconds": 19.25,
+      "actual_duration_seconds": 3.355,
+      "tempo_adjustment": 1.24,
+      "characters": 44,
+      "text": "आजै NepTrails सँग जोडिनुहोस्, neptrails.com।"
+    }
+  ]
+}

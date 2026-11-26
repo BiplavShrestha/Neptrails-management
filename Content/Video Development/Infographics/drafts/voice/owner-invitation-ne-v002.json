@@ -1,0 +1,75 @@
+{
+  "timestamp_nst": "2026-11-26T14:27:28+05:45",
+  "model_repo": "ampixa/real-nepali-v0.2-kala",
+  "model_file": "agent/tools/models/kala-nepali/real_nepali_v02_kala.fp32.onnx",
+  "model_sha256": "ab85d482a61d9d76dad79b492f5ef3985698b24735497fe9646cd7a0c4b75ffd",
+  "license": "CC-BY-SA-4.0",
+  "offline_local": true,
+  "speaker": "kala",
+  "language": "ne",
+  "duration_seconds": 21.0,
+  "output_wav": "drafts/voice/owner-invitation-ne-v002.wav",
+  "output_sha256": "8f0fcd80a87a8b1dd4c7325188568b34a66abb029a28deafd6531a3a2b98ca65",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.3,
+        3.55
+      ],
+      "placed_start_seconds": 0.46,
+      "actual_duration_seconds": 2.293,
+      "speed": 1.02,
+      "original_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?",
+      "spoken_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.05,
+        8.05
+      ],
+      "placed_start_seconds": 4.051,
+      "actual_duration_seconds": 3.996,
+      "speed": 1.251,
+      "original_text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्।",
+      "spoken_text": "अब नेप्ट्रेल्स् मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्।"
+    },
+    {
+      "index": 3,
+      "window": [
+        8.55,
+        14.2
+      ],
+      "placed_start_seconds": 8.664,
+      "actual_duration_seconds": 5.193,
+      "speed": 1.02,
+      "original_text": "Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्।",
+      "spoken_text": "ओनर ड्यास् बोर्ड् बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्।"
+    },
+    {
+      "index": 4,
+      "window": [
+        14.65,
+        17.45
+      ],
+      "placed_start_seconds": 14.651,
+      "actual_duration_seconds": 2.794,
+      "speed": 1.162,
+      "original_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।",
+      "spoken_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।"
+    },
+    {
+      "index": 5,
+      "window": [
+        17.85,
+        20.8
+      ],
+      "placed_start_seconds": 17.852,
+      "actual_duration_seconds": 2.943,
+      "speed": 1.284,
+      "original_text": "आजै NepTrails सँग जोडिनुहोस्, neptrails.com।",
+      "spoken_text": "आजै नेप्ट्रेल्स् सँग जोडिनुहोस्, नेप्ट्रेल्स् डट कम।"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "campaign_id": "owner-invitation-reel",
+  "title": "NepTrails Hotel & Homestay Owner Invitation Reel",
+  "output_filename": "neptrails-owner-invitation-reel.mp4",
+  "tempo_bpm": 104,
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.65, "text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?"},
+      {"start": 4.00, "end": 9.05, "text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्।"},
+      {"start": 9.55, "end": 15.25, "text": "Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्।"},
+      {"start": 15.65, "end": 18.85, "text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।"},
+      {"start": 19.25, "end": 22.30, "text": "आजै NepTrails सँग जोडिनुहोस्, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.2, "end": 3.6, "text": "Running a hotel, lodge, or homestay in Nepal?"},
+      {"start": 4.0, "end": 8.0, "text": "Showcase your property, connect with travelers, and manage everything in one place with NepTrails."},
+      {"start": 8.5, "end": 14.2, "text": "Track active listings, upcoming bookings, revenue, and daily or weekly activity right from your Owner Dashboard."},
+      {"start": 14.6, "end": 17.4, "text": "Share your hospitality story and grow effortlessly."},
+      {"start": 17.8, "end": 19.7, "text": "Join NepTrails today at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 3.8,
+      "transition_in": 0.0,
+      "image": "assets/scenes/owner-invitation-v001/scene-01-lodge-welcome.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.15,
+        "pan_x_end": 0.10,
+        "pan_y_start": 0.10,
+        "pan_y_end": -0.10
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "व्यवसायी साथीहरूका लागि",
+      "kicker_en": "FOR PROPERTY OWNERS",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "होटल वा होमस्टे",
+        "सञ्चालन गर्दै हुनुहुन्छ?"
+      ],
+      "subtitle_en": "Run a hotel, lodge, or homestay in Nepal?",
+      "bottom_caption_y": 1650,
+      "bottom_caption_ne": "नेप्टे र नेप्टीसँगै नयाँ यात्रा सुरु गरौँ",
+      "bottom_caption_en": "Welcome more travelers with NepTrails"
+    },
+    {
+      "id": "02-benefits",
+      "type": "ken_burns",
+      "duration": 5.4,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "image": "assets/scenes/owner-invitation-v001/scene-02-owner-workspace.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.15,
+        "pan_x_end": -0.12,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.08
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 210,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "तपाईंको व्यवसाय,",
+        "अब एउटै ठाउँमा"
+      ],
+      "subtitle_en": "Track and grow effortlessly with NepTrails",
+      "cards_start_y": 468,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "आफ्नो परिचय देखाउनुहोस्",
+          "subtitle_en": "Showcase your rooms, stay & local story",
+          "appear_at": 0.55
+        },
+        {
+          "badge": "०२",
+          "title_ne": "यात्रुहरूसँग जोडिनुहोस्",
+          "subtitle_en": "Get discovered by Nepal travelers",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "सहज व्यवस्थापन पाउनुहोस्",
+          "subtitle_en": "Clear listings, bookings & activity view",
+          "appear_at": 2.35
+        }
+      ]
+    },
+    {
+      "id": "03-dashboard-showcase",
+      "type": "product_showcase",
+      "duration": 6.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "backdrop_image": "assets/scenes/owner-invitation-v001/scene-01-lodge-welcome.jpg",
+      "ui_image": "assets/ui/owner-dashboard-v001.jpg",
+      "phone_width": 775,
+      "headline_ne": "NepTrails Owner Dashboard",
+      "subtitle_en": "Everything clear at a glance",
+      "spotlights": [
+        {
+          "start": 0.55,
+          "end": 2.35,
+          "rect": [0.01, 0.39, 0.99, 0.60],
+          "label_ne": "सक्रिय लिस्टिङ र आउँदा बुकिङ",
+          "label_en": "Active Listings & Upcoming Bookings"
+        },
+        {
+          "start": 2.40,
+          "end": 4.20,
+          "rect": [0.01, 0.61, 0.99, 0.82],
+          "label_ne": "आम्दानी र कुल बुकिङको विवरण",
+          "label_en": "Total Revenue & Confirmed Bookings"
+        },
+        {
+          "start": 4.25,
+          "end": 6.00,
+          "rect": [0.01, 0.85, 0.99, 0.96],
+          "label_ne": "दैनिक र साप्ताहिक गतिविधि एकै नजरमा",
+          "label_en": "Happening Today & This Week"
+        }
+      ]
+    },
+    {
+      "id": "04-story",
+      "type": "ken_burns",
+      "duration": 3.6,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/owner-invitation-v001/scene-04-evening-hospitality.jpg",
+      "camera": {
+        "zoom_start": 1.10,
+        "zoom_end": 1.01,
+        "pan_x_start": 0.0,
+        "pan_x_end": 0.0,
+        "pan_y_start": -0.08,
+        "pan_y_end": 0.08
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "headline_y": 230,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "तपाईंको व्यवसायको",
+        "कथा सुन्न चाहन्छौँ"
+      ],
+      "subtitle_en": "Share your hospitality with every traveler",
+      "bottom_caption_ne": "स्थानीय आतिथ्य, सहज डिजिटल साथ",
+      "bottom_caption_en": "Local hospitality, simple digital growth"
+    },
+    {
+      "id": "05-cta",
+      "type": "end_card",
+      "duration": 3.4,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "NepTrails सँग जोडिनुहोस्",
+      "subtitle_en": "Track and grow effortlessly.",
+      "cta_url": "neptrails.com",
+      "footer_ne": "आफ्नो होटल वा होमस्टे आजै साझा गर्नुहोस्"
+    }
+  ]
+}

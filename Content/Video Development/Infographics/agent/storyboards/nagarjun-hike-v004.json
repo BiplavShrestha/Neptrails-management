@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "campaign_id": "nagarjun-friday-hike-reel",
+  "title": "NepTrails Nagarjun Free Day Hike — Human Nepali Voiceover Reel (Friday, 27 Nov 2026)",
+  "output_filename": "neptrails-nagarjun-hike-reel.mp4",
+  "source_facts": "User-supplied Nagarjun Hiking Route poster (assets/ui/nagarjun-hike-poster-v001.jpg) + User-recorded Nepali narration (drafts/voice/nagarjun-hike-user-source-v001.mp4)",
+  "tempo_bpm": 108,
+  "preview_times": [2.6, 12.2, 15.8, 23.4, 31.2, 36.8],
+  "draft_preview_times": [2.6, 12.2, 15.8, 19.4, 23.4, 27.2, 31.2, 36.8],
+  "voiceover_script": {
+    "ne": [
+      {
+        "start": 0.25,
+        "end": 5.57,
+        "text": "भोलि शुक्रबार, मंसिर ११ गते, नागार्जुनतिर हाइक जानुहुन्छ? आउनुस्, सँगै जाऔँ!"
+      },
+      {
+        "start": 6.05,
+        "end": 13.38,
+        "text": "करिब ११ किलोमिटरको सजिलो हाइक हो। बिहान १० बजे सितापाइलाको NepTrails अफिसमा भेटौँ है! सहभागिता निःशुल्क छ।"
+      },
+      {
+        "start": 14.05,
+        "end": 17.56,
+        "text": "सितापाइलाबाट हाम्रो यात्रा सुरु हुनेछ, तेर्गर गुम्बातर्फ।"
+      },
+      {
+        "start": 17.75,
+        "end": 20.91,
+        "text": "त्यसपछि इचङ्गु भ्यू टावर र नारायण मन्दिर हुँदै,"
+      },
+      {
+        "start": 21.15,
+        "end": 25.47,
+        "text": "सोह्र सय एघार मिटर उचाइको बतासे डाँडा र सेतो गुम्बा पुग्नेछौँ।"
+      },
+      {
+        "start": 25.75,
+        "end": 28.59,
+        "text": "अनि मङ्की ट्रेल हुँदै फेरि सितापाइला फर्किनेछौँ।"
+      },
+      {
+        "start": 29.25,
+        "end": 32.99,
+        "text": "हरियाली, शान्त गुम्बाहरू अनि काठमाडौं उपत्यकाको रमाइलो दृश्य!"
+      },
+      {
+        "start": 33.55,
+        "end": 39.29,
+        "text": "हाइक जान मन छ? जम्मा १० सिट छन्, त्यो पनि निःशुल्क! हामीलाई सिधै मेसेज गर्नुहोस् है!"
+      }
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 5.8,
+      "transition_in": 0.0,
+      "image": "assets/scenes/nagarjun-hike-v001/scene-01-nagarjun-trailhead.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.14,
+        "pan_x_end": 0.10,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.08
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "भोलि शुक्रबार · निःशुल्क हाइक",
+      "kicker_en": "TOMORROW · FREE HIKE",
+      "kicker_y": 216,
+      "headline_y": 308,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "नागार्जुन हाइकमा",
+        "सँगै हिँडौँला?"
+      ],
+      "subtitle_en": "Easy Trail, Great Views · Nagarjun, Kathmandu",
+      "bottom_caption_y": 1684,
+      "bottom_caption_ne": "मंसिर ११ (शुक्रबार) · बिहान १०:०० बजे",
+      "bottom_caption_en": "Fri, 27 Nov 2026 · Meet at NepTrails, Sitapaila"
+    },
+    {
+      "id": "02-hike-stats",
+      "type": "ken_burns",
+      "duration": 7.9,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "image": "assets/scenes/nagarjun-hike-v001/scene-02-forest-viewpoint.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.09,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.04,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 210,
+      "headline_size": 60,
+      "headline_lines_ne": [
+        "भोलिको हाइक विवरण"
+      ],
+      "subtitle_en": "Nagarjun Day Hike · Mangsir 11 | Fri, 27 Nov 2026",
+      "cards_start_y": 376,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "करिब ११ कि.मि. सहज डे हाइक",
+          "subtitle_en": "Approx. 11 km Loop · Easy Trail · Max 1,611 m",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "बिहान १०:०० बजे · सितापाइलामा भेट",
+          "subtitle_en": "Meet at NepTrails, Sitapaila · 10:00 AM Sharp",
+          "appear_at": 2.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "निःशुल्क सहभागिता · १० सिट मात्र!",
+          "subtitle_en": "FREE TO JOIN · Only 10 Seats Available!",
+          "appear_at": 5.95
+        }
+      ]
+    },
+    {
+      "id": "03-route-map-tour",
+      "type": "route_map_showcase",
+      "duration": 15.3,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "backdrop_image": "assets/scenes/nagarjun-hike-v001/scene-04-nagarjun-summit-view.jpg",
+      "map_image": "assets/ui/nagarjun-route-map-clean-v001.png",
+      "map_view_width": 940,
+      "map_view_height": 616,
+      "map_disclaimer": "Information map - not for navigation",
+      "nepte_note_ne": "करिब ११ कि.मि. · सहज रुट · निःशुल्क",
+      "nepte_note_en": "Tomorrow 10:00 AM · Meet at NepTrails, Sitapaila",
+      "headline_ne": "नागार्जुन हाइकिङ रुट",
+      "subtitle_en": "7 Scenic Stops · 1,315 m to 1,611 m Loop",
+      "elevation_profile": {
+        "title": "उचाइ विवरण · ELEVATION PROFILE",
+        "points": [
+          {"short": "Start", "label": "Sitapaila", "m": 1315},
+          {"short": "1", "label": "NepTrails", "m": 1327},
+          {"short": "Tergar", "label": "Tergar Gumba", "m": 1501},
+          {"short": "Tower", "label": "View Tower", "m": 1517},
+          {"short": "Temple", "label": "Ichangu Narayan", "m": 1455},
+          {"short": "Peak", "label": "Batase Peak", "m": 1611},
+          {"short": "Gumba", "label": "White Gumba", "m": 1570},
+          {"short": "Monkey", "label": "Monkey Trail", "m": 1404},
+          {"short": "End", "label": "Sitapaila", "m": 1315}
+        ]
+      },
+      "spotlights": [
+        {
+          "start": 0.30,
+          "end": 3.95,
+          "rect": [0.54, 0.44, 0.85, 0.97],
+          "cam_cx": 0.69,
+          "cam_cy": 0.70,
+          "zoom": 1.38,
+          "elevation_index": 2,
+          "stop_badge": "STOP 1–2  ·  START & CLIMB",
+          "label_ne": "सितापाइला · NepTrails · तेर्गर गुम्बा",
+          "label_en": "Sitapaila (1,315 m) → Tergar Monastery (1,501 m)"
+        },
+        {
+          "start": 4.05,
+          "end": 7.35,
+          "rect": [0.38, 0.01, 0.83, 0.36],
+          "cam_cx": 0.61,
+          "cam_cy": 0.19,
+          "zoom": 1.44,
+          "elevation_index": 4,
+          "stop_badge": "STOP 3–4  ·  TOWER & TEMPLE",
+          "label_ne": "इचङ्गु भ्यू टावर र नारायण मन्दिर",
+          "label_en": "Ratomate Tower (1,517 m) → Ichangu Narayan (1,455 m)"
+        },
+        {
+          "start": 7.45,
+          "end": 11.95,
+          "rect": [0.20, 0.14, 0.54, 0.52],
+          "cam_cx": 0.43,
+          "cam_cy": 0.33,
+          "zoom": 1.54,
+          "elevation_index": 5,
+          "stop_badge": "STOP 5  ·  HIGHEST POINT · 1,611 m",
+          "label_ne": "बतासे डाँडा र सेतो गुम्बा भ्यू स्पट",
+          "label_en": "Batase Dada (1,611 m) → White Gumba (1,570 m)"
+        },
+        {
+          "start": 12.05,
+          "end": 15.10,
+          "rect": [0.43, 0.57, 0.75, 0.97],
+          "cam_cx": 0.58,
+          "cam_cy": 0.76,
+          "zoom": 1.44,
+          "elevation_index": 7,
+          "stop_badge": "STOP 6  ·  SCENIC RETURN LOOP",
+          "label_ne": "मङ्की ट्रेल हुँदै सितापाइला फिर्ता",
+          "label_en": "Monkey Trail Junction (1,404 m) → Sitapaila (1,315 m)"
+        }
+      ]
+    },
+    {
+      "id": "04-summit-story",
+      "type": "ken_burns",
+      "duration": 4.3,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/nagarjun-hike-v001/scene-04-nagarjun-summit-view.jpg",
+      "camera": {
+        "zoom_start": 1.09,
+        "zoom_end": 1.01,
+        "pan_x_start": 0.0,
+        "pan_x_end": 0.0,
+        "pan_y_start": -0.06,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "headline_y": 224,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "प्रकृति, गुम्बा र",
+        "सुन्दर दृश्यको यात्रा"
+      ],
+      "subtitle_en": "Monasteries, View Tower & Batase Dada (1,611 m)",
+      "bottom_caption_y": 1615,
+      "bottom_caption_ne": "भोलि बिहान १०:०० बजे सितापाइलामा भेटौँला!",
+      "bottom_caption_en": "Discover the beauty of Nagarjun with NepTrails"
+    },
+    {
+      "id": "05-cta",
+      "type": "end_card",
+      "duration": 6.5,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "निःशुल्क हाइक · १० सिट मात्र!",
+      "subtitle_en": "Tomorrow · Fri, 27 Nov (Mangsir 11) · 10:00 AM",
+      "cta_url": "Interested? Message Directly!",
+      "footer_ne": "इच्छुक हुनुहुन्छ भने सिधै मेसेज गर्नुहोस् · सितापाइला १०:०० बजे"
+    }
+  ]
+}

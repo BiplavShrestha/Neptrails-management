@@ -1,0 +1,111 @@
+{
+  "timestamp_nst": "2026-11-26T14:23:19+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "campaign_id": "nagarjun-friday-hike-reel",
+  "title": "NepTrails Nagarjun Free Day Hike — Friday, 27 Nov 2026 (Mangsir 11)",
+  "method": "Declarative multi-scene Studio Motion-Infographics Reel (reference-anchored 3D scene keyframes + animated route map camera tour & live elevation profile + FFmpeg HarfBuzz Nepali/English typography + procedural audio/SFX + FFmpeg H.264/AAC)",
+  "storyboard_path": "agent/storyboards/nagarjun-hike-v001.json",
+  "storyboard_sha256": "7b2603a7771fc12c266118f274da9268a0ba799caa43be41aa623d9a51786afe",
+  "renderer_path": "agent/reel_studio.py",
+  "renderer_sha256": "574a534324824eb9f4bb73f648b989eddb3e46374c3244e0b25824b1d1e1f1d2",
+  "source_character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "video": {
+    "duration_seconds": 22.8,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 684,
+    "path": "outputs/nagarjun-hike-v001/neptrails-nagarjun-hike-reel.mp4",
+    "bytes": 9964586,
+    "sha256": "1bbacf0c970f234c1e861d6a769318c542702898c0013a9d7c1e397c70124f78"
+  },
+  "audio": {
+    "duration_seconds": 22.8,
+    "sample_rate": 44100,
+    "channels": 2,
+    "tempo_bpm": 108.0,
+    "peak": 0.77996826171875,
+    "rms": 0.14935759133335205,
+    "sfx_count": 12,
+    "voice_track": null,
+    "source": "Original local procedural soundtrack and UI SFX; no external samples",
+    "path": "outputs/nagarjun-hike-v001/soundtrack.wav",
+    "sha256": "eca947c2af32a0206beba9e3e95070ed9e5554b859f3b39dd1e422f9fbc82ea0"
+  },
+  "voiceover_ready": true,
+  "visual_review": "inspected decoded contact sheet (6 decoded stills) and all 8 pre-encode scene/beat previews; ready for user review"
+}

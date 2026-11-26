@@ -1,0 +1,10 @@
+# NepTrails Nagarjun Friday Free Hike Reel — English Voiced Review (v002)
+
+33.0-second vertical `1080 × 1920` (30 fps) Studio Motion-Infographics Reel with **local offline Kokoro-82M English narration (`bm_lewis`)** + auto-ducked procedural soundtrack & synchronized UI SFX.
+
+- **Deliverable:** `outputs/nagarjun-hike-v002/neptrails-nagarjun-hike-reel.mp4` (`12,440,682` bytes, `33.000 s`, `H.264 / AAC`, `990/990` frames decoded cleanly).
+- **Local English TTS model:** `hexgrad/Kokoro-82M` (`kokoro-v1_0.pth`, Apache-2.0, voice: `bm_lewis.pt`), run 100% offline from the local Hugging Face cache via `agent/tts_voiceover.py --lang en --speaker bm_lewis` using `kokoro.model.KModel` + `misaki.espeak.EspeakFallback(british=True)` (avoiding `kokoro.pipeline`'s `spacy` import blocked by Windows Application Control).
+- **Audio & voiceover check:** Listened directly to both isolated voiceover (`drafts/voice/nagarjun-hike-en-v003.wav`) and final mixed soundtrack (`outputs/nagarjun-hike-v002/soundtrack.wav`). Confirmed natural pronunciation of all brand and Nepal trail names (*NepTrails*, *Nagarjun*, *Sitapaila*, *Tergar Monastery*, *Ichangu View Tower*, *Ichangu Narayan Temple*, *Batase Dada*, *White Gumba*, *Monkey Trail Junction*, *neptrails.com*), zero cue overlap or word clipping across all 8 timed cues synced to the 5 scenes and 4 map spotlight beats, smooth lookahead music ducking during speech, synchronized whoosh/pop/chime SFX, and an unclipped closing CTA.
+- **Visual check:** Inspected `reel-review-contact-sheet.png` across all 6 decoded timestamps (`2.0 s`, `8.6 s`, `12.8 s`, `19.6 s`, `26.2 s`, `31.0 s`). All 4 immutable character binaries pass SHA-256 verification.
+- **Preserved prior versions:** `outputs/nagarjun-hike-v001/` (22.8 s instrumental version), `agent/storyboards/nagarjun-hike-v001.json`, and earlier voice iterations (`drafts/voice/nagarjun-hike-en-v001.wav`, `v002.wav`) remain preserved.
+- **Pending before publishing:** Explicit user approval of final video, English voiceover, copy, and registration/CTA details; Nepti master status confirmation.
