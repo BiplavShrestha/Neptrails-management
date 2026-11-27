@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "campaign_id": "what-is-neptrails-reel",
+  "title": "NepTrails के हो? — 4 Core Pillars Motion-Infographics Reel",
+  "output_filename": "neptrails-what-is-neptrails-reel.mp4",
+  "source_facts": "NepTrails Facebook posts (NepTrails के हो?, तपाईंको अर्को यात्रा कहाँ?, यात्रा सोच्दै हुनुहुन्छ?) + Marketing/weekly/2026-11-23/caption-review.v002.md",
+  "tempo_bpm": 106,
+  "preview_times": [1.8, 5.2, 10.6, 13.0, 18.4, 21.8],
+  "draft_preview_times": [1.8, 5.2, 8.0, 10.6, 13.0, 18.4, 21.8],
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.65, "text": "NepTrails के हो? आउनुस् जानौँ!"},
+      {"start": 4.05, "end": 9.20, "text": "यहाँ नेपालका ट्रेल, नक्सा, होटल, लज र होमस्टे खोज्न सकिन्छ।"},
+      {"start": 9.45, "end": 14.45, "text": "साथै क्याम्पिङ, क्याम्पसाइट र स्थानीय अनुभवबारे पनि सहजै जान्नुहोस्।"},
+      {"start": 14.95, "end": 19.55, "text": "पहाडको ट्रेल होस् वा शान्त बसाइँ, सबै जानकारी एकै ठाउँमा।"},
+      {"start": 19.95, "end": 23.35, "text": "आजै खोजी सुरु गर्नुहोस्, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.25, "end": 3.55, "text": "Wondering where to start planning your Nepal trip? Meet NepTrails!"},
+      {"start": 4.15, "end": 6.65, "text": "First, explore Nepal's trails and route maps."},
+      {"start": 6.80, "end": 9.30, "text": "Second, discover hotels, lodges, and warm local homestays."},
+      {"start": 9.45, "end": 11.95, "text": "Third, find outdoor camping and campsite options."},
+      {"start": 12.10, "end": 14.45, "text": "Fourth, learn about local experiences, services, and booking options."},
+      {"start": 15.00, "end": 19.45, "text": "Mountain trails, peaceful stays, or camping—explore your next journey in one place."},
+      {"start": 20.05, "end": 23.30, "text": "Start exploring today at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 3.8,
+      "transition_in": 0.0,
+      "image": "assets/scenes/what-is-neptrails-v001/scene-01-neptrails-overview.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.14,
+        "pan_x_end": 0.10,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "नेपाल यात्रा साथी",
+      "kicker_en": "EXPLORE NEPAL",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 68,
+      "headline_lines_ne": [
+        "NepTrails के हो?",
+        "ट्रेल र बसाइँ खोज्नुहोस्"
+      ],
+      "subtitle_en": "Trails, Stays, Camps & Local Experiences in One Place",
+      "bottom_caption_y": 1656,
+      "bottom_caption_ne": "नेपाल घुम्ने योजना अब अझ सहज",
+      "bottom_caption_en": "Discover your next Nepal journey with Nepte & Nepti"
+    },
+    {
+      "id": "02-four-pillars",
+      "type": "feature_grid",
+      "duration": 10.8,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/what-is-neptrails-v001/scene-01-neptrails-overview.jpg",
+      "headline_ne": "NepTrails का ४ मुख्य आधार",
+      "subtitle_en": "4 Core Ways to Explore Nepal on neptrails.com",
+      "nepte_note_ne": "ट्रेल, बसाइँ, क्याम्प र अनुभव एकै ठाउँमा",
+      "nepte_note_en": "Everything you need to start exploring Nepal",
+      "tiles": [
+        {
+          "badge": "०१",
+          "icon": "map",
+          "title_lines_ne": ["ट्रेल र नक्सा"],
+          "subtitle_en": "Trails & Route Maps"
+        },
+        {
+          "badge": "०२",
+          "icon": "lodge",
+          "title_lines_ne": ["होटल, लज र", "होमस्टे"],
+          "subtitle_en": "Hotels, Lodges & Stays"
+        },
+        {
+          "badge": "०३",
+          "icon": "camp",
+          "title_lines_ne": ["क्याम्पिङ र", "क्याम्पसाइट"],
+          "subtitle_en": "Camping & Campsites"
+        },
+        {
+          "badge": "०४",
+          "icon": "compass",
+          "title_lines_ne": ["अनुभव, सेवा", "र बुकिङ"],
+          "subtitle_en": "Experiences & Services"
+        }
+      ],
+      "spotlights": [
+        {
+          "tile_index": 0,
+          "start": 0.35,
+          "end": 2.85,
+          "stop_badge": "PILLAR 01 · TRAILS & MAPS",
+          "label_ne": "नेपालका ट्रेल र नक्सा सहजै हेर्नुहोस्",
+          "label_en": "Browse trails & map details before heading out"
+        },
+        {
+          "tile_index": 1,
+          "start": 2.95,
+          "end": 5.45,
+          "stop_badge": "PILLAR 02 · STAYS",
+          "label_ne": "होटल, लज र आत्मीय होमस्टे खोज्नुहोस्",
+          "label_en": "Explore local hotels, lodges & homestays"
+        },
+        {
+          "tile_index": 2,
+          "start": 5.55,
+          "end": 8.05,
+          "stop_badge": "PILLAR 03 · CAMPING",
+          "label_ne": "क्याम्पिङ र क्याम्पसाइटका विकल्प हेर्नुहोस्",
+          "label_en": "Discover outdoor camping & campsite options"
+        },
+        {
+          "tile_index": 3,
+          "start": 8.15,
+          "end": 10.60,
+          "stop_badge": "PILLAR 04 · EXPERIENCES",
+          "label_ne": "अनुभव, सेवा र बुकिङका विकल्प बुझ्नुहोस्",
+          "label_en": "Learn about local experiences, services & booking info"
+        }
+      ]
+    },
+    {
+      "id": "03-next-trip",
+      "type": "ken_burns",
+      "duration": 5.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/what-is-neptrails-v001/scene-03-valley-discovery.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 212,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "तपाईंको अर्को यात्रा कहाँ?"
+      ],
+      "subtitle_en": "Mountain trails, calm stays, or outdoor camping",
+      "cards_start_y": 378,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "पहाडको ट्रेल र नक्सा हेर्नुहोस्",
+          "subtitle_en": "Explore scenic routes across Nepal",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "शान्त बसाइँ र होमस्टे खोज्नुहोस्",
+          "subtitle_en": "Discover lodges & welcoming local stays",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "मन पर्ने ठाउँबारे थप जान्नुहोस्",
+          "subtitle_en": "Plan your next journey with confidence",
+          "appear_at": 2.55
+        }
+      ]
+    },
+    {
+      "id": "04-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "आजै खोजी सुरु गर्नुहोस्!",
+      "subtitle_en": "Explore Nepal's Trails & Stays",
+      "cta_url": "neptrails.com",
+      "footer_ne": "नेपालका ट्रेल, बसाइँ र अनुभव एकै ठाउँमा"
+    }
+  ]
+}

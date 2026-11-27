@@ -12,6 +12,7 @@ Self-contained workspace for NepTrails studio motion-infographics Reels, voiceov
 ```text
 Infographics/
 ├── README.md
+├── SETUP.md                    # New-laptop setup guide (Windows, macOS, Linux)
 ├── .gitignore                  # Excludes .env, agent/tools/, __pycache__/, build caches
 ├── .env.example                # Template for optional user-authorized ElevenLabs config
 ├── agent/
@@ -58,4 +59,4 @@ agent/tools/tts-venv/Scripts/python.exe -B agent/tts_indic_mio.py agent/storyboa
 python -B agent/tts_elevenlabs.py agent/storyboards/owner-invitation-v001.json --lang ne --estimate
 ```
 
-See [agent/REEL_STUDIO.md](agent/REEL_STUDIO.md) for detailed scene types, audio options, and visual review rules.
+See [SETUP.md](SETUP.md) for setting up this pipeline on a fresh laptop, and [agent/REEL_STUDIO.md](agent/REEL_STUDIO.md) for detailed scene types, audio options, and visual review rules.

@@ -1,0 +1,88 @@
+{
+  "timestamp_nst": "2026-11-26T20:49:25+05:45",
+  "model_repo": "SPRINGLab/Indic-Mio",
+  "codec_repo": "Aratako/MioCodec-25Hz-24kHz",
+  "license": "Apache-2.0 / MIT",
+  "offline_local": true,
+  "device": "cpu",
+  "language": "ne",
+  "voice": "female",
+  "reference_audio_sha256": "1b331f7ea55e3ded2ba9c0d8b69466d773bd28a375fcff2524a85ba1a0054402",
+  "emotion": "happy",
+  "seed": 46,
+  "duration_seconds": 23.8,
+  "output_wav": "drafts/voice/upper-mustang-permit-ne-mio-v002.wav",
+  "output_sha256": "d7de73f4b48e99a3530d195273c988c71d87b9e8fd2206b43cb14c6564536c5e",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.8
+      ],
+      "placed_start_seconds": 0.4,
+      "actual_duration_seconds": 2.44,
+      "audio_tokens": 61,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "अपर मुस्ताङ यात्रा अब अझ सहज!",
+      "spoken_text": "अपर मुस्ताङ यात्रा अब अझ सहज! <happy>"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.2,
+        9.35
+      ],
+      "placed_start_seconds": 4.228,
+      "actual_duration_seconds": 5.04,
+      "audio_tokens": 126,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "पहिलेको पाँच सय डलर एकमुष्टको सट्टा, अब प्रति दिन पचास डलर!",
+      "spoken_text": "पहिलेको पाँच सय डलर एकमुष्टको सट्टा, अब प्रति दिन पचास डलर! <happy>"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.6,
+        14.65
+      ],
+      "placed_start_seconds": 9.703,
+      "actual_duration_seconds": 4.64,
+      "audio_tokens": 116,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "तीन, पाँच वा सात दिनको छोटो यात्रामा धेरै सहज भयो।",
+      "spoken_text": "तीन, पाँच वा सात दिनको छोटो यात्रामा धेरै सहज भयो। <happy>"
+    },
+    {
+      "index": 4,
+      "window": [
+        15.1,
+        19.75
+      ],
+      "placed_start_seconds": 15.108,
+      "actual_duration_seconds": 4.618,
+      "audio_tokens": 123,
+      "tempo_adjustment": 1.067,
+      "emotion": "happy",
+      "original_text": "यसले यात्रुलाई सहज बनाउँदै दिगो पर्यटनमा समेत टेवा पुर्‍याउँछ।",
+      "spoken_text": "यसले यात्रुलाई सहज बनाउँदै दिगो पर्यटनमा समेत टेवा पुर्‍याउँछ। <happy>"
+    },
+    {
+      "index": 5,
+      "window": [
+        20.15,
+        23.55
+      ],
+      "placed_start_seconds": 20.29,
+      "actual_duration_seconds": 2.84,
+      "audio_tokens": 71,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "थप जानकारीका लागि, neptrails.com।",
+      "spoken_text": "थप जानकारीका लागि, NepTrails dot com। <happy>"
+    }
+  ]
+}

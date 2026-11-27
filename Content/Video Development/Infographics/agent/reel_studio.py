@@ -694,6 +694,28 @@ class StudioReelRenderer:
                     data["elev_base"], data["elev_pad"], data["elev_pts"] = self._build_elevation_base(sc["elevation_profile"])
                 if sc.get("nepte_note_ne"):
                     data["nepte_note"] = self._build_nepte_note_card(sc["nepte_note_ne"], sc.get("nepte_note_en"))
+            elif sc["type"] == "feature_grid":
+                data["bg_static"] = self._build_frosted_backdrop(sc.get("backdrop_image"), tint_alpha=0.82)
+                data["tile_pairs"] = [self._build_grid_tile(tile) for tile in sc.get("tiles", [])]
+                data["callout_sprites"] = [self._build_callout_card(b) for b in sc.get("spotlights", [])]
+                if sc.get("nepte_note_ne"):
+                    data["nepte_note"] = self._build_nepte_note_card(sc["nepte_note_ne"], sc.get("nepte_note_en"))
+            elif sc["type"] == "journey_flow":
+                data["bg_static"] = self._build_frosted_backdrop(sc.get("backdrop_image"), tint_alpha=0.82)
+                data["step_pairs"] = [self._build_journey_step(st) for st in sc.get("steps", [])]
+                if sc.get("nepte_note_ne"):
+                    data["nepte_note"] = self._build_nepte_note_card(sc["nepte_note_ne"], sc.get("nepte_note_en"))
+            elif sc["type"] == "comparison_card":
+                data["bg_static"] = self._build_frosted_backdrop(sc.get("backdrop_image"), tint_alpha=0.84)
+                data["before_card"] = self._build_stat_box(sc["before"], highlight=False)
+                data["after_card"] = self._build_stat_box(sc["after"], highlight=True)
+                data["arrow_badge"] = self._build_arrow_badge()
+                if sc.get("bars"):
+                    data["bars_panel_base"], data["bars_panel_pad"] = self._build_bars_panel_base(sc.get("bars_title", "तुलना · COMPARISON"), sc.get("bars_subtitle"))
+                if sc.get("nepte_note_ne"):
+                    data["nepte_note"] = self._build_nepte_note_card(sc["nepte_note_ne"], sc.get("nepte_note_en"))
+                if sc.get("disclaimer"):
+                    data["disclaimer_badge"] = self._build_disclaimer_badge(sc["disclaimer"])
             elif sc["type"] == "end_card":
                 data["bg_static"] = self.studio_bg.copy()
                 data["cta_pill"] = self._build_cta_pill(sc.get("cta_url", "neptrails.com"))
@@ -818,6 +840,212 @@ class StudioReelRenderer:
         pill = pill.resize((bw, bh), Image.Resampling.LANCZOS)
         pill.alpha_composite(t_img, ((bw - t_img.width) // 2, (bh - t_img.height) // 2))
         return pill
+
+    def _build_frosted_backdrop(self, backdrop_image, tint_alpha=0.82):
+        if backdrop_image:
+            bg_img = cover_scale_image(local_path(ROOT, backdrop_image), overscan=1.05)
+            bg_img = bg_img.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+            tint = Image.new("RGBA", (WIDTH, HEIGHT), rgba((12, 37, 29), tint_alpha))
+            bg_rgba = bg_img.convert("RGBA")
+            bg_rgba.alpha_composite(tint)
+            bg_rgba.alpha_composite(scale_alpha(self.studio_bg, 0.38))
+            return bg_rgba
+        return self.studio_bg.copy()
+
+    def _draw_vector_icon(self, icon_name, size=56, fg_rgb=FOREST_DARK):
+        """Draw crisp 2x supersampled geometric icons for infographic badges."""
+        ss = 2
+        s = size * ss
+        im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im, "RGBA")
+        col = rgba(fg_rgb, 1.0)
+        w = max(4, round(s * 0.085))
+
+        if icon_name == "map":
+            # Folded 3-panel trail map
+            pts1 = [(s * 0.14, s * 0.24), (s * 0.38, s * 0.16), (s * 0.38, s * 0.76), (s * 0.14, s * 0.84)]
+            pts2 = [(s * 0.38, s * 0.16), (s * 0.62, s * 0.24), (s * 0.62, s * 0.84), (s * 0.38, s * 0.76)]
+            pts3 = [(s * 0.62, s * 0.24), (s * 0.86, s * 0.16), (s * 0.86, s * 0.76), (s * 0.62, s * 0.84)]
+            for pts in (pts1, pts2, pts3):
+                d.polygon(pts, outline=col, width=w)
+            d.ellipse([s * 0.44, s * 0.36, s * 0.56, s * 0.48], fill=col)
+        elif icon_name == "lodge":
+            # Mountain lodge / roof + door
+            d.polygon([(s * 0.12, s * 0.50), (s * 0.50, s * 0.16), (s * 0.88, s * 0.50)], outline=col, width=w)
+            d.rectangle([s * 0.22, s * 0.50, s * 0.78, s * 0.84], outline=col, width=w)
+            d.rectangle([s * 0.42, s * 0.62, s * 0.58, s * 0.84], fill=col)
+        elif icon_name == "camp":
+            # A-frame camping tent
+            d.polygon([(s * 0.14, s * 0.82), (s * 0.50, s * 0.18), (s * 0.86, s * 0.82)], outline=col, width=w)
+            d.polygon([(s * 0.38, s * 0.82), (s * 0.50, s * 0.52), (s * 0.62, s * 0.82)], fill=col)
+            d.line([(s * 0.10, s * 0.82), (s * 0.90, s * 0.82)], fill=col, width=w)
+        elif icon_name == "compass":
+            # Compass / exploration icon
+            d.ellipse([s * 0.14, s * 0.14, s * 0.86, s * 0.86], outline=col, width=w)
+            d.polygon([(s * 0.50, s * 0.26), (s * 0.60, s * 0.50), (s * 0.50, s * 0.74), (s * 0.40, s * 0.50)], fill=col)
+        elif icon_name == "rest":
+            # Warm tea mug / chautara break
+            d.rounded_rectangle([s * 0.20, s * 0.38, s * 0.68, s * 0.82], radius=round(s * 0.10), outline=col, width=w)
+            d.arc([s * 0.62, s * 0.46, s * 0.84, s * 0.72], start=270, end=90, fill=col, width=w)
+            d.line([(s * 0.34, s * 0.18), (s * 0.34, s * 0.30)], fill=col, width=w)
+            d.line([(s * 0.52, s * 0.14), (s * 0.52, s * 0.28)], fill=col, width=w)
+        elif icon_name == "mountain":
+            # Twin mountain peaks
+            d.polygon([(s * 0.10, s * 0.80), (s * 0.40, s * 0.24), (s * 0.68, s * 0.80)], outline=col, width=w)
+            d.polygon([(s * 0.44, s * 0.80), (s * 0.68, s * 0.38), (s * 0.90, s * 0.80)], outline=col, width=w)
+        elif icon_name == "calendar":
+            d.rounded_rectangle([s * 0.16, s * 0.22, s * 0.84, s * 0.84], radius=round(s * 0.08), outline=col, width=w)
+            d.line([(s * 0.16, s * 0.42), (s * 0.84, s * 0.42)], fill=col, width=w)
+            d.line([(s * 0.34, s * 0.12), (s * 0.34, s * 0.30)], fill=col, width=w)
+            d.line([(s * 0.66, s * 0.12), (s * 0.66, s * 0.30)], fill=col, width=w)
+        else:
+            # Checkmark / star fallback
+            d.line([(s * 0.22, s * 0.52), (s * 0.42, s * 0.72), (s * 0.78, s * 0.28)], fill=col, width=w, joint="curve")
+
+        return im.resize((size, size), Image.Resampling.LANCZOS)
+
+    def _build_grid_tile(self, tile_cfg):
+        """Return (normal_panel, active_panel, pad) for a 2x2 infographic grid card."""
+        tw, th = 446, 304
+        out = []
+        for active in (False, True):
+            fill = rgba((19, 58, 46), 0.96) if active else rgba((14, 41, 33), 0.88)
+            border = rgba(GOLD, 0.98) if active else rgba(GOLD, 0.42)
+            bw = 4 if active else 2
+            panel, pad = make_rounded_panel(tw, th, radius=30, fill_rgba=fill, border_rgba=border, border_width=bw)
+
+            # Top row: golden badge circle with icon + step number pill
+            ss = 2
+            br = 38
+            circ = Image.new("RGBA", (br * 2 * ss, br * 2 * ss), (0, 0, 0, 0))
+            dc = ImageDraw.Draw(circ, "RGBA")
+            dc.ellipse([0, 0, br * 2 * ss - 1, br * 2 * ss - 1], fill=rgba(GOLD, 1.0 if active else 0.88))
+            circ = circ.resize((br * 2, br * 2), Image.Resampling.LANCZOS)
+            bx, by = pad + 28, pad + 26
+            panel.alpha_composite(circ, (bx, by))
+
+            if tile_cfg.get("icon"):
+                ico = self._draw_vector_icon(tile_cfg["icon"], size=46, fg_rgb=FOREST_DARK)
+                panel.alpha_composite(ico, (bx + (br * 2 - ico.width) // 2, by + (br * 2 - ico.height) // 2))
+            else:
+                btxt = self.txt.render(tile_cfg.get("badge", "०१"), 30, color_rgb=FOREST_DARK, script="ne", bold=True, max_width=64)
+                panel.alpha_composite(btxt, (bx + (br * 2 - btxt.width) // 2, by + (br * 2 - btxt.height) // 2))
+
+            # Top-right Nepali index badge
+            if tile_cfg.get("badge"):
+                idx_txt = self.txt.render(tile_cfg["badge"], 26, color_rgb=GOLD if active else GOLD_SOFT, script="ne", bold=True, max_width=90)
+                panel.alpha_composite(idx_txt, (pad + tw - 28 - idx_txt.width, pad + 42))
+
+            # Title lines (Nepali) + English subtitle
+            ty = pad + 122
+            title_lines = tile_cfg.get("title_lines_ne") or [tile_cfg["title_ne"]]
+            for line in title_lines:
+                t_im = self.txt.render(line, 33, color_rgb=WHITE, script="ne", bold=True, max_width=tw - 56)
+                panel.alpha_composite(t_im, (pad + 28, ty))
+                ty += t_im.height + 8
+
+            if tile_cfg.get("subtitle_en"):
+                s_im = self.txt.render(tile_cfg["subtitle_en"], 22, color_rgb=GOLD_SOFT, script="en", bold=active, max_width=tw - 56)
+                panel.alpha_composite(s_im, (pad + 28, min(pad + th - 48, ty + 6)))
+
+            out.append(panel)
+        return out[0], out[1], pad
+
+    def _build_journey_step(self, step_cfg):
+        """Return (normal_panel, active_panel, pad) for a vertical timeline infographic step."""
+        cw, ch = 796, 184
+        out = []
+        for active in (False, True):
+            fill = rgba((22, 66, 52), 0.96) if active else rgba((14, 41, 33), 0.86)
+            border = rgba(GOLD, 0.98) if active else rgba(GOLD, 0.38)
+            bw = 4 if active else 2
+            panel, pad = make_rounded_panel(cw, ch, radius=28, fill_rgba=fill, border_rgba=border, border_width=bw)
+
+            tx = pad + 32
+            ty = pad + 24
+            if step_cfg.get("kicker"):
+                kt = self.txt.render(step_cfg["kicker"], 20, color_rgb=FOREST_DARK if active else GOLD_SOFT, script="en", bold=True, max_width=420)
+                if active:
+                    kw, kh = kt.width + 26, max(32, kt.height + 10)
+                    ss = 2
+                    kp = Image.new("RGBA", (kw * ss, kh * ss), (0, 0, 0, 0))
+                    dkp = ImageDraw.Draw(kp, "RGBA")
+                    dkp.rounded_rectangle([0, 0, kw * ss - 1, kh * ss - 1], radius=999, fill=rgba(GOLD, 1.0))
+                    kp = kp.resize((kw, kh), Image.Resampling.LANCZOS)
+                    kp.alpha_composite(kt, ((kw - kt.width) // 2, (kh - kt.height) // 2))
+                    panel.alpha_composite(kp, (tx, ty))
+                    ty += kh + 10
+                else:
+                    panel.alpha_composite(kt, (tx, ty + 4))
+                    ty += kt.height + 14
+
+            ne_im = self.txt.render(step_cfg["title_ne"], 38, color_rgb=WHITE, script="ne", bold=True, max_width=cw - 64)
+            en_im = self.txt.render(step_cfg["subtitle_en"], 25, color_rgb=GOLD_SOFT, script="en", bold=active, max_width=cw - 64)
+            panel.alpha_composite(ne_im, (tx, ty))
+            panel.alpha_composite(en_im, (tx, ty + ne_im.height + 10))
+            out.append(panel)
+        return out[0], out[1], pad
+
+    def _build_stat_box(self, box_cfg, highlight=False):
+        """Build Before / After large stat comparison card."""
+        cw, ch = 428, 372
+        fill = rgba((22, 66, 52), 0.96) if highlight else rgba((22, 34, 31), 0.90)
+        border = rgba(GOLD, 0.98) if highlight else rgba((180, 196, 190), 0.45)
+        panel, pad = make_rounded_panel(cw, ch, radius=32, fill_rgba=fill, border_rgba=border, border_width=4 if highlight else 2)
+
+        # Top badge pill
+        b_col = FOREST_DARK if highlight else CREAM
+        b_bg = rgba(GOLD, 1.0) if highlight else rgba((68, 86, 80), 0.95)
+        bt = self.txt.render(box_cfg["badge"], 24, color_rgb=b_col, script="ne", bold=True, max_width=cw - 60)
+        bw, bh = bt.width + 38, max(44, bt.height + 16)
+        ss = 2
+        bp = Image.new("RGBA", (bw * ss, bh * ss), (0, 0, 0, 0))
+        dbp = ImageDraw.Draw(bp, "RGBA")
+        dbp.rounded_rectangle([0, 0, bw * ss - 1, bh * ss - 1], radius=999, fill=b_bg)
+        bp = bp.resize((bw, bh), Image.Resampling.LANCZOS)
+        bp.alpha_composite(bt, ((bw - bt.width) // 2, (bh - bt.height) // 2))
+        panel.alpha_composite(bp, (pad + (cw - bw) // 2, pad + 30))
+
+        # Big headline figure
+        val_col = GOLD if highlight else (216, 224, 220)
+        val_im = self.txt.render(box_cfg["value"], 78, color_rgb=val_col, script="en", bold=True, max_width=cw - 48, shadow=highlight)
+        panel.alpha_composite(val_im, (pad + (cw - val_im.width) // 2, pad + 114))
+
+        # Unit / sub-value line
+        if box_cfg.get("unit_ne"):
+            u_im = self.txt.render(box_cfg["unit_ne"], 32, color_rgb=WHITE if highlight else (200, 212, 206), script="ne", bold=True, max_width=cw - 48)
+            panel.alpha_composite(u_im, (pad + (cw - u_im.width) // 2, pad + 226))
+        if box_cfg.get("sub_en"):
+            s_im = self.txt.render(box_cfg["sub_en"], 23, color_rgb=GOLD_SOFT if highlight else (175, 190, 184), script="en", bold=highlight, max_width=cw - 48)
+            panel.alpha_composite(s_im, (pad + (cw - s_im.width) // 2, pad + 286))
+        return panel, pad
+
+    def _build_arrow_badge(self):
+        sz = 84
+        ss = 2
+        im = Image.new("RGBA", (sz * ss, sz * ss), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im, "RGBA")
+        d.ellipse([4, 4, sz * ss - 5, sz * ss - 5], fill=rgba(GOLD, 1.0), outline=rgba(WHITE, 0.92), width=6)
+        # Right arrow inside
+        cy = sz * ss // 2
+        d.line([(sz * ss * 0.28, cy), (sz * ss * 0.68, cy)], fill=rgba(FOREST_DARK, 1.0), width=12)
+        d.polygon([(sz * ss * 0.56, cy - 22), (sz * ss * 0.76, cy), (sz * ss * 0.56, cy + 22)], fill=rgba(FOREST_DARK, 1.0))
+        return im.resize((sz, sz), Image.Resampling.LANCZOS)
+
+    def _build_bars_panel_base(self, title_text, subtitle_text=None):
+        cw, ch = 940, 444
+        panel, pad = make_rounded_panel(
+            cw, ch, radius=30,
+            fill_rgba=rgba((14, 42, 34), 0.92),
+            border_rgba=rgba(GOLD, 0.65),
+            border_width=2,
+        )
+        t_im = self.txt.render(title_text, 30, color_rgb=WHITE, script="ne", bold=True, max_width=cw - 64)
+        panel.alpha_composite(t_im, (pad + 34, pad + 24))
+        if subtitle_text:
+            s_im = self.txt.render(subtitle_text, 22, color_rgb=GOLD_SOFT, script="en", bold=False, max_width=cw - 64)
+            panel.alpha_composite(s_im, (pad + 34, pad + 24 + t_im.height + 8))
+        return panel, pad
 
     def _build_nepte_note_card(self, text_ne, text_en=None):
         cw, ch = 730, 128
@@ -1227,6 +1455,303 @@ class StudioReelRenderer:
 
             return frame
 
+        if cfg["type"] == "feature_grid":
+            frame = data["bg_static"].copy()
+            self._draw_motes(frame, global_t, intensity=0.78)
+            self._draw_top_brand_pill(frame, alpha=1.0)
+
+            ht = ease_out_cubic(local_t / 0.40)
+            h_ne = self.txt.render(cfg["headline_ne"], 54, color_rgb=WHITE, script="ne", bold=True, max_width=940, shadow=True)
+            h_en = self.txt.render(cfg["subtitle_en"], 30, color_rgb=GOLD_SOFT, script="en", bold=True, max_width=920, shadow=True)
+            paste_clamped(frame, h_ne, (WIDTH - h_ne.width) // 2, 212 + (1.0 - ht) * 24.0, alpha=ht)
+            paste_clamped(frame, h_en, (WIDTH - h_en.width) // 2, 212 + h_ne.height + 12 + (1.0 - ht) * 24.0, alpha=ht)
+
+            # Determine active spotlight tile
+            beats = cfg.get("spotlights", [])
+            active_beat = None
+            active_idx = None
+            beat_alpha = 0.0
+            for bi, beat in enumerate(beats):
+                s0, s1 = float(beat["start"]), float(beat["end"])
+                if s0 <= local_t <= s1:
+                    active_beat = beat
+                    active_idx = bi
+                    fade_in = ease_out_cubic((local_t - s0) / 0.26)
+                    fade_out = ease_out_cubic((s1 - local_t) / 0.22)
+                    beat_alpha = min(fade_in, fade_out)
+                    break
+
+            active_tile = int(active_beat.get("tile_index", active_idx)) if active_beat is not None else -1
+            pulse = 0.5 + 0.5 * math.sin(local_t * 6.0)
+
+            # Draw 2x2 grid centered nicely at y=390
+            tile_w, tile_h = 446, 304
+            gap_x, gap_y = 28, 28
+            grid_x0 = (WIDTH - (tile_w * 2 + gap_x)) // 2
+            grid_y0 = 392
+            for ti, (norm_p, act_p, tpad) in enumerate(data["tile_pairs"][:4]):
+                col = ti % 2
+                row = ti // 2
+                t_delay = 0.16 + ti * 0.14
+                tt = ease_out_back((local_t - t_delay) / 0.48, overshoot=1.14)
+                ta = ease_out_cubic((local_t - t_delay) / 0.28)
+                tx = grid_x0 + col * (tile_w + gap_x)
+                ty = grid_y0 + row * (tile_h + gap_y) + (1.0 - tt) * 44.0
+
+                is_active = (ti == active_tile and beat_alpha > 0.05)
+                if is_active:
+                    # Subtle scale pop + golden aura behind active tile
+                    scale = 1.0 + 0.025 * beat_alpha * (0.7 + 0.3 * pulse)
+                    sw = round(act_p.width * scale)
+                    sh = round(act_p.height * scale)
+                    spr = act_p.resize((sw, sh), Image.Resampling.LANCZOS)
+                    paste_clamped(frame, spr, tx - tpad - (sw - act_p.width) // 2, ty - tpad - (sh - act_p.height) // 2, alpha=ta)
+                else:
+                    dim_a = ta * (0.76 if active_tile >= 0 else 1.0)
+                    paste_clamped(frame, norm_p, tx - tpad, ty - tpad, alpha=dim_a)
+
+            # Peeking Nepte mascot + quick note cleanly beneath grid (y=1100)
+            if self.nepte_cameo is not None:
+                if "nepte_grid_cameo" not in data:
+                    ratio = 225.0 / self.nepte_cameo.width
+                    data["nepte_grid_cameo"] = self.nepte_cameo.resize((225, round(self.nepte_cameo.height * ratio)), Image.Resampling.LANCZOS)
+                nt = ease_out_back((local_t - 0.35) / 0.55, overshoot=1.16)
+                bob = 4.5 * math.sin(local_t * 2.5)
+                paste_clamped(frame, data["nepte_grid_cameo"], 34 + (1.0 - nt) * (-170.0), 1142 + bob, alpha=ease_out_cubic((local_t - 0.35) / 0.25))
+
+            if "nepte_note" in data:
+                np_img, np_pad = data["nepte_note"]
+                nnt = ease_out_cubic((local_t - 0.45) / 0.45)
+                paste_clamped(frame, np_img, 282 - np_pad + (1.0 - nnt) * 60.0, 1200 - np_pad, alpha=nnt)
+
+            # Active bilingual callout card at bottom (y=1470)
+            if active_idx is not None and active_idx < len(data["callout_sprites"]):
+                cp, cpad = data["callout_sprites"][active_idx]
+                s0 = float(active_beat["start"])
+                ct = ease_out_back((local_t - s0) / 0.36, overshoot=1.16)
+                cx = (WIDTH - (cp.width - cpad * 2)) // 2 - cpad
+                cy = 1478 - cpad + (1.0 - ct) * 38.0
+                paste_clamped(frame, cp, cx, cy, alpha=beat_alpha)
+
+            return frame
+
+        if cfg["type"] == "journey_flow":
+            frame = data["bg_static"].copy()
+            self._draw_motes(frame, global_t, intensity=0.76)
+            self._draw_top_brand_pill(frame, alpha=1.0)
+
+            ht = ease_out_cubic(local_t / 0.40)
+            h_ne = self.txt.render(cfg["headline_ne"], 54, color_rgb=WHITE, script="ne", bold=True, max_width=940, shadow=True)
+            h_en = self.txt.render(cfg["subtitle_en"], 30, color_rgb=GOLD_SOFT, script="en", bold=True, max_width=920, shadow=True)
+            paste_clamped(frame, h_ne, (WIDTH - h_ne.width) // 2, 212 + (1.0 - ht) * 24.0, alpha=ht)
+            paste_clamped(frame, h_en, (WIDTH - h_en.width) // 2, 212 + h_ne.height + 12 + (1.0 - ht) * 24.0, alpha=ht)
+
+            steps_cfg = cfg.get("steps", [])
+            n_steps = len(steps_cfg)
+            active_step = -1
+            max_reached = -1
+            for si, st in enumerate(steps_cfg):
+                s0 = float(st["start"])
+                s1 = float(st["end"])
+                if local_t >= s0:
+                    max_reached = si
+                if s0 <= local_t <= s1:
+                    active_step = si
+
+            # Vertical progress rail on the left
+            rail_x = 114
+            step_h = 184
+            gap_y = 32
+            y0 = 396
+            centers_y = [y0 + i * (step_h + gap_y) + step_h // 2 for i in range(n_steps)]
+            pulse = 0.5 + 0.5 * math.sin(local_t * 6.0)
+
+            rail_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+            dr = ImageDraw.Draw(rail_layer, "RGBA")
+            if n_steps >= 2:
+                dr.line([(rail_x, centers_y[0]), (rail_x, centers_y[-1])], fill=rgba(WHITE, 0.22), width=8)
+                # Animated gold progress fill along rail
+                prog_idx = 0.0
+                for si, st in enumerate(steps_cfg):
+                    s0 = float(st["start"])
+                    if local_t >= s0:
+                        if si == 0:
+                            prog_idx = 0.0
+                        else:
+                            prev_s0 = float(steps_cfg[si - 1]["start"])
+                            u_seg = ease_out_cubic((local_t - s0) / 0.45)
+                            prog_idx = (si - 1) + u_seg
+                whole = int(math.floor(prog_idx))
+                frac = prog_idx - whole
+                fill_y = centers_y[min(n_steps - 1, whole)]
+                if whole + 1 < n_steps:
+                    fill_y = centers_y[whole] + (centers_y[whole + 1] - centers_y[whole]) * frac
+                if fill_y > centers_y[0]:
+                    dr.line([(rail_x, centers_y[0]), (rail_x, fill_y)], fill=rgba(GOLD, 0.96), width=8)
+
+            # Nodes on rail
+            for si, cy in enumerate(centers_y):
+                visited = si <= max_reached
+                is_cur = si == active_step
+                r = 34 if is_cur else 28
+                if is_cur:
+                    gr = 44 + 7 * pulse
+                    dr.ellipse([rail_x - gr, cy - gr, rail_x + gr, cy + gr], fill=rgba(GOLD, 0.30 + 0.20 * pulse))
+                dr.ellipse(
+                    [rail_x - r, cy - r, rail_x + r, cy + r],
+                    fill=rgba(GOLD, 1.0) if visited else rgba((20, 56, 44), 0.95),
+                    outline=rgba(WHITE if is_cur else GOLD, 0.92 if visited else 0.45),
+                    width=4 if is_cur else 3,
+                )
+            frame.alpha_composite(rail_layer)
+
+            # Badge numerals inside rail nodes + Step cards on right
+            for si, (st, (norm_p, act_p, spad)) in enumerate(zip(steps_cfg, data["step_pairs"])):
+                cy = centers_y[si]
+                visited = si <= max_reached
+                badge_im = self.txt.render(
+                    st.get("badge", f"०{si + 1}"), 26,
+                    color_rgb=FOREST_DARK if visited else CREAM, script="ne", bold=True, max_width=52,
+                )
+                paste_clamped(frame, badge_im, rail_x - badge_im.width // 2, cy - badge_im.height // 2, alpha=1.0)
+
+                s_appear = float(st.get("appear_at", max(0.0, float(st["start"]) - 0.15)))
+                ct = ease_out_back((local_t - s_appear) / 0.48, overshoot=1.12)
+                ca = ease_out_cubic((local_t - s_appear) / 0.26)
+                cx = 196 + (1.0 - ct) * 90.0
+                card_y = y0 + si * (step_h + gap_y)
+                is_cur = (si == active_step)
+                spr = act_p if is_cur else norm_p
+                alpha_card = ca * (1.0 if (is_cur or active_step < 0 or visited) else 0.70)
+                paste_clamped(frame, spr, cx - spad, card_y - spad, alpha=alpha_card)
+
+            # Bottom Nepte cameo + note card cleanly below timeline (y=1395)
+            if self.nepte_cameo is not None:
+                if "nepte_flow_cameo" not in data:
+                    ratio = 230.0 / self.nepte_cameo.width
+                    data["nepte_flow_cameo"] = self.nepte_cameo.resize((230, round(self.nepte_cameo.height * ratio)), Image.Resampling.LANCZOS)
+                nt = ease_out_back((local_t - 0.40) / 0.55, overshoot=1.15)
+                bob = 4.5 * math.sin(local_t * 2.4)
+                paste_clamped(frame, data["nepte_flow_cameo"], 36 + (1.0 - nt) * (-170.0), 1370 + bob, alpha=ease_out_cubic((local_t - 0.40) / 0.25))
+
+            if "nepte_note" in data:
+                np_img, np_pad = data["nepte_note"]
+                nnt = ease_out_cubic((local_t - 0.50) / 0.45)
+                paste_clamped(frame, np_img, 286 - np_pad + (1.0 - nnt) * 60.0, 1435 - np_pad, alpha=nnt)
+
+            return frame
+
+        if cfg["type"] == "comparison_card":
+            frame = data["bg_static"].copy()
+            self._draw_motes(frame, global_t, intensity=0.78)
+            self._draw_top_brand_pill(frame, alpha=1.0)
+
+            ht = ease_out_cubic(local_t / 0.40)
+            h_ne = self.txt.render(cfg["headline_ne"], 54, color_rgb=WHITE, script="ne", bold=True, max_width=940, shadow=True)
+            h_en = self.txt.render(cfg["subtitle_en"], 30, color_rgb=GOLD_SOFT, script="en", bold=True, max_width=920, shadow=True)
+            paste_clamped(frame, h_ne, (WIDTH - h_ne.width) // 2, 212 + (1.0 - ht) * 24.0, alpha=ht)
+            paste_clamped(frame, h_en, (WIDTH - h_en.width) // 2, 212 + h_ne.height + 12 + (1.0 - ht) * 24.0, alpha=ht)
+
+            # Before & After side-by-side stat cards (y=396)
+            bp, bpad = data["before_card"]
+            ap, apad = data["after_card"]
+            t_before = ease_out_back((local_t - 0.25) / 0.50, overshoot=1.12)
+            t_after = ease_out_back((local_t - 0.85) / 0.55, overshoot=1.18)
+            pulse = 0.5 + 0.5 * math.sin(local_t * 5.2)
+
+            bx = 78 - bpad - (1.0 - t_before) * 110.0
+            by = 396 - bpad
+            paste_clamped(frame, bp, bx, by, alpha=ease_out_cubic((local_t - 0.25) / 0.28))
+
+            # Animated subtle strike-through over old value once new card enters
+            strike_u = ease_out_cubic((local_t - 1.10) / 0.40)
+            if strike_u > 0.01:
+                st_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+                ds = ImageDraw.Draw(st_layer, "RGBA")
+                sx0, sy0 = 152, 578
+                sx1, sy1 = 432, 526
+                ds.line(
+                    [(sx0, sy0), (sx0 + (sx1 - sx0) * strike_u, sy0 + (sy1 - sy0) * strike_u)],
+                    fill=rgba((235, 92, 82), 0.90), width=10,
+                )
+                frame.alpha_composite(st_layer)
+
+            # After card with subtle scale pulse
+            ax = 574 - apad + (1.0 - t_after) * 110.0
+            ay = 396 - apad
+            a_alpha = ease_out_cubic((local_t - 0.85) / 0.28)
+            if local_t > 1.4:
+                sc = 1.0 + 0.016 * pulse
+                sw, sh = round(ap.width * sc), round(ap.height * sc)
+                spr = ap.resize((sw, sh), Image.Resampling.LANCZOS)
+                paste_clamped(frame, spr, ax - (sw - ap.width) // 2, ay - (sh - ap.height) // 2, alpha=a_alpha)
+            else:
+                paste_clamped(frame, ap, ax, ay, alpha=a_alpha)
+
+            # Center golden arrow badge
+            arr_t = ease_out_back((local_t - 0.72) / 0.45, overshoot=1.3)
+            arr = data["arrow_badge"]
+            paste_clamped(
+                frame, arr,
+                (WIDTH - arr.width) // 2,
+                540 + (1.0 - arr_t) * 28.0,
+                alpha=ease_out_cubic((local_t - 0.72) / 0.22),
+            )
+
+            # Animated comparison bars panel (y=830)
+            if "bars_panel_base" in data:
+                base_p, pad_b = data["bars_panel_base"], data["bars_panel_pad"]
+                b_panel = base_p.copy()
+                db = ImageDraw.Draw(b_panel, "RGBA")
+                bars = cfg.get("bars", [])
+                bar_x0 = pad_b + 34
+                bar_max_w = 872
+                row_y0 = pad_b + 126
+                row_step = 102
+                for bi, bar in enumerate(bars[:3]):
+                    b_start = float(bar.get("appear_at", 1.8 + bi * 0.9))
+                    bu = ease_out_cubic((local_t - b_start) / 0.65)
+                    ry = row_y0 + bi * row_step
+                    lbl = self.txt.render(bar["label"], 26, color_rgb=CREAM, script="ne", bold=True, max_width=460)
+                    val_txt = self.txt.render(bar["value_label"], 25, color_rgb=GOLD, script="en", bold=True, max_width=400)
+                    b_panel.alpha_composite(lbl, (bar_x0, ry))
+                    b_panel.alpha_composite(val_txt, (bar_x0 + bar_max_w - val_txt.width, ry + 2))
+
+                    track_y = ry + 42
+                    track_h = 30
+                    # Baseline old-rate full bar
+                    db.rounded_rectangle([bar_x0, track_y, bar_x0 + bar_max_w, track_y + track_h], radius=15, fill=rgba(WHITE, 0.14))
+                    # Growing new flexible fee bar
+                    frac = clamp01(float(bar.get("ratio", 0.5))) * bu
+                    fw = max(28, round(bar_max_w * frac))
+                    if bu > 0.01:
+                        db.rounded_rectangle([bar_x0, track_y, bar_x0 + fw, track_y + track_h], radius=15, fill=rgba(GOLD, 0.96))
+
+                pt = ease_out_cubic((local_t - 1.35) / 0.45)
+                px = (WIDTH - (b_panel.width - pad_b * 2)) // 2 - pad_b
+                py = 836 - pad_b + (1.0 - pt) * 44.0
+                paste_clamped(frame, b_panel, px, py, alpha=pt)
+
+            # Peeking Nepte cameo + note card at y=1360
+            if self.nepte_cameo is not None:
+                if "nepte_cmp_cameo" not in data:
+                    ratio = 225.0 / self.nepte_cameo.width
+                    data["nepte_cmp_cameo"] = self.nepte_cameo.resize((225, round(self.nepte_cameo.height * ratio)), Image.Resampling.LANCZOS)
+                nt = ease_out_back((local_t - 0.50) / 0.55, overshoot=1.15)
+                bob = 4.5 * math.sin(local_t * 2.5)
+                paste_clamped(frame, data["nepte_cmp_cameo"], 34 + (1.0 - nt) * (-170.0), 1350 + bob, alpha=ease_out_cubic((local_t - 0.50) / 0.25))
+
+            if "nepte_note" in data:
+                np_img, np_pad = data["nepte_note"]
+                nnt = ease_out_cubic((local_t - 0.60) / 0.45)
+                paste_clamped(frame, np_img, 282 - np_pad + (1.0 - nnt) * 60.0, 1412 - np_pad, alpha=nnt)
+
+            if "disclaimer_badge" in data:
+                disc = data["disclaimer_badge"]
+                paste_clamped(frame, disc, (WIDTH - disc.width) // 2, 1656, alpha=ease_out_cubic((local_t - 0.50) / 0.35))
+
+            return frame
+
         if cfg["type"] == "end_card":
             frame = data["bg_static"].copy()
             self._draw_motes(frame, global_t, intensity=1.0)
@@ -1327,9 +1852,16 @@ def collect_sfx_events(storyboard):
         if sc["type"] == "ken_burns":
             for card in sc.get("cards", []):
                 events.append({"time": cursor + float(card.get("appear_at", 0.5)), "kind": "pop"})
-        elif sc["type"] in ("product_showcase", "route_map_showcase"):
+        elif sc["type"] in ("product_showcase", "route_map_showcase", "feature_grid"):
             for beat in sc.get("spotlights", []):
                 events.append({"time": cursor + float(beat["start"]), "kind": "pop"})
+        elif sc["type"] == "journey_flow":
+            for st in sc.get("steps", []):
+                events.append({"time": cursor + float(st["start"]), "kind": "pop"})
+        elif sc["type"] == "comparison_card":
+            events.append({"time": cursor + 0.85, "kind": "pop"})
+            for bar in sc.get("bars", []):
+                events.append({"time": cursor + float(bar.get("appear_at", 2.0)), "kind": "pop"})
         elif sc["type"] == "end_card":
             events.append({"time": cursor + 0.15, "kind": "chime"})
         cursor += float(sc["duration"])

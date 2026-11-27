@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "campaign_id": "upper-mustang-permit-reel",
+  "title": "अपर मुस्ताङ यात्रा अब अझ सहज — $500 बाट $50/दिन Infographic Reel",
+  "output_filename": "neptrails-upper-mustang-permit-reel.mp4",
+  "source_facts": "NepTrails Facebook post #18: 'Upper Mustang Opens Wider for Travelers — Nepal introduces a new flexible fee of $50/day, replacing the old $500 flat rate, making Upper Mustang more accessible while supporting sustainable tourism.'",
+  "tempo_bpm": 106,
+  "preview_times": [2.0, 6.2, 10.4, 13.6, 18.6, 22.0],
+  "draft_preview_times": [2.0, 5.4, 8.8, 12.2, 13.8, 18.6, 22.0],
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.80, "text": "अपर मुस्ताङ यात्रा अब अझ सहज!"},
+      {"start": 4.20, "end": 9.35, "text": "पहिलेको ५०० डलर एकमुष्टको सट्टा, अब प्रति दिन ५० डलर!"},
+      {"start": 9.60, "end": 14.65, "text": "तीन, पाँच वा सात दिनको छोटो यात्रामा धेरै सहज भयो।"},
+      {"start": 15.10, "end": 19.75, "text": "यसले यात्रुलाई सहज बनाउँदै दिगो पर्यटनमा समेत टेवा पुर्‍याउँछ।"},
+      {"start": 20.15, "end": 23.55, "text": "थप जानकारीका लागि, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.25, "end": 3.75, "text": "Dreaming of Upper Mustang? Upper Mustang now opens wider for travelers!"},
+      {"start": 4.30, "end": 7.90, "text": "Nepal introduces a new flexible fee of 50 dollars per day, replacing the old 500 dollar flat rate."},
+      {"start": 8.30, "end": 14.40, "text": "For shorter 3, 5, or 7 day visits, paying per day makes Upper Mustang far more accessible."},
+      {"start": 15.10, "end": 19.65, "text": "It welcomes more travelers while continuing to support sustainable tourism in the region."},
+      {"start": 20.25, "end": 23.50, "text": "Discover more Nepal trails and updates at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 4.0,
+      "transition_in": 0.0,
+      "image": "assets/scenes/upper-mustang-permit-v001/scene-01-mustang-plateau.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.14,
+        "pan_x_end": 0.12,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "पर्यटन अपडेट",
+      "kicker_en": "UPPER MUSTANG",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "अपर मुस्ताङ यात्रा",
+        "अब अझ सहज!"
+      ],
+      "subtitle_en": "Upper Mustang Opens Wider for Travelers",
+      "bottom_caption_y": 1656,
+      "bottom_caption_ne": "$500 एकमुष्टको सट्टा अब $50 / दिन लचिलो शुल्क",
+      "bottom_caption_en": "New flexible daily fee replacing the old flat rate"
+    },
+    {
+      "id": "02-fee-comparison",
+      "type": "comparison_card",
+      "duration": 10.8,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/upper-mustang-permit-v001/scene-01-mustang-plateau.jpg",
+      "headline_ne": "नयाँ लचिलो शुल्क तुलना",
+      "subtitle_en": "Old Flat Rate vs. New Flexible Daily Fee",
+      "before": {
+        "badge": "पहिले · BEFORE",
+        "value": "$500",
+        "unit_ne": "एकमुष्ट शुल्क",
+        "sub_en": "Old Flat Rate"
+      },
+      "after": {
+        "badge": "अब · NEW FLEXIBLE",
+        "value": "$50/day",
+        "unit_ne": "प्रति दिन लचिलो शुल्क",
+        "sub_en": "Flexible Daily Fee"
+      },
+      "bars_title": "यात्रा दिनअनुसार अनुमानित तुलना",
+      "bars_subtitle": "Illustrative example: $50/day vs. old $500 flat rate",
+      "bars": [
+        {
+          "label": "३ दिनको यात्रा · 3 Days",
+          "value_label": "$150  vs  $500",
+          "ratio": 0.30,
+          "appear_at": 2.2
+        },
+        {
+          "label": "५ दिनको यात्रा · 5 Days",
+          "value_label": "$250  vs  $500",
+          "ratio": 0.50,
+          "appear_at": 4.8
+        },
+        {
+          "label": "७ दिनको यात्रा · 7 Days",
+          "value_label": "$350  vs  $500",
+          "ratio": 0.70,
+          "appear_at": 7.4
+        }
+      ],
+      "nepte_note_ne": "छोटो यात्रामा पनि अपर मुस्ताङ अझ सहज!",
+      "nepte_note_en": "More accessible while supporting sustainable tourism",
+      "disclaimer": "Source: NepTrails update · Verify official permit rules before travel"
+    },
+    {
+      "id": "03-mustang-impact",
+      "type": "ken_burns",
+      "duration": 5.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/upper-mustang-permit-v001/scene-03-mustang-sustainable.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 212,
+      "headline_size": 56,
+      "headline_lines_ne": [
+        "यात्रु र पर्यटनका ३ फाइदा"
+      ],
+      "subtitle_en": "Why this Upper Mustang update matters",
+      "cards_start_y": 378,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "प्रति दिन $50 को लचिलो शुल्क",
+          "subtitle_en": "Replaces the previous $500 flat rate structure",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "अपर मुस्ताङ अझ पहुँचयोग्य",
+          "subtitle_en": "Opens wider for shorter & flexible travel plans",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "दिगो पर्यटनमा सकारात्मक टेवा",
+          "subtitle_en": "Supports responsible, sustainable local tourism",
+          "appear_at": 2.55
+        }
+      ]
+    },
+    {
+      "id": "04-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "नेपाल यात्राको नयाँ अपडेट",
+      "subtitle_en": "Explore Nepal's Trails & Destinations",
+      "cta_url": "neptrails.com",
+      "footer_ne": "थप ट्रेल र यात्रा जानकारीका लागि NepTrails हेर्नुहोस्"
+    }
+  ]
+}
