@@ -2,3 +2,4 @@ __pycache__/
 agent/tools/
 drafts/**/build/
 outputs/**/intermediate-*.mov
+outputs/**/*.mp4

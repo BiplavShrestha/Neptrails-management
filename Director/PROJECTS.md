@@ -29,6 +29,9 @@ when one exists.
 
 Discovery accepts GIS and website sheets. The [November 20 website import](../Neptrails-Discovery-and-Sales-Management-System/reference/website-sheet-import-20261120.md) added 57 website profiles with their supplied Discovery IDs, linked photos where available, and the requested follow-up task.
 
+## Discovery load performance
+
+Discovery audited the path from opening Discoveries to seeing the first rows. The user confirmed the production Supabase database is in Mumbai, matching the saved pooler configuration. The dashboard-only redeployment assigned the list function to Washington, D.C. Discovery then set the Mumbai region in the app’s `vercel.json`. PR #6 merged into production `main` at `327e5604`. Vercel reported success and signed-out requests to `/login`, `/app/discoveries`, `/api/discoveries`, and `/api/discoveries/options` all reported `bom1::bom1`, verifying Mumbai execution on the live domain. The signed-in first-row performance after the region change remains unmeasured. [Discovery performance audit](../Neptrails-Discovery-and-Sales-Management-System/reference/discoveries-performance-audit-20261201.md) · [PR #6](https://github.com/BiplavShrestha/Neptrails-Discovery-and-Sales-Management-System/pull/6) · [Vercel deployment](https://vercel.com/biplavshresthaneptrails-9695/neptrails-discovery-and-sales-management-system/Fc199bqajVn2HYrnpBiXm6EB52Yq)
 
 
 ## November 23–26 content launch

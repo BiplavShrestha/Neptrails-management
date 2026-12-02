@@ -1,0 +1,37 @@
+sentence	words	scene	lens	title	action	camera
+1	7	pickup	1.40,468,569	Cracked pickup glass	A bright reflection slips and reveals fractures.	Press into the glass
+1	0	street	1.05,356,630	Main Street in daylight	The crowd angles toward the parked pickup.	Whip out and drift sideways
+2	0	street	1.53,431,707	People near the truck	One bystander leans back as another turns.	Slide right across the storefront
+3	0	passenger	1.13,361,656	Passenger-side window	A light streak crosses the near seat and window.	Lean in from the passenger side
+4	0	drawer	1.16,369,687	No charges	The drawer rests open on an unlabelled file.	Drop from the tray toward the empty space
+5	5	calendar	1.29,356,592	July 10, 1981	The calendar page settles against its backing.	Push toward the date
+5	0	street	1.02,359,636	Skidmore, Missouri	The pennant moves above the people in the street.	Glide wider over Main Street
+6	5	mcelroy	1.06,364,670	The man in the pickup	A steady glance holds inside the cab.	Slide inward past the door frame
+6	0	mcelroy	1.48,383,482	Ken Rex McElroy	The cap catches warm light above a reserved expression.	Punch in toward his eyes
+7	3	reporter	1.04,348,674	After the killing	The edge of a notebook enters the light.	Sink toward the notebook
+7	3	witness	1.10,345,623	Residents speak	A composite witness remains tense while a second figure hangs back.	Slide slowly past the jamb
+7	0	witness	1.40,304,494	Years of fear	The witness glances aside and tightens her grip.	Move closer along the light
+8	6	grocery	1.05,366,646	Grocery flashback	Dust drifts between the counter and the shelves.	Track down the aisle
+8	0	register	1.60,216,678	The grocer survives	Sunlight skims the empty counter and register.	Bend toward the register
+9	0	conviction	1.28,369,801	Conviction	A docket insert settles and exposes the conviction label.	Push toward the label
+10	7	bond	1.20,360,768	Release on bond	The corner of the bond paperwork slides into light.	Drift across the folder
+10	0	street	1.23,260,778	Back in town	Two bystanders turn near the pickup.	Skim along the side of the truck
+11	10	calendar	1.05,360,647	The morning hearing	Light crosses the July date on the pinned calendar.	Walk in toward the date
+11	0	hearing	1.10,360,651	The bond question	Two indistinct observers shift near the benches.	Track past the rail
+12	0	postponed	1.22,360,644	Hearing postponed	The calendar page bears an illustrative red stamp.	Punch toward the stamp
+13	0	cab	1.12,359,631	Later that day	McElroy is slumped, and reflected light passes across the cab.	Glide closer through the window shadow
+14	0	passenger	1.43,469,526	Her account	Reflected daylight crosses the passenger-side glass.	Drift back toward the window
+15	4	reporter	1.43,229,817	The attorney's account	Unattributed notes lie beside a pencil.	Pan down into the foreground
+15	7	jury	1.06,360,649	County grand jury	Folders sit at separate places around the empty table.	Move past the near chair
+15	0	jury	1.40,493,581	Federal grand jury	One folder edge catches another sliver of light.	Arc along the far edge of the table
+16	0	drawer	1.14,388,753	No indictment	Light reaches the lip of the open filing drawer.	Dip toward the empty file
+17	5	redacted	1.24,357,714	Federal lead	A line is obscured on the illustrative page.	Push toward the redaction
+17	0	inquiry	1.11,358,786	Federal inquiry ends	The folder passes out of the brightest strip of light.	Ease across the federal file
+18	0	drawer	1.43,398,779	County decision	The label space is visible on an otherwise blank folder.	Slide along the drawer rails
+19	7	letter	1.06,360,650	A letter to the state	The lamp pools over an illustrated version of the request.	Lower toward the writing desk
+19	0	letter	1.40,489,884	Another investigation	The envelope shows the intended office as it settles.	Drift toward the envelope
+20	0	archive	1.47,360,590	The date we know	The old date is held in a warm strip of light.	Push gently into the case file
+21	0	street_empty	1.05,360,640	The street we know	Natural light remains on the empty street.	Pan toward the storefront
+22	0	mcelroy	1.29,376,531	The man we know	The pickup window frames a brief flashback to McElroy.	Glide back through the edge of glass
+23	5	archive	1.25,387,801	The missing answer	The words CASE UNSOLVED settle into view.	Slide down the file
+23	0	street_empty	1.17,368,680	Who killed McElroy?	A strip of daylight remains across the vacant roadway.	Slow outward drift into the final hold
