@@ -1,0 +1,111 @@
+{
+  "timestamp_nst": "2026-11-26T20:37:44+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "campaign_id": "trail-navigation-guide-reel",
+  "title": "दोबाटोमा अलमल? अगाडिको बाटो कस्तो छ? — Trail Clarity Infographic Reel",
+  "method": "Declarative multi-scene Studio Motion-Infographics Reel (reference-anchored 3D scene keyframes + real Dashboard UI phone showcase + FFmpeg HarfBuzz Nepali/English typography + procedural audio/SFX + FFmpeg H.264/AAC)",
+  "storyboard_path": "agent/storyboards/trail-navigation-guide-v001.json",
+  "storyboard_sha256": "2904877a958dfe5df7a4e4d1b72398897fdc822f8742392e0ca2e1165fd42e1d",
+  "renderer_path": "agent/reel_studio.py",
+  "renderer_sha256": "793f0b9023791754a090adf44afd33fb9e4866b387451b61123c77b9a27b0bae",
+  "source_character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "video": {
+    "duration_seconds": 23.8,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 714,
+    "path": "outputs/trail-navigation-guide-v001/neptrails-trail-navigation-guide-reel.mp4",
+    "bytes": 7070637,
+    "sha256": "350f7192fbfb6a63599799494b7400c59a3ac400bab661227e754e9e90cad48d"
+  },
+  "audio": {
+    "duration_seconds": 23.8,
+    "sample_rate": 44100,
+    "channels": 2,
+    "tempo_bpm": 108.0,
+    "peak": 0.879974365234375,
+    "rms": 0.17153726462726165,
+    "sfx_count": 11,
+    "voice_track": "drafts/voice/trail-navigation-guide-ne-mio-v001.wav",
+    "source": "Original local procedural soundtrack and UI SFX; no external samples",
+    "path": "outputs/trail-navigation-guide-v001/soundtrack.wav",
+    "sha256": "b543f0e5a26a739f7cda16aa385e95985f3d21543770e22d7dd79a93c7e78a49"
+  },
+  "voiceover_ready": true,
+  "visual_review": "pending inspection of decoded contact sheet"
+}

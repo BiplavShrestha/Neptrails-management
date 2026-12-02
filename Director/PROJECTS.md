@@ -1,6 +1,6 @@
 # Project ownership
 
-Updated: December 1, 2026 (Asia/Kathmandu).
+Updated: November 26, 2026 (Asia/Kathmandu).
 
 This is the Director's project overview. The state describes project work, not a
 background process. The Director is its single writer; departments return updates
@@ -10,7 +10,7 @@ to the Director.
 | --- | --- | --- | --- | --- |
 | Discovery and Sales | `discovery` | `Neptrails-Discovery-and-Sales-Management-System/` | PR #2 merged into `main` at `8f01d866`; Vercel Production is Ready with verified sign-in, Discoveries, and protected photo requests. Supabase restore preserves all 45 table counts; private R2 holds 583 photos and 24 recordings. An active Production call-audio route returned 302 to R2, and the matching object passed a 206 byte-range read with expected size. Future Preview deployments are disabled; old Preview deployments were deleted (old branch URL returns 404), and Preview database/storage variables were removed while Production variables remain. `.env` files were not pushed. | The user chose Vercel Hobby for evaluation; Vercel restricts it to non-commercial use. The senior developer reports the older broad R2 token revoked. Afterward, Vercel Production remained Ready, the protected photo returned HTTP 200 and rendered in Chrome, and an active recording returned a matching-size 206 R2 byte range with the newer credentials. The user chose Vercel Hobby for evaluation; Vercel restricts it to non-commercial use. |
 | Marketing | `marketing` | `Marketing/` | Feed A v003 and the first vertical Story image v001 were published automatically on Instagram `neptrails_morning` on 2026-11-18. [Feed post](https://www.instagram.com/p/Df4JFU4luQ6/) (`6afd6a281da11ba0179c534e`) and [Story](https://www.instagram.com/stories/neptrails_morning/4033015843973589701) (`6afd6b4d45783105f43c7cff`) both show Buffer `sent` with verified timestamps; delivery ledgers are recorded. | Measure actual outcomes after the stated windows; keep editorial readiness separate from observed results. |
-| Content | `content` | `Content/` | Junction website photo run v003 complete with 11 themes. A v003 was approved and used for the live Feed post. Story v001 and revised v002 are preserved; the user selected the first vertical Story image v001 for automatic posting. | Keep approved source files and record any later creative revisions as new versions. |
+| Content | `content` | `Content/` | Junction website photo run v003 complete with 11 themes (A v003 and Story v001 live). Under `Content/Video Development/Infographics/`, 5 new studio motion-infographics Reels based on the latest Facebook posts were rendered and verified with free local offline `SPRINGLab/Indic-Mio` Nepali voiceovers (`what-is-neptrails-v001`, `trail-navigation-guide-v001`, `stays-and-rest-stops-v001`, `trip-planning-checklist-v001`, and `upper-mustang-permit-v002`), alongside preserved earlier `owner-invitation` and `nagarjun-hike` Reels. | Await explicit user review and approval of the 5 new infographic Reels (and Nepti master confirmation) before any scheduling or publication. |
 
 The Director owns coordination in `Director/` and the shared agent setup. No new
 campaign, software feature, video, deadline, or budget is assigned by creating

@@ -1,0 +1,88 @@
+{
+  "timestamp_nst": "2026-11-26T15:02:28+05:45",
+  "model_repo": "SPRINGLab/Indic-Mio",
+  "codec_repo": "Aratako/MioCodec-25Hz-24kHz",
+  "license": "Apache-2.0 / MIT",
+  "offline_local": true,
+  "device": "cpu",
+  "language": "ne",
+  "voice": "female",
+  "reference_audio_sha256": "1b331f7ea55e3ded2ba9c0d8b69466d773bd28a375fcff2524a85ba1a0054402",
+  "emotion": "happy",
+  "seed": 42,
+  "duration_seconds": 22.4,
+  "output_wav": "drafts/voice/owner-invitation-ne-mio-v002.wav",
+  "output_sha256": "e1b25399fecad5b52caf71dc4ea8ae39247822dedf4230b89d03de76a2fa58bb",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.65
+      ],
+      "placed_start_seconds": 0.256,
+      "actual_duration_seconds": 3.374,
+      "audio_tokens": 90,
+      "tempo_adjustment": 1.071,
+      "emotion": "happy",
+      "original_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ?",
+      "spoken_text": "होटल वा होमस्टे सञ्चालन गर्दै हुनुहुन्छ? <happy>"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.0,
+        9.05
+      ],
+      "placed_start_seconds": 4.005,
+      "actual_duration_seconds": 5.029,
+      "audio_tokens": 144,
+      "tempo_adjustment": 1.15,
+      "emotion": "happy",
+      "original_text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्।",
+      "spoken_text": "अब NepTrails मा आफ्नो व्यवसाय देखाउनुहोस्, र यात्रुहरूसँग सहजै जोडिनुहोस्। <happy>"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.55,
+        15.25
+      ],
+      "placed_start_seconds": 9.557,
+      "actual_duration_seconds": 5.673,
+      "audio_tokens": 168,
+      "tempo_adjustment": 1.187,
+      "emotion": "happy",
+      "original_text": "Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्।",
+      "spoken_text": "Owner Dashboard बाट सक्रिय लिस्टिङ, आउँदा बुकिङ, र आम्दानी एकै नजरमा हेर्नुहोस्। <happy>"
+    },
+    {
+      "index": 4,
+      "window": [
+        15.65,
+        18.85
+      ],
+      "placed_start_seconds": 15.658,
+      "actual_duration_seconds": 3.169,
+      "audio_tokens": 90,
+      "tempo_adjustment": 1.139,
+      "emotion": "happy",
+      "original_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ।",
+      "spoken_text": "तपाईंको व्यवसायको कथा यात्रुहरूसँग साझा गरौँ। <happy>"
+    },
+    {
+      "index": 5,
+      "window": [
+        19.25,
+        22.3
+      ],
+      "placed_start_seconds": 19.26,
+      "actual_duration_seconds": 3.008,
+      "audio_tokens": 90,
+      "tempo_adjustment": 1.196,
+      "emotion": "happy",
+      "original_text": "आजै NepTrails सँग जोडिनुहोस्, neptrails.com।",
+      "spoken_text": "आजै NepTrails सँग जोडिनुहोस्, NepTrails dot com। <happy>"
+    }
+  ]
+}

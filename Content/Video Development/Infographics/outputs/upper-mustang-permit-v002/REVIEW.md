@@ -1,0 +1,10 @@
+# अपर मुस्ताङ यात्रा अब अझ सहज — $500 बाट $50/दिन Data Infographic Reel Review (v002)
+
+23.8-second vertical `1080 × 1920` (30 fps) Studio Motion-Infographics Reel voiced with **`SPRINGLab/Indic-Mio`** (Apache-2.0) + **`Aratako/MioCodec-25Hz-24kHz`** (MIT), 100% free, local & offline.
+
+- **Deliverable:** `outputs/upper-mustang-permit-v002/neptrails-upper-mustang-permit-reel.mp4` (`7,521,649` bytes, `23.800 s`, `H.264 / AAC`, `714/714` frames decoded cleanly).
+- **Source Facebook post:** Post #18 from user-supplied NepTrails Facebook grid (*"Upper Mustang Opens Wider for Travelers — Nepal introduces a new flexible fee of $50/day, replacing the old $500 flat rate, making Upper Mustang more accessible while supporting sustainable tourism."*).
+- **Revision from v001:** Audio QA on `v001` caught Indic-Mio misreading Devanagari numerals `५००`/`५०` as "पाँच" (5). `v002` spells out `पाँच सय डलर` and `पचास डलर` in full Devanagari words (`agent/storyboards/upper-mustang-permit-v002.json`, `drafts/voice/upper-mustang-permit-ne-mio-v002.wav`). Prior `v001` remains preserved untouched.
+- **Audio listen-check:** Listened directly to final mixed `outputs/upper-mustang-permit-v002/soundtrack.wav` — confirmed crisp, accurate Nepali pronunciation of *"पाँच सय डलर"* ($500) and *"पचास डलर"* ($50) across all 5 cues, zero clipped syllables, zero cue overlap, and smooth lookahead ducking over the 106 BPM soundtrack + 11 synchronized SFX.
+- **Visual check:** Inspected `reel-review-contact-sheet.png` across all 6 timestamps (`2.0 s`, `6.2 s`, `10.4 s`, `13.6 s`, `18.6 s`, `22.0 s`) and both custom 9:16 Upper Mustang keyframes — verified animated Before/After `comparison_card`, progressive 3/5/7-day illustrative horizontal bars, on-screen verification disclaimer pill (`Source: NepTrails update · Verify official permit rules before travel`), zero text/mascot overlap, and all 4 immutable character reference binaries unchanged.
+- **Pending before publishing:** Explicit user approval of final video/voiceover, confirmation of current official permit terms, and Nepti master status confirmation.

@@ -1,0 +1,118 @@
+{
+  "timestamp_nst": "2026-11-26T15:54:57+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "campaign_id": "nagarjun-friday-hike-reel",
+  "title": "NepTrails Nagarjun Free Day Hike — Nepali Voiced Reel (Friday, 27 Nov 2026)",
+  "method": "Declarative multi-scene Studio Motion-Infographics Reel (reference-anchored 3D scene keyframes + animated route map camera tour & live elevation profile + FFmpeg HarfBuzz Nepali/English typography + user-authorized ElevenLabs eleven_v3 Bella Nepali narration with lookahead music ducking + Interested? Message Directly! CTA + procedural audio/SFX + FFmpeg H.264/AAC)",
+  "storyboard_path": "agent/storyboards/nagarjun-hike-v003.json",
+  "storyboard_sha256": "20eeab36e686fabba91a6f3f7489e04184963d05fa21a26f891b1e4d41a743b6",
+  "renderer_path": "agent/reel_studio.py",
+  "renderer_sha256": "574a534324824eb9f4bb73f648b989eddb3e46374c3244e0b25824b1d1e1f1d2",
+  "source_character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "video": {
+    "duration_seconds": 36.6,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 1098,
+    "path": "outputs/nagarjun-hike-v004/neptrails-nagarjun-hike-reel.mp4",
+    "bytes": 13318802,
+    "sha256": "d817ca180aa773e8109b1b27bf2989f8c17dc527e4b619da49f2dcf8e1514a7f"
+  },
+  "audio": {
+    "duration_seconds": 36.6,
+    "sample_rate": 44100,
+    "channels": 2,
+    "tempo_bpm": 108.0,
+    "peak": 0.879974365234375,
+    "rms": 0.14299757298499158,
+    "sfx_count": 12,
+    "voice_track": "drafts/voice/nagarjun-hike-ne-11l-v002.wav",
+    "source": "Original local procedural soundtrack and UI SFX; no external samples",
+    "path": "outputs/nagarjun-hike-v004/soundtrack.wav",
+    "sha256": "160519b7a9c8b6b936181cb5d2b2b7014d6609e98865498e09b4959524744aaa"
+  },
+  "voiceover_ready": true,
+  "visual_review": {
+    "status": "Inspected audio and visuals for user review; publication approval pending",
+    "checked_at_nst": "2026-11-26T15:56:15+05:45",
+    "audio_listen_check": "Listened directly to drafts/voice/nagarjun-hike-ne-11l-v002.wav and final mixed outputs/nagarjun-hike-v004/soundtrack.wav. Confirmed crisp ElevenLabs eleven_v3 (Bella) Nepali delivery including clean 'सोह्र सय एघार मिटर' and 'इच्छुक हुनुहुन्छ भने सिधै मेसेज गर्नुहोस्', smooth lookahead music ducking, synchronized SFX, and zero cue overlap or clipping across all 8 timed cues.",
+    "decoded_frames_inspected_seconds": [2.2, 10.6, 14.2, 21.2, 28.6, 34.0],
+    "media_checks": "36.600 seconds, 1080x1920, 30 fps, H.264/AAC; 1098/1098 frames and audio track decoded cleanly.",
+    "contact_sheet": "outputs/nagarjun-hike-v004/reel-review-contact-sheet.png"
+  }
+}

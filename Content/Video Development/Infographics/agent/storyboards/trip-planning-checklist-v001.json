@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "campaign_id": "trip-planning-checklist-reel",
+  "title": "NepTrails कहिले हेर्ने? — 4-Step Trip Planning Infographic Reel",
+  "output_filename": "neptrails-trip-planning-checklist-reel.mp4",
+  "source_facts": "NepTrails Facebook posts (NepTrails कहिले हेर्ने?, यात्रा सोच्दै हुनुहुन्छ?, तपाईंको अर्को यात्रा कहाँ?) + Marketing/weekly/2026-11-23/caption-review.v002.md",
+  "tempo_bpm": 108,
+  "preview_times": [2.0, 5.6, 10.8, 13.4, 18.6, 22.0],
+  "draft_preview_times": [2.0, 5.6, 8.2, 10.8, 13.4, 18.6, 22.0],
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.80, "text": "NepTrails कहिले हेर्ने? यात्राको योजना बनाउँदा!"},
+      {"start": 4.20, "end": 9.35, "text": "पहिले गन्तव्य सोच्दा, र ट्रेल तथा नक्सा हेर्दा खोल्नुहोस्।"},
+      {"start": 9.60, "end": 14.65, "text": "अनि बसाइँ, क्याम्प र ठाउँको जानकारी जुटाउँदा NepTrails हेर्नुहोस्।"},
+      {"start": 15.10, "end": 19.75, "text": "सही योजनाले हरेक यात्रा अझ सहज र रमाइलो बन्छ।"},
+      {"start": 20.15, "end": 23.55, "text": "आजै योजना सुरु गरौँ, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.25, "end": 3.75, "text": "Planning your next trip? Here is when to check NepTrails!"},
+      {"start": 4.30, "end": 6.80, "text": "Step one: when you are deciding where to go next."},
+      {"start": 7.00, "end": 9.50, "text": "Step two: when checking trails and maps for your route."},
+      {"start": 9.70, "end": 12.20, "text": "Step three: when looking for stays or camping options."},
+      {"start": 12.40, "end": 14.65, "text": "Step four: when gathering local details before you depart."},
+      {"start": 15.15, "end": 19.65, "text": "Good planning before you leave makes every step smoother and more joyful."},
+      {"start": 20.25, "end": 23.50, "text": "Start planning your next trip today at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 4.0,
+      "transition_in": 0.0,
+      "image": "assets/scenes/trip-planning-checklist-v001/scene-01-planning-calendar.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.12,
+        "pan_x_end": 0.12,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "यात्रा योजना",
+      "kicker_en": "PLAN YOUR TRIP",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "NepTrails कहिले हेर्ने?",
+        "यात्राको योजना बनाउँदा!"
+      ],
+      "subtitle_en": "Your 4-Step Nepal Trip Planning Guide",
+      "bottom_caption_y": 1656,
+      "bottom_caption_ne": "घुम्न जाने मन छ? खोजी NepTrails बाट सुरु गरौँ",
+      "bottom_caption_en": "Plan smarter before you step onto the trail"
+    },
+    {
+      "id": "02-planning-flow",
+      "type": "journey_flow",
+      "duration": 10.8,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/trip-planning-checklist-v001/scene-01-planning-calendar.jpg",
+      "headline_ne": "यात्रा योजनाका ४ सरल चरण",
+      "subtitle_en": "4 Moments to Open NepTrails Before You Go",
+      "nepte_note_ne": "यात्रा सोच्दै हुनुहुन्छ? NepTrails बाट सुरु गरौँ!",
+      "nepte_note_en": "Trails, maps, stays & camping in one place",
+      "steps": [
+        {
+          "badge": "०१",
+          "kicker": "STEP 01 · DESTINATION IDEA",
+          "title_ne": "अर्को गन्तव्य सोच्दा",
+          "subtitle_en": "Explore ideas for trails, quiet stays & camping",
+          "appear_at": 0.15,
+          "start": 0.30,
+          "end": 2.85
+        },
+        {
+          "badge": "०२",
+          "kicker": "STEP 02 · TRAILS & MAPS",
+          "title_ne": "ट्रेल र नक्सा हेर्दा",
+          "subtitle_en": "Review Nepal trails and route maps clearly",
+          "appear_at": 0.40,
+          "start": 2.95,
+          "end": 5.55
+        },
+        {
+          "badge": "०३",
+          "kicker": "STEP 03 · STAYS & CAMPS",
+          "title_ne": "बस्ने ठाउँ र क्याम्प खोज्दा",
+          "subtitle_en": "Check hotels, lodges, homestays & campsites",
+          "appear_at": 0.65,
+          "start": 5.65,
+          "end": 8.25
+        },
+        {
+          "badge": "०४",
+          "kicker": "STEP 04 · FINAL PREP",
+          "title_ne": "निस्किनुअघि जानकारी जुटाउँदा",
+          "subtitle_en": "Gather useful place details before setting off",
+          "appear_at": 0.90,
+          "start": 8.35,
+          "end": 10.65
+        }
+      ]
+    },
+    {
+      "id": "03-ready-cards",
+      "type": "ken_burns",
+      "duration": 5.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/trip-planning-checklist-v001/scene-03-ready-to-explore.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 212,
+      "headline_size": 56,
+      "headline_lines_ne": [
+        "राम्रो योजना, रमाइलो यात्रा"
+      ],
+      "subtitle_en": "Start every Nepal adventure prepared",
+      "cards_start_y": 378,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "ट्रेल र नक्सा एकै ठाउँमा",
+          "subtitle_en": "No scattered searches before your trip",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "बसाइँ र क्याम्पिङ विकल्प स्पष्ट",
+          "subtitle_en": "Discover options matching your interest",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "सहज तयारी, निश्चिन्त यात्रा",
+          "subtitle_en": "Step onto the trail ready to enjoy",
+          "appear_at": 2.55
+        }
+      ]
+    },
+    {
+      "id": "04-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "यात्राको योजना सुरु गरौँ!",
+      "subtitle_en": "Plan Your Next Nepal Adventure",
+      "cta_url": "neptrails.com",
+      "footer_ne": "तपाईंको अर्को यात्रा कहाँ? NepTrails हेर्नुहोस्"
+    }
+  ]
+}

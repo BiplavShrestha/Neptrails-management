@@ -1,0 +1,10 @@
+# NepTrails Nagarjun Friday Free Hike Reel — ElevenLabs English Voiced Review (v003)
+
+33.0-second vertical `1080 × 1920` (30 fps) Studio Motion-Infographics Reel with **user-authorized ElevenLabs (`eleven_v3`, Liam — Social Media Creator) English narration** + auto-ducked procedural soundtrack & synchronized UI SFX.
+
+- **Deliverable:** `outputs/nagarjun-hike-v003/neptrails-nagarjun-hike-reel.mp4` (`12,434,051` bytes, `33.000 s`, `H.264 / AAC`, `990/990` frames decoded cleanly).
+- **ElevenLabs TTS:** Model `eleven_v3`, voice `TX3LPaxmHKxFdv7VOQHJ` (*Liam - Energetic, Social Media Creator*), `495` characters billed estimate across 8 timed English cues (`drafts/voice/nagarjun-hike-en-11l-v001.wav`), explicitly authorized by the user using their scoped `.env` API key (never logged or written to manifests).
+- **Audio & voiceover check:** Listened directly to both isolated voiceover (`drafts/voice/nagarjun-hike-en-11l-v001.wav`) and final mixed soundtrack (`outputs/nagarjun-hike-v003/soundtrack.wav`). Confirmed natural energetic creator delivery, crisp pronunciation of all brand and Nepal trail names (*NepTrails*, *Nagarjun*, *Sitapaila*, *10 AM*, *Tergar Monastery*, *Ichangu View Tower*, *Ichangu Narayan Temple*, *Batase Dada*, *White Gumba*, *Monkey Trail Junction*, *neptrails.com*), zero cue overlap or word clipping across all 8 cues synced to the 5 scenes and 4 map spotlight beats, smooth lookahead music ducking during speech, synchronized whoosh/pop/chime SFX, and an unclipped closing CTA.
+- **Visual check:** Inspected `reel-review-contact-sheet.png` across all 6 decoded timestamps (`2.0 s`, `8.6 s`, `12.8 s`, `19.6 s`, `26.2 s`, `31.0 s`). All 4 immutable character binaries pass SHA-256 verification.
+- **Preserved prior versions:** `outputs/nagarjun-hike-v001/` (instrumental) and `outputs/nagarjun-hike-v002/` (offline Kokoro-82M `bm_lewis`) remain preserved untouched.
+- **Pending before publishing:** Explicit user approval of final video, ElevenLabs narration, copy, and registration/CTA details; Nepti master status confirmation.

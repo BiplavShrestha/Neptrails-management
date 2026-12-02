@@ -1,0 +1,7 @@
+__pycache__/
+agent/tools/
+drafts/**/build/
+outputs/**/intermediate-*.mov
+.env
+.env.*
+!.env.example

@@ -1,0 +1,119 @@
+{
+  "timestamp_nst": "2026-11-26T14:00:13+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "campaign_id": "owner-invitation-reel",
+  "title": "NepTrails Hotel & Homestay Owner Invitation Reel",
+  "method": "Declarative multi-scene Studio Motion-Infographics Reel (reference-anchored 3D scene keyframes + real Dashboard UI phone showcase + FFmpeg HarfBuzz Nepali/English typography + procedural audio/SFX + FFmpeg H.264/AAC)",
+  "storyboard_path": "agent/storyboards/owner-invitation-v001.json",
+  "storyboard_sha256": "42915e390c674cde4cdda8c89c43c62a372fb306866be27c8ceaafc5a728058c",
+  "renderer_path": "agent/reel_studio.py",
+  "renderer_sha256": "f9248ed69e47e4108a016f86b8055db343e85e7088eee03b6b763549553b7088",
+  "source_character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "video": {
+    "duration_seconds": 20.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 600,
+    "path": "outputs/owner-invitation-v001/neptrails-owner-invitation-reel.mp4",
+    "bytes": 8280450,
+    "sha256": "ee507e572b6b4928af76f40cf8ede2b7ab9f79c27b0d8577c08c80b8a128d231"
+  },
+  "audio": {
+    "duration_seconds": 20.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "tempo_bpm": 104.0,
+    "peak": 0.748046875,
+    "rms": 0.1662511433694327,
+    "sfx_count": 11,
+    "voice_track": null,
+    "source": "Original local procedural soundtrack and UI SFX; no external samples",
+    "path": "outputs/owner-invitation-v001/soundtrack.wav",
+    "sha256": "c96eaa670d9b67ac350c808f2f6f50453f7f42ba83a0ec7a191f40588431c5ae"
+  },
+  "voiceover_ready": true,
+  "visual_review": {
+    "status": "Inspected for user review; publication approval pending",
+    "checked_at_nst": "2026-11-26T14:00:51+05:45",
+    "decoded_frames_inspected_seconds": [1.8, 6.2, 9.6, 11.4, 15.8, 19.0],
+    "reference_comparison": "All 3 generated 9:16 scene keyframes and Nepte/Nepti cutouts match approved nepte-master-v1 and nepte-nepti-sample with no human hikers or AI text. All 4 original character binaries match SHA-256 hashes.",
+    "layout_and_typography": "Verified crisp Devanagari shaping (FFmpeg HarfBuzz), high-contrast top/bottom scrims, zero overlap between Nepte cameo and Scene 3 callout cards, and pixel-accurate spotlight boxes over the supplied Owner Dashboard UI.",
+    "media_checks": "20.000 seconds, 1080x1920, 30 fps, H.264/AAC; 600/600 frames and audio track decoded cleanly.",
+    "contact_sheet": "outputs/owner-invitation-v001/reel-review-contact-sheet.png"
+  }
+}

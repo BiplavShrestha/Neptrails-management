@@ -1,0 +1,88 @@
+{
+  "timestamp_nst": "2026-11-26T20:37:03+05:45",
+  "model_repo": "SPRINGLab/Indic-Mio",
+  "codec_repo": "Aratako/MioCodec-25Hz-24kHz",
+  "license": "Apache-2.0 / MIT",
+  "offline_local": true,
+  "device": "cpu",
+  "language": "ne",
+  "voice": "female",
+  "reference_audio_sha256": "1b331f7ea55e3ded2ba9c0d8b69466d773bd28a375fcff2524a85ba1a0054402",
+  "emotion": "happy",
+  "seed": 43,
+  "duration_seconds": 23.8,
+  "output_wav": "drafts/voice/trail-navigation-guide-ne-mio-v001.wav",
+  "output_sha256": "205ce16e5f638eddd04afc8fb504b3b03b02ded39cd318773f186015c2870d49",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.8
+      ],
+      "placed_start_seconds": 0.258,
+      "actual_duration_seconds": 3.516,
+      "audio_tokens": 91,
+      "tempo_adjustment": 1.037,
+      "emotion": "happy",
+      "original_text": "दोबाटोमा अलमल हुन्छ? बाटो बुझेर हिँडौँ!",
+      "spoken_text": "दोबाटोमा अलमल हुन्छ? बाटो बुझेर हिँडौँ! <happy>"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.2,
+        9.35
+      ],
+      "placed_start_seconds": 4.248,
+      "actual_duration_seconds": 4.96,
+      "audio_tokens": 124,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "हिँड्नुअघि नक्सा हेर्नुहोस्, र दोबाटोमा फोटो हेरेर बाटो चिन्नुहोस्।",
+      "spoken_text": "हिँड्नुअघि नक्सा हेर्नुहोस्, र दोबाटोमा फोटो हेरेर बाटो चिन्नुहोस्। <happy>"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.6,
+        14.65
+      ],
+      "placed_start_seconds": 9.682,
+      "actual_duration_seconds": 4.72,
+      "audio_tokens": 118,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "अगाडिको बाटो कस्तो छ बुझेर, ढुक्कसँग यात्रा रमाउनुहोस्।",
+      "spoken_text": "अगाडिको बाटो कस्तो छ बुझेर, ढुक्कसँग यात्रा रमाउनुहोस्। <happy>"
+    },
+    {
+      "index": 4,
+      "window": [
+        15.1,
+        19.75
+      ],
+      "placed_start_seconds": 15.108,
+      "actual_duration_seconds": 4.617,
+      "audio_tokens": 120,
+      "tempo_adjustment": 1.041,
+      "emotion": "happy",
+      "original_text": "बाटो स्पष्ट हुँदा समय बच्छ, र आत्मविश्वास अझै बढ्छ!",
+      "spoken_text": "बाटो स्पष्ट हुँदा समय बच्छ, र आत्मविश्वास अझै बढ्छ! <happy>"
+    },
+    {
+      "index": 5,
+      "window": [
+        20.15,
+        23.55
+      ],
+      "placed_start_seconds": 20.159,
+      "actual_duration_seconds": 3.365,
+      "audio_tokens": 86,
+      "tempo_adjustment": 1.024,
+      "emotion": "happy",
+      "original_text": "नेप्टेसँग बाटो चिनौँ, neptrails.com।",
+      "spoken_text": "नेप्टेसँग बाटो चिनौँ, NepTrails dot com। <happy>"
+    }
+  ]
+}

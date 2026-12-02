@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "campaign_id": "trail-navigation-guide-reel",
+  "title": "दोबाटोमा अलमल? अगाडिको बाटो कस्तो छ? — Trail Clarity Infographic Reel",
+  "output_filename": "neptrails-trail-navigation-guide-reel.mp4",
+  "source_facts": "NepTrails Facebook posts (दोबाटोमा अलमल?, अगाडिको बाटो कस्तो छ?, नमस्ते! म नेप्टे) + nepte-master-v1 reference",
+  "tempo_bpm": 108,
+  "preview_times": [2.0, 5.6, 10.8, 13.4, 18.6, 22.0],
+  "draft_preview_times": [2.0, 5.6, 8.2, 10.8, 13.4, 18.6, 22.0],
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.80, "text": "दोबाटोमा अलमल हुन्छ? बाटो बुझेर हिँडौँ!"},
+      {"start": 4.20, "end": 9.35, "text": "हिँड्नुअघि नक्सा हेर्नुहोस्, र दोबाटोमा फोटो हेरेर बाटो चिन्नुहोस्।"},
+      {"start": 9.60, "end": 14.65, "text": "अगाडिको बाटो कस्तो छ बुझेर, ढुक्कसँग यात्रा रमाउनुहोस्।"},
+      {"start": 15.10, "end": 19.75, "text": "बाटो स्पष्ट हुँदा समय बच्छ, र आत्मविश्वास अझै बढ्छ!"},
+      {"start": 20.15, "end": 23.55, "text": "नेप्टेसँग बाटो चिनौँ, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.25, "end": 3.75, "text": "Confused at a trail fork, or unsure what the path ahead looks like?"},
+      {"start": 4.30, "end": 6.80, "text": "Step one: review the trail map on NepTrails before you walk."},
+      {"start": 7.00, "end": 9.50, "text": "Step two: recognize tricky junctions using clear trail photos."},
+      {"start": 9.70, "end": 12.20, "text": "Step three: understand climbs, bends, and trail conditions ahead."},
+      {"start": 12.40, "end": 14.65, "text": "Step four: walk smoothly and enjoy the views with Nepte and Nepti."},
+      {"start": 15.15, "end": 19.65, "text": "Clear trail knowledge saves time and builds confidence on new paths."},
+      {"start": 20.25, "end": 23.50, "text": "Explore trails and maps today at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 4.0,
+      "transition_in": 0.0,
+      "image": "assets/scenes/trail-navigation-guide-v001/scene-01-trail-junction.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.14,
+        "pan_x_end": 0.12,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "बाटो चिनौँ",
+      "kicker_en": "TRAIL CLARITY",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "दोबाटोमा अलमल?",
+        "अगाडिको बाटो कस्तो छ?"
+      ],
+      "subtitle_en": "Know Every Turn & Trail Ahead Before You Walk",
+      "bottom_caption_y": 1656,
+      "bottom_caption_ne": "नेप्टेसँग फोटो हेरेर बाटो चिनौँ",
+      "bottom_caption_en": "Walk smarter on Nepal's trails with Nepte & Nepti"
+    },
+    {
+      "id": "02-trail-flow",
+      "type": "journey_flow",
+      "duration": 10.8,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/trail-navigation-guide-v001/scene-01-trail-junction.jpg",
+      "headline_ne": "अलमल बिना हिँड्ने ४ चरण",
+      "subtitle_en": "4 Steps to Navigate Trails with Confidence",
+      "nepte_note_ne": "नमस्ते, म नेप्टे — तपाईंको हिँड्ने साथी!",
+      "nepte_note_en": "Trail maps & photo clues on neptrails.com",
+      "steps": [
+        {
+          "badge": "०१",
+          "kicker": "STEP 01 · START WITH THE MAP",
+          "title_ne": "हिँड्नुअघि ट्रेल नक्सा हेर्नुहोस्",
+          "subtitle_en": "Check your route map on NepTrails first",
+          "appear_at": 0.15,
+          "start": 0.30,
+          "end": 2.85
+        },
+        {
+          "badge": "०२",
+          "kicker": "STEP 02 · JUNCTION CLARITY",
+          "title_ne": "दोबाटोमा फोटो हेरेर बाटो चिनौँ",
+          "subtitle_en": "Recognize trail forks clearly using visual cues",
+          "appear_at": 0.40,
+          "start": 2.95,
+          "end": 5.55
+        },
+        {
+          "badge": "०३",
+          "kicker": "STEP 03 · TRAIL AHEAD",
+          "title_ne": "अगाडिको बाटो कस्तो छ बुझौँ",
+          "subtitle_en": "Know climbs, bends & terrain ahead of time",
+          "appear_at": 0.65,
+          "start": 5.65,
+          "end": 8.25
+        },
+        {
+          "badge": "०४",
+          "kicker": "STEP 04 · WALK CONFIDENTLY",
+          "title_ne": "ढुक्क भएर यात्रा रमाऔँ",
+          "subtitle_en": "Steady steps, fresh air & unforgettable views",
+          "appear_at": 0.90,
+          "start": 8.35,
+          "end": 10.65
+        }
+      ]
+    },
+    {
+      "id": "03-before-you-walk",
+      "type": "ken_burns",
+      "duration": 5.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/trail-navigation-guide-v001/scene-03-winding-trail-ahead.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 212,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "बाटो बुझेर हिँड्दाका फाइदा"
+      ],
+      "subtitle_en": "Why understanding the trail ahead matters",
+      "cards_start_y": 378,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "दोबाटोमा समय र अलमल बचत",
+          "subtitle_en": "Less guesswork at forks and mountain turns",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "उकालो र बाटोको पूर्वजानकारी",
+          "subtitle_en": "Prepare better for what lies ahead",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "नयाँ ट्रेलमा पनि आत्मविश्वास",
+          "subtitle_en": "Explore unfamiliar paths more comfortably",
+          "appear_at": 2.55
+        }
+      ]
+    },
+    {
+      "id": "04-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "नेप्टेसँग बाटो बुझेर हिँडौँ!",
+      "subtitle_en": "Trail Maps & Clues Across Nepal",
+      "cta_url": "neptrails.com",
+      "footer_ne": "स्थानीय बाटो, आत्मीय साथ · NepTrails"
+    }
+  ]
+}

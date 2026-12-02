@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "campaign_id": "stays-and-rest-stops-reel",
+  "title": "कहाँ सुस्ताउने? कहाँ बस्ने होला? — Rest Stops, Stays & Campsites Infographic Reel",
+  "output_filename": "neptrails-stays-and-rest-stops-reel.mp4",
+  "source_facts": "NepTrails Facebook posts (एकछिन कहाँ सुस्ताउने?, कहाँ बस्ने होला?, NepTrails के हो?) + Marketing/three-lane-daily-post-plan-20261123.md",
+  "tempo_bpm": 102,
+  "preview_times": [1.8, 5.2, 10.6, 13.0, 18.4, 21.8],
+  "draft_preview_times": [1.8, 5.2, 8.0, 10.6, 13.0, 18.4, 21.8],
+  "voiceover_script": {
+    "ne": [
+      {"start": 0.25, "end": 3.65, "text": "कहाँ सुस्ताउने? अनि कहाँ बस्ने होला?"},
+      {"start": 4.05, "end": 9.20, "text": "थकाइ मार्न विश्रामस्थल, चौतारा, र आरामदायी होटल लज खोज्नुहोस्।"},
+      {"start": 9.45, "end": 14.45, "text": "आत्मीय होमस्टे वा प्रकृतिनजिक क्याम्पसाइट पनि सहजै पत्ता लगाउनुहोस्।"},
+      {"start": 14.95, "end": 19.55, "text": "नक्सा र फिल्टरबाट यात्राअघि नै मन पर्ने बसाइँ छान्नुहोस्।"},
+      {"start": 19.95, "end": 23.35, "text": "आजै बसाइँ खोज्नुहोस्, neptrails.com।"}
+    ],
+    "en": [
+      {"start": 0.25, "end": 3.55, "text": "Where should you pause for a rest, and where should you stay tonight?"},
+      {"start": 4.15, "end": 6.65, "text": "Find peaceful resting spots and scenic chautaras along the trail."},
+      {"start": 6.80, "end": 9.30, "text": "Explore comfortable hotels and local trailside lodges."},
+      {"start": 9.45, "end": 11.95, "text": "Discover warm local homestays for authentic hospitality."},
+      {"start": 12.10, "end": 14.45, "text": "Or explore camping and campsite options close to nature."},
+      {"start": 15.00, "end": 19.45, "text": "Use maps and stay filters on NepTrails to plan your rest stops before you go."},
+      {"start": 20.05, "end": 23.30, "text": "Explore stays and rest stops today at neptrails.com."}
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "ken_burns",
+      "duration": 3.8,
+      "transition_in": 0.0,
+      "image": "assets/scenes/stays-and-rest-stops-v001/scene-01-chautara-rest.jpg",
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_x_start": -0.14,
+        "pan_x_end": 0.10,
+        "pan_y_start": 0.08,
+        "pan_y_end": -0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "बसाइँ र विश्राम",
+      "kicker_en": "STAYS & REST STOPS",
+      "kicker_y": 218,
+      "headline_y": 310,
+      "headline_size": 66,
+      "headline_lines_ne": [
+        "एकछिन कहाँ सुस्ताउने?",
+        "कहाँ बस्ने होला?"
+      ],
+      "subtitle_en": "Find Peaceful Rest Spots, Stays & Campsites",
+      "bottom_caption_y": 1656,
+      "bottom_caption_ne": "नेप्टे र नेप्टीसँग विश्रामस्थल र बसाइँ खोजौँ",
+      "bottom_caption_en": "Rest well along every trail in Nepal"
+    },
+    {
+      "id": "02-stay-grid",
+      "type": "feature_grid",
+      "duration": 10.8,
+      "transition_in": 0.45,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/stays-and-rest-stops-v001/scene-01-chautara-rest.jpg",
+      "headline_ne": "यात्रामा आरामका ४ विकल्प",
+      "subtitle_en": "4 Ways to Rest & Stay Across Nepal",
+      "nepte_note_ne": "विश्रामस्थलदेखि होमस्टे र क्याम्पसाइटसम्म",
+      "nepte_note_en": "Discover rest & stay options on neptrails.com",
+      "tiles": [
+        {
+          "badge": "०१",
+          "icon": "rest",
+          "title_lines_ne": ["विश्रामस्थल र", "चौतारा"],
+          "subtitle_en": "Scenic Rest & Tea Stops"
+        },
+        {
+          "badge": "०२",
+          "icon": "lodge",
+          "title_lines_ne": ["होटल र", "स्थानीय लज"],
+          "subtitle_en": "Hotels & Trail Lodges"
+        },
+        {
+          "badge": "०३",
+          "icon": "mountain",
+          "title_lines_ne": ["आत्मीय", "होमस्टे"],
+          "subtitle_en": "Warm Local Homestays"
+        },
+        {
+          "badge": "०४",
+          "icon": "camp",
+          "title_lines_ne": ["क्याम्पिङ र", "क्याम्पसाइट"],
+          "subtitle_en": "Camping & Campsites"
+        }
+      ],
+      "spotlights": [
+        {
+          "tile_index": 0,
+          "start": 0.35,
+          "end": 2.85,
+          "stop_badge": "OPTION 01 · REST STOPS",
+          "label_ne": "थकाइ मार्न शान्त विश्रामस्थल र चौतारा",
+          "label_en": "Find scenic pauses and resting spots along your walk"
+        },
+        {
+          "tile_index": 1,
+          "start": 2.95,
+          "end": 5.45,
+          "stop_badge": "OPTION 02 · HOTELS & LODGES",
+          "label_ne": "आरामदायी होटल र स्थानीय लज खोज्नुहोस्",
+          "label_en": "Explore hotel and trailside lodge listings"
+        },
+        {
+          "tile_index": 2,
+          "start": 5.55,
+          "end": 8.05,
+          "stop_badge": "OPTION 03 · HOMESTAYS",
+          "label_ne": "स्थानीय संस्कृति र आत्मीय होमस्टे अनुभव",
+          "label_en": "Discover welcoming community homestays"
+        },
+        {
+          "tile_index": 3,
+          "start": 8.15,
+          "end": 10.60,
+          "stop_badge": "OPTION 04 · CAMPING",
+          "label_ne": "प्रकृतिनजिक क्याम्पिङ र क्याम्पसाइट विकल्प",
+          "label_en": "Explore camping spots under the Himalayan sky"
+        }
+      ]
+    },
+    {
+      "id": "03-stay-tips",
+      "type": "ken_burns",
+      "duration": 5.2,
+      "transition_in": 0.45,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/stays-and-rest-stops-v001/scene-03-cozy-himalayan-stay.jpg",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.10,
+        "pan_x_start": 0.12,
+        "pan_x_end": -0.10,
+        "pan_y_start": -0.05,
+        "pan_y_end": 0.06
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 212,
+      "headline_size": 58,
+      "headline_lines_ne": [
+        "बसाइँ खोज्दा सहज उपाय"
+      ],
+      "subtitle_en": "Simple ways to find the right stay on NepTrails",
+      "cards_start_y": 378,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "नक्सामा ट्रेल आसपासका बसाइँ हेर्नुहोस्",
+          "subtitle_en": "See stays positioned near your chosen trail",
+          "appear_at": 0.35
+        },
+        {
+          "badge": "०२",
+          "title_ne": "बसाइँ खोज्दा फिल्टर प्रयोग गर्नुहोस्",
+          "subtitle_en": "Narrow down stays to match your trip style",
+          "appear_at": 1.45
+        },
+        {
+          "badge": "०३",
+          "title_ne": "यात्राअघि नै विकल्पबारे जानकारी लिनुहोस्",
+          "subtitle_en": "Plan your evening rest before setting out",
+          "appear_at": 2.55
+        }
+      ]
+    },
+    {
+      "id": "04-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.40,
+      "transition_kind": "crossfade",
+      "headline_ne": "मन पर्ने बसाइँ खोज्नुहोस्",
+      "subtitle_en": "Hotels, Lodges, Homestays & Campsites",
+      "cta_url": "neptrails.com",
+      "footer_ne": "आरामदायी यात्राका लागि NepTrails हेर्नुहोस्"
+    }
+  ]
+}

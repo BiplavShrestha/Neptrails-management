@@ -1,0 +1,110 @@
+{
+  "timestamp_nst": "2026-11-26T15:49:17+05:45",
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v3",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "offline_local": false,
+  "language": "ne",
+  "characters_billed_estimate": 467,
+  "duration_seconds": 36.6,
+  "output_wav": "drafts/voice/nagarjun-hike-ne-11l-v002.wav",
+  "output_sha256": "fac2789d5d34de2679dbabe30b3cdcc0597df247c8bddb3d7638070b3d88c101",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.2,
+        4.75
+      ],
+      "placed_start_seconds": 0.207,
+      "actual_duration_seconds": 4.52,
+      "tempo_adjustment": 1.219,
+      "characters": 67,
+      "text": "भोलि शुक्रबार, मंसिर ११ गते — नागार्जुनको सहज हाइकमा सँगै हिँडौँला?"
+    },
+    {
+      "index": 2,
+      "window": [
+        5.2,
+        12.1
+      ],
+      "placed_start_seconds": 5.209,
+      "actual_duration_seconds": 6.864,
+      "tempo_adjustment": 1.171,
+      "characters": 88,
+      "text": "करिब ११ किलोमिटर सहज हाइक, बिहान १० बजे NepTrails सितापाइलामा। निःशुल्क छ, १० सिट मात्र!"
+    },
+    {
+      "index": 3,
+      "window": [
+        12.7,
+        15.75
+      ],
+      "placed_start_seconds": 12.711,
+      "actual_duration_seconds": 3.005,
+      "tempo_adjustment": 1.063,
+      "characters": 46,
+      "text": "सितापाइलाबाट सुरु गरी तेर्गर गुम्बा पुग्नेछौँ,"
+    },
+    {
+      "index": 4,
+      "window": [
+        15.85,
+        19.05
+      ],
+      "placed_start_seconds": 15.996,
+      "actual_duration_seconds": 2.617,
+      "tempo_adjustment": 1.0,
+      "characters": 39,
+      "text": "इचङ्गु भ्यू टावर र नारायण मन्दिर हुँदै,"
+    },
+    {
+      "index": 5,
+      "window": [
+        19.15,
+        23.25
+      ],
+      "placed_start_seconds": 19.295,
+      "actual_duration_seconds": 3.52,
+      "tempo_adjustment": 1.0,
+      "characters": 47,
+      "text": "सोह्र सय एघार मिटरको बतासे डाँडा र सेतो गुम्बा,"
+    },
+    {
+      "index": 6,
+      "window": [
+        23.35,
+        26.05
+      ],
+      "placed_start_seconds": 23.371,
+      "actual_duration_seconds": 2.618,
+      "tempo_adjustment": 1.023,
+      "characters": 43,
+      "text": "अनि मङ्की ट्रेल हुँदै सितापाइला फर्किनेछौँ।"
+    },
+    {
+      "index": 7,
+      "window": [
+        26.4,
+        30.8
+      ],
+      "placed_start_seconds": 26.41,
+      "actual_duration_seconds": 4.358,
+      "tempo_adjustment": 1.078,
+      "characters": 62,
+      "text": "प्रकृति, गुम्बा र उपत्यकाको सुन्दर दृश्य एकै दिनमा अनुभव गरौँ।"
+    },
+    {
+      "index": 8,
+      "window": [
+        31.2,
+        36.2
+      ],
+      "placed_start_seconds": 31.2,
+      "actual_duration_seconds": 5.064,
+      "tempo_adjustment": 1.24,
+      "characters": 75,
+      "text": "निःशुल्क सहभागिता, १० सिट मात्र! इच्छुक हुनुहुन्छ भने सिधै मेसेज गर्नुहोस्।"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "duration_seconds": 21.0,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "audio_tracks": 1,
+  "video_tracks": 1,
+  "frames_decoded": 630
+}

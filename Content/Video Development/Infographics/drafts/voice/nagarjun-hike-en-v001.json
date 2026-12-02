@@ -1,0 +1,113 @@
+{
+  "timestamp_nst": "2026-11-26T14:49:26+05:45",
+  "model_repo": "hexgrad/Kokoro-82M",
+  "model_file": "kokoro-v1_0.pth",
+  "model_sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+  "voice_file": "bm_lewis.pt",
+  "voice_sha256": "b5204750dcba01029d2ac9cec17aec3b20a6d64073c579d694a23cb40effbd0e",
+  "license": "Apache-2.0",
+  "offline_local": true,
+  "speaker": "bm_lewis",
+  "language": "en",
+  "duration_seconds": 26.0,
+  "output_wav": "drafts/voice/nagarjun-hike-en-v001.wav",
+  "output_sha256": "3b341d7f4eb6d865447497d44d701bf4e5bb0f64f4f0f430344ef8c47d096219",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.2,
+        3.85
+      ],
+      "placed_start_seconds": 0.2,
+      "actual_duration_seconds": 4.102,
+      "speed": 1.28,
+      "original_text": "Tomorrow, Friday November twenty-seventh — ready for an easy hike in Nagarjun?",
+      "spoken_text": "Tomorrow, Friday November twenty-seventh, ready for an easy hike in Naa-gar-joon?"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.2,
+        8.95
+      ],
+      "placed_start_seconds": 4.2,
+      "actual_duration_seconds": 6.759,
+      "speed": 1.28,
+      "original_text": "An easy eleven-kilometer day hike, meeting at NepTrails Sitapaila at 10:00 AM. Free to join, with just ten seats!",
+      "spoken_text": "An easy eleven-kilometer day hike, meeting at Nep Trails See-tah-pie-lah at ten A M. Free to join, with just ten seats!"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.35,
+        11.65
+      ],
+      "placed_start_seconds": 9.35,
+      "actual_duration_seconds": 2.955,
+      "speed": 1.28,
+      "original_text": "Start from Sitapaila and climb to Tergar Monastery,",
+      "spoken_text": "Start from See-tah-pie-lah and climb to Ter-gar Monastery,"
+    },
+    {
+      "index": 4,
+      "window": [
+        11.75,
+        14.05
+      ],
+      "placed_start_seconds": 11.75,
+      "actual_duration_seconds": 2.873,
+      "speed": 1.28,
+      "original_text": "pass Ichangu View Tower and Ichangu Narayan Temple,",
+      "spoken_text": "pass Ee-chahn-goo View Tower and Ee-chahn-goo Nah-rah-yan Temple,"
+    },
+    {
+      "index": 5,
+      "window": [
+        14.15,
+        16.55
+      ],
+      "placed_start_seconds": 14.15,
+      "actual_duration_seconds": 3.752,
+      "speed": 1.28,
+      "original_text": "reach Batase Dada at sixteen eleven meters and White Gumba,",
+      "spoken_text": "reach Bah-tah-say Dah-dah at sixteen eleven meters and White Goom-bah,"
+    },
+    {
+      "index": 6,
+      "window": [
+        16.65,
+        18.75
+      ],
+      "placed_start_seconds": 16.665,
+      "actual_duration_seconds": 2.039,
+      "speed": 1.236,
+      "original_text": "and loop back through Monkey Trail Junction.",
+      "spoken_text": "and loop back through Monkey Trail Junction."
+    },
+    {
+      "index": 7,
+      "window": [
+        19.15,
+        22.25
+      ],
+      "placed_start_seconds": 19.15,
+      "actual_duration_seconds": 3.651,
+      "speed": 1.28,
+      "original_text": "Monasteries, pine trails, and sweeping valley views — all in one day.",
+      "spoken_text": "Monasteries, pine trails, and sweeping valley views, all in one day."
+    },
+    {
+      "index": 8,
+      "window": [
+        22.65,
+        25.85
+      ],
+      "placed_start_seconds": 22.65,
+      "actual_duration_seconds": 3.72,
+      "speed": 1.28,
+      "original_text": "Free to join, ten seats only. Save your spot at neptrails.com.",
+      "spoken_text": "Free to join, ten seats only. Save your spot at Nep Trails dot com."
+    }
+  ]
+}

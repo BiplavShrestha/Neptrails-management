@@ -1,0 +1,88 @@
+{
+  "timestamp_nst": "2026-11-26T20:34:28+05:45",
+  "model_repo": "SPRINGLab/Indic-Mio",
+  "codec_repo": "Aratako/MioCodec-25Hz-24kHz",
+  "license": "Apache-2.0 / MIT",
+  "offline_local": true,
+  "device": "cpu",
+  "language": "ne",
+  "voice": "female",
+  "reference_audio_sha256": "1b331f7ea55e3ded2ba9c0d8b69466d773bd28a375fcff2524a85ba1a0054402",
+  "emotion": "happy",
+  "seed": 42,
+  "duration_seconds": 23.6,
+  "output_wav": "drafts/voice/what-is-neptrails-ne-mio-v001.wav",
+  "output_sha256": "6e3626afabea76dff4616cd5f19d9bd933b34f6684113cde0473ce78fb3e0163",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.65
+      ],
+      "placed_start_seconds": 0.4,
+      "actual_duration_seconds": 2.24,
+      "audio_tokens": 56,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "NepTrails के हो? आउनुस् जानौँ!",
+      "spoken_text": "NepTrails के हो? आउनुस् जानौँ! <happy>"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.05,
+        9.2
+      ],
+      "placed_start_seconds": 4.058,
+      "actual_duration_seconds": 5.118,
+      "audio_tokens": 139,
+      "tempo_adjustment": 1.088,
+      "emotion": "happy",
+      "original_text": "यहाँ नेपालका ट्रेल, नक्सा, होटल, लज र होमस्टे खोज्न सकिन्छ।",
+      "spoken_text": "यहाँ नेपालका ट्रेल, नक्सा, होटल, लज र होमस्टे खोज्न सकिन्छ। <happy>"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.45,
+        14.45
+      ],
+      "placed_start_seconds": 9.456,
+      "actual_duration_seconds": 4.976,
+      "audio_tokens": 150,
+      "tempo_adjustment": 1.21,
+      "emotion": "happy",
+      "original_text": "साथै क्याम्पिङ, क्याम्पसाइट र स्थानीय अनुभवबारे पनि सहजै जान्नुहोस्।",
+      "spoken_text": "साथै क्याम्पिङ, क्याम्पसाइट र स्थानीय अनुभवबारे पनि सहजै जान्नुहोस्। <happy>"
+    },
+    {
+      "index": 4,
+      "window": [
+        14.95,
+        19.55
+      ],
+      "placed_start_seconds": 14.959,
+      "actual_duration_seconds": 4.565,
+      "audio_tokens": 124,
+      "tempo_adjustment": 1.088,
+      "emotion": "happy",
+      "original_text": "पहाडको ट्रेल होस् वा शान्त बसाइँ, सबै जानकारी एकै ठाउँमा।",
+      "spoken_text": "पहाडको ट्रेल होस् वा शान्त बसाइँ, सबै जानकारी एकै ठाउँमा। <happy>"
+    },
+    {
+      "index": 5,
+      "window": [
+        19.95,
+        23.35
+      ],
+      "placed_start_seconds": 20.01,
+      "actual_duration_seconds": 3.16,
+      "audio_tokens": 79,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "आजै खोजी सुरु गर्नुहोस्, neptrails.com।",
+      "spoken_text": "आजै खोजी सुरु गर्नुहोस्, NepTrails dot com। <happy>"
+    }
+  ]
+}

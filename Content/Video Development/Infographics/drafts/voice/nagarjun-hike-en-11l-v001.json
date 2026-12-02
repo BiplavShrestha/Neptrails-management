@@ -1,0 +1,110 @@
+{
+  "timestamp_nst": "2026-11-26T15:30:27+05:45",
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v3",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "offline_local": false,
+  "language": "en",
+  "characters_billed_estimate": 495,
+  "duration_seconds": 33.0,
+  "output_wav": "drafts/voice/nagarjun-hike-en-11l-v001.wav",
+  "output_sha256": "e8848d671dc369479c6d3f266902e5520ef0bb38cd119eaf1e34dfc36dec042f",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.2,
+        4.3
+      ],
+      "placed_start_seconds": 0.203,
+      "actual_duration_seconds": 4.09,
+      "tempo_adjustment": 1.24,
+      "characters": 65,
+      "text": "Tomorrow, Friday November 27th — join our easy Nagarjun day hike!"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.7,
+        10.85
+      ],
+      "placed_start_seconds": 4.709,
+      "actual_duration_seconds": 6.112,
+      "tempo_adjustment": 1.126,
+      "characters": 97,
+      "text": "An easy eleven-kilometer loop from NepTrails Sitapaila at 10:00 AM. Free to join, ten seats only!"
+    },
+    {
+      "index": 3,
+      "window": [
+        11.4,
+        14.3
+      ],
+      "placed_start_seconds": 11.408,
+      "actual_duration_seconds": 2.868,
+      "tempo_adjustment": 1.035,
+      "characters": 49,
+      "text": "Start at Sitapaila and climb to Tergar Monastery,"
+    },
+    {
+      "index": 4,
+      "window": [
+        14.45,
+        17.65
+      ],
+      "placed_start_seconds": 14.461,
+      "actual_duration_seconds": 3.157,
+      "tempo_adjustment": 1.129,
+      "characters": 51,
+      "text": "pass Ichangu View Tower and Ichangu Narayan Temple,"
+    },
+    {
+      "index": 5,
+      "window": [
+        17.8,
+        21.55
+      ],
+      "placed_start_seconds": 17.81,
+      "actual_duration_seconds": 3.709,
+      "tempo_adjustment": 1.13,
+      "characters": 59,
+      "text": "reach Batase Dada at sixteen eleven meters and White Gumba,"
+    },
+    {
+      "index": 6,
+      "window": [
+        21.7,
+        23.95
+      ],
+      "placed_start_seconds": 21.711,
+      "actual_duration_seconds": 2.205,
+      "tempo_adjustment": 1.0,
+      "characters": 45,
+      "text": "then loop back through Monkey Trail Junction."
+    },
+    {
+      "index": 7,
+      "window": [
+        24.35,
+        28.05
+      ],
+      "placed_start_seconds": 24.356,
+      "actual_duration_seconds": 3.675,
+      "tempo_adjustment": 1.198,
+      "characters": 65,
+      "text": "Forest trails, monasteries, and sweeping valley views in one day."
+    },
+    {
+      "index": 8,
+      "window": [
+        28.5,
+        32.6
+      ],
+      "placed_start_seconds": 28.509,
+      "actual_duration_seconds": 4.065,
+      "tempo_adjustment": 1.103,
+      "characters": 64,
+      "text": "Free to join, ten seats available. Reserve now at neptrails.com."
+    }
+  ]
+}

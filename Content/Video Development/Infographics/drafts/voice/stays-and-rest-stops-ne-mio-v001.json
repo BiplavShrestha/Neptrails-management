@@ -1,0 +1,88 @@
+{
+  "timestamp_nst": "2026-11-26T20:39:34+05:45",
+  "model_repo": "SPRINGLab/Indic-Mio",
+  "codec_repo": "Aratako/MioCodec-25Hz-24kHz",
+  "license": "Apache-2.0 / MIT",
+  "offline_local": true,
+  "device": "cpu",
+  "language": "ne",
+  "voice": "female",
+  "reference_audio_sha256": "1b331f7ea55e3ded2ba9c0d8b69466d773bd28a375fcff2524a85ba1a0054402",
+  "emotion": "happy",
+  "seed": 44,
+  "duration_seconds": 23.6,
+  "output_wav": "drafts/voice/stays-and-rest-stops-ne-mio-v001.wav",
+  "output_sha256": "a3e088cbba1f1ab03bff3b7a325115054f5acd8929cde3e2e1e25ab6879e88e6",
+  "cues": [
+    {
+      "index": 1,
+      "window": [
+        0.25,
+        3.65
+      ],
+      "placed_start_seconds": 0.4,
+      "actual_duration_seconds": 2.6,
+      "audio_tokens": 65,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "कहाँ सुस्ताउने? अनि कहाँ बस्ने होला?",
+      "spoken_text": "कहाँ सुस्ताउने? अनि कहाँ बस्ने होला? <happy>"
+    },
+    {
+      "index": 2,
+      "window": [
+        4.05,
+        9.2
+      ],
+      "placed_start_seconds": 4.056,
+      "actual_duration_seconds": 5.125,
+      "audio_tokens": 138,
+      "tempo_adjustment": 1.08,
+      "emotion": "happy",
+      "original_text": "थकाइ मार्न विश्रामस्थल, चौतारा, र आरामदायी होटल लज खोज्नुहोस्।",
+      "spoken_text": "थकाइ मार्न विश्रामस्थल, चौतारा, र आरामदायी होटल लज खोज्नुहोस्। <happy>"
+    },
+    {
+      "index": 3,
+      "window": [
+        9.45,
+        14.45
+      ],
+      "placed_start_seconds": 9.46,
+      "actual_duration_seconds": 4.96,
+      "audio_tokens": 124,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "आत्मीय होमस्टे वा प्रकृतिनजिक क्याम्पसाइट पनि सहजै पत्ता लगाउनुहोस्।",
+      "spoken_text": "आत्मीय होमस्टे वा प्रकृतिनजिक क्याम्पसाइट पनि सहजै पत्ता लगाउनुहोस्। <happy>"
+    },
+    {
+      "index": 4,
+      "window": [
+        14.95,
+        19.55
+      ],
+      "placed_start_seconds": 14.99,
+      "actual_duration_seconds": 4.44,
+      "audio_tokens": 111,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "नक्सा र फिल्टरबाट यात्राअघि नै मन पर्ने बसाइँ छान्नुहोस्।",
+      "spoken_text": "नक्सा र फिल्टरबाट यात्राअघि नै मन पर्ने बसाइँ छान्नुहोस्। <happy>"
+    },
+    {
+      "index": 5,
+      "window": [
+        19.95,
+        23.35
+      ],
+      "placed_start_seconds": 20.01,
+      "actual_duration_seconds": 3.16,
+      "audio_tokens": 79,
+      "tempo_adjustment": 1.0,
+      "emotion": "happy",
+      "original_text": "आजै बसाइँ खोज्नुहोस्, neptrails.com।",
+      "spoken_text": "आजै बसाइँ खोज्नुहोस्, NepTrails dot com। <happy>"
+    }
+  ]
+}
