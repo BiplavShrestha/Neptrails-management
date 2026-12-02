@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "source_file": "/Users/biplavshrestha_office/Downloads/neptrails-nagarjun-hike-reel.mp4",
+  "asset_sha256": "409fd4c6e26c1f04e6e54d9a0b002ba576e0e469b93f1639c346e04ca4f0278d",
+  "media_url": "https://media.neptrails.com/campaigns/nagarjun-hike-reel-20261126/409fd4c6e26c1f04e6e54d9a0b002ba576e0e469b93f1639c346e04ca4f0278d.mp4",
+  "mime_type": "video/mp4",
+  "bytes": 14370169,
+  "caption": "",
+  "mode": "shareNow",
+  "requested_by": "NepTrails user via chat",
+  "placements": [
+    {
+      "channel": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "type": "reel",
+      "caption": "",
+      "state": "published",
+      "buffer_post": {
+        "id": "6b0814bc2c607bdcad545d55",
+        "status": "sent",
+        "dueAt": "2026-11-26T11:15:08.941Z",
+        "sentAt": "2026-11-26T11:15:53.119Z",
+        "externalLink": "https://www.instagram.com/reel/DgM-Y8FzeiW/"
+      },
+      "submitted_at": "2026-11-26T11:15:19.540512+00:00"
+    },
+    {
+      "channel": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "type": "story",
+      "caption": "",
+      "state": "published",
+      "buffer_post": {
+        "id": "6b0814c890420b26177636c2",
+        "status": "sent",
+        "dueAt": "2026-11-26T11:15:20.601Z",
+        "sentAt": "2026-11-26T11:16:17.428Z",
+        "externalLink": "https://www.instagram.com/stories/neptrails_morning/4038877376690845707"
+      },
+      "submitted_at": "2026-11-26T11:15:31.043122+00:00"
+    },
+    {
+      "channel": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "type": "reel",
+      "caption": "",
+      "state": "published",
+      "buffer_post": {
+        "id": "6b0814d4bb834d5e8e9e0761",
+        "status": "sent",
+        "dueAt": "2026-11-26T11:15:32.284Z",
+        "sentAt": "2026-11-26T11:15:46.517Z",
+        "externalLink": "https://facebook.com/371729362683375_122236618088365953"
+      },
+      "submitted_at": "2026-11-26T11:15:42.628552+00:00"
+    },
+    {
+      "channel": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "type": "story",
+      "caption": "",
+      "state": "published",
+      "buffer_post": {
+        "id": "6b0814df05cbe53636401336",
+        "status": "sent",
+        "dueAt": "2026-11-26T11:15:43.646Z",
+        "sentAt": "2026-11-26T11:15:56.860Z",
+        "externalLink": "https://www.facebook.com/371729362683375"
+      },
+      "submitted_at": "2026-11-26T11:15:53.949095+00:00"
+    },
+    {
+      "channel": "tiktok",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "type": "reel",
+      "caption": "",
+      "state": "published",
+      "buffer_post": {
+        "id": "6b0814ea05cbe53636401775",
+        "status": "sent",
+        "dueAt": "2026-11-26T11:15:55.030Z",
+        "sentAt": "2026-11-26T11:17:38.473Z",
+        "externalLink": "https://tiktok.com/@neptrail/video/7712437354383871240"
+      },
+      "submitted_at": "2026-11-26T11:16:05.437357+00:00"
+    }
+  ],
+  "reconciled_at": "2026-11-26T12:29:45Z",
+  "reconciliation_source": "Buffer GraphQL post lookup by returned post ID"
+}

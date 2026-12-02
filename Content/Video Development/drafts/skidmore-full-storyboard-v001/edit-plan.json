@@ -1,0 +1,1073 @@
+{
+  "title": "How the Skidmore Killing Went Unsolved",
+  "fps": 30,
+  "frames": 2496,
+  "shots": [
+    {
+      "number": 1,
+      "start": 0,
+      "voice_end": 66,
+      "scene": "pickup",
+      "lens": [
+        1.4,
+        468.0,
+        569.0
+      ],
+      "direction": 1,
+      "title": "Cracked pickup glass",
+      "narration": "A man is shot on Main Street",
+      "action": "A bright reflection slips and reveals fractures.",
+      "camera": "Press into the glass",
+      "end": 66,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 2,
+      "start": 66,
+      "voice_end": 96,
+      "scene": "street",
+      "lens": [
+        1.05,
+        356.0,
+        630.0
+      ],
+      "direction": -1,
+      "title": "Main Street in daylight",
+      "narration": "in broad daylight.",
+      "action": "The crowd angles toward the parked pickup.",
+      "camera": "Whip out and drift sideways",
+      "end": 104,
+      "transition_frames": 4,
+      "transition": "match"
+    },
+    {
+      "number": 3,
+      "start": 104,
+      "voice_end": 161,
+      "scene": "street",
+      "lens": [
+        1.53,
+        431.0,
+        707.0
+      ],
+      "direction": 1,
+      "title": "People near the truck",
+      "narration": "Dozens of people are nearby.",
+      "action": "One bystander leans back as another turns.",
+      "camera": "Slide right across the storefront",
+      "end": 168,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 4,
+      "start": 168,
+      "voice_end": 225,
+      "scene": "passenger",
+      "lens": [
+        1.13,
+        361.0,
+        656.0
+      ],
+      "direction": -1,
+      "title": "Passenger-side window",
+      "narration": "His wife is sitting beside him.",
+      "action": "A light streak crosses the near seat and window.",
+      "camera": "Lean in from the passenger side",
+      "end": 238,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 5,
+      "start": 238,
+      "voice_end": 279,
+      "scene": "drawer",
+      "lens": [
+        1.16,
+        369.0,
+        687.0
+      ],
+      "direction": 1,
+      "title": "No charges",
+      "narration": "Nobody is charged.",
+      "action": "The drawer rests open on an unlabelled file.",
+      "camera": "Drop from the tray toward the empty space",
+      "end": 295,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 6,
+      "start": 295,
+      "voice_end": 378,
+      "scene": "calendar",
+      "lens": [
+        1.29,
+        356.0,
+        592.0
+      ],
+      "direction": -1,
+      "title": "July 10, 1981",
+      "narration": "It's July tenth, nineteen eighty-one,",
+      "action": "The calendar page settles against its backing.",
+      "camera": "Push toward the date",
+      "end": 378,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 7,
+      "start": 378,
+      "voice_end": 431,
+      "scene": "street",
+      "lens": [
+        1.02,
+        359.0,
+        636.0
+      ],
+      "direction": 1,
+      "title": "Skidmore, Missouri",
+      "narration": "in Skidmore, Missouri.",
+      "action": "The pennant moves above the people in the street.",
+      "camera": "Glide wider over Main Street",
+      "end": 438,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 8,
+      "start": 438,
+      "voice_end": 481,
+      "scene": "mcelroy",
+      "lens": [
+        1.06,
+        364.0,
+        670.0
+      ],
+      "direction": -1,
+      "title": "The man in the pickup",
+      "narration": "The man in the pickup",
+      "action": "A steady glance holds inside the cab.",
+      "camera": "Slide inward past the door frame",
+      "end": 481,
+      "transition_frames": 4,
+      "transition": "match"
+    },
+    {
+      "number": 9,
+      "start": 481,
+      "voice_end": 517,
+      "scene": "mcelroy",
+      "lens": [
+        1.48,
+        383.0,
+        482.0
+      ],
+      "direction": 1,
+      "title": "Ken Rex McElroy",
+      "narration": "is Ken Rex McElroy.",
+      "action": "The cap catches warm light above a reserved expression.",
+      "camera": "Punch in toward his eyes",
+      "end": 524,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 10,
+      "start": 524,
+      "voice_end": 558,
+      "scene": "reporter",
+      "lens": [
+        1.04,
+        348.0,
+        674.0
+      ],
+      "direction": -1,
+      "title": "After the killing",
+      "narration": "After his death,",
+      "action": "The edge of a notebook enters the light.",
+      "camera": "Sink toward the notebook",
+      "end": 558,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 11,
+      "start": 558,
+      "voice_end": 602,
+      "scene": "witness",
+      "lens": [
+        1.1,
+        345.0,
+        623.0
+      ],
+      "direction": 1,
+      "title": "Residents speak",
+      "narration": "residents tell reporters",
+      "action": "A composite witness remains tense while a second figure hangs back.",
+      "camera": "Slide slowly past the jamb",
+      "end": 602,
+      "transition_frames": 4,
+      "transition": "match"
+    },
+    {
+      "number": 12,
+      "start": 602,
+      "voice_end": 666,
+      "scene": "witness",
+      "lens": [
+        1.4,
+        304.0,
+        494.0
+      ],
+      "direction": -1,
+      "title": "Years of fear",
+      "narration": "they'd been afraid of him for years.",
+      "action": "The witness glances aside and tightens her grip.",
+      "camera": "Move closer along the light",
+      "end": 682,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 13,
+      "start": 682,
+      "voice_end": 749,
+      "scene": "grocery",
+      "lens": [
+        1.05,
+        366.0,
+        646.0
+      ],
+      "direction": 1,
+      "title": "Grocery flashback",
+      "narration": "The year before, a local grocer",
+      "action": "Dust drifts between the counter and the shelves.",
+      "camera": "Track down the aisle",
+      "end": 749,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 14,
+      "start": 749,
+      "voice_end": 786,
+      "scene": "register",
+      "lens": [
+        1.6,
+        216.0,
+        678.0
+      ],
+      "direction": -1,
+      "title": "The grocer survives",
+      "narration": "survives a shooting.",
+      "action": "Sunlight skims the empty counter and register.",
+      "camera": "Bend toward the register",
+      "end": 793,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 15,
+      "start": 793,
+      "voice_end": 850,
+      "scene": "conviction",
+      "lens": [
+        1.28,
+        369.0,
+        801.0
+      ],
+      "direction": 1,
+      "title": "Conviction",
+      "narration": "A jury convicts McElroy.",
+      "action": "A docket insert settles and exposes the conviction label.",
+      "camera": "Push toward the label",
+      "end": 860,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 16,
+      "start": 860,
+      "voice_end": 942,
+      "scene": "bond",
+      "lens": [
+        1.2,
+        360.0,
+        768.0
+      ],
+      "direction": -1,
+      "title": "Release on bond",
+      "narration": "But he's released on bond pending appeal,",
+      "action": "The corner of the bond paperwork slides into light.",
+      "camera": "Drift across the folder",
+      "end": 942,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 17,
+      "start": 942,
+      "voice_end": 997,
+      "scene": "street",
+      "lens": [
+        1.23,
+        260.0,
+        778.0
+      ],
+      "direction": 1,
+      "title": "Back in town",
+      "narration": "and he comes back to town.",
+      "action": "Two bystanders turn near the pickup.",
+      "camera": "Skim along the side of the truck",
+      "end": 1013,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 18,
+      "start": 1013,
+      "voice_end": 1108,
+      "scene": "calendar",
+      "lens": [
+        1.05,
+        360.0,
+        647.0
+      ],
+      "direction": -1,
+      "title": "The morning hearing",
+      "narration": "There's a hearing set for the morning of July tenth",
+      "action": "Light crosses the July date on the pinned calendar.",
+      "camera": "Walk in toward the date",
+      "end": 1108,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 19,
+      "start": 1108,
+      "voice_end": 1183,
+      "scene": "hearing",
+      "lens": [
+        1.1,
+        360.0,
+        651.0
+      ],
+      "direction": 1,
+      "title": "The bond question",
+      "narration": "to decide whether he violated his bond.",
+      "action": "Two indistinct observers shift near the benches.",
+      "camera": "Track past the rail",
+      "end": 1190,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 20,
+      "start": 1190,
+      "voice_end": 1240,
+      "scene": "postponed",
+      "lens": [
+        1.22,
+        360.0,
+        644.0
+      ],
+      "direction": -1,
+      "title": "Hearing postponed",
+      "narration": "The hearing is postponed.",
+      "action": "The calendar page bears an illustrative red stamp.",
+      "camera": "Punch toward the stamp",
+      "end": 1252,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 21,
+      "start": 1252,
+      "voice_end": 1324,
+      "scene": "cab",
+      "lens": [
+        1.12,
+        359.0,
+        631.0
+      ],
+      "direction": 1,
+      "title": "Later that day",
+      "narration": "Later that day, McElroy is killed.",
+      "action": "McElroy is slumped, and reflected light passes across the cab.",
+      "camera": "Glide closer through the window shadow",
+      "end": 1340,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 22,
+      "start": 1340,
+      "voice_end": 1402,
+      "scene": "passenger",
+      "lens": [
+        1.43,
+        469.0,
+        526.0
+      ],
+      "direction": -1,
+      "title": "Her account",
+      "narration": "His wife says she saw who fired.",
+      "action": "Reflected daylight crosses the passenger-side glass.",
+      "camera": "Drift back toward the window",
+      "end": 1409,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 23,
+      "start": 1409,
+      "voice_end": 1458,
+      "scene": "reporter",
+      "lens": [
+        1.43,
+        229.0,
+        817.0
+      ],
+      "direction": 1,
+      "title": "The attorney's account",
+      "narration": "According to her lawyer,",
+      "action": "Unattributed notes lie beside a pencil.",
+      "camera": "Pan down into the foreground",
+      "end": 1458,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 24,
+      "start": 1458,
+      "voice_end": 1524,
+      "scene": "jury",
+      "lens": [
+        1.06,
+        360.0,
+        649.0
+      ],
+      "direction": -1,
+      "title": "County grand jury",
+      "narration": "she gives a name to both county",
+      "action": "Folders sit at separate places around the empty table.",
+      "camera": "Move past the near chair",
+      "end": 1524,
+      "transition_frames": 4,
+      "transition": "match"
+    },
+    {
+      "number": 25,
+      "start": 1524,
+      "voice_end": 1570,
+      "scene": "jury",
+      "lens": [
+        1.4,
+        493.0,
+        581.0
+      ],
+      "direction": 1,
+      "title": "Federal grand jury",
+      "narration": "and federal grand juries.",
+      "action": "One folder edge catches another sliver of light.",
+      "camera": "Arc along the far edge of the table",
+      "end": 1583,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 26,
+      "start": 1583,
+      "voice_end": 1681,
+      "scene": "drawer",
+      "lens": [
+        1.14,
+        388.0,
+        753.0
+      ],
+      "direction": -1,
+      "title": "No indictment",
+      "narration": "The county grand jury returns no indictment.",
+      "action": "Light reaches the lip of the open filing drawer.",
+      "camera": "Dip toward the empty file",
+      "end": 1688,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 27,
+      "start": 1688,
+      "voice_end": 1785,
+      "scene": "redacted",
+      "lens": [
+        1.24,
+        357.0,
+        714.0
+      ],
+      "direction": 1,
+      "title": "Federal lead",
+      "narration": "Federal investigators identify a suspect,",
+      "action": "A line is obscured on the illustrative page.",
+      "camera": "Push toward the redaction",
+      "end": 1785,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 28,
+      "start": 1785,
+      "voice_end": 1888,
+      "scene": "inquiry",
+      "lens": [
+        1.11,
+        358.0,
+        786.0
+      ],
+      "direction": -1,
+      "title": "Federal inquiry ends",
+      "narration": "but their inquiry ends without an indictment, too.",
+      "action": "The folder passes out of the brightest strip of light.",
+      "camera": "Ease across the federal file",
+      "end": 1904,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 29,
+      "start": 1904,
+      "voice_end": 2008,
+      "scene": "drawer",
+      "lens": [
+        1.43,
+        398.0,
+        779.0
+      ],
+      "direction": 1,
+      "title": "County decision",
+      "narration": "The county prosecutor says he won't file charges.",
+      "action": "The label space is visible on an otherwise blank folder.",
+      "camera": "Slide along the drawer rails",
+      "end": 2015,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 30,
+      "start": 2015,
+      "voice_end": 2109,
+      "scene": "letter",
+      "lens": [
+        1.06,
+        360.0,
+        650.0
+      ],
+      "direction": -1,
+      "title": "A letter to the state",
+      "narration": "McElroy's wife writes to Missouri's attorney general",
+      "action": "The lamp pools over an illustrated version of the request.",
+      "camera": "Lower toward the writing desk",
+      "end": 2109,
+      "transition_frames": 4,
+      "transition": "match"
+    },
+    {
+      "number": 31,
+      "start": 2109,
+      "voice_end": 2188,
+      "scene": "letter",
+      "lens": [
+        1.4,
+        489.0,
+        884.0
+      ],
+      "direction": 1,
+      "title": "Another investigation",
+      "narration": "and asks the state to investigate again.",
+      "action": "The envelope shows the intended office as it settles.",
+      "camera": "Drift toward the envelope",
+      "end": 2204,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 32,
+      "start": 2204,
+      "voice_end": 2233,
+      "scene": "archive",
+      "lens": [
+        1.47,
+        360.0,
+        590.0
+      ],
+      "direction": -1,
+      "title": "The date we know",
+      "narration": "We know the day.",
+      "action": "The old date is held in a warm strip of light.",
+      "camera": "Push gently into the case file",
+      "end": 2245,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 33,
+      "start": 2245,
+      "voice_end": 2280,
+      "scene": "street_empty",
+      "lens": [
+        1.05,
+        360.0,
+        640.0
+      ],
+      "direction": 1,
+      "title": "The street we know",
+      "narration": "We know the street.",
+      "action": "Natural light remains on the empty street.",
+      "camera": "Pan toward the storefront",
+      "end": 2287,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 34,
+      "start": 2287,
+      "voice_end": 2337,
+      "scene": "mcelroy",
+      "lens": [
+        1.29,
+        376.0,
+        531.0
+      ],
+      "direction": -1,
+      "title": "The man we know",
+      "narration": "We know who was in the pickup.",
+      "action": "The pickup window frames a brief flashback to McElroy.",
+      "camera": "Glide back through the edge of glass",
+      "end": 2344,
+      "transition_frames": 5,
+      "transition": "zoom"
+    },
+    {
+      "number": 35,
+      "start": 2344,
+      "voice_end": 2387,
+      "scene": "archive",
+      "lens": [
+        1.25,
+        387.0,
+        801.0
+      ],
+      "direction": 1,
+      "title": "The missing answer",
+      "narration": "What we still don't know",
+      "action": "The words CASE UNSOLVED settle into view.",
+      "camera": "Slide down the file",
+      "end": 2387,
+      "transition_frames": 5,
+      "transition": "x"
+    },
+    {
+      "number": 36,
+      "start": 2387,
+      "voice_end": 2445,
+      "scene": "street_empty",
+      "lens": [
+        1.17,
+        368.0,
+        680.0
+      ],
+      "direction": -1,
+      "title": "Who killed McElroy?",
+      "narration": "is who killed Ken Rex McElroy.",
+      "action": "A strip of daylight remains across the vacant roadway.",
+      "camera": "Slow outward drift into the final hold",
+      "end": 2496,
+      "transition_frames": 0,
+      "transition": "hold"
+    }
+  ],
+  "captions": [
+    {
+      "start": 9,
+      "end": 32,
+      "text": "A man is"
+    },
+    {
+      "start": 32,
+      "end": 56,
+      "text": "shot on Main"
+    },
+    {
+      "start": 56,
+      "end": 73,
+      "text": "Street in"
+    },
+    {
+      "start": 73,
+      "end": 104,
+      "text": "broad daylight."
+    },
+    {
+      "start": 104,
+      "end": 137,
+      "text": "Dozens of people"
+    },
+    {
+      "start": 137,
+      "end": 168,
+      "text": "are nearby."
+    },
+    {
+      "start": 168,
+      "end": 192,
+      "text": "His wife is"
+    },
+    {
+      "start": 192,
+      "end": 238,
+      "text": "sitting beside him."
+    },
+    {
+      "start": 238,
+      "end": 295,
+      "text": "Nobody is charged."
+    },
+    {
+      "start": 295,
+      "end": 333,
+      "text": "It's July tenth,"
+    },
+    {
+      "start": 333,
+      "end": 378,
+      "text": "nineteen eighty-one,"
+    },
+    {
+      "start": 378,
+      "end": 411,
+      "text": "in Skidmore,"
+    },
+    {
+      "start": 411,
+      "end": 438,
+      "text": "Missouri."
+    },
+    {
+      "start": 438,
+      "end": 461,
+      "text": "The man in"
+    },
+    {
+      "start": 461,
+      "end": 488,
+      "text": "the pickup is"
+    },
+    {
+      "start": 488,
+      "end": 524,
+      "text": "Ken Rex McElroy."
+    },
+    {
+      "start": 524,
+      "end": 558,
+      "text": "After his death,"
+    },
+    {
+      "start": 558,
+      "end": 602,
+      "text": "residents tell reporters"
+    },
+    {
+      "start": 602,
+      "end": 633,
+      "text": "they'd been afraid"
+    },
+    {
+      "start": 633,
+      "end": 649,
+      "text": "of him"
+    },
+    {
+      "start": 649,
+      "end": 682,
+      "text": "for years."
+    },
+    {
+      "start": 682,
+      "end": 718,
+      "text": "The year before,"
+    },
+    {
+      "start": 718,
+      "end": 749,
+      "text": "a local grocer"
+    },
+    {
+      "start": 749,
+      "end": 793,
+      "text": "survives a shooting."
+    },
+    {
+      "start": 793,
+      "end": 816,
+      "text": "A jury"
+    },
+    {
+      "start": 816,
+      "end": 860,
+      "text": "convicts McElroy."
+    },
+    {
+      "start": 860,
+      "end": 895,
+      "text": "But he's released"
+    },
+    {
+      "start": 895,
+      "end": 925,
+      "text": "on bond pending"
+    },
+    {
+      "start": 925,
+      "end": 958,
+      "text": "appeal, and he"
+    },
+    {
+      "start": 958,
+      "end": 980,
+      "text": "comes back"
+    },
+    {
+      "start": 980,
+      "end": 1013,
+      "text": "to town."
+    },
+    {
+      "start": 1013,
+      "end": 1045,
+      "text": "There's a hearing"
+    },
+    {
+      "start": 1045,
+      "end": 1068,
+      "text": "set for the"
+    },
+    {
+      "start": 1068,
+      "end": 1099,
+      "text": "morning of July"
+    },
+    {
+      "start": 1099,
+      "end": 1130,
+      "text": "tenth to decide"
+    },
+    {
+      "start": 1130,
+      "end": 1167,
+      "text": "whether he violated"
+    },
+    {
+      "start": 1167,
+      "end": 1190,
+      "text": "his bond."
+    },
+    {
+      "start": 1190,
+      "end": 1213,
+      "text": "The hearing"
+    },
+    {
+      "start": 1213,
+      "end": 1252,
+      "text": "is postponed."
+    },
+    {
+      "start": 1252,
+      "end": 1287,
+      "text": "Later that day,"
+    },
+    {
+      "start": 1287,
+      "end": 1340,
+      "text": "McElroy is killed."
+    },
+    {
+      "start": 1340,
+      "end": 1367,
+      "text": "His wife says"
+    },
+    {
+      "start": 1367,
+      "end": 1383,
+      "text": "she saw"
+    },
+    {
+      "start": 1383,
+      "end": 1409,
+      "text": "who fired."
+    },
+    {
+      "start": 1409,
+      "end": 1442,
+      "text": "According to her"
+    },
+    {
+      "start": 1442,
+      "end": 1478,
+      "text": "lawyer, she gives"
+    },
+    {
+      "start": 1478,
+      "end": 1503,
+      "text": "a name to"
+    },
+    {
+      "start": 1503,
+      "end": 1532,
+      "text": "both county and"
+    },
+    {
+      "start": 1532,
+      "end": 1583,
+      "text": "federal grand juries."
+    },
+    {
+      "start": 1583,
+      "end": 1619,
+      "text": "The county grand"
+    },
+    {
+      "start": 1619,
+      "end": 1650,
+      "text": "jury returns"
+    },
+    {
+      "start": 1650,
+      "end": 1688,
+      "text": "no indictment."
+    },
+    {
+      "start": 1688,
+      "end": 1736,
+      "text": "Federal investigators"
+    },
+    {
+      "start": 1736,
+      "end": 1785,
+      "text": "identify a suspect,"
+    },
+    {
+      "start": 1785,
+      "end": 1822,
+      "text": "but their inquiry"
+    },
+    {
+      "start": 1822,
+      "end": 1855,
+      "text": "ends without an"
+    },
+    {
+      "start": 1855,
+      "end": 1904,
+      "text": "indictment, too."
+    },
+    {
+      "start": 1904,
+      "end": 1952,
+      "text": "The county prosecutor"
+    },
+    {
+      "start": 1952,
+      "end": 1979,
+      "text": "says he won't"
+    },
+    {
+      "start": 1979,
+      "end": 2015,
+      "text": "file charges."
+    },
+    {
+      "start": 2015,
+      "end": 2052,
+      "text": "McElroy's wife writes"
+    },
+    {
+      "start": 2052,
+      "end": 2093,
+      "text": "to Missouri's attorney"
+    },
+    {
+      "start": 2093,
+      "end": 2125,
+      "text": "general and asks"
+    },
+    {
+      "start": 2125,
+      "end": 2152,
+      "text": "the state to"
+    },
+    {
+      "start": 2152,
+      "end": 2204,
+      "text": "investigate again."
+    },
+    {
+      "start": 2204,
+      "end": 2219,
+      "text": "We know"
+    },
+    {
+      "start": 2219,
+      "end": 2245,
+      "text": "the day."
+    },
+    {
+      "start": 2245,
+      "end": 2262,
+      "text": "We know"
+    },
+    {
+      "start": 2262,
+      "end": 2287,
+      "text": "the street."
+    },
+    {
+      "start": 2287,
+      "end": 2307,
+      "text": "We know who"
+    },
+    {
+      "start": 2307,
+      "end": 2320,
+      "text": "was in"
+    },
+    {
+      "start": 2320,
+      "end": 2344,
+      "text": "the pickup."
+    },
+    {
+      "start": 2344,
+      "end": 2369,
+      "text": "What we still"
+    },
+    {
+      "start": 2369,
+      "end": 2394,
+      "text": "don't know is"
+    },
+    {
+      "start": 2394,
+      "end": 2423,
+      "text": "who killed Ken"
+    },
+    {
+      "start": 2423,
+      "end": 2465,
+      "text": "Rex McElroy."
+    }
+  ]
+}
