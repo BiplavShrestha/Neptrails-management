@@ -1,0 +1,144 @@
+{
+  "fps": 30,
+  "frames": 2496,
+  "sentences": [
+    {
+      "paragraph": 0,
+      "text": "A man is shot on Main Street in broad daylight.",
+      "start": 0.31,
+      "end": 3.2136875
+    },
+    {
+      "paragraph": 0,
+      "text": "Dozens of people are nearby.",
+      "start": 3.4536875,
+      "end": 5.3522083333333335
+    },
+    {
+      "paragraph": 0,
+      "text": "His wife is sitting beside him.",
+      "start": 5.592208333333334,
+      "end": 7.487979166666666
+    },
+    {
+      "paragraph": 0,
+      "text": "Nobody is charged.",
+      "start": 7.917979166666667,
+      "end": 9.291020833333333
+    },
+    {
+      "paragraph": 1,
+      "text": "It's July tenth, nineteen eighty-one, in Skidmore, Missouri.",
+      "start": 9.821020833333334,
+      "end": 14.367020833333333
+    },
+    {
+      "paragraph": 1,
+      "text": "The man in the pickup is Ken Rex McElroy.",
+      "start": 14.607020833333333,
+      "end": 17.234041666666666
+    },
+    {
+      "paragraph": 1,
+      "text": "After his death, residents tell reporters they'd been afraid of him for years.",
+      "start": 17.47404166666667,
+      "end": 22.205604166666667
+    },
+    {
+      "paragraph": 2,
+      "text": "The year before, a local grocer survives a shooting.",
+      "start": 22.73560416666667,
+      "end": 26.206708333333335
+    },
+    {
+      "paragraph": 2,
+      "text": "A jury convicts McElroy.",
+      "start": 26.446708333333333,
+      "end": 28.32275
+    },
+    {
+      "paragraph": 2,
+      "text": "But he's released on bond pending appeal, and he comes back to town.",
+      "start": 28.66275,
+      "end": 33.22795833333333
+    },
+    {
+      "paragraph": 3,
+      "text": "There's a hearing set for the morning of July tenth to decide whether he violated his bond.",
+      "start": 33.757958333333335,
+      "end": 39.4264375
+    },
+    {
+      "paragraph": 3,
+      "text": "The hearing is postponed.",
+      "start": 39.6664375,
+      "end": 41.33383333333333
+    },
+    {
+      "paragraph": 3,
+      "text": "Later that day, McElroy is killed.",
+      "start": 41.73383333333334,
+      "end": 44.1236875
+    },
+    {
+      "paragraph": 4,
+      "text": "His wife says she saw who fired.",
+      "start": 44.6536875,
+      "end": 46.74191666666667
+    },
+    {
+      "paragraph": 4,
+      "text": "According to her lawyer, she gives a name to both county and federal grand juries.",
+      "start": 46.98191666666666,
+      "end": 52.32510416666667
+    },
+    {
+      "paragraph": 4,
+      "text": "The county grand jury returns no indictment.",
+      "start": 52.775104166666665,
+      "end": 56.023
+    },
+    {
+      "paragraph": 4,
+      "text": "Federal investigators identify a suspect, but their inquiry ends without an indictment, too.",
+      "start": 56.263,
+      "end": 62.925916666666666
+    },
+    {
+      "paragraph": 5,
+      "text": "The county prosecutor says he won't file charges.",
+      "start": 63.45591666666667,
+      "end": 66.93002083333333
+    },
+    {
+      "paragraph": 5,
+      "text": "McElroy's wife writes to Missouri's attorney general and asks the state to investigate again.",
+      "start": 67.17002083333334,
+      "end": 72.9341875
+    },
+    {
+      "paragraph": 6,
+      "text": "We know the day.",
+      "start": 73.4641875,
+      "end": 74.44347916666666
+    },
+    {
+      "paragraph": 6,
+      "text": "We know the street.",
+      "start": 74.83347916666666,
+      "end": 76.008
+    },
+    {
+      "paragraph": 6,
+      "text": "We know who was in the pickup.",
+      "start": 76.248,
+      "end": 77.89685416666667
+    },
+    {
+      "paragraph": 6,
+      "text": "What we still don't know is who killed Ken Rex McElroy.",
+      "start": 78.13685416666667,
+      "end": 81.49514583333334
+    }
+  ]
+}
