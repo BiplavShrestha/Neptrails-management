@@ -1,0 +1,199 @@
+{
+  "brief": {
+    "place": "Nagarjun",
+    "date_label": "28 September 2026",
+    "hook": "From first light to the forest",
+    "geopackage": "Geopackage/NSS256.gpkg",
+    "track_layer": "2026-09-28_redmi13_raw__tracks",
+    "track_fid": 1,
+    "waypoint_layer": "2026-09-28_redmi13_fm",
+    "stops": [
+      {
+        "fid": 13,
+        "title": "Halchok Dada",
+        "caption": "First light over Kathmandu Valley"
+      },
+      {
+        "fid": 17,
+        "title": "The stone steps",
+        "caption": "Climbing between stone walls"
+      },
+      {
+        "fid": 37,
+        "title": "Aadeswore Temple",
+        "caption": "Gold and red in the temple courtyard"
+      },
+      {
+        "fid": 23,
+        "waypoint_layer": "2026-09-28_nord_fm",
+        "title": "A stream by the trail",
+        "caption": "Water passes under the path"
+      },
+      {
+        "fid": 27,
+        "waypoint_layer": "2026-09-28_nord_fm",
+        "title": "Mist on the trail",
+        "caption": "A narrow path between green slopes",
+        "opening_photo": true
+      },
+      {
+        "fid": 39,
+        "waypoint_layer": "2026-09-28_nord_fm",
+        "title": "Sun breaks through",
+        "caption": "Light returns to the tree-lined road"
+      }
+    ],
+    "photo_led": true,
+    "display_font": "georgia.ttf"
+  },
+  "stats": {
+    "geometry_sha256": "6711b02215e8098be720a0584db39e564bfbe5942b4563dc047f6775b274d008",
+    "points": 966,
+    "segments": 1,
+    "geometry_distance_m": 10439.56,
+    "tracker_distance_m": 10433.77,
+    "recorded_duration_s": 16968.671,
+    "start_nepal": "2026-09-28T05:00:44+05:45",
+    "highest_gps_altitude_m": 1527.2
+  },
+  "photo_waypoints": [
+    {
+      "fid": 13,
+      "title": "Halchok Dada",
+      "caption": "First light over Kathmandu Valley",
+      "waypoint_layer": "2026-09-28_redmi13_fm",
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/redmi13/Image034.jpg",
+      "time": "2026/09/27 23:55:41+00",
+      "source_title": "K",
+      "source_note": "view point from halchok dada , clear view of swoyambhu and Kathmandu valley",
+      "index": 118,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 17,
+      "title": "The stone steps",
+      "caption": "Climbing between stone walls",
+      "waypoint_layer": "2026-09-28_redmi13_fm",
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/redmi13/Image041.jpg",
+      "time": "2026/09/28 00:09:37+00",
+      "source_title": null,
+      "source_note": "",
+      "index": 136,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 37,
+      "title": "Aadeswore Temple",
+      "caption": "Gold and red in the temple courtyard",
+      "waypoint_layer": "2026-09-28_redmi13_fm",
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/redmi13/Image096.jpg",
+      "time": "2026/09/28 01:10:11+00",
+      "source_title": "AADESWORE",
+      "source_note": "",
+      "index": 289,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 23,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "A stream by the trail",
+      "caption": "Water passes under the path",
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/nord/Image067.jpg",
+      "time": "2026/09/28 01:39:28+00",
+      "source_title": "poi stream 1",
+      "source_note": "",
+      "index": 385,
+      "offset_m": 2.6
+    },
+    {
+      "fid": 27,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "Mist on the trail",
+      "caption": "A narrow path between green slopes",
+      "opening_photo": true,
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/nord/Image076.jpg",
+      "time": "2026/09/28 01:55:15+00",
+      "source_title": null,
+      "source_note": null,
+      "index": 463,
+      "offset_m": 2.7
+    },
+    {
+      "fid": 39,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "Sun breaks through",
+      "caption": "Light returns to the tree-lined road",
+      "photo_slot": 0,
+      "photo": "Photos/2026-09-28/nord/Image102.jpg",
+      "time": "2026/09/28 02:46:50+00",
+      "source_title": null,
+      "source_note": null,
+      "index": 704,
+      "offset_m": 7.1
+    }
+  ],
+  "photo_stops": [
+    {
+      "waypoint_fid": 13,
+      "route_index": 118,
+      "pause_first_frame": 107,
+      "photo_first_frame": 126,
+      "photo_hold_frames": 53,
+      "resume_frame": 198
+    },
+    {
+      "waypoint_fid": 17,
+      "route_index": 136,
+      "pause_first_frame": 218,
+      "photo_first_frame": 237,
+      "photo_hold_frames": 53,
+      "resume_frame": 309
+    },
+    {
+      "waypoint_fid": 37,
+      "route_index": 289,
+      "pause_first_frame": 349,
+      "photo_first_frame": 368,
+      "photo_hold_frames": 53,
+      "resume_frame": 440
+    },
+    {
+      "waypoint_fid": 23,
+      "route_index": 385,
+      "pause_first_frame": 471,
+      "photo_first_frame": 490,
+      "photo_hold_frames": 53,
+      "resume_frame": 562
+    },
+    {
+      "waypoint_fid": 27,
+      "route_index": 463,
+      "pause_first_frame": 591,
+      "photo_first_frame": 610,
+      "photo_hold_frames": 53,
+      "resume_frame": 682
+    },
+    {
+      "waypoint_fid": 39,
+      "route_index": 704,
+      "pause_first_frame": 735,
+      "photo_first_frame": 754,
+      "photo_hold_frames": 53,
+      "resume_frame": 826
+    }
+  ],
+  "render": {
+    "duration_seconds": 36.4,
+    "frames": 1092,
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30
+  }
+}

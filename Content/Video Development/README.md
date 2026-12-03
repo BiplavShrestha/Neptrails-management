@@ -14,6 +14,9 @@ The earlier [30-second introduction script](scripts/01-meet-nepte-and-nepti.md) 
 
 ## Folder guide
 
+- [Daily Trail Video Development](<Daily Trail Video Development/README.md>) turns recorded hikes and real trip photos into review-ready vertical reels.
+- [Infographics](Infographics/README.md) contains the motion-infographics studio.
+
 ```text
 Video Development/
 ├── README.md

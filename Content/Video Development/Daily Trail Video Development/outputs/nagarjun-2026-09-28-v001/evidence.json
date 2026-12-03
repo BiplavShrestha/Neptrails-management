@@ -1,0 +1,91 @@
+{
+  "brief": {
+    "place": "Nagarjun",
+    "date_label": "28 September 2026",
+    "hook": "From first light to forest steps",
+    "hook_index": 1,
+    "geopackage": "Geopackage/NSS256.gpkg",
+    "track_layer": "2026-09-28_redmi13_raw__tracks",
+    "track_fid": 1,
+    "waypoint_layer": "2026-09-28_redmi13_fm",
+    "stops": [
+      {
+        "fid": 13,
+        "title": "First light",
+        "caption": "The city comes into view"
+      },
+      {
+        "fid": 17,
+        "title": "Up the stone steps",
+        "caption": "Green on both sides of the trail"
+      },
+      {
+        "fid": 30,
+        "title": "Into the trees",
+        "caption": "Stone and roots underfoot"
+      },
+      {
+        "fid": 37,
+        "title": "A temple stop",
+        "caption": "One last look from the walk"
+      }
+    ]
+  },
+  "stats": {
+    "geometry_sha256": "6711b02215e8098be720a0584db39e564bfbe5942b4563dc047f6775b274d008",
+    "points": 966,
+    "segments": 1,
+    "geometry_distance_m": 10439.56,
+    "tracker_distance_m": 10433.77,
+    "recorded_duration_s": 16968.671,
+    "start_nepal": "2026-09-28T05:00:44+05:45",
+    "highest_gps_altitude_m": 1527.2
+  },
+  "photo_waypoints": [
+    {
+      "fid": 13,
+      "title": "First light",
+      "caption": "The city comes into view",
+      "photo": "Photos/2026-09-28/redmi13/Image034.jpg",
+      "time": "2026/09/27 23:55:41+00",
+      "index": 118,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 17,
+      "title": "Up the stone steps",
+      "caption": "Green on both sides of the trail",
+      "photo": "Photos/2026-09-28/redmi13/Image041.jpg",
+      "time": "2026/09/28 00:09:37+00",
+      "index": 136,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 30,
+      "title": "Into the trees",
+      "caption": "Stone and roots underfoot",
+      "photo": "Photos/2026-09-28/redmi13/Image074.jpg",
+      "time": "2026/09/28 00:41:56+00",
+      "index": 212,
+      "offset_m": 0.0
+    },
+    {
+      "fid": 37,
+      "title": "A temple stop",
+      "caption": "One last look from the walk",
+      "photo": "Photos/2026-09-28/redmi13/Image096.jpg",
+      "time": "2026/09/28 01:10:11+00",
+      "index": 289,
+      "offset_m": 0.0
+    }
+  ],
+  "render": {
+    "duration_seconds": 29,
+    "frames": 870,
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30
+  }
+}

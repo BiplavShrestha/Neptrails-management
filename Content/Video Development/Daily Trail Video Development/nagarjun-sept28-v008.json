@@ -1,0 +1,66 @@
+{
+  "place": "Nagarjun",
+  "date_label": "28 September 2026",
+  "hook": "From first light to the forest",
+  "geopackage": "Geopackage/NSS256.gpkg",
+  "track_layer": "2026-09-28_redmi13_raw__tracks",
+  "track_fid": 1,
+  "waypoint_layer": "2026-09-28_redmi13_fm",
+  "stops": [
+    {
+      "fid": 13,
+      "title": "Halchok Dada",
+      "caption": "First light over Kathmandu Valley"
+    },
+    {
+      "fid": 17,
+      "title": "The stone steps",
+      "caption": "Climbing between stone walls"
+    },
+    {
+      "fid": 37,
+      "title": "Aadeswore Temple",
+      "caption": "Gold and red in the temple courtyard"
+    },
+    {
+      "fid": 23,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "A stream by the trail",
+      "caption": "Water passes under the path"
+    },
+    {
+      "fid": 27,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "Mist on the trail",
+      "caption": "A narrow path between green slopes",
+      "opening_photo": true
+    },
+    {
+      "fid": 39,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "title": "Sun breaks through",
+      "caption": "Light returns to the tree-lined road"
+    }
+  ],
+  "photo_led": true,
+  "display_font": "georgia.ttf",
+  "satellite_basemap": "assets/ui/nagarjun-satellite-v005",
+  "closing_photos": [
+    {
+      "fid": 17,
+      "crop_center": [
+        0.49,
+        0.46
+      ]
+    },
+    {
+      "fid": 27,
+      "waypoint_layer": "2026-09-28_nord_fm",
+      "crop_center": [
+        0.5,
+        0.59
+      ]
+    }
+  ],
+  "route_hiker": "assets/neptrails-logo-hiker-selected.png"
+}

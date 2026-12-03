@@ -1,0 +1,95 @@
+{
+  "2026-09-29": {
+    "title": "Morning in the woods",
+    "opening_index": 1,
+    "photos": [
+      {
+        "file": "Photos/2026-09-29/nord/Image005.jpg",
+        "title": "Before daylight",
+        "caption": "Purple lights trace the roofline"
+      },
+      {
+        "file": "Photos/2026-09-29/nord/Image025.jpg",
+        "title": "Into the woods",
+        "caption": "A reddish path between tall trees"
+      },
+      {
+        "file": "Photos/2026-09-29/nord/Image033.jpg",
+        "title": "Beside the rock",
+        "caption": "Stone and red railings"
+      },
+      {
+        "file": "Photos/2026-09-29/nord/Image061.jpg",
+        "title": "Mist over the hillside",
+        "caption": "Buildings show through the cloud"
+      },
+      {
+        "file": "Photos/2026-09-29/nord/Image094.jpg",
+        "title": "A break in the clouds",
+        "caption": "Sunlight reaches the green hillside"
+      }
+    ]
+  },
+  "2026-09-30": {
+    "title": "From steps to forest",
+    "opening_index": 3,
+    "photos": [
+      {
+        "file": "Photos/2026-09-30/nord/Image029.jpg",
+        "title": "A painted entrance",
+        "caption": "A patterned gate in early light"
+      },
+      {
+        "file": "Photos/2026-09-30/nord/Image051.jpg",
+        "title": "The hillside opens",
+        "caption": "A narrow path crosses the green slope"
+      },
+      {
+        "file": "Photos/2026-09-30/nord/Image069.jpg",
+        "title": "Up the steps",
+        "caption": "Yellow rails lead into the trees"
+      },
+      {
+        "file": "Photos/2026-09-30/nord/Image075.jpg",
+        "title": "A path in the woods",
+        "caption": "The trail bends between tall trunks"
+      },
+      {
+        "file": "Photos/2026-09-30/nord/Image104.jpg",
+        "title": "Stone steps again",
+        "caption": "Green banks frame the climb"
+      }
+    ]
+  },
+  "2026-10-01": {
+    "title": "From trail to terraces",
+    "opening_index": 4,
+    "photos": [
+      {
+        "file": "Photos/2026-10-01/nord/Image005.jpg",
+        "title": "Steps before sunrise",
+        "caption": "A lamp lights the climb"
+      },
+      {
+        "file": "Photos/2026-10-01/nord/Image040.jpg",
+        "title": "A yellow doorway",
+        "caption": "Colour among the trees"
+      },
+      {
+        "file": "Photos/2026-10-01/nord/Image051.jpg",
+        "title": "Light through the trees",
+        "caption": "Sun filters into the woods"
+      },
+      {
+        "file": "Photos/2026-10-01/nord/Image086.jpg",
+        "title": "At the field edge",
+        "caption": "Rows of green stretch to the hillside"
+      },
+      {
+        "file": "Photos/2026-10-01/nord/Image134.jpg",
+        "title": "A red temple tower",
+        "caption": "A bright tower against the sky"
+      }
+    ]
+  }
+}

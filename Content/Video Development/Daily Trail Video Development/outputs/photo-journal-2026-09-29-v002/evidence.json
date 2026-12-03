@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-29",
+  "title": "Morning in the woods",
+  "photo_stops": [
+    {
+      "file": "Photos/2026-09-29/nord/Image005.jpg",
+      "title": "Before daylight",
+      "caption": "Purple lights trace the roofline",
+      "timestamp": "2026-09-29T05:27:53",
+      "coordinate": [
+        85.27082822222222,
+        27.72266197222222
+      ]
+    },
+    {
+      "file": "Photos/2026-09-29/nord/Image025.jpg",
+      "title": "Into the woods",
+      "caption": "A reddish path between tall trees",
+      "timestamp": "2026-09-29T06:10:33",
+      "coordinate": [
+        85.26092527777777,
+        27.72233772222222
+      ]
+    },
+    {
+      "file": "Photos/2026-09-29/nord/Image033.jpg",
+      "title": "Beside the rock",
+      "caption": "Stone and red railings",
+      "timestamp": "2026-09-29T06:17:08",
+      "coordinate": [
+        85.25970458333333,
+        27.723916999999997
+      ]
+    },
+    {
+      "file": "Photos/2026-09-29/nord/Image061.jpg",
+      "title": "Mist over the hillside",
+      "caption": "Buildings show through the cloud",
+      "timestamp": "2026-09-29T07:32:37",
+      "coordinate": [
+        85.25424955555556,
+        27.729135499999998
+      ]
+    },
+    {
+      "file": "Photos/2026-09-29/nord/Image094.jpg",
+      "title": "A break in the clouds",
+      "caption": "Sunlight reaches the green hillside",
+      "timestamp": "2026-09-29T08:12:58",
+      "coordinate": [
+        85.26145169444445,
+        27.733287805555555
+      ]
+    }
+  ],
+  "map": "Independent EXIF photo positions in capture order. No connecting route.",
+  "video_seconds": 21.2,
+  "video_frames": 636
+}

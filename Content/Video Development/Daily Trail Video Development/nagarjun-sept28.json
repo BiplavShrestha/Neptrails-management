@@ -1,0 +1,16 @@
+{
+  "place": "Nagarjun",
+  "date_label": "28 September 2026",
+  "hook": "From first light to forest steps",
+  "hook_index": 1,
+  "geopackage": "Geopackage/NSS256.gpkg",
+  "track_layer": "2026-09-28_redmi13_raw__tracks",
+  "track_fid": 1,
+  "waypoint_layer": "2026-09-28_redmi13_fm",
+  "stops": [
+    {"fid": 13, "title": "First light", "caption": "The city comes into view"},
+    {"fid": 17, "title": "Up the stone steps", "caption": "Green on both sides of the trail"},
+    {"fid": 30, "title": "Into the trees", "caption": "Stone and roots underfoot"},
+    {"fid": 37, "title": "A temple stop", "caption": "One last look from the walk"}
+  ]
+}
