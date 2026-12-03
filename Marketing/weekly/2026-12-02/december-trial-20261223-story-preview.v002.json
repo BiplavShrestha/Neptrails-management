@@ -1,0 +1,71 @@
+{
+  "release_id": "rel-50ed4577f6e5f2c8fc7cc309",
+  "release_digest": "50ed4577f6e5f2c8fc7cc309615698ae8c8d2f1709eed90a603300a75db5e09d",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "0e289069fc29768236e0c521d6b3cedd668f8c541a713e078175e7efe54f2994",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261223/9d15d230860930349a4d06139c568584f492af2b17421c5c29349c191a7d026a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "story",
+                "shouldShareToFeed": false
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "7a4b0708551b23af8a83164aabf929fa91bc1da341dfc8e1d21024975abf04c8",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261223/9d15d230860930349a4d06139c568584f492af2b17421c5c29349c191a7d026a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "story"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

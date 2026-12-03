@@ -1,0 +1,4 @@
+Feed frame for hero.png.
+Exact headline: पाहुनालाई पुग्ने बाटो कसरी पठाउने?
+Use actual NepTrails horizontal logo with footer neptrails.com.
+The original ImageGen prompt is source/illustration-prompt.txt.

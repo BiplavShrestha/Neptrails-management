@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261213--photo--feed--december-trial-20261213_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-16T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261213/d0a02e3ceed5979e8e2725de0a4dd15868bd9606958f9009c0b3e6ac4ae1210b.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261213--photo--feed--december-trial-20261213_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-16T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261213/d0a02e3ceed5979e8e2725de0a4dd15868bd9606958f9009c0b3e6ac4ae1210b.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261213--photo--feed--december-trial-20261213_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-16T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261213/d0a02e3ceed5979e8e2725de0a4dd15868bd9606958f9009c0b3e6ac4ae1210b.png",
+      "metadata": {
+        "tiktok": {
+          "title": "मिति, पाहुना र कोठा — एकै सन्देशमा"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

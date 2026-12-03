@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-6249957f8fb4074b13424a82",
+  "release_digest": "6249957f8fb4074b13424a82d0f9bb0b5802e8467b5fc1aeabfbd6a579ba849d",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "d434bd950212f5ecd758c49c2d341febf6246270c4f18aeedec156ffeb31e36f",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-06T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "194c5bcc47583c11f054ed50354f9eee4aebba38133bbe80e0348b94a836b544",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-06T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "934daaec9c23a527e5e1d95f831584578c5146eb311f0f1eb1f3519ca5919c23",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-06T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "अर्को हाइकका लागि कुन ट्रेल हेर्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

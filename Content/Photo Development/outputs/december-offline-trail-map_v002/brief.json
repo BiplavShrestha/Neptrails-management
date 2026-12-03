@@ -1,0 +1,24 @@
+{
+  "slug": "december-offline-trail-map",
+  "topic": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+  "prompt": "Retypeset the existing illustration as Feed and Story with Poppins headlines and Cabin website address.",
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+      "caption": "NepTrails को अफलाइन ट्रेल नक्सा",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+      "caption": "NepTrails को अफलाइन ट्रेल नक्सा",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "visual_source": "Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+  "map_is_illustrative": true
+}

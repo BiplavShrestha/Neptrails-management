@@ -1,0 +1,55 @@
+{
+  "theme": "story",
+  "review": "Content reviewed both final exports against the approved Nepte master and supporting Nepti reference. The only characters are Nepte and Nepti; exact headline lines are legible with space between them, official logo placed separately, phone and abstract chat bubble visible. The generic illustration contains no actual customer chat or booking confirmation.",
+  "generator": "Built-in ImageGen (hero); Swift CoreGraphics / CoreText (exact branded layout)",
+  "prompt_sha256": "a87861caf25b02409d9ad2d1ff964ed536efd034dacde3641b86eb5c040e304c",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "input_sha256": "d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886",
+  "illustration_sha256": "2fe13b787c9ed051e223dc51b42f2acc99a4efad0192f9e92463f168300a6071",
+  "illustration_file_id": "exec-b5343958-f8e1-4a6c-85ee-6cf8dc3bb11c",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master, attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supplied appearance reference, attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "joint composition reference, attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official PNG attached to ImageGen and placed unchanged in the final layout",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "phone-hero",
+      "role": "illustration hierarchy reference, attached to ImageGen",
+      "path": "Content/Photo Development/themes/references/b-phone-hero.jpg",
+      "sha256": "c26da40a2a5c7cda294bcf0a832098465a592c83b39ba164de6c50bef63b7764"
+    },
+    {
+      "name": "december-whatsapp-hero-v001",
+      "role": "illustrative lodge scene and abstract message bubble; shared by both exports",
+      "path": "hero.png",
+      "sha256": "2fe13b787c9ed051e223dc51b42f2acc99a4efad0192f9e92463f168300a6071"
+    }
+  ],
+  "exports": {
+    "photo.png": "d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886",
+    "photo.jpg": "4619d2a408ff1e249e988ebccc52883463b18de861770d4019910d0fcafc9aeb"
+  }
+}

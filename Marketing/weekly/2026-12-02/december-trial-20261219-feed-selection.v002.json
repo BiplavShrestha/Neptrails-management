@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261219--photo--feed--december-trial-20261219_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261219--photo--feed--december-trial-20261219_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261219--photo--feed--december-trial-20261219_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png",
+      "metadata": {
+        "tiktok": {
+          "title": "आधा दिनमा कति टाढा हिँड्ने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

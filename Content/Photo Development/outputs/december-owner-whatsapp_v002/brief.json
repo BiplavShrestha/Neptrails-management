@@ -1,0 +1,48 @@
+{
+  "slug": "december-owner-whatsapp",
+  "topic": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+  "publish_at_proposed": "2026-12-05T10:00:00+05:45",
+  "audience": "Nepal tourism property owners",
+  "facts": [
+    "The user confirmed NepTrails booking inquiries reach owners through WhatsApp."
+  ],
+  "sources": [
+    "User confirmation in the December alternate-day planning conversation, December 2, 2026.",
+    "Director’s December 5 artwork assignment"
+  ],
+  "master_ref": {
+    "id": "nepte-master-v1",
+    "file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070"
+  },
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "illustration_file_id": "exec-b5343958-f8e1-4a6c-85ee-6cf8dc3bb11c",
+  "previous_version": "Content/Photo Development/outputs/december-owner-whatsapp_v001",
+  "typography": [
+    {
+      "name": "poppins-bold",
+      "role": "exact font file embedded by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "cabin",
+      "role": "exact font file embedded by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    }
+  ]
+}

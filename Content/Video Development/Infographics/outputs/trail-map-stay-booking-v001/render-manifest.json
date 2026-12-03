@@ -1,0 +1,113 @@
+{
+  "timestamp_nst": "2026-12-02T14:39:28+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "campaign_id": "trail-map-stay-booking-reel",
+  "title": "ट्रेल कता? बसाइँ कहाँ? · NepTrails on the map",
+  "method": "NepTrails Studio Motion-Infographics renderer with existing reference-anchored mascot keyframes and official logos, a labeled illustrative route diagram, animated verified website control names, HarfBuzz captions, and local procedural music and sound effects.",
+  "storyboard_path": "agent/storyboards/trail-map-stay-booking-v001.json",
+  "storyboard_sha256": "43b3c4a4c128478a100540f612896830d309d26b9e0ce1dc1a0125a726ee2a2a",
+  "renderer_path": "agent/reel_studio.py",
+  "renderer_sha256": "793f0b9023791754a090adf44afd33fb9e4866b387451b61123c77b9a27b0bae",
+  "source_character_assets": [
+    {
+      "id": "nepte-master-v1",
+      "path": "assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9",
+      "bytes": 717627,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "master",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "explicitly approved master v1",
+      "approval_date": "2026-10-28",
+      "source_file": "assets/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-nepti-sample",
+      "path": "assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1",
+      "bytes": 2380281,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte",
+        "Nepti"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte and Nepti, Your Trail Guides.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepte-sample",
+      "path": "assets/characters/Meet Nepte, Your Walking Companion.png",
+      "sha256": "1652cce1587e33cb028d482187f8fa0c17587d5088d91326fb0f33b3f8501cec",
+      "bytes": 2272180,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepte"
+      ],
+      "approval": "post sample, not master",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepte, Your Walking Companion.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    },
+    {
+      "id": "nepti-sample",
+      "path": "assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534",
+      "bytes": 2412298,
+      "width_px": 1254,
+      "height_px": 1254,
+      "role": "sample",
+      "characters": [
+        "Nepti"
+      ],
+      "approval": "post sample; master status unverified",
+      "approval_date": null,
+      "source_file": "assets/Meet Nepti, your NepTrails hiking guide.png",
+      "immutable_reference": true,
+      "publication_rights": "unverified"
+    }
+  ],
+  "video": {
+    "duration_seconds": 33.4,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_tracks": 1,
+    "video_tracks": 1,
+    "frames_decoded": 1002,
+    "path": "outputs/trail-map-stay-booking-v001/neptrails-trail-map-stay-booking-reel.mp4",
+    "bytes": 12327058,
+    "sha256": "2956459c9855c134db6793e126253918cbe554fc57a1f429110f6bf35233b030"
+  },
+  "audio": {
+    "duration_seconds": 33.4,
+    "sample_rate": 44100,
+    "channels": 2,
+    "tempo_bpm": 105.0,
+    "peak": 0.77996826171875,
+    "rms": 0.15162502830527183,
+    "sfx_count": 16,
+    "voice_track": null,
+    "source": "Original local procedural soundtrack and UI SFX; no external samples",
+    "path": "outputs/trail-map-stay-booking-v001/soundtrack.wav",
+    "sha256": "64b55eb5586ec49cddc682d01364dd6973345d657e8289687f7ca83fa1a52532"
+  },
+  "voiceover_ready": false,
+  "visual_review": "Inspected nine decoded final previews. Reviewed all five scenes, all four map highlights, Nepali text, legend, logo, mascot continuity, and booking conditional language.",
+  "voiceover_note": "A Nepali narration script is included in the storyboard. The local Indic-Mio voice model and runtime were absent, so the MP4 has captions and a local music/SFX track.",
+  "review_contact_sheet": "all-scenes-contact-sheet.png"
+}

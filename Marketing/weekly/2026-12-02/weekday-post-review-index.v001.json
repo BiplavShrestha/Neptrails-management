@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "review_status": "awaiting_user_approval",
+  "posts": [
+    {
+      "campaign_id": "december-20261205-owner-whatsapp",
+      "title": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "publish_at": "2026-12-07T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-07T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-0ca5165e46c04ec5dfbed24b",
+          "digest": "0ca5165e46c04ec5dfbed24b368006645085a6522ee580b85dca660e10ddd51a",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/weekday-20261207-owner-whatsapp-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-owner-whatsapp_v001/feed/render/photo.png",
+          "sha256": "e18b1aaf49bc805af96e39cddc25f63b3af11878a89bdd3585bafcab79e38d50",
+          "caption": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness"
+        },
+        "story": {
+          "release_id": "rel-3720758463d13e3912502fd4",
+          "digest": "3720758463d13e3912502fd45bee26d0abda1931189c06c42270dd7c82c02148",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/weekday-20261207-owner-whatsapp-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-owner-whatsapp_v001/story/render/photo.png",
+          "sha256": "d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261207",
+      "title": "हाइकमा निस्कनुअघि नक्सा तयार छ?",
+      "publish_at": "2026-12-09T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-09T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-195ec3ee8d80bde64fcbfdaf",
+          "digest": "195ec3ee8d80bde64fcbfdaf34a886dcc63905cfed9b35e5aa93dea6658731ef",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261207-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261207_v001/feed/render/photo.png",
+          "sha256": "4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d",
+          "caption": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap"
+        },
+        "story": {
+          "release_id": "rel-48dc707c929b90fb59302f59",
+          "digest": "48dc707c929b90fb59302f594f4f3580c449412e45bdd050e4c0993a24c6b432",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261207-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261207_v001/story/render/photo.png",
+          "sha256": "0df8302519e7056861d8fc7824667c4437513f234e598169e262648624a63440",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261209",
+      "title": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+      "publish_at": "2026-12-11T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-11T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-31eb2cd11b6ff2eecdcafefa",
+          "digest": "31eb2cd11b6ff2eecdcafefa826fb80e7e35055742e2814643a6ebb316d6f85c",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261209-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261209_v001/feed/render/photo.png",
+          "sha256": "fcd4d56c53735cc215656ba3de7ebe1999e1053538263d692810c0865c6eb757",
+          "caption": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism"
+        },
+        "story": {
+          "release_id": "rel-7e127ec2626eb57397fe8886",
+          "digest": "7e127ec2626eb57397fe8886869790aa8dd4d7eb68e2090149383ae191c7e5de",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261209-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261209_v001/story/render/photo.png",
+          "sha256": "6843a907e2c0a23e5ea6941aea2dd37e95daa6c04fb8a8c6bdaf2ba7711e22fb",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261211",
+      "title": "नक्सामा हाइक सुरु हुने ठाउँ कहाँ छ?",
+      "publish_at": "2026-12-14T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-14T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-a2dfc7162d79bbeae0e90592",
+          "digest": "a2dfc7162d79bbeae0e90592f282e5962e4c539a7084ad0b9f5925e17bde5282",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261211-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261211_v001/feed/render/photo.png",
+          "sha256": "63739ff0d4dc3d0d3c052f40a8bd58d173d4b9f7dd887f5aaf2a4cd4b40d8c34",
+          "caption": "हाइक सुरु हुने ठाउँ पहिले नै पत्ता लगाउनुहोस्। 📍\n\nनक्सामा सुरुवातको बिन्दु हेर्नुहोस् र नजिकको चोक, बस्ती वा चिनिने ठाउँ टिप्नुहोस्।\n\nतपाईंको अर्को हाइक कहाँबाट सुरु हुन्छ?\n\n#NepTrails #TrailPlanning"
+        },
+        "story": {
+          "release_id": "rel-b66f72e71d850dba47d8acaa",
+          "digest": "b66f72e71d850dba47d8acaa3eaa4af18cd736fc525d98f4dd80dc5c60612282",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261211-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261211_v001/story/render/photo.png",
+          "sha256": "71b38e6c0a579e0c60596baadd23041ada21120d82ffba0c26e55f266f254e63",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261213",
+      "title": "मिति, पाहुना र कोठा — एकै सन्देशमा",
+      "publish_at": "2026-12-16T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-16T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-a8d4dee8c4d28b03316da26d",
+          "digest": "a8d4dee8c4d28b03316da26dbd9ef4e0eda3f54901a6007295acdad61f701e64",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261213-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261213_v001/feed/render/photo.png",
+          "sha256": "d123e57eeeb20d1387a180b36afe2cb577aaa09b022fedef96c2028236b7c79c",
+          "caption": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism"
+        },
+        "story": {
+          "release_id": "rel-e15715b758ac621c6ac07908",
+          "digest": "e15715b758ac621c6ac07908cba20b6f539567e2ce48cf24b44433e1506844e7",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261213-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261213_v001/story/render/photo.png",
+          "sha256": "d38d1729b5d82594f93fbd64547278277ba8f4a14cabd20c5c8a2a3d0e99aa09",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261215",
+      "title": "बाटोको चिन्ह नक्सासँग कसरी मिलाउने?",
+      "publish_at": "2026-12-18T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-18T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-23144b58632eb7a01891106d",
+          "digest": "23144b58632eb7a01891106dfbdfa56cb72902e4077e6ed54ff9cc0b7f903cef",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261215-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261215_v001/feed/render/photo.png",
+          "sha256": "2571338ce38ebd583b944dbc80091c7bb71410ca6f94ee6d50bc40846aa34f1f",
+          "caption": "ट्रेलमा बाटोको चिन्ह भेट्नुभयो? 🥾\n\nतीरले देखाएको दिशा र नजिकको चिनिने ठाउँ नक्सासँग मिलाएर हेर्नुहोस्। बाटो स्पष्ट भएन भने स्थानीय जानकारी लिनुहोस्।\n\n#NepTrails #TrailSigns #HikingNepal"
+        },
+        "story": {
+          "release_id": "rel-654250ab003d9918a6df8bea",
+          "digest": "654250ab003d9918a6df8bea795f171d3a2924be94b692db8623ba7ebea518f9",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261215-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261215_v001/story/render/photo.png",
+          "sha256": "e56b82d6b9a236c83a6eb40e14659793f19fa611378e49636aaea5033fb453f5",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261217",
+      "title": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+      "publish_at": "2026-12-21T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-21T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-a544fb0882b8a92b88ecfb39",
+          "digest": "a544fb0882b8a92b88ecfb3959b98bc1b290c4aef88100c3c9378421004ff19a",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261217-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261217_v001/feed/render/photo.png",
+          "sha256": "45f31264b1175a4e1c0379fc092f85ea50ad196152b29d1c180d7c6672faa4c4",
+          "caption": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism"
+        },
+        "story": {
+          "release_id": "rel-611047d8dd2cb4b182903937",
+          "digest": "611047d8dd2cb4b182903937d87229bc9bcca2d3e867d1de81793260809920a7",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261217-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261217_v001/story/render/photo.png",
+          "sha256": "05ddbb19ff7d3a54a4ef0d6375a6d7d93582128ae753674df9e5ebab9877307a",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261219",
+      "title": "आधा दिनमा कति टाढा हिँड्ने?",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-23T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-adff215eeb35327ecba9f3a7",
+          "digest": "adff215eeb35327ecba9f3a7888e93a8ba6ec8dfe3ccb4e0fbdd786e123a6ce9",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261219-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261219_v001/feed/render/photo.png",
+          "sha256": "caaefade8f3a078a488285d72d2c79f16a43ce84959d7e4ecff8903e4d28e1ea",
+          "caption": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning"
+        },
+        "story": {
+          "release_id": "rel-495ab3308937c35f1bfe8eb2",
+          "digest": "495ab3308937c35f1bfe8eb2170129bb9347d9880f42e639f9f6a12f9e8e720d",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261219-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261219_v001/story/render/photo.png",
+          "sha256": "282005c3a4ca13098f79d2c19fcc3805697f1a27380cc4cb2d77a594b9c16525",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261221",
+      "title": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+      "publish_at": "2026-12-25T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-25T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-8fe9286a02398a4fbd3369cc",
+          "digest": "8fe9286a02398a4fbd3369ccbfd6c13d5db11696cb3b502e7b5cedb4ca5c5a7a",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261221-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261221_v001/feed/render/photo.png",
+          "sha256": "f2ba83bcde26ddf1a35e3b9f55fa9c7033c3f184486ecbf0601984bb87bc5d03",
+          "caption": "“त्यो मितिमा कोठा खाली छ?”\n\nउपलब्धता जाँचेर जवाफमा मिति, कोठाको प्रकार र भाडा स्पष्ट लेख्नुहोस्। जाँच गर्न समय लाग्छ भने कहिलेसम्म जवाफ दिन सक्नुहुन्छ, त्यो बताउनुहोस्।\n\n#NepTrails #NepalTourism"
+        },
+        "story": {
+          "release_id": "rel-6d4076d08b16704d8a0b644c",
+          "digest": "6d4076d08b16704d8a0b644cb9f3bdecc3e80784b2308290c20b17d136dd0d46",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261221-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261221_v001/story/render/photo.png",
+          "sha256": "b3562f140cb87d8f4318794bf26910701dda770d6488e646ce0f876d43f57a66",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261223",
+      "title": "ट्रेल र क्याम्पसाइट एउटै यात्रामा",
+      "publish_at": "2026-12-28T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-28T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-832730926084c365f51b25e0",
+          "digest": "832730926084c365f51b25e0d42e99384492e7823a6ad6fbd5eecc53f3974aea",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261223-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261223_v001/feed/render/photo.png",
+          "sha256": "f21ab5bebf535570bcd2116d482c6c0f333489a622c152724871418b68fcf941",
+          "caption": "दिउँसो हाइक, राति क्याम्पिङ? 🏕️\n\nट्रेल कहाँ टुङ्गिन्छ र त्यहाँबाट क्याम्पसाइटसम्म कसरी पुगिन्छ, पहिले नै हेर्नुहोस्। अँध्यारो हुनुअघि पुग्ने गरी समय मिलाउनुहोस्।\n\n#NepTrails #CampingNepal #HikingNepal"
+        },
+        "story": {
+          "release_id": "rel-8950d9733f04b65208e6cfab",
+          "digest": "8950d9733f04b65208e6cfab1a85711addacfceb38f95b05eed47a1b80dc89ef",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261223-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261223_v001/story/render/photo.png",
+          "sha256": "e70119cba1975af38b063d572a7d40b359e0981ec0b3c3086034de78f345f201",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261225",
+      "title": "पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?",
+      "publish_at": "2026-12-30T10:00:00+05:45",
+      "buffer_handoff_at": "2026-12-30T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-c29545f1305b4a9fb362631f",
+          "digest": "c29545f1305b4a9fb362631f42fe91a9bc6004ec79bbe0ca2d4d1befd7224119",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261225-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261225_v001/feed/render/photo.png",
+          "sha256": "55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a",
+          "caption": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness"
+        },
+        "story": {
+          "release_id": "rel-344a65068c0672f7f1c0558e",
+          "digest": "344a65068c0672f7f1c0558e9ad33ede0fae2c2aba2a09f15356295bb4e3f27e",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261225-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261225_v001/story/render/photo.png",
+          "sha256": "9d4ba36545c76987d8d783752c8631eb7bfa16bde4c6789929a6b71b3c6050ea",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261227",
+      "title": "सिग्नल हराउनुअघि नक्सा जाँचौँ",
+      "publish_at": "2027-01-01T10:00:00+05:45",
+      "buffer_handoff_at": "2027-01-01T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-806f7a7d54decbbcbe93709b",
+          "digest": "806f7a7d54decbbcbe93709b6f2a5d9d1a6df177fa99e2c6e4ae31f167552a62",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261227-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261227_v001/feed/render/photo.png",
+          "sha256": "8ff05d86581d1883ddf7d182bc4e3bc1e323903009776b2bfa2efc23d75c68bf",
+          "caption": "सिग्नल हराउनुअघि नक्सा जाँचौँ। 🗺️\n\nट्रेलमा जानुअघि मोबाइल डेटा बन्द गरेर NepTrails को अफलाइन ट्रेल नक्सा खोलेर हेर्नुहोस्। आफ्नो बाटो चिन्न चाहिने जानकारी देखिन्छ कि जाँच्नुहोस्।\n\n#NepTrails #OfflineMap #HikingNepal"
+        },
+        "story": {
+          "release_id": "rel-c2ac607b3927fca02f705489",
+          "digest": "c2ac607b3927fca02f705489665a8df238afa9d61e616eca46838e2ea999716f",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261227-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261227_v001/story/render/photo.png",
+          "sha256": "c7d10e784b468d1fde7a49436dd1154cca9a42b7355b6a4ffd567177625147c7",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261229",
+      "title": "बुकिङ पक्का गर्दा के लेख्ने?",
+      "publish_at": "2027-01-04T10:00:00+05:45",
+      "buffer_handoff_at": "2027-01-04T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-979d086870d1d091c716d7ca",
+          "digest": "979d086870d1d091c716d7cae9911e5786c22f56e3b81164a66932daadcdd62f",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261229-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261229_v001/feed/render/photo.png",
+          "sha256": "7e1e184805d26c595f7a9967aa9dba69208ca6c82ada8442789e6357f29b1b86",
+          "caption": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism"
+        },
+        "story": {
+          "release_id": "rel-b55a7e9379c2a12a120c9a3c",
+          "digest": "b55a7e9379c2a12a120c9a3c635b162fa30e709037bdf5b78a1f1b393273183f",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261229-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261229_v001/story/render/photo.png",
+          "sha256": "d61a719bd3dfc0f9ff4cc16d09d9ab2a5cf014a80722b18fc161b0ac9f87c325",
+          "caption": ""
+        }
+      }
+    },
+    {
+      "campaign_id": "december-trial-20261231",
+      "title": "अर्को हाइकका लागि कुन ट्रेल हेर्ने?",
+      "publish_at": "2027-01-06T10:00:00+05:45",
+      "buffer_handoff_at": "2027-01-06T09:45:00+05:45",
+      "releases": {
+        "feed": {
+          "release_id": "rel-6249957f8fb4074b13424a82",
+          "digest": "6249957f8fb4074b13424a82d0f9bb0b5802e8467b5fc1aeabfbd6a579ba849d",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261231-feed-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261231_v001/feed/render/photo.png",
+          "sha256": "9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89",
+          "caption": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal"
+        },
+        "story": {
+          "release_id": "rel-22d3d3d0bae25f48f6cc68fb",
+          "digest": "22d3d3d0bae25f48f6cc68fb0da1786bd7a104d71f2f7bb43598a46dc804af68",
+          "preview": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Marketing/weekly/2026-12-02/december-trial-20261231-story-preview.v001.json",
+          "asset_path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-trial-20261231_v001/story/render/photo.png",
+          "sha256": "97ca0bb74d42c00a03e4b18efa87e62c0bb9a390d8b4901eb929fadbddb11e95",
+          "caption": ""
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "theme": "story",
+  "review": "Compared both mascots with their references. A blank ledger and a generic guestroom illustrate checking availability without depicting an actual lodging offer or personal data. Reviewed wordmark, headline and crop in both layouts.",
+  "generator": "ImageGen for the shared illustration; Swift CoreGraphics and CoreText for branding, typesetting, and export",
+  "prompt_sha256": "f3516b68924e17844275144197bb481da5c014dac653b4e3b8f100832c202c18",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "input_sha256": "d2c8a1df8e7323277074b693525e30e24d7604f6a8b83cf0f190856d7e26adee",
+  "illustration_sha256": "d2c8a1df8e7323277074b693525e30e24d7604f6a8b83cf0f190856d7e26adee",
+  "illustration_file_id": "exec-0db82ef6-2527-4f1a-b10f-93ef02d7cb4a",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supplied Nepti appearance reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "joint composition reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official logo attached to ImageGen and placed unchanged",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "layout-theme",
+      "role": "composition reference attached to ImageGen",
+      "path": "Content/Photo Development/themes/references/h-split-screen.jpg",
+      "sha256": "685c9a5a4ef3a0660eff117690acf5f1dae156697db00d7eb6cdc78da8da57ff"
+    },
+    {
+      "name": "shared-illustration",
+      "role": "one new illustration for both formats",
+      "path": "hero.png",
+      "sha256": "d2c8a1df8e7323277074b693525e30e24d7604f6a8b83cf0f190856d7e26adee"
+    }
+  ],
+  "exports": {
+    "photo.png": "b3562f140cb87d8f4318794bf26910701dda770d6488e646ce0f876d43f57a66",
+    "photo.jpg": "40e3558ee9e5bd004041567943a5f2bbc09e017833741633b402146e6a71c292"
+  }
+}

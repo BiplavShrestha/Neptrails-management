@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-a544fb0882b8a92b88ecfb39",
+  "release_digest": "a544fb0882b8a92b88ecfb3959b98bc1b290c4aef88100c3c9378421004ff19a",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c88235a7a227199a69f513aad867946ff8de6a5820ce886769998da3b204a307",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-21T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261217/45f31264b1175a4e1c0379fc092f85ea50ad196152b29d1c180d7c6672faa4c4.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "04a4dddb8edd78441326afee261639b3faf89782e4e31a231eff61c3b00178da",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-21T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261217/45f31264b1175a4e1c0379fc092f85ea50ad196152b29d1c180d7c6672faa4c4.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "bd0406761fbec36d63efbca69bf18e0f3fbfa98cd437bacfdd9bb6bf88b69d47",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-21T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261217/45f31264b1175a4e1c0379fc092f85ea50ad196152b29d1c180d7c6672faa4c4.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "batch_ref": "history/batch.v000002.json",
+  "reviewer": "Director — reviewed both final images visually",
+  "reviews": [
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v002",
+      "asset_sha256": "3057c8c98d424e736246ceee2ba3d27e1adc905dc0656452cbf8b3c488c90390",
+      "platform": "instagram",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The original Nepte and Nepti illustration and official logo are retained. The headline uses Poppins and Western supporting text uses Cabin.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v002",
+      "asset_sha256": "3057c8c98d424e736246ceee2ba3d27e1adc905dc0656452cbf8b3c488c90390",
+      "platform": "facebook",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The original Nepte and Nepti illustration and official logo are retained. The headline uses Poppins and Western supporting text uses Cabin.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v002",
+      "asset_sha256": "3057c8c98d424e736246ceee2ba3d27e1adc905dc0656452cbf8b3c488c90390",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The original Nepte and Nepti illustration and official logo are retained. The headline uses Poppins and Western supporting text uses Cabin.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--story--december-trial-20261207_v002",
+      "asset_sha256": "dbff0ea4ff005e0b14d68eab14b16262fe27d5cb9600d181ae9f3e859a847f5a",
+      "platform": "instagram",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The original Nepte and Nepti illustration and official logo are retained. The headline uses Poppins and Western supporting text uses Cabin.",
+        "platform_fit": "Portrait story layout with visible headline and contained art; export is [1080, 1920] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--story--december-trial-20261207_v002",
+      "asset_sha256": "dbff0ea4ff005e0b14d68eab14b16262fe27d5cb9600d181ae9f3e859a847f5a",
+      "platform": "facebook",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The original Nepte and Nepti illustration and official logo are retained. The headline uses Poppins and Western supporting text uses Cabin.",
+        "platform_fit": "Portrait story layout with visible headline and contained art; export is [1080, 1920] pixels."
+      },
+      "revision_request": ""
+    }
+  ],
+  "posting_slots": []
+}

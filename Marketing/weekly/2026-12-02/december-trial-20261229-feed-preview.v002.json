@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-7143d5d8d8989b59fa8d1bb8",
+  "release_digest": "7143d5d8d8989b59fa8d1bb8c585bdbf297b5d9e6dabe1f154f8a6c2e0cb4db6",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "41559aa1d0fb03168eb65b736ad2c30d09c2e25a8e1e8ac975cff9471f150f9f",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-04T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261229/a9a8344b01c242b3de4ebcfefaab5acf7d51ad60c3c77e979e3476c83cba3a87.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "d53994ecd1d4815be04d5ebcad3b4ccbf2c1f2750237e48f4ba76e50c29ab107",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-04T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261229/a9a8344b01c242b3de4ebcfefaab5acf7d51ad60c3c77e979e3476c83cba3a87.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "9feced591bf744705c2fbc962ea5fe724fba367a8997a2b431fad88154356cb2",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-04T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261229/a9a8344b01c242b3de4ebcfefaab5acf7d51ad60c3c77e979e3476c83cba3a87.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "बुकिङ पक्का गर्दा के लेख्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

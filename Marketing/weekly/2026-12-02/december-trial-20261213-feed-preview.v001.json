@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-a8d4dee8c4d28b03316da26d",
+  "release_digest": "a8d4dee8c4d28b03316da26dbd9ef4e0eda3f54901a6007295acdad61f701e64",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "6c48e01d77761e4d9e1d93b229e82f0e7d7474ac4d8c4ba2dfbfa317ecf2f538",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-16T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261213/d123e57eeeb20d1387a180b36afe2cb577aaa09b022fedef96c2028236b7c79c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "781a800f62b888dca4cdeeb7e90069a404c9d685a8d28a4e963c3507d0f61d63",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-16T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261213/d123e57eeeb20d1387a180b36afe2cb577aaa09b022fedef96c2028236b7c79c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "d5d4f8c656c17732a5969f85509878f6265d97b84cfdf816b8a2cd91b84ade2b",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-16T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261213/d123e57eeeb20d1387a180b36afe2cb577aaa09b022fedef96c2028236b7c79c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "मिति, पाहुना र कोठा — एकै सन्देशमा"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

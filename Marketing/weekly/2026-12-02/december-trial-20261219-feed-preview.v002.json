@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-af1b0e6a39428796cf803aa3",
+  "release_digest": "af1b0e6a39428796cf803aa385297df940e6fd9b72ebbb9d7ce57d2199f11112",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c405891e9d9f424f44b1681795bced9b77e03336237c15c3062c8996c0468741",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-23T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "5be42ebb13fbf5c7cbf5f559ad5cae809bbea5cecaee7e5078793d15de987687",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-23T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "a515613235834f2e84520ad2d2fc06e0971a43a9f6b0a77c4a3e1b8ae1076ed3",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-23T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261219/6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "आधा दिनमा कति टाढा हिँड्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

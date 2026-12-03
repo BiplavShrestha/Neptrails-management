@@ -1,0 +1,4 @@
+Story frame for hero.png.
+Exact headline: बुकिङको पहिलो जवाफमा के लेख्ने?
+Use actual NepTrails horizontal logo with footer neptrails.com.
+The original ImageGen prompt is source/illustration-prompt.txt.

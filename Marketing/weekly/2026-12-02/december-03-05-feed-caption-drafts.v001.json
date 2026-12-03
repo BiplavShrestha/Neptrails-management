@@ -1,0 +1,25 @@
+{
+  "state": "draft",
+  "posts": [
+    {
+      "campaign_id": "december-20261203-offline-trail-map",
+      "title": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+      "publish_at": "2026-12-03T10:00:00+05:45",
+      "audience": "Travelers planning a Nepal hike",
+      "objective": "Introduce the user-confirmed NepTrails offline trail map.",
+      "success_metric": "Observed website clicks within seven days, when available",
+      "caption": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+      "claim": "NepTrails has an offline trail map. User supplied this product fact on December 2, 2026."
+    },
+    {
+      "campaign_id": "december-20261205-owner-whatsapp",
+      "title": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "publish_at": "2026-12-05T10:00:00+05:45",
+      "audience": "Owners and operators of hotels, lodges, homestays and campsites in Nepal",
+      "objective": "Explain the user-confirmed WhatsApp booking inquiry flow and invite owner messages.",
+      "success_metric": "Attributed owner inquiries within seven days",
+      "caption": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "claim": "Booking inquiries reach owners via WhatsApp. User supplied this product fact on December 2, 2026."
+    }
+  ]
+}

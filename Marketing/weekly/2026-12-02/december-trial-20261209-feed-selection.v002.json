@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261209--photo--feed--december-trial-20261209_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-11T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261209/298f86a31c76a0764da82dab1ed7a99311d2bae2dd3b9f4f2c869c576f1adb8a.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261209--photo--feed--december-trial-20261209_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-11T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261209/298f86a31c76a0764da82dab1ed7a99311d2bae2dd3b9f4f2c869c576f1adb8a.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261209--photo--feed--december-trial-20261209_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-11T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261209/298f86a31c76a0764da82dab1ed7a99311d2bae2dd3b9f4f2c869c576f1adb8a.png",
+      "metadata": {
+        "tiktok": {
+          "title": "बुकिङको पहिलो जवाफमा के लेख्ने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

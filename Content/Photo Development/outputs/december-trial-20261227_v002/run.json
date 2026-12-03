@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "topic": "सिग्नल हराउनुअघि नक्सा जाँचौँ",
+  "jobs": [
+    {
+      "id": "feed",
+      "code": "Feed",
+      "name": "सिग्नल हराउनुअघि नक्सा जाँचौँ · Feed",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "Approved Nepte master attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "Supplied Nepti reference attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "Supporting joint character reference attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "Official transparent logo attached to ImageGen and composited directly.",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "theme-reference",
+          "role": "Layout and scene framing reference attached to ImageGen.",
+          "path": "Content/Photo Development/themes/references/01-plan-the-hike.jpg",
+          "sha256": "29c5498e08bacbafce16f6846661c830ff4a4f61de9a64085b6638441e7168ca"
+        },
+        {
+          "name": "generated-illustration",
+          "role": "Shared illustrative artwork used in both formats.",
+          "path": "hero.png",
+          "sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b"
+        },
+        {
+          "name": "original-illustration",
+          "role": "original v001 hero reused byte for byte",
+          "path": "Content/Photo Development/outputs/december-trial-20261227_v001/hero.png",
+          "sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b"
+        },
+        {
+          "name": "poppins-bold",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "cabin",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        }
+      ],
+      "prompt_file": "feed/prompt.txt"
+    },
+    {
+      "id": "story",
+      "code": "Story",
+      "name": "सिग्नल हराउनुअघि नक्सा जाँचौँ · Story",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "Approved Nepte master attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "Supplied Nepti reference attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "Supporting joint character reference attached to ImageGen.",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "Official transparent logo attached to ImageGen and composited directly.",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "theme-reference",
+          "role": "Layout and scene framing reference attached to ImageGen.",
+          "path": "Content/Photo Development/themes/references/01-plan-the-hike.jpg",
+          "sha256": "29c5498e08bacbafce16f6846661c830ff4a4f61de9a64085b6638441e7168ca"
+        },
+        {
+          "name": "generated-illustration",
+          "role": "Shared illustrative artwork used in both formats.",
+          "path": "hero.png",
+          "sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b"
+        },
+        {
+          "name": "original-illustration",
+          "role": "original v001 hero reused byte for byte",
+          "path": "Content/Photo Development/outputs/december-trial-20261227_v001/hero.png",
+          "sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b"
+        },
+        {
+          "name": "poppins-bold",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "cabin",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        }
+      ],
+      "prompt_file": "story/prompt.txt"
+    }
+  ],
+  "previous_version": "Content/Photo Development/outputs/december-trial-20261227_v001",
+  "typography": [
+    {
+      "name": "poppins-bold",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "cabin",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    }
+  ]
+}

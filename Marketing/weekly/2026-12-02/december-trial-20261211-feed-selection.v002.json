@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "हाइक सुरु हुने ठाउँ पहिले नै पत्ता लगाउनुहोस्। 📍\n\nनक्सामा सुरुवातको बिन्दु हेर्नुहोस् र नजिकको चोक, बस्ती वा चिनिने ठाउँ टिप्नुहोस्।\n\nतपाईंको अर्को हाइक कहाँबाट सुरु हुन्छ?\n\n#NepTrails #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-14T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261211/827812dde2e3cd4137cb4f92ba2115eb8c1ce2889eae5a4e9087bb225633b933.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "हाइक सुरु हुने ठाउँ पहिले नै पत्ता लगाउनुहोस्। 📍\n\nनक्सामा सुरुवातको बिन्दु हेर्नुहोस् र नजिकको चोक, बस्ती वा चिनिने ठाउँ टिप्नुहोस्।\n\nतपाईंको अर्को हाइक कहाँबाट सुरु हुन्छ?\n\n#NepTrails #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-14T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261211/827812dde2e3cd4137cb4f92ba2115eb8c1ce2889eae5a4e9087bb225633b933.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "हाइक सुरु हुने ठाउँ पहिले नै पत्ता लगाउनुहोस्। 📍\n\nनक्सामा सुरुवातको बिन्दु हेर्नुहोस् र नजिकको चोक, बस्ती वा चिनिने ठाउँ टिप्नुहोस्।\n\nतपाईंको अर्को हाइक कहाँबाट सुरु हुन्छ?\n\n#NepTrails #TrailPlanning",
+      "action": "schedule",
+      "publish_at": "2026-12-14T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261211/827812dde2e3cd4137cb4f92ba2115eb8c1ce2889eae5a4e9087bb225633b933.png",
+      "metadata": {
+        "tiktok": {
+          "title": "नक्सामा हाइक सुरु हुने ठाउँ कहाँ छ?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

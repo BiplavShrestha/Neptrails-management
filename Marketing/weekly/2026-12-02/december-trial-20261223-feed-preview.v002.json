@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-7cb81c33909b319c55e73d32",
+  "release_digest": "7cb81c33909b319c55e73d3280bbeed1a268118c6cb0bcb347743203c3ec1779",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "6479309ec70b6ff99f1d795fd641392641b78c5f75b55561398bb14718c54697",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "दिउँसो हाइक, राति क्याम्पिङ? 🏕️\n\nट्रेल कहाँ टुङ्गिन्छ र त्यहाँबाट क्याम्पसाइटसम्म कसरी पुगिन्छ, पहिले नै हेर्नुहोस्। अँध्यारो हुनुअघि पुग्ने गरी समय मिलाउनुहोस्।\n\n#NepTrails #CampingNepal #HikingNepal",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261223/f5bec32dc18e11b72c602b68cdd491fca4198afe1593a1602e297b1de3d07852.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "a941c3af5caaec4f507a892241276d2b40a01214f0cc5b5f32270df7ab72f02e",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "दिउँसो हाइक, राति क्याम्पिङ? 🏕️\n\nट्रेल कहाँ टुङ्गिन्छ र त्यहाँबाट क्याम्पसाइटसम्म कसरी पुगिन्छ, पहिले नै हेर्नुहोस्। अँध्यारो हुनुअघि पुग्ने गरी समय मिलाउनुहोस्।\n\n#NepTrails #CampingNepal #HikingNepal",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261223/f5bec32dc18e11b72c602b68cdd491fca4198afe1593a1602e297b1de3d07852.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "5da24aac1748ce00fc735e2497478b44b60f7c636eca2dbb0a483e89272f8e75",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "दिउँसो हाइक, राति क्याम्पिङ? 🏕️\n\nट्रेल कहाँ टुङ्गिन्छ र त्यहाँबाट क्याम्पसाइटसम्म कसरी पुगिन्छ, पहिले नै हेर्नुहोस्। अँध्यारो हुनुअघि पुग्ने गरी समय मिलाउनुहोस्।\n\n#NepTrails #CampingNepal #HikingNepal",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-28T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261223/f5bec32dc18e11b72c602b68cdd491fca4198afe1593a1602e297b1de3d07852.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "ट्रेल र क्याम्पसाइट एउटै यात्रामा"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

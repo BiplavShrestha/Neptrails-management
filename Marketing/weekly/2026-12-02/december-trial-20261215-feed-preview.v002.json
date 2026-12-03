@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-4b7239a0d8444f7f70cc8eea",
+  "release_digest": "4b7239a0d8444f7f70cc8eeab478eb7435504c83da74d8ebcff96d484ca09301",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "9f1d8b3a911a1e7f71d5b63341f05f86e8cf51e537c14f378ebb7023d28f6db6",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "ट्रेलमा बाटोको चिन्ह भेट्नुभयो? 🥾\n\nतीरले देखाएको दिशा र नजिकको चिनिने ठाउँ नक्सासँग मिलाएर हेर्नुहोस्। बाटो स्पष्ट भएन भने स्थानीय जानकारी लिनुहोस्।\n\n#NepTrails #TrailSigns #HikingNepal",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-18T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261215/17686a527ec48448fc624fbec74447902ae0eaaf0918804c6c881845a8d89632.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "08514e59e9e92ebba7de091a43a5f0f13b98f1290308014399c5c6538459317e",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "ट्रेलमा बाटोको चिन्ह भेट्नुभयो? 🥾\n\nतीरले देखाएको दिशा र नजिकको चिनिने ठाउँ नक्सासँग मिलाएर हेर्नुहोस्। बाटो स्पष्ट भएन भने स्थानीय जानकारी लिनुहोस्।\n\n#NepTrails #TrailSigns #HikingNepal",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-18T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261215/17686a527ec48448fc624fbec74447902ae0eaaf0918804c6c881845a8d89632.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "b7fb0b1ee234a6c3b4f1941b950d27c5d90561ae4df03decff4c9799e094cd69",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "ट्रेलमा बाटोको चिन्ह भेट्नुभयो? 🥾\n\nतीरले देखाएको दिशा र नजिकको चिनिने ठाउँ नक्सासँग मिलाएर हेर्नुहोस्। बाटो स्पष्ट भएन भने स्थानीय जानकारी लिनुहोस्।\n\n#NepTrails #TrailSigns #HikingNepal",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-18T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261215/17686a527ec48448fc624fbec74447902ae0eaaf0918804c6c881845a8d89632.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "बाटोको चिन्ह नक्सासँग कसरी मिलाउने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "december-trial-20261209",
+  "topic": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+  "topic_calendar_source": "December 9 topic in december-alternate-day-topic-plan.v001.md",
+  "source_caption": "December 9 caption in december-alternate-day-captions.v001.md",
+  "audience": "Tourism property owners",
+  "facts": [
+    "The user confirmed that NepTrails booking inquiries reach owners through WhatsApp."
+  ],
+  "illustration_note": "Fictional scene using the approved series references; no user or reservation data.",
+  "master_ref": {
+    "id": "nepte-master-v1",
+    "file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070"
+  },
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "illustration_file_id": "exec-0af73fb1-7de1-43e4-abc0-fa2e657f385c"
+}

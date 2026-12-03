@@ -1,0 +1,29 @@
+{
+  "source": "/Users/biplavshrestha_office/Downloads/NagarjunHikePoster-GIS-v008.png",
+  "original_sha256": "75d54cd8b31c25afb9a718937edb28ed99f76cdf4a71c882bbcd35bdc2f83683",
+  "mode": "shareNow",
+  "layout": "original 3:2 landscape; resampled without cropping for platform dimensions",
+  "caption": "🌿 Our Nagarjun day hike is fully booked! Thanks for the love. We’re looking forward to a Friday on the trail with forest paths, hilltop views, and good company.\n\n📅 Friday, 4 December 2026 · Mangsir 18\n📍 Meet at 10:00 a.m. at NepTrails, about 400 m from Sitapaila Chowk\n🏁 Expected return around 2:30 p.m.\n🥾 Easy day hike · Approx. 11 km · 4–5 hours of walking\n📏 Approx. 300 m elevation gain · Highest point 1,611 m\n🎟️ Free participation · Please arrange your own transport\n\nPlanned route\nNepTrails → Tergar Osel Ling Monastery → White Gumba View Spot → Batase Dada → Monkey Trail → NepTrails\n\n#NepTrails #NagarjunHike #DayHike #HikeNepal #KathmanduHikes",
+  "variants": {
+    "ig-fb": {
+      "path": "/var/folders/qk/hxcz3sbn1hv1xfpbhhdrtg580000gp/T/neptrails-nagarjun-4cetasml/nagarjun-facebook-instagram.png",
+      "mime": "image/png",
+      "dimensions": [
+        1440,
+        960
+      ],
+      "sha256": "8525c5924bd74f6c2965bc0d4e85fbb91579a91af76428a82d9c5e3d64054046",
+      "bytes": 2213451
+    },
+    "tiktok": {
+      "path": "/var/folders/qk/hxcz3sbn1hv1xfpbhhdrtg580000gp/T/neptrails-nagarjun-4cetasml/nagarjun-tiktok.jpg",
+      "mime": "image/jpeg",
+      "dimensions": [
+        1620,
+        1080
+      ],
+      "sha256": "1f158f1ba6e7c8791adcd5d3c8cca23a3ecce825775419340fffc07177acaa05",
+      "bytes": 919098
+    }
+  }
+}

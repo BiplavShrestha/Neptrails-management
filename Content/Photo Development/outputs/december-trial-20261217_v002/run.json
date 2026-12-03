@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "topic": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+  "jobs": [
+    {
+      "id": "feed",
+      "code": "Feed",
+      "name": "पाहुनालाई पुग्ने बाटो कसरी पठाउने? · Feed",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte master attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supplied Nepti appearance reference attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "joint composition reference attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "official logo attached to ImageGen and placed unchanged",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "layout-theme",
+          "role": "composition reference attached to ImageGen",
+          "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+          "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+        },
+        {
+          "name": "shared-illustration",
+          "role": "one new illustration for both formats",
+          "path": "hero.png",
+          "sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c"
+        },
+        {
+          "name": "original-illustration",
+          "role": "original v001 hero reused byte for byte",
+          "path": "Content/Photo Development/outputs/december-trial-20261217_v001/hero.png",
+          "sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c"
+        },
+        {
+          "name": "poppins-bold",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "cabin",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        }
+      ],
+      "prompt_file": "feed/prompt.txt"
+    },
+    {
+      "id": "story",
+      "code": "Story",
+      "name": "पाहुनालाई पुग्ने बाटो कसरी पठाउने? · Story",
+      "references": [
+        {
+          "name": "nepte-master-v1",
+          "role": "approved Nepte master attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepti-sample",
+          "role": "supplied Nepti appearance reference attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+          "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "joint composition reference attached to ImageGen",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "official logo attached to ImageGen and placed unchanged",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "layout-theme",
+          "role": "composition reference attached to ImageGen",
+          "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+          "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+        },
+        {
+          "name": "shared-illustration",
+          "role": "one new illustration for both formats",
+          "path": "hero.png",
+          "sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c"
+        },
+        {
+          "name": "original-illustration",
+          "role": "original v001 hero reused byte for byte",
+          "path": "Content/Photo Development/outputs/december-trial-20261217_v001/hero.png",
+          "sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c"
+        },
+        {
+          "name": "poppins-bold",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "cabin",
+          "role": "exact font file used by CoreText",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        }
+      ],
+      "prompt_file": "story/prompt.txt"
+    }
+  ],
+  "previous_version": "Content/Photo Development/outputs/december-trial-20261217_v001",
+  "typography": [
+    {
+      "name": "poppins-bold",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "cabin",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    }
+  ]
+}

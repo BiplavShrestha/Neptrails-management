@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "topic": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+  "jobs": [
+    {
+      "id": "story-poster",
+      "code": "Feed",
+      "name": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने? · Feed",
+      "references": []
+    },
+    {
+      "id": "story-frame",
+      "code": "Story",
+      "name": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने? · Story",
+      "references": [
+        {
+          "name": "offline-map-feed-art",
+          "role": "Original illustration reused in the Story frame",
+          "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+          "sha256": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba"
+        }
+      ]
+    }
+  ]
+}

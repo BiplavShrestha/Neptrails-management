@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "generator": "ImageGen artwork prepared by the Content agent",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "exports": {
+    "photo.png": "9c912f3611c5328cd1d800c5e644273661a2cb2e5070e0a6de889b88d3e580da",
+    "photo.jpg": "b80e87f5ad7bd4eb96c5f77932798cea10f1effb0453541eb803fe0608ad1d94"
+  },
+  "references": [
+    {
+      "name": "offline-map-feed-art",
+      "role": "Original illustration reused in the Story frame",
+      "path": "/Users/biplavshrestha_office/Documents/Github/Neptrails-Management/Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+      "sha256": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba"
+    }
+  ],
+  "review": "Visually inspected the feed illustration in a vertical Story layout. Headline, supporting text, map prop, characters and wordmark are visible."
+}

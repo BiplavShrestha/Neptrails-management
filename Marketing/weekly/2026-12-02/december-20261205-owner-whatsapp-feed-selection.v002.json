@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-20261205-owner-whatsapp--photo--feed--december-owner-whatsapp_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-07T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-20261205-owner-whatsapp--photo--feed--december-owner-whatsapp_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-07T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-20261205-owner-whatsapp--photo--feed--december-owner-whatsapp_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-07T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png",
+      "metadata": {
+        "tiktok": {
+          "title": "बुकिङको सोधपुछ सिधै WhatsApp मा"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

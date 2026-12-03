@@ -1,0 +1,4 @@
+Feed framing of hero.png.
+Headline in two lines: बुकिङको सोधपुछ / सिधै WhatsApp मा
+Use actual horizontal NepTrails PNG and footer neptrails.com.
+Illustration generation is recorded in source/illustration-prompt.txt.

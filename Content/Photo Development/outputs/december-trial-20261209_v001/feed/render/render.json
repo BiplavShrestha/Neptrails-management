@@ -1,0 +1,55 @@
+{
+  "theme": "feed",
+  "review": "Compared Nepte and Nepti to source references. The illustrative calendar and two-person pictogram condense date and guest-count information, while the phone faces away. Both final layouts have readable exact copy and the supplied wordmark.",
+  "generator": "ImageGen for the shared illustration; Swift CoreGraphics and CoreText for branding, typesetting, and export",
+  "prompt_sha256": "cf8fe124676201dcc9b4949e139045b2c5f59dc99ba8551f24e701661ceef94b",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "input_sha256": "bc379b4b873d5cf09c8eff95f30bb633873ef1be16be0c61157c2ebbecb493ab",
+  "illustration_sha256": "bc379b4b873d5cf09c8eff95f30bb633873ef1be16be0c61157c2ebbecb493ab",
+  "illustration_file_id": "exec-0af73fb1-7de1-43e4-abc0-fa2e657f385c",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supplied Nepti appearance reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "joint composition reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official logo attached to ImageGen and placed unchanged",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "layout-theme",
+      "role": "composition reference attached to ImageGen",
+      "path": "Content/Photo Development/themes/references/b-phone-hero.jpg",
+      "sha256": "c26da40a2a5c7cda294bcf0a832098465a592c83b39ba164de6c50bef63b7764"
+    },
+    {
+      "name": "shared-illustration",
+      "role": "one new illustration for both formats",
+      "path": "hero.png",
+      "sha256": "bc379b4b873d5cf09c8eff95f30bb633873ef1be16be0c61157c2ebbecb493ab"
+    }
+  ],
+  "exports": {
+    "photo.png": "fcd4d56c53735cc215656ba3de7ebe1999e1053538263d692810c0865c6eb757",
+    "photo.jpg": "cc5b9d7c8ad913ca97f37182be56954eef34f49f4c912b6038702507c40d929d"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261225--photo--feed--december-trial-20261225_v001",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-30T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261225--photo--feed--december-trial-20261225_v001",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-30T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261225--photo--feed--december-trial-20261225_v001",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "action": "schedule",
+      "publish_at": "2026-12-30T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png",
+      "metadata": {
+        "tiktok": {
+          "title": "पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

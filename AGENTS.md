@@ -12,6 +12,7 @@ working agreement and `Director/PROJECTS.md` for current project ownership.
 | Discovery | `Neptrails-Discovery-and-Sales-Management-System/` | That folder's `AGENTS.md` and `README.md` |
 | Marketing | `Marketing/` | `Marketing/AGENTS.md` and `Marketing/README.md` |
 | Content | `Content/` including `Video Development/` | `Content/AGENTS.md` and the relevant subfolder's instructions |
+| Miscellaneous (Incubator) | `Miscellaneous/` and assignments without an existing owner | `Miscellaneous/AGENTS.md` |
 
 These are Codex work roles. They do not grant application permissions or access
 to live business records. Each project has one accountable owner. Paths in this
@@ -22,9 +23,14 @@ file are relative to the outer workspace root.
 - When coordinating work from the workspace root, act as Director. When the user
   explicitly addresses a department or opens its folder, work as that owner.
 - For substantive department work, delegate to the matching configured agent
-  (`discovery`, `marketing`, or `content`) when the session supports custom agents.
-  Supply the goal, exact write scope, source paths, expected output, and completion
-  criteria. Read the applicable nested `AGENTS.md` files before assigning work.
+  (`discovery`, `marketing`, `content`, or `miscellaneous`) when the session
+  supports custom agents. Supply the goal, exact write scope, source paths,
+  expected output, and completion criteria. Read the applicable nested
+  `AGENTS.md` files before assigning work.
+- Assign work to Miscellaneous when it has no clear existing owner, such as a
+  standalone GIS check. GIS work for the Discovery application or its data
+  belongs to Discovery. If Miscellaneous finds an existing owner or sees a
+  recurring need for a new role, it brings that finding back to the Director.
 - Use parallel subagents only for independent assignments with disjoint write
   scopes. Wait for their results and review the actual outputs before reporting
   completion. Keep a single writer for shared files and `Director/PROJECTS.md`.

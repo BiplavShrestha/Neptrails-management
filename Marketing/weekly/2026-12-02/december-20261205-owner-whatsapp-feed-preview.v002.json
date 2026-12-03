@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-d0778988f7e8f8285a186a79",
+  "release_digest": "d0778988f7e8f8285a186a795501c542897cee2443038512977c0f8e751b660c",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "64fd0c2ebf339ced6bb1a4648412bb29a504a6f3a63d91f1ec700767f9f84a7b",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-07T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "8ecc3043ba501fe479e075eec7820c1ccd806c3fa5cfe64e3dcff7db7ee43ad3",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-07T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "08aa73fd59c8e91fc150d18670ce6754040c78d9f0a17c72f0d0bea245d0994c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "होटल, होमस्टे वा क्याम्पसाइट चलाउनुहुन्छ?\n\nNepTrails बाट आउने बुकिङको सोधपुछ तपाईंको WhatsApp मै आउँछ। त्यही कुराकानीमा बस्ने मिति र पाहुनाको संख्या सोध्न सक्नुहुन्छ।\n\nआफ्नो व्यवसाय NepTrails मा जोड्न चाहनुहुन्छ? हामीलाई मेसेज गर्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-07T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "बुकिङको सोधपुछ सिधै WhatsApp मा"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

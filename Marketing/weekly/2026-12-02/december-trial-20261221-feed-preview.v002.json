@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-eaf220e53f656106d3ee9558",
+  "release_digest": "eaf220e53f656106d3ee955888706e769007f5bd92b6a37f6adcd19556c45d57",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "d626792f4c2d43ffb6485c3d79ae8cb68bdc0c66dc0b5bce69ad0969256b9abd",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“त्यो मितिमा कोठा खाली छ?”\n\nउपलब्धता जाँचेर जवाफमा मिति, कोठाको प्रकार र भाडा स्पष्ट लेख्नुहोस्। जाँच गर्न समय लाग्छ भने कहिलेसम्म जवाफ दिन सक्नुहुन्छ, त्यो बताउनुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261221/00a90dbd582bdf3e165cfbb92f21737175004859cd3ec911e7721f6f671aa54c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "7ce64f8179d844dacfb904570fd31d8258e3918eb9140a3a931268a38bc3411b",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“त्यो मितिमा कोठा खाली छ?”\n\nउपलब्धता जाँचेर जवाफमा मिति, कोठाको प्रकार र भाडा स्पष्ट लेख्नुहोस्। जाँच गर्न समय लाग्छ भने कहिलेसम्म जवाफ दिन सक्नुहुन्छ, त्यो बताउनुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261221/00a90dbd582bdf3e165cfbb92f21737175004859cd3ec911e7721f6f671aa54c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "3f7a4e0e5e126ba01b75f9f3b846823ac2bb1fae4ccd103a9ddb959b2637a7a7",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "“त्यो मितिमा कोठा खाली छ?”\n\nउपलब्धता जाँचेर जवाफमा मिति, कोठाको प्रकार र भाडा स्पष्ट लेख्नुहोस्। जाँच गर्न समय लाग्छ भने कहिलेसम्म जवाफ दिन सक्नुहुन्छ, त्यो बताउनुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-25T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261221/00a90dbd582bdf3e165cfbb92f21737175004859cd3ec911e7721f6f671aa54c.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

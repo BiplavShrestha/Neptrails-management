@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-20261203-offline-trail-map--photo--feed--december-offline-trail-map_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+      "action": "schedule",
+      "publish_at": "2026-12-03T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-20261203-offline-trail-map--photo--feed--december-offline-trail-map_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+      "action": "schedule",
+      "publish_at": "2026-12-03T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-20261203-offline-trail-map--photo--feed--december-offline-trail-map_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+      "action": "schedule",
+      "publish_at": "2026-12-03T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png",
+      "metadata": {
+        "tiktok": {
+          "title": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

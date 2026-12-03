@@ -1,0 +1,122 @@
+{
+  "batch_ref": "history/batch.v000001.json",
+  "reviewer": "Director — reviewed both final images visually",
+  "reviews": [
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v001",
+      "asset_sha256": "63739ff0d4dc3d0d3c052f40a8bd58d173d4b9f7dd887f5aaf2a4cd4b40d8c34",
+      "platform": "instagram",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The Nepte and Nepti illustration and retained NepTrails branding follow the content references.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v001",
+      "asset_sha256": "63739ff0d4dc3d0d3c052f40a8bd58d173d4b9f7dd887f5aaf2a4cd4b40d8c34",
+      "platform": "facebook",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The Nepte and Nepti illustration and retained NepTrails branding follow the content references.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--feed--december-trial-20261211_v001",
+      "asset_sha256": "63739ff0d4dc3d0d3c052f40a8bd58d173d4b9f7dd887f5aaf2a4cd4b40d8c34",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The Nepte and Nepti illustration and retained NepTrails branding follow the content references.",
+        "platform_fit": "Portrait feed layout with visible headline and contained art; export is [1080, 1350] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--story--december-trial-20261211_v001",
+      "asset_sha256": "71b38e6c0a579e0c60596baadd23041ada21120d82ffba0c26e55f266f254e63",
+      "platform": "instagram",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The Nepte and Nepti illustration and retained NepTrails branding follow the content references.",
+        "platform_fit": "Portrait story layout with visible headline and contained art; export is [1080, 1920] pixels."
+      },
+      "revision_request": ""
+    },
+    {
+      "asset_id": "december-trial-20261211--photo--story--december-trial-20261211_v001",
+      "asset_sha256": "71b38e6c0a579e0c60596baadd23041ada21120d82ffba0c26e55f266f254e63",
+      "platform": "facebook",
+      "post_format": "story",
+      "ratings": {
+        "objective_fit": 5,
+        "hook": 4,
+        "message_clarity": 5,
+        "factual_accuracy": 5,
+        "brand_fit": 4,
+        "platform_fit": 5
+      },
+      "reasons": {
+        "objective_fit": "The scene and Nepali headline introduce the requested NepTrails feature.",
+        "hook": "The short headline is prominent and introduces one specific feature.",
+        "message_clarity": "The short headline is readable and visually supported by the illustration.",
+        "factual_accuracy": "The user confirmed the feature. The props illustrate it without depicting an actual interface or a named location.",
+        "brand_fit": "The Nepte and Nepti illustration and retained NepTrails branding follow the content references.",
+        "platform_fit": "Portrait story layout with visible headline and contained art; export is [1080, 1920] pixels."
+      },
+      "revision_request": ""
+    }
+  ],
+  "posting_slots": []
+}

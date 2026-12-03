@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-c29545f1305b4a9fb362631f",
+  "release_digest": "c29545f1305b4a9fb362631f42fe91a9bc6004ec79bbe0ca2d4d1befd7224119",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "f171d17f5e64ce40eacf4179ee8015b36fe17274b9ff50cbfd9135526727a451",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-30T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "6c7678edf0292b88bf0b245caaf9f22877a7cc428670b7abaf9ec2571a24bca3",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-30T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "28e464e5761a3d6a1b8042145374f745e9b4369263ff456dbcd83be1c1751b1f",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-30T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261225/55b52f4c0804be574a0b1731f09b3d5988dc3d86f6bc0d43d4d95ca5a5a6d08a.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "december-owner-whatsapp",
+  "topic": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+  "publish_at_proposed": "2026-12-05T10:00:00+05:45",
+  "audience": "Nepal tourism property owners",
+  "facts": [
+    "The user confirmed NepTrails booking inquiries reach owners through WhatsApp."
+  ],
+  "sources": [
+    "User confirmation in the December alternate-day planning conversation, December 2, 2026.",
+    "Director’s December 5 artwork assignment"
+  ],
+  "master_ref": {
+    "id": "nepte-master-v1",
+    "file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070"
+  },
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "illustration_file_id": "exec-b5343958-f8e1-4a6c-85ee-6cf8dc3bb11c"
+}

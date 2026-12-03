@@ -3,7 +3,7 @@
 Copy this template into the owning project's folder when a substantial task needs
 a saved brief. Replace placeholders; do not treat the template as an active task.
 
-- **Owner:** discovery / marketing / content (choose one)
+- **Owner:** discovery / marketing / content / miscellaneous (choose one)
 - **Requested by:** user request or Director handoff
 - **Objective:** the outcome the user needs
 - **Write scope:** exact folders/files the owner may change

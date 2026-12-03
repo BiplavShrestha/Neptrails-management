@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "topic": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+  "jobs": [
+    {
+      "id": "feed",
+      "code": "Feed",
+      "name": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने? · Feed",
+      "references": [
+        {
+          "name": "offline-map-v001-feed",
+          "role": "Source of the unchanged trail illustration, cropped at x=0, y=443, w=1122, h=764",
+          "path": "Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+          "sha256": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba"
+        },
+        {
+          "name": "offline-map-illustration-crop",
+          "role": "Pixel-identical illustration cutout shared by both layouts",
+          "path": "Content/Photo Development/outputs/december-offline-trail-map_v002/source/hero-crop.png",
+          "sha256": "0a96208da4d163b4cff0863cd58628db8c118409892ffb99fca870975908bdfa"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "Official unmodified wordmark placed in both layouts",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "Poppins-Bold",
+          "role": "Headline in actual Poppins Bold",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "Poppins-SemiBold",
+          "role": "Subtitle in actual Poppins SemiBold",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-SemiBold.ttf",
+          "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+        },
+        {
+          "name": "Cabin",
+          "role": "Separate website footer in actual Cabin variable Roman, weight 660",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        },
+        {
+          "name": "nepte-master-v1",
+          "role": "Approved Nepte continuity reference; no character regenerated",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "Supporting joint continuity reference; no character regenerated",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "code": "Story",
+      "name": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने? · Story",
+      "references": [
+        {
+          "name": "offline-map-v001-feed",
+          "role": "Source of the unchanged trail illustration, cropped at x=0, y=443, w=1122, h=764",
+          "path": "Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+          "sha256": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba"
+        },
+        {
+          "name": "offline-map-illustration-crop",
+          "role": "Pixel-identical illustration cutout shared by both layouts",
+          "path": "Content/Photo Development/outputs/december-offline-trail-map_v002/source/hero-crop.png",
+          "sha256": "0a96208da4d163b4cff0863cd58628db8c118409892ffb99fca870975908bdfa"
+        },
+        {
+          "name": "brand-horizontal",
+          "role": "Official unmodified wordmark placed in both layouts",
+          "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+          "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+        },
+        {
+          "name": "Poppins-Bold",
+          "role": "Headline in actual Poppins Bold",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "name": "Poppins-SemiBold",
+          "role": "Subtitle in actual Poppins SemiBold",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-SemiBold.ttf",
+          "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+        },
+        {
+          "name": "Cabin",
+          "role": "Separate website footer in actual Cabin variable Roman, weight 660",
+          "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+          "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+        },
+        {
+          "name": "nepte-master-v1",
+          "role": "Approved Nepte continuity reference; no character regenerated",
+          "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+          "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+        },
+        {
+          "name": "nepte-nepti-sample",
+          "role": "Supporting joint continuity reference; no character regenerated",
+          "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+          "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "name": "offline-map-v001-feed",
+      "role": "Source of the unchanged trail illustration, cropped at x=0, y=443, w=1122, h=764",
+      "path": "Content/Photo Development/outputs/december-offline-trail-map_v001/story-poster/render/photo.png",
+      "sha256": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba"
+    },
+    {
+      "name": "offline-map-illustration-crop",
+      "role": "Pixel-identical illustration cutout shared by both layouts",
+      "path": "Content/Photo Development/outputs/december-offline-trail-map_v002/source/hero-crop.png",
+      "sha256": "0a96208da4d163b4cff0863cd58628db8c118409892ffb99fca870975908bdfa"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "Official unmodified wordmark placed in both layouts",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "Poppins-Bold",
+      "role": "Headline in actual Poppins Bold",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "Poppins-SemiBold",
+      "role": "Subtitle in actual Poppins SemiBold",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-SemiBold.ttf",
+      "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+    },
+    {
+      "name": "Cabin",
+      "role": "Separate website footer in actual Cabin variable Roman, weight 660",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    },
+    {
+      "name": "nepte-master-v1",
+      "role": "Approved Nepte continuity reference; no character regenerated",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "Supporting joint continuity reference; no character regenerated",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    }
+  ],
+  "status": "rendered_for_review"
+}

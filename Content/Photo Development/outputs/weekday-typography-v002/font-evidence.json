@@ -1,0 +1,1912 @@
+[
+  {
+    "day": "05",
+    "headline": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+    "run": "Content/Photo Development/outputs/december-owner-whatsapp_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-owner-whatsapp_v001",
+        "image": "Content/Photo Development/outputs/december-owner-whatsapp_v002/feed/render/photo.png",
+        "image_sha256": "643236fefd94f3ab4aaedd890562b6ce3d261dd250933c5f1d23ae09950e92cd",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "2fe13b787c9ed051e223dc51b42f2acc99a4efad0192f9e92463f168300a6071",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              206.21599999999995,
+              174,
+              667.5680000000001,
+              120.824
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "बुकिङको सोधपुछ"
+          },
+          {
+            "ink_box_xywh": [
+              145.6280000000001,
+              297,
+              788.7439999999998,
+              117.744
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 5
+              },
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 9
+              },
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 2
+              }
+            ],
+            "text": "सिधै WhatsApp मा"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-owner-whatsapp_v001",
+        "image": "Content/Photo Development/outputs/december-owner-whatsapp_v002/story/render/photo.png",
+        "image_sha256": "ecdeb08132a59a5379731b83870be32cfbcaeb535aea6ba30b0eca563bb41901",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "2fe13b787c9ed051e223dc51b42f2acc99a4efad0192f9e92463f168300a6071",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              206.21599999999995,
+              390,
+              667.5680000000001,
+              120.824
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "बुकिङको सोधपुछ"
+          },
+          {
+            "ink_box_xywh": [
+              145.6280000000001,
+              513,
+              788.7439999999998,
+              117.744
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 5
+              },
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 9
+              },
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 2
+              }
+            ],
+            "text": "सिधै WhatsApp मा"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "07",
+    "headline": "हाइकमा निस्कनुअघि नक्सा तयार छ?",
+    "run": "Content/Photo Development/outputs/december-trial-20261207_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261207_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261207_v002/feed/render/photo.png",
+        "image_sha256": "3057c8c98d424e736246ceee2ba3d27e1adc905dc0656452cbf8b3c488c90390",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "3f2df05973f80310642da187b0e341be2f287a7986670a74e867f45e1f17475e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              136.916,
+              174,
+              806.168,
+              121.088
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "हाइकमा निस्कनुअघि"
+          },
+          {
+            "ink_box_xywh": [
+              243.52800000000002,
+              297,
+              592.944,
+              66
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 11
+              }
+            ],
+            "text": "नक्सा तयार छ?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261207_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261207_v002/story/render/photo.png",
+        "image_sha256": "dbff0ea4ff005e0b14d68eab14b16262fe27d5cb9600d181ae9f3e859a847f5a",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "3f2df05973f80310642da187b0e341be2f287a7986670a74e867f45e1f17475e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              136.916,
+              390,
+              806.168,
+              121.088
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "हाइकमा निस्कनुअघि"
+          },
+          {
+            "ink_box_xywh": [
+              243.52800000000002,
+              513,
+              592.944,
+              66
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 11
+              }
+            ],
+            "text": "नक्सा तयार छ?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "09",
+    "headline": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261209_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261209_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261209_v002/feed/render/photo.png",
+        "image_sha256": "298f86a31c76a0764da82dab1ed7a99311d2bae2dd3b9f4f2c869c576f1adb8a",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "bc379b4b873d5cf09c8eff95f30bb633873ef1be16be0c61157c2ebbecb493ab",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              245.202,
+              181,
+              589.596,
+              115.33200000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "बुकिङको पहिलो"
+          },
+          {
+            "ink_box_xywh": [
+              190.56000000000006,
+              294,
+              698.8799999999999,
+              84.672
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "जवाफमा के लेख्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              422.946,
+              1223,
+              234.10799999999995,
+              41.664
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261209_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261209_v002/story/render/photo.png",
+        "image_sha256": "389dd74172f05ad451f159f6175dea812616629b530cc0db5a23cac1b902ed26",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "bc379b4b873d5cf09c8eff95f30bb633873ef1be16be0c61157c2ebbecb493ab",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              245.202,
+              399,
+              589.596,
+              115.33200000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "बुकिङको पहिलो"
+          },
+          {
+            "ink_box_xywh": [
+              190.56000000000006,
+              512,
+              698.8799999999999,
+              84.672
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "जवाफमा के लेख्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              422.946,
+              1492,
+              234.10799999999995,
+              41.664
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "11",
+    "headline": "नक्सामा हाइक सुरु हुने ठाउँ कहाँ छ?",
+    "run": "Content/Photo Development/outputs/december-trial-20261211_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261211_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261211_v002/feed/render/photo.png",
+        "image_sha256": "827812dde2e3cd4137cb4f92ba2115eb8c1ce2889eae5a4e9087bb225633b933",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "d28e07b41dc794889c91c46cc49073621c03d9d389ea7e0dac15daedf754140b",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              100.26400000000007,
+              174,
+              879.4719999999999,
+              119.768
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 18
+              }
+            ],
+            "text": "नक्सामा हाइक सुरु हुने"
+          },
+          {
+            "ink_box_xywh": [
+              311.552,
+              297,
+              456.896,
+              107.35999999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "ठाउँ कहाँ छ?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261211_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261211_v002/story/render/photo.png",
+        "image_sha256": "dc94fab883532f74c49d4ce3847e20293696136fec30652f56c0aa4da9557489",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "d28e07b41dc794889c91c46cc49073621c03d9d389ea7e0dac15daedf754140b",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              100.26400000000007,
+              390,
+              879.4719999999999,
+              119.768
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 18
+              }
+            ],
+            "text": "नक्सामा हाइक सुरु हुने"
+          },
+          {
+            "ink_box_xywh": [
+              311.552,
+              513,
+              456.896,
+              107.35999999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "ठाउँ कहाँ छ?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "13",
+    "headline": "मिति, पाहुना र कोठा — एकै सन्देशमा",
+    "run": "Content/Photo Development/outputs/december-trial-20261213_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261213_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261213_v002/feed/render/photo.png",
+        "image_sha256": "d0a02e3ceed5979e8e2725de0a4dd15868bd9606958f9009c0b3e6ac4ae1210b",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              141.06999999999994,
+              885,
+              797.8600000000001,
+              114.554
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 20
+              }
+            ],
+            "text": "मिति, पाहुना र कोठा —"
+          },
+          {
+            "ink_box_xywh": [
+              300.929,
+              997,
+              478.14200000000005,
+              90.61000000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 10
+              }
+            ],
+            "text": "एकै सन्देशमा"
+          },
+          {
+            "ink_box_xywh": [
+              431.307,
+              1236,
+              217.38599999999994,
+              38.688
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261213_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261213_v002/story/render/photo.png",
+        "image_sha256": "e442d1db740a99a34c17098ac41a4267b406e306a11092d9666b997467de07eb",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              141.06999999999994,
+              1160,
+              797.8600000000001,
+              114.554
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 20
+              }
+            ],
+            "text": "मिति, पाहुना र कोठा —"
+          },
+          {
+            "ink_box_xywh": [
+              300.929,
+              1272,
+              478.14200000000005,
+              90.61000000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 10
+              }
+            ],
+            "text": "एकै सन्देशमा"
+          },
+          {
+            "ink_box_xywh": [
+              431.307,
+              1505,
+              217.38599999999994,
+              38.688
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "15",
+    "headline": "बाटोको चिन्ह नक्सासँग कसरी मिलाउने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261215_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261215_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261215_v002/feed/render/photo.png",
+        "image_sha256": "17686a527ec48448fc624fbec74447902ae0eaaf0918804c6c881845a8d89632",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "a5dae10b2180eef546c79a28182404eade6159ba54357bda6704db4e88fc9b3f",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              92.56400000000002,
+              174,
+              894.872,
+              107.35999999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 17
+              }
+            ],
+            "text": "बाटोको चिन्ह नक्सासँग"
+          },
+          {
+            "ink_box_xywh": [
+              225.048,
+              297,
+              629.904,
+              91.96
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "कसरी मिलाउने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261215_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261215_v002/story/render/photo.png",
+        "image_sha256": "a704a78197af2ddbb2de911be44f120a7b78c9b64da487526e1d60abd31d27cf",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "a5dae10b2180eef546c79a28182404eade6159ba54357bda6704db4e88fc9b3f",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              92.56400000000002,
+              390,
+              894.872,
+              107.35999999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 17
+              }
+            ],
+            "text": "बाटोको चिन्ह नक्सासँग"
+          },
+          {
+            "ink_box_xywh": [
+              225.048,
+              513,
+              629.904,
+              91.96
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "कसरी मिलाउने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "17",
+    "headline": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261217_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261217_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261217_v002/feed/render/photo.png",
+        "image_sha256": "c3c2664b73e8961d7e3af647f483762a479d9600d46c69046f76403a3d75810f",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              190.404,
+              181,
+              699.192,
+              107.796
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 18
+              }
+            ],
+            "text": "पाहुनालाई पुग्ने बाटो"
+          },
+          {
+            "ink_box_xywh": [
+              289.22999999999996,
+              294,
+              501.5400000000001,
+              81.12
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "कसरी पठाउने?"
+          },
+          {
+            "ink_box_xywh": [
+              414.58500000000004,
+              1226,
+              250.82999999999998,
+              44.64
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261217_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261217_v002/story/render/photo.png",
+        "image_sha256": "d98e097e11321893717b68cfda99b3a118497e820928b84407446de539ca8f21",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "9d8cc572e465105bba3cd90644d00a2f40f93c43798f908759111bf2afbde76c",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              190.404,
+              399,
+              699.192,
+              107.796
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 18
+              }
+            ],
+            "text": "पाहुनालाई पुग्ने बाटो"
+          },
+          {
+            "ink_box_xywh": [
+              289.22999999999996,
+              512,
+              501.5400000000001,
+              81.12
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "कसरी पठाउने?"
+          },
+          {
+            "ink_box_xywh": [
+              414.58500000000004,
+              1495,
+              250.82999999999998,
+              44.64
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "19",
+    "headline": "आधा दिनमा कति टाढा हिँड्ने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261219_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261219_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261219_v002/feed/render/photo.png",
+        "image_sha256": "6341df4ef5a42f40c57b643960590a47d1fb6ce243921047b96c35b87ad84b62",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "42b50c43df4d0043f039688318e04b28bc59549cc66e31ad8a9f305fb6132420",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              210.22000000000003,
+              174,
+              659.56,
+              93.89599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "आधा दिनमा कति"
+          },
+          {
+            "ink_box_xywh": [
+              321.584,
+              297,
+              436.832,
+              123.99199999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "टाढा हिँड्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261219_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261219_v002/story/render/photo.png",
+        "image_sha256": "0c36d278a123923b5a97b9bff21cbebf5abbb4bc1f619713ad894ad3cf4ce8df",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "42b50c43df4d0043f039688318e04b28bc59549cc66e31ad8a9f305fb6132420",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              210.22000000000003,
+              390,
+              659.56,
+              93.89599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "आधा दिनमा कति"
+          },
+          {
+            "ink_box_xywh": [
+              321.584,
+              513,
+              436.832,
+              123.99199999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "टाढा हिँड्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "21",
+    "headline": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+    "run": "Content/Photo Development/outputs/december-trial-20261221_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261221_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261221_v002/feed/render/photo.png",
+        "image_sha256": "00a90dbd582bdf3e165cfbb92f21737175004859cd3ec911e7721f6f671aa54c",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "d2c8a1df8e7323277074b693525e30e24d7604f6a8b83cf0f190856d7e26adee",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              264.69,
+              181,
+              550.62,
+              87.276
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "कोठा खाली छ?"
+          },
+          {
+            "ink_box_xywh": [
+              212.60999999999996,
+              294,
+              654.7800000000001,
+              95.84400000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "स्पष्ट जवाफ दिऔँ"
+          },
+          {
+            "ink_box_xywh": [
+              420.159,
+              1223,
+              239.682,
+              42.656
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261221_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261221_v002/story/render/photo.png",
+        "image_sha256": "480427dc9bd2239045dbc4775a4c3f17b9575884927b9c6487a44c79082063ff",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "d2c8a1df8e7323277074b693525e30e24d7604f6a8b83cf0f190856d7e26adee",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              264.69,
+              399,
+              550.62,
+              87.276
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "कोठा खाली छ?"
+          },
+          {
+            "ink_box_xywh": [
+              212.60999999999996,
+              512,
+              654.7800000000001,
+              95.84400000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 12
+              }
+            ],
+            "text": "स्पष्ट जवाफ दिऔँ"
+          },
+          {
+            "ink_box_xywh": [
+              420.159,
+              1492,
+              239.682,
+              42.656
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "23",
+    "headline": "ट्रेल र क्याम्पसाइट एउटै यात्रामा",
+    "run": "Content/Photo Development/outputs/december-trial-20261223_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261223_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261223_v002/feed/render/photo.png",
+        "image_sha256": "f5bec32dc18e11b72c602b68cdd491fca4198afe1593a1602e297b1de3d07852",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "2521e3cbeb257cbfc0998198bcb44363f9774c731c71add6edb3805a5b2e13f7",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              192.75199999999995,
+              174,
+              694.4960000000001,
+              96.44800000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "ट्रेल र क्याम्पसाइट"
+          },
+          {
+            "ink_box_xywh": [
+              303.41200000000003,
+              297,
+              473.176,
+              94.336
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 11
+              }
+            ],
+            "text": "एउटै यात्रामा"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261223_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261223_v002/story/render/photo.png",
+        "image_sha256": "9d15d230860930349a4d06139c568584f492af2b17421c5c29349c191a7d026a",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "2521e3cbeb257cbfc0998198bcb44363f9774c731c71add6edb3805a5b2e13f7",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              192.75199999999995,
+              390,
+              694.4960000000001,
+              96.44800000000001
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "ट्रेल र क्याम्पसाइट"
+          },
+          {
+            "ink_box_xywh": [
+              303.41200000000003,
+              513,
+              473.176,
+              94.336
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 11
+              }
+            ],
+            "text": "एउटै यात्रामा"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "25",
+    "headline": "पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?",
+    "run": "Content/Photo Development/outputs/december-trial-20261225_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261225_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261225_v002/feed/render/photo.png",
+        "image_sha256": "9db01f38bc21905a84fec3c5431c5ca21f7fee5e6ecd59236232f9ac58b8474f",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "000f48a69390f36fc7a12398b5c96bdfd2a5a84f2aef4ca2ad3822fc103d33f7",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              169.78400000000005,
+              174,
+              740.4319999999999,
+              122.672
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 16
+              }
+            ],
+            "text": "पाहुनाले बुकिङअघि"
+          },
+          {
+            "ink_box_xywh": [
+              85.1640000000001,
+              297,
+              909.6719999999998,
+              118.407
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 21
+              }
+            ],
+            "text": "कुन फोटो हेर्न चाहन्छन्?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261225_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261225_v002/story/render/photo.png",
+        "image_sha256": "4b49d04e4db4377555abdff24012262f83a85ffc993d6357a58432d79e4e2b59",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "000f48a69390f36fc7a12398b5c96bdfd2a5a84f2aef4ca2ad3822fc103d33f7",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              169.78400000000005,
+              390,
+              740.4319999999999,
+              122.672
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 16
+              }
+            ],
+            "text": "पाहुनाले बुकिङअघि"
+          },
+          {
+            "ink_box_xywh": [
+              85.1640000000001,
+              513,
+              909.6719999999998,
+              118.407
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 21
+              }
+            ],
+            "text": "कुन फोटो हेर्न चाहन्छन्?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "27",
+    "headline": "सिग्नल हराउनुअघि नक्सा जाँचौँ",
+    "run": "Content/Photo Development/outputs/december-trial-20261227_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261227_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261227_v002/feed/render/photo.png",
+        "image_sha256": "68ca2203f29a7fc36a8ceb77b0ebcff57c99ac7e30155b4a96b66d9450c69952",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              174.36,
+              174,
+              731.28,
+              121.088
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "सिग्नल हराउनुअघि"
+          },
+          {
+            "ink_box_xywh": [
+              310.892,
+              297,
+              458.216,
+              98.29599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 10
+              }
+            ],
+            "text": "नक्सा जाँचौँ"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261227_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261227_v002/story/render/photo.png",
+        "image_sha256": "70da6b51c6c2632723b183aa693a3999c74b29635f6a50d3ab8b40d29bda372a",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "02cbfe03cab7e03aa41b6e93fd941efc8b931f7a4bb2b7c814f50ea2817a303b",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              174.36,
+              390,
+              731.28,
+              121.088
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "सिग्नल हराउनुअघि"
+          },
+          {
+            "ink_box_xywh": [
+              310.892,
+              513,
+              458.216,
+              98.29599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 10
+              }
+            ],
+            "text": "नक्सा जाँचौँ"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "29",
+    "headline": "बुकिङ पक्का गर्दा के लेख्ने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261229_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261229_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261229_v002/feed/render/photo.png",
+        "image_sha256": "a9a8344b01c242b3de4ebcfefaab5acf7d51ad60c3c77e979e3476c83cba3a87",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              201.81600000000003,
+              174,
+              676.3679999999999,
+              120.824
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "बुकिङ पक्का गर्दा"
+          },
+          {
+            "ink_box_xywh": [
+              358.896,
+              297,
+              362.20799999999997,
+              88.704
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 8
+              }
+            ],
+            "text": "के लेख्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261229_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261229_v002/story/render/photo.png",
+        "image_sha256": "77e181e0e7aeb9aaea354347d0d8dccf7911a40674e7eafbee535b8e0c517bd0",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              201.81600000000003,
+              390,
+              676.3679999999999,
+              120.824
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 14
+              }
+            ],
+            "text": "बुकिङ पक्का गर्दा"
+          },
+          {
+            "ink_box_xywh": [
+              358.896,
+              513,
+              362.20799999999997,
+              88.704
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 8
+              }
+            ],
+            "text": "के लेख्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": "31",
+    "headline": "अर्को हाइकका लागि कुन ट्रेल हेर्ने?",
+    "run": "Content/Photo Development/outputs/december-trial-20261231_v002/run.json",
+    "release_previews": [
+      {
+        "format": "feed",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261231_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261231_v002/feed/render/photo.png",
+        "image_sha256": "5e2f151d04292fa2283e474864a0e244c4df42b1a6b1400542c6e3ad08a47c3a",
+        "dimensions": [
+          1080,
+          1350
+        ],
+        "original_illustration_sha256": "73dc576c01c18e745cf38c2711b1193c2eb770ca6dd37fc4ccdbb881e945eb4e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              161.512,
+              174,
+              756.976,
+              100.93599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "अर्को हाइकका लागि"
+          },
+          {
+            "ink_box_xywh": [
+              289.2,
+              297,
+              501.6,
+              118.008
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "कुन ट्रेल हेर्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1231,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      },
+      {
+        "format": "story",
+        "source_version": "Content/Photo Development/outputs/december-trial-20261231_v001",
+        "image": "Content/Photo Development/outputs/december-trial-20261231_v002/story/render/photo.png",
+        "image_sha256": "3b91ff95623ab26ade830a577866ca6efa7f28d6a7b2de4f4257c414e87da472",
+        "dimensions": [
+          1080,
+          1920
+        ],
+        "original_illustration_sha256": "73dc576c01c18e745cf38c2711b1193c2eb770ca6dd37fc4ccdbb881e945eb4e",
+        "font_evidence": [
+          {
+            "ink_box_xywh": [
+              161.512,
+              390,
+              756.976,
+              100.93599999999999
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 15
+              }
+            ],
+            "text": "अर्को हाइकका लागि"
+          },
+          {
+            "ink_box_xywh": [
+              289.2,
+              513,
+              501.6,
+              118.008
+            ],
+            "role": "Poppins-Bold",
+            "runs": [
+              {
+                "family": "Poppins",
+                "font": "Poppins-Bold",
+                "glyph_count": 13
+              }
+            ],
+            "text": "कुन ट्रेल हेर्ने?"
+          },
+          {
+            "ink_box_xywh": [
+              409.01099999999997,
+              1497,
+              261.978,
+              46.624
+            ],
+            "role": "Cabin",
+            "runs": [
+              {
+                "family": "Cabin",
+                "font": "Cabin-Regular",
+                "glyph_count": 13
+              }
+            ],
+            "text": "neptrails.com"
+          }
+        ]
+      }
+    ]
+  }
+]

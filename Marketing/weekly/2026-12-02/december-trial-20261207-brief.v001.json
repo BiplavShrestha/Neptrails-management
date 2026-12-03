@@ -1,0 +1,12 @@
+{
+  "publication_action": "social_post",
+  "rationale": "User requested preparation of all agreed December topics using weekdays, and reviews each exact post before scheduling.",
+  "measurement_window": "seven days after publication",
+  "claims": [
+    {
+      "claim": "NepTrails offers an offline trail map",
+      "verified": true,
+      "source": "NepTrails user feature clarification on December 2, 2026"
+    }
+  ]
+}

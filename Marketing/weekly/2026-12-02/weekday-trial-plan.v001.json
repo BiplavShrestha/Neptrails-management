@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "timezone": "Asia/Kathmandu",
+  "posts": [
+    {
+      "source_topic_date": "2026-12-03",
+      "publish_at": "2026-12-03T10:00:00+05:45",
+      "weekday": "Thursday",
+      "audience": "Travelers",
+      "title": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?",
+      "campaign_id": "december-20261203-offline-trail-map"
+    },
+    {
+      "source_topic_date": "2026-12-05",
+      "publish_at": "2026-12-07T10:00:00+05:45",
+      "weekday": "Monday",
+      "audience": "Owners",
+      "title": "बुकिङको सोधपुछ सिधै WhatsApp मा",
+      "campaign_id": "december-20261205-owner-whatsapp"
+    },
+    {
+      "source_topic_date": "2026-12-07",
+      "publish_at": "2026-12-09T10:00:00+05:45",
+      "weekday": "Wednesday",
+      "audience": "Travelers",
+      "title": "हाइकमा निस्कनुअघि नक्सा तयार छ?",
+      "campaign_id": "december-trial-20261207",
+      "caption": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261207_v001"
+    },
+    {
+      "source_topic_date": "2026-12-09",
+      "publish_at": "2026-12-11T10:00:00+05:45",
+      "weekday": "Friday",
+      "audience": "Owners",
+      "title": "बुकिङको पहिलो जवाफमा के लेख्ने?",
+      "campaign_id": "december-trial-20261209",
+      "caption": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261209_v001"
+    },
+    {
+      "source_topic_date": "2026-12-11",
+      "publish_at": "2026-12-14T10:00:00+05:45",
+      "weekday": "Monday",
+      "audience": "Travelers",
+      "title": "नक्सामा हाइक सुरु हुने ठाउँ कहाँ छ?",
+      "campaign_id": "december-trial-20261211",
+      "caption": "हाइक सुरु हुने ठाउँ पहिले नै पत्ता लगाउनुहोस्। 📍\n\nनक्सामा सुरुवातको बिन्दु हेर्नुहोस् र नजिकको चोक, बस्ती वा चिनिने ठाउँ टिप्नुहोस्।\n\nतपाईंको अर्को हाइक कहाँबाट सुरु हुन्छ?\n\n#NepTrails #TrailPlanning",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261211_v001"
+    },
+    {
+      "source_topic_date": "2026-12-13",
+      "publish_at": "2026-12-16T10:00:00+05:45",
+      "weekday": "Wednesday",
+      "audience": "Owners",
+      "title": "मिति, पाहुना र कोठा — एकै सन्देशमा",
+      "campaign_id": "december-trial-20261213",
+      "caption": "WhatsApp मा बुकिङको सोधपुछ आयो?\n\n“कुन मितिमा आउनुहुन्छ, कति जना हुनुहुन्छ, र कस्तो कोठा चाहिन्छ?”\n\nयी तीन कुरा एकै सन्देशमा सोधेर उपलब्धता जाँच्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261213_v001"
+    },
+    {
+      "source_topic_date": "2026-12-15",
+      "publish_at": "2026-12-18T10:00:00+05:45",
+      "weekday": "Friday",
+      "audience": "Travelers",
+      "title": "बाटोको चिन्ह नक्सासँग कसरी मिलाउने?",
+      "campaign_id": "december-trial-20261215",
+      "caption": "ट्रेलमा बाटोको चिन्ह भेट्नुभयो? 🥾\n\nतीरले देखाएको दिशा र नजिकको चिनिने ठाउँ नक्सासँग मिलाएर हेर्नुहोस्। बाटो स्पष्ट भएन भने स्थानीय जानकारी लिनुहोस्।\n\n#NepTrails #TrailSigns #HikingNepal",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261215_v001"
+    },
+    {
+      "source_topic_date": "2026-12-17",
+      "publish_at": "2026-12-21T10:00:00+05:45",
+      "weekday": "Monday",
+      "audience": "Owners",
+      "title": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+      "campaign_id": "december-trial-20261217",
+      "caption": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261217_v001"
+    },
+    {
+      "source_topic_date": "2026-12-19",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "weekday": "Wednesday",
+      "audience": "Travelers",
+      "title": "आधा दिनमा कति टाढा हिँड्ने?",
+      "campaign_id": "december-trial-20261219",
+      "caption": "आधा दिनको हाइक सोच्दै हुनुहुन्छ? ⏱️\n\nहिँड्ने समयसँगै आराम गर्ने र फर्किने समय पनि छुट्याउनुहोस्। निस्कनुअघि फर्कन सुरु गर्ने समय तय गर्नुहोस्।\n\n#NepTrails #HikingNepal #TrailPlanning",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261219_v001"
+    },
+    {
+      "source_topic_date": "2026-12-21",
+      "publish_at": "2026-12-25T10:00:00+05:45",
+      "weekday": "Friday",
+      "audience": "Owners",
+      "title": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+      "campaign_id": "december-trial-20261221",
+      "caption": "“त्यो मितिमा कोठा खाली छ?”\n\nउपलब्धता जाँचेर जवाफमा मिति, कोठाको प्रकार र भाडा स्पष्ट लेख्नुहोस्। जाँच गर्न समय लाग्छ भने कहिलेसम्म जवाफ दिन सक्नुहुन्छ, त्यो बताउनुहोस्।\n\n#NepTrails #NepalTourism",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261221_v001"
+    },
+    {
+      "source_topic_date": "2026-12-23",
+      "publish_at": "2026-12-28T10:00:00+05:45",
+      "weekday": "Monday",
+      "audience": "Travelers",
+      "title": "ट्रेल र क्याम्पसाइट एउटै यात्रामा",
+      "campaign_id": "december-trial-20261223",
+      "caption": "दिउँसो हाइक, राति क्याम्पिङ? 🏕️\n\nट्रेल कहाँ टुङ्गिन्छ र त्यहाँबाट क्याम्पसाइटसम्म कसरी पुगिन्छ, पहिले नै हेर्नुहोस्। अँध्यारो हुनुअघि पुग्ने गरी समय मिलाउनुहोस्।\n\n#NepTrails #CampingNepal #HikingNepal",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261223_v001"
+    },
+    {
+      "source_topic_date": "2026-12-25",
+      "publish_at": "2026-12-30T10:00:00+05:45",
+      "weekday": "Wednesday",
+      "audience": "Owners",
+      "title": "पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?",
+      "campaign_id": "december-trial-20261225",
+      "caption": "पाहुनाले तपाईंको ठाउँ कस्तो छ भनेर सोध्दा कुन फोटो पठाउनुहुन्छ?\n\nकोठा, प्रवेशद्वार र बाहिरको ठाउँ प्रस्ट देखिने हालसालैका फोटो तयार राख्नुहोस्।\n\n#NepTrails #NepalTourism #LocalBusiness",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261225_v001"
+    },
+    {
+      "source_topic_date": "2026-12-27",
+      "publish_at": "2027-01-01T10:00:00+05:45",
+      "weekday": "Friday",
+      "audience": "Travelers",
+      "title": "सिग्नल हराउनुअघि नक्सा जाँचौँ",
+      "campaign_id": "december-trial-20261227",
+      "caption": "सिग्नल हराउनुअघि नक्सा जाँचौँ। 🗺️\n\nट्रेलमा जानुअघि मोबाइल डेटा बन्द गरेर NepTrails को अफलाइन ट्रेल नक्सा खोलेर हेर्नुहोस्। आफ्नो बाटो चिन्न चाहिने जानकारी देखिन्छ कि जाँच्नुहोस्।\n\n#NepTrails #OfflineMap #HikingNepal",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261227_v001"
+    },
+    {
+      "source_topic_date": "2026-12-29",
+      "publish_at": "2027-01-04T10:00:00+05:45",
+      "weekday": "Monday",
+      "audience": "Owners",
+      "title": "बुकिङ पक्का गर्दा के लेख्ने?",
+      "campaign_id": "december-trial-20261229",
+      "caption": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261229_v001"
+    },
+    {
+      "source_topic_date": "2026-12-31",
+      "publish_at": "2027-01-06T10:00:00+05:45",
+      "weekday": "Wednesday",
+      "audience": "Travelers",
+      "title": "अर्को हाइकका लागि कुन ट्रेल हेर्ने?",
+      "campaign_id": "december-trial-20261231",
+      "caption": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+      "content_run": "Content/Photo Development/outputs/december-trial-20261231_v001"
+    }
+  ]
+}

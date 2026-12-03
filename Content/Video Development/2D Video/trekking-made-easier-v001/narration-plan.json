@@ -1,0 +1,118 @@
+{
+  "title": "Trekking Made Easier with NepTrails",
+  "duration_seconds": 60,
+  "fps": 30,
+  "aspect": "1080x1920",
+  "language": "English",
+  "illustrative_product_screens": true,
+  "cues": [
+    {
+      "shot": 0,
+      "start": 0.32,
+      "end": 4.72,
+      "speaker": "NEPTI",
+      "text": "Nepte, where are we trekking, and where will we sleep?",
+      "caption": "Nepte, where are we trekking, and where will we sleep?",
+      "visual": "Both mascots at a trail junction. A trail ahead and a stay still to plan."
+    },
+    {
+      "shot": 1,
+      "start": 5.32,
+      "end": 9.72,
+      "speaker": "NEPTE",
+      "text": "Let’s plan it on NepTrails before we leave.",
+      "caption": "Let’s plan it on NepTrails before we leave.",
+      "visual": "Flash back to the packing table. Nepte opens NepTrails.com on a phone."
+    },
+    {
+      "shot": 2,
+      "start": 10.32,
+      "end": 14.72,
+      "speaker": "NARRATOR",
+      "text": "Open Trails and compare distance, difficulty, and elevation.",
+      "caption": "Open Trails and compare distance, difficulty, and elevation.",
+      "visual": "Illustrative Trails screen with a route card and three plain criteria."
+    },
+    {
+      "shot": 3,
+      "start": 15.32,
+      "end": 19.72,
+      "speaker": "NEPTI",
+      "text": "This map shows where the trail starts and ends.",
+      "caption": "This map shows where the trail starts and ends.",
+      "visual": "Gold route draws from Start to Finish. Nepti points at the finish."
+    },
+    {
+      "shot": 4,
+      "start": 20.32,
+      "end": 24.72,
+      "speaker": "NEPTE",
+      "text": "Let’s get the offline trail map ready while we’re connected.",
+      "caption": "Let’s get the offline trail map ready while we’re connected.",
+      "visual": "At the table, check the map is ready before leaving. Use illustrative UI."
+    },
+    {
+      "shot": 5,
+      "start": 25.32,
+      "end": 29.72,
+      "speaker": "NEPTI",
+      "text": "No signal? We can still check our saved map.",
+      "caption": "No signal? We can still check our saved map.",
+      "visual": "Back at the fork, a signal icon drops and the already prepared map stays on screen."
+    },
+    {
+      "shot": 6,
+      "start": 30.32,
+      "end": 34.72,
+      "speaker": "NEPTE",
+      "text": "Under Stays, look for pins near the route.",
+      "caption": "Under Stays, look for pins near the route.",
+      "visual": "Switch the example to Stays and reveal three pins in relation to the gold route."
+    },
+    {
+      "shot": 7,
+      "start": 35.32,
+      "end": 39.72,
+      "speaker": "NARRATOR",
+      "text": "Compare a hotel, a campsite, or a camp stay.",
+      "caption": "Compare a hotel, a campsite, or a camp stay.",
+      "visual": "Show three distinct pin types and compare their positions against the same route."
+    },
+    {
+      "shot": 8,
+      "start": 40.32,
+      "end": 44.72,
+      "speaker": "NEPTI",
+      "text": "That one fits where we want to stop.",
+      "caption": "That one fits where we want to stop.",
+      "visual": "Highlight one pin near the planned stop and open a generic listing."
+    },
+    {
+      "shot": 9,
+      "start": 45.32,
+      "end": 49.72,
+      "speaker": "NEPTE",
+      "text": "Open the listing. Choose your dates and guest count.",
+      "caption": "Open the listing. Choose your dates and guest count.",
+      "visual": "Stay page shows fields for dates and guest count as illustrated controls."
+    },
+    {
+      "shot": 10,
+      "start": 50.32,
+      "end": 54.72,
+      "speaker": "NARRATOR",
+      "text": "Check booking options, or use the listing’s contact.",
+      "caption": "Check booking options, or use the listing’s contact.",
+      "visual": "Show booking and inquiry as options that depend on the listing."
+    },
+    {
+      "shot": 11,
+      "start": 55.32,
+      "end": 59.72,
+      "speaker": "NARRATOR",
+      "text": "Find your trail and your stay at Nep Trails dot com.",
+      "caption": "Find your trail and your stay at NepTrails.com.",
+      "visual": "Official NepTrails logo, both mascots, and visible neptrails.com end card."
+    }
+  ]
+}

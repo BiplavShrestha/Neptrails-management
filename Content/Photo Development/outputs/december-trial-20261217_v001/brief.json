@@ -1,0 +1,31 @@
+{
+  "slug": "december-trial-20261217",
+  "topic": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+  "topic_calendar_source": "December 17 topic in december-alternate-day-topic-plan.v001.md",
+  "source_caption": "December 17 caption in december-alternate-day-captions.v001.md",
+  "audience": "Tourism property owners",
+  "facts": [
+    "The user confirmed that NepTrails booking inquiries reach owners through WhatsApp."
+  ],
+  "illustration_note": "Fictional scene using the approved series references; no user or reservation data.",
+  "master_ref": {
+    "id": "nepte-master-v1",
+    "file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070"
+  },
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "illustration_file_id": "exec-20e47fb8-b646-40e5-8ad4-a36270765374"
+}

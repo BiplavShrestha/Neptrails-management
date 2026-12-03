@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v001",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+      "action": "schedule",
+      "publish_at": "2026-12-09T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v001",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+      "action": "schedule",
+      "publish_at": "2026-12-09T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261207--photo--feed--december-trial-20261207_v001",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+      "action": "schedule",
+      "publish_at": "2026-12-09T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png",
+      "metadata": {
+        "tiktok": {
+          "title": "हाइकमा निस्कनुअघि नक्सा तयार छ?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "campaign_id": "december-20261205-owner-whatsapp",
+  "asset_id": "december-20261205-owner-whatsapp--photo--story--december-owner-whatsapp_v001",
+  "asset_sha256": "d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886",
+  "bucket": "neptrails-marketing-media",
+  "key": "campaigns/december-20261205-owner-whatsapp/d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886.png",
+  "public_url": "https://media.neptrails.com/campaigns/december-20261205-owner-whatsapp/d696167ad566f9f208464a4f85e67a2485952be77398770f849a32adb4cf4886.png",
+  "content_type": "image/png",
+  "approved_by": "NepTrails user (Director chat)",
+  "approved_at": "2026-12-02T06:36:47.407333+00:00",
+  "state": "verified_public_media",
+  "upload_disposition": "created",
+  "verified_at": "2026-12-02T06:37:05.915825+00:00",
+  "batch_ref": "history/batch.v000001.json"
+}

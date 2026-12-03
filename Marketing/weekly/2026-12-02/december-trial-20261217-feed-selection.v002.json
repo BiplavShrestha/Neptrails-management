@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261217--photo--feed--december-trial-20261217_v002",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-21T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261217/c3c2664b73e8961d7e3af647f483762a479d9600d46c69046f76403a3d75810f.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261217--photo--feed--december-trial-20261217_v002",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-21T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261217/c3c2664b73e8961d7e3af647f483762a479d9600d46c69046f76403a3d75810f.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261217--photo--feed--december-trial-20261217_v002",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "“तपाईंको ठाउँमा कसरी पुग्ने?”\n\nWhatsApp मा ठेगाना पठाउँदा नक्साको पिन र नजिकको चिनिने ठाउँ पनि लेख्नुहोस्। कुन मोडबाट लाग्ने भन्ने एउटा छोटो निर्देशन थप्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2026-12-21T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261217/c3c2664b73e8961d7e3af647f483762a479d9600d46c69046f76403a3d75810f.png",
+      "metadata": {
+        "tiktok": {
+          "title": "पाहुनालाई पुग्ने बाटो कसरी पठाउने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

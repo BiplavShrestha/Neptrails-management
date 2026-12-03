@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "prepared_at": "2026-12-02T07:23:17.801640+00:00",
+  "original_sha256": "75d54cd8b31c25afb9a718937edb28ed99f76cdf4a71c882bbcd35bdc2f83683",
+  "source": "/Users/biplavshrestha_office/Downloads/NagarjunHikePoster-GIS-v008.png",
+  "mode": "shareNow",
+  "caption": "🌿 Our Nagarjun day hike is fully booked! Thanks for the love. We’re looking forward to a Friday on the trail with forest paths, hilltop views, and good company.\n\n📅 Friday, 4 December 2026 · Mangsir 18\n📍 Meet at 10:00 a.m. at NepTrails, about 400 m from Sitapaila Chowk\n🏁 Expected return around 2:30 p.m.\n🥾 Easy day hike · Approx. 11 km · 4–5 hours of walking\n📏 Approx. 300 m elevation gain · Highest point 1,611 m\n🎟️ Free participation · Please arrange your own transport\n\nPlanned route\nNepTrails → Tergar Osel Ling Monastery → White Gumba View Spot → Batase Dada → Monkey Trail → NepTrails\n\n#NepTrails #NagarjunHike #DayHike #HikeNepal #KathmanduHikes",
+  "media": {
+    "ig-fb": {
+      "mime": "image/png",
+      "dimensions": [
+        1440,
+        960
+      ],
+      "sha256": "8525c5924bd74f6c2965bc0d4e85fbb91579a91af76428a82d9c5e3d64054046",
+      "bytes": 2213451,
+      "media_url": "https://media.neptrails.com/campaigns/nagarjun-dec04-poster-20261202/8525c5924bd74f6c2965bc0d4e85fbb91579a91af76428a82d9c5e3d64054046.png",
+      "disposition": "created",
+      "verified_at": "2026-12-02T07:23:19.264137+00:00"
+    },
+    "tiktok": {
+      "mime": "image/jpeg",
+      "dimensions": [
+        1620,
+        1080
+      ],
+      "sha256": "1f158f1ba6e7c8791adcd5d3c8cca23a3ecce825775419340fffc07177acaa05",
+      "bytes": 919098,
+      "media_url": "https://media.neptrails.com/campaigns/nagarjun-dec04-poster-20261202/1f158f1ba6e7c8791adcd5d3c8cca23a3ecce825775419340fffc07177acaa05.jpg",
+      "disposition": "created",
+      "verified_at": "2026-12-02T07:23:19.451177+00:00"
+    }
+  },
+  "placements": [
+    {
+      "channel": "instagram",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "post_format": "feed",
+      "state": "published",
+      "media_sha256": "8525c5924bd74f6c2965bc0d4e85fbb91579a91af76428a82d9c5e3d64054046",
+      "attempted_at": "2026-12-02T07:23:19.452148+00:00",
+      "buffer_post": {
+        "id": "6b0fc768587c7033f5a49504",
+        "status": "sent",
+        "dueAt": "2026-12-02T07:23:20.277Z",
+        "sentAt": "2026-12-02T07:23:29.844Z",
+        "externalLink": "https://www.instagram.com/p/DgcAm7CllFg/"
+      }
+    },
+    {
+      "channel": "facebook",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "post_format": "feed",
+      "state": "published",
+      "media_sha256": "8525c5924bd74f6c2965bc0d4e85fbb91579a91af76428a82d9c5e3d64054046",
+      "attempted_at": "2026-12-02T07:23:19.452221+00:00",
+      "buffer_post": {
+        "id": "6b0fc768587c7033f5a49509",
+        "status": "sent",
+        "dueAt": "2026-12-02T07:23:20.283Z",
+        "sentAt": "2026-12-02T07:23:26.104Z",
+        "externalLink": "https://facebook.com/371729362683375_122237335988365953"
+      }
+    },
+    {
+      "channel": "tiktok",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "post_format": "feed",
+      "state": "sending",
+      "media_sha256": "1f158f1ba6e7c8791adcd5d3c8cca23a3ecce825775419340fffc07177acaa05",
+      "attempted_at": "2026-12-02T07:23:19.452259+00:00",
+      "buffer_post": {
+        "id": "6b0fc768daec19e797fa9fa5",
+        "status": "sending",
+        "sentAt": null,
+        "dueAt": "2026-12-02T07:23:20.783Z",
+        "externalLink": null,
+        "error": null
+      }
+    }
+  ],
+  "checked_at": "2026-12-02T07:27:05.038666+00:00",
+  "source_of_status": "Buffer post lookup by receipt ID"
+}

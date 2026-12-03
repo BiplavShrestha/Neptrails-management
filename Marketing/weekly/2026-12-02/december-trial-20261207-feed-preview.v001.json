@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-195ec3ee8d80bde64fcbfdaf",
+  "release_digest": "195ec3ee8d80bde64fcbfdaf34a886dcc63905cfed9b35e5aa93dea6658731ef",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "956ef99a5c7968f91e271e36b4bf34f1344c9221af53a5eb0ef95541eaed3b38",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-09T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "aa945fc3ae9551931b93e0ba80d8cd5907a8d010f5daca4701d02ee07c395e1f",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-09T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "5773083c181413a870b2fb23c3ea2a29ea970828331538b247118ad2c7563d27",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा निस्कनुअघि एउटा काम गर्नुहोस्। 🗺️\n\nआफू जाने ट्रेलको नक्सा तयार राख्नुहोस्। घरबाटै इन्टरनेट बन्द गरेर अफलाइन नक्सा खुल्छ कि हेर्नुहोस्।\n\n#NepTrails #HikingNepal #OfflineMap",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-09T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261207/4e6f7dcb29177105ccff367ecd48fd63500118c49f265b773c8ea14a77c7904d.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "हाइकमा निस्कनुअघि नक्सा तयार छ?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

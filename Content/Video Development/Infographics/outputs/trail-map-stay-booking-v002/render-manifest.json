@@ -1,0 +1,91 @@
+{
+  "timestamp_nst": "2026-12-02T14:55:32+05:45",
+  "status": "Rendered for user review",
+  "publication_authorized": false,
+  "method": "Copy the unchanged v001 H.264 video stream and replace the audio with local English narration mixed over the original soundtrack and sound effects.",
+  "source_video": {
+    "path": "outputs/trail-map-stay-booking-v001/neptrails-trail-map-stay-booking-reel.mp4",
+    "sha256": "2956459c9855c134db6793e126253918cbe554fc57a1f429110f6bf35233b030"
+  },
+  "video": {
+    "path": "outputs/trail-map-stay-booking-v002/neptrails-trail-map-stay-booking-reel-en.mp4",
+    "sha256": "67ab3058d91e1031a0125ad877cb8a1db311f5e1b680df53f8db503a9f1a8565",
+    "bytes": 12326262,
+    "duration_seconds": 33.4,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_language": "eng",
+    "encoded_packets": 1002,
+    "video_packets_and_timing_identical": true,
+    "packet_framehash_sha256": "e149d53352586fdb792f66fa8aa27773e5ea8ae9257992bd3cf5a8617fc85814",
+    "decoded_frames": 1002,
+    "decoded_frames_and_timing_identical": true,
+    "decoded_framehash_sha256": "f39e7c1b4ef84a7531ec05db000932e7cbeab32b35bf8d2d17230e488e602022"
+  },
+  "audio": {
+    "language": "English (UK)",
+    "voice": "Daniel, installed macOS speech synthesis",
+    "sample_rate": 44100,
+    "duration_seconds": 33.4,
+    "narration_wav": "drafts/voice/trail-map-stay-booking-en-v002.wav",
+    "narration_sha256": "ec2b181cbe6b6ea2006825b55f65eecbb97ca4d469c25c68d330a9070dd84594",
+    "original_bed": "outputs/trail-map-stay-booking-v001/soundtrack.wav",
+    "original_bed_sha256": "64b55eb5586ec49cddc682d01364dd6973345d657e8289687f7ca83fa1a52532",
+    "mix_wav": "outputs/trail-map-stay-booking-v002/soundtrack-english.wav",
+    "mix_sha256": "9df1d13c4ba3d38a2da6dca438ab88b960dec83510044278cee1b622ec94c741",
+    "ducking_gain_during_cues": 0.18,
+    "ducking_gain_between_cues": 0.9,
+    "ducking_attack_seconds": 0.14,
+    "ducking_release_seconds": 0.25,
+    "pre_encode_mix_peak_dbfs": -2.66,
+    "cues": [
+      {
+        "scene": 1,
+        "start_seconds": 0.52,
+        "end_seconds": 3.239,
+        "voice_rate_wpm": 176,
+        "text": "Where are you hiking, and where will you stay?",
+        "speech_peak_dbfs": -3.68
+      },
+      {
+        "scene": 2,
+        "start_seconds": 5.03,
+        "end_seconds": 11.521,
+        "voice_rate_wpm": 165,
+        "text": "Start with the trail map. Then compare where a hotel, campsite, or camp stay sits along your route.",
+        "speech_peak_dbfs": -3.1
+      },
+      {
+        "scene": 3,
+        "start_seconds": 14.63,
+        "end_seconds": 22.064,
+        "voice_rate_wpm": 165,
+        "text": "On Explore, find your trail under Trails. Switch to Stays, tap a map pin, and open the stay page.",
+        "speech_peak_dbfs": -3.1
+      },
+      {
+        "scene": 4,
+        "start_seconds": 24.06,
+        "end_seconds": 29.009,
+        "voice_rate_wpm": 177,
+        "text": "If booking is offered, choose your dates and guest count, then check the options.",
+        "speech_peak_dbfs": -3.1
+      },
+      {
+        "scene": 5,
+        "start_seconds": 30.12,
+        "end_seconds": 32.718,
+        "voice_rate_wpm": 180,
+        "text": "Find your stay at Nep Trails dot com.",
+        "speech_peak_dbfs": -3.1
+      }
+    ],
+    "decoded_AAC_peak_dbfs": -2.68,
+    "fully_decoded": true,
+    "decoded_sample_frames": 1473536
+  },
+  "verification": "Compared all encoded packets, decoded frames and timestamps with v001 using FFmpeg SHA-256 framehash. Decoded the complete AAC track and inspected all cue placements and signal peaks."
+}

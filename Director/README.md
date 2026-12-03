@@ -12,11 +12,17 @@ See the [setup report](SETUP_REPORT.md) for installed files and validation evide
 | Discovery | Maintain the Discovery/Sales application and its factual research workflows; improve data quality, geography, verification, and follow-up tools | Scoped code changes, evidence-backed research, data-quality findings, and sanitized factual handoffs | Relevant checks, source traceability, completeness, and preserved data |
 | Marketing | Own audience research, positioning, campaign strategy, channels, creative briefs, and measurement plans when assigned | Campaign plans, audience definitions, content briefs, and reports from actual results | Clear objective and audience; measurable outcomes when tracking exists |
 | Content | Own copy, scripts, storyboards, imagery, video, brand continuity, and creative revisions | Versioned drafts, source assets, rendered exports when actually produced, and review notes | Accurate claims, consistent characters, appropriate format, and usable deliverables |
+| Miscellaneous (Incubator) | Investigate tasks without an existing owner, such as standalone GIS checks, and assess recurring work for possible new roles | Findings, handoffs, and role recommendations | Evidence for a clear next step, handoff, or proposed role |
 
 Marketing owns the campaign objective and audience. Content owns production of
 the creative materials. Discovery owns the supporting facts and the existing
 application, including its current Marketing screen. A software change to that
 screen is assigned to Discovery; a campaign plan belongs in `Marketing/`.
+
+Assign work to Miscellaneous only when it has no clear owner. A standalone GIS
+check can go there. GIS for the Discovery application or its data stays with
+Discovery. Miscellaneous reports recurring needs to the Director, who reviews
+the evidence and brings any proposed new role to the user.
 
 ## How the Director works
 
@@ -49,6 +55,7 @@ Record which exact versions the user approved in the campaign pipeline.
 | Discovery → Marketing / Content | Relevant verified facts, source and verification date, limitations, and permitted use; omit private contact data |
 | Marketing → Content | Objective, audience, key message, channel, language, format, evidence, and requested deliverables |
 | Content → Marketing / Director | Draft or export paths, source references, unresolved claims, review state, and requested feedback |
+| Miscellaneous → Director | Findings and sources, the existing owner if one becomes clear, or evidence and scope for a proposed role |
 | Any owner → Director | Result, changed files, actual checks, blockers, and dependencies requiring another owner |
 
 Departments can exchange information within an assignment. The Director owns new
@@ -58,8 +65,8 @@ accountability; it does not transfer property ownership in the Discovery system.
 ## Execution
 
 The root chat is the Director. Native configurations also define `director`,
-`discovery`, `marketing`, and `content` under `.codex/agents/`. At most three
-subagents are configured to run alongside the main chat. Model and tool
+`discovery`, `marketing`, `content`, and `miscellaneous` under `.codex/agents/`.
+Up to three subagents can run alongside the main chat. Model and tool
 permissions are inherited from the session; directory scopes are instructions,
 not separate OS sandboxes.
 

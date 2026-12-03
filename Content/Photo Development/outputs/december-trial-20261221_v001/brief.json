@@ -1,0 +1,31 @@
+{
+  "slug": "december-trial-20261221",
+  "topic": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+  "topic_calendar_source": "December 21 topic in december-alternate-day-topic-plan.v001.md",
+  "source_caption": "December 21 caption in december-alternate-day-captions.v001.md",
+  "audience": "Tourism property owners",
+  "facts": [
+    "The user confirmed that NepTrails booking inquiries reach owners through WhatsApp."
+  ],
+  "illustration_note": "Fictional scene using the approved series references; no user or reservation data.",
+  "master_ref": {
+    "id": "nepte-master-v1",
+    "file_id": "libfile_0a0db4d6c57c8191af42b2b5c3c5f070"
+  },
+  "brand_asset": "horizontal",
+  "copy_by_theme": {
+    "feed": {
+      "headline": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+      "labels": [
+        "neptrails.com"
+      ]
+    },
+    "story": {
+      "headline": "कोठा खाली छ? स्पष्ट जवाफ दिऔँ",
+      "labels": [
+        "neptrails.com"
+      ]
+    }
+  },
+  "illustration_file_id": "exec-0db82ef6-2527-4f1a-b10f-93ef02d7cb4a"
+}

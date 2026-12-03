@@ -1,13 +1,13 @@
 # NepTrails workspace
 
-This workspace has a Director and three project agents:
+A Director coordinates four project agents.
 
 ```text
 Director
 ├── Discovery → Neptrails-Discovery-and-Sales-Management-System/
 ├── Marketing → Marketing/                         (planned)
-└── Content   → Content/
-                └── Video Development/
+├── Content   → Content/
+└── Miscellaneous (Incubator) → Miscellaneous/
 ```
 
 The main Codex chat acts as Director and delegates work to the relevant project
@@ -18,8 +18,7 @@ owner. [Responsibilities and handoffs](Director/README.md) explain each role;
 
 Open this outer folder as the Codex project. For a fresh session, say:
 
-> Director, review the three projects and recommend the next priority. Keep
-> Marketing planned for later.
+> Director, review the project overview and recommend the next priority.
 
 For an assignment, say for example:
 
@@ -45,6 +44,8 @@ not yet available in the current chat.
 - [Marketing](Marketing/README.md): agent instructions are ready; project work is
   deferred until you provide its first assignment.
 - [Content](Content/README.md): creative projects and the existing video workflow.
+- [Miscellaneous](Miscellaneous/README.md) handles unclassified tasks and
+  assesses whether recurring work warrants a dedicated role.
 - [Director](Director/README.md): priorities, delegation, ownership, and reviews.
 
 Configuration follows the official [Codex custom agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents)

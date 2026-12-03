@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "campaign_id": "trail-map-stay-booking-reel",
+  "title": "ट्रेल कता? बसाइँ कहाँ? · NepTrails on the map",
+  "output_filename": "neptrails-trail-map-stay-booking-reel.mp4",
+  "source_facts": "Director read-only browser verification, 2026-12-02 Asia/Kathmandu: public NepTrails homepage, Explore Trails/Stays map and one Bookable hotel listing. User supplied hotel, campsite and camp-stay categories. Route/pins and property images shown are illustrative.",
+  "tempo_bpm": 105,
+  "preview_times": [
+    1.9,
+    5.7,
+    8.0,
+    10.35,
+    12.75,
+    19.8,
+    22.6,
+    27.3,
+    31.7
+  ],
+  "draft_preview_times": [
+    1.9,
+    5.7,
+    8.0,
+    10.35,
+    12.75,
+    19.8,
+    22.6,
+    27.3,
+    31.7
+  ],
+  "voiceover_script": {
+    "ne": [
+      {
+        "start": 0.45,
+        "end": 3.4,
+        "text": "ट्रेल कता? अनि बसाइँ कहाँ?"
+      },
+      {
+        "start": 4.35,
+        "end": 8.55,
+        "text": "पहिले ट्रेलको नक्सा हेर्नुहोस्। यात्रा कहाँ सुरु र टुङ्गिन्छ, बुझ्नुहोस्।"
+      },
+      {
+        "start": 8.75,
+        "end": 13.65,
+        "text": "रुटसँग मिल्ने होटल, क्याम्पसाइट वा क्याम्प स्टेको स्थान तुलना गर्नुहोस्।"
+      },
+      {
+        "start": 14.65,
+        "end": 19.8,
+        "text": "एक्सप्लोरमा ट्रेल हेर्नुहोस्। स्टे ट्याबमा मन परेको पिन छानेर बसाइँको पेज खोल्नुहोस्।"
+      },
+      {
+        "start": 20.05,
+        "end": 23.6,
+        "text": "नक्सामा त्यो ठाउँ कहाँ पर्छ र त्यहाँ कसरी पुगिन्छ, हेर्नुहोस्।"
+      },
+      {
+        "start": 24.12,
+        "end": 29.3,
+        "text": "बुकिङ विकल्प भए मिति र पाहुना संख्या छान्नुहोस्। सम्पर्क दिइए सोधपुछ गर्नुहोस्।"
+      },
+      {
+        "start": 29.94,
+        "end": 33.1,
+        "text": "आफ्नो बाटो र बसाइँ छान्नुहोस्, नेप ट्रेल्स डट कममा।"
+      }
+    ]
+  },
+  "brand": {
+    "logo_horizontal": "assets/brand/neptrails_logo.png",
+    "logo_white": "assets/brand/neptrails_logo_white_text.png",
+    "icon": "assets/brand/neptrails-icon.png",
+    "nepte_cutout": "assets/rigs/character-travel-v002/nepte-cutout.png",
+    "nepti_cutout": "assets/rigs/character-travel-v002/nepti-cutout.png"
+  },
+  "scenes": [
+    {
+      "id": "01-map-to-stay-hook",
+      "type": "ken_burns",
+      "duration": 4.0,
+      "transition_in": 0,
+      "image": "assets/scenes/trail-navigation-guide-v001/scene-01-trail-junction.jpg",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.08,
+        "pan_x_start": -0.1,
+        "pan_x_end": 0.1,
+        "pan_y_start": 0.05,
+        "pan_y_end": -0.05
+      },
+      "top_scrim": true,
+      "bottom_scrim": true,
+      "kicker_ne": "ट्रेल नक्सा",
+      "kicker_y": 218,
+      "headline_y": 281,
+      "headline_size": 74,
+      "headline_lines_ne": [
+        "ट्रेल कता?",
+        "बसाइँ कहाँ?"
+      ],
+      "subtitle_en": "",
+      "bottom_caption_y": 1652,
+      "bottom_caption_ne": "पहिले बाटो हेर्नुहोस्",
+      "bottom_caption_en": "Start with the trail map"
+    },
+    {
+      "id": "02-example-map-tour",
+      "type": "route_map_showcase",
+      "duration": 10.2,
+      "transition_in": 0.4,
+      "transition_kind": "crossfade",
+      "backdrop_image": "assets/scenes/trail-navigation-guide-v001/scene-03-winding-trail-ahead.jpg",
+      "map_image": "assets/ui/trail-map-stay-booking-v001/example-trail-stays-map.png",
+      "map_view_width": 928,
+      "map_view_height": 820,
+      "map_disclaimer": "Illustrative map and pins",
+      "nepte_note_ne": "उदाहरण नक्सा",
+      "nepte_note_en": "Compare where each stay sits along your route",
+      "headline_ne": "ट्रेल र बसाइँ नक्सामा",
+      "subtitle_en": "Compare where stays sit along your route",
+      "spotlights": [
+        {
+          "start": 0.3,
+          "end": 2.7,
+          "rect": [
+            0.079,
+            0.753,
+            0.292,
+            0.88
+          ],
+          "cam_cx": 0.49,
+          "cam_cy": 0.53,
+          "zoom": 1.035,
+          "stop_badge": "TRAIL START",
+          "label_ne": "पहिले ट्रेलको सुरुवात हेर्नुहोस्",
+          "label_en": "Find your starting point before choosing a stay"
+        },
+        {
+          "start": 2.73,
+          "end": 5.05,
+          "rect": [
+            0.109,
+            0.542,
+            0.291,
+            0.612
+          ],
+          "cam_cx": 0.49,
+          "cam_cy": 0.51,
+          "zoom": 1.065,
+          "stop_badge": "HOTEL",
+          "label_ne": "होटल कुन ठाउँमा पर्छ?",
+          "label_en": "Compare the hotel's location with your route"
+        },
+        {
+          "start": 5.1,
+          "end": 7.45,
+          "rect": [
+            0.56,
+            0.405,
+            0.777,
+            0.48
+          ],
+          "cam_cx": 0.51,
+          "cam_cy": 0.48,
+          "zoom": 1.07,
+          "stop_badge": "CAMPSITE",
+          "label_ne": "क्याम्पसाइट जाने बाटो हेर्नुहोस्",
+          "label_en": "Check how you would reach the campsite"
+        },
+        {
+          "start": 7.52,
+          "end": 10.1,
+          "rect": [
+            0.286,
+            0.22,
+            0.51,
+            0.296
+          ],
+          "cam_cx": 0.49,
+          "cam_cy": 0.48,
+          "zoom": 1.065,
+          "stop_badge": "CAMP STAY",
+          "label_ne": "क्याम्प स्टेको स्थान पनि तुलना गर्नुहोस्",
+          "label_en": "See how the camp stay fits your itinerary"
+        }
+      ]
+    },
+    {
+      "id": "03-neptrails-explore-workflow",
+      "type": "journey_flow",
+      "duration": 9.6,
+      "transition_in": 0.42,
+      "transition_kind": "slide_up",
+      "backdrop_image": "assets/scenes/trail-navigation-guide-v001/scene-03-winding-trail-ahead.jpg",
+      "headline_ne": "नक्साबाट बसाइँको पेजसम्म",
+      "subtitle_en": "On NepTrails Explore",
+      "nepte_note_ne": "बसाइँको ठाउँ र पुग्ने बाटो हेर्नुहोस्",
+      "nepte_note_en": "Check the location against your trip plan",
+      "steps": [
+        {
+          "badge": "०१",
+          "kicker": "EXPLORE → TRAILS",
+          "title_ne": "ट्रेल छानेर नक्सा हेर्नुहोस्",
+          "subtitle_en": "Start by finding your trail",
+          "appear_at": 0.12,
+          "start": 0.3,
+          "end": 2.36
+        },
+        {
+          "badge": "०२",
+          "kicker": "STAYS",
+          "title_ne": "बसाइँका पिन नक्सामा हेर्नुहोस्",
+          "subtitle_en": "Switch to Stays to compare locations",
+          "appear_at": 0.55,
+          "start": 2.41,
+          "end": 4.72
+        },
+        {
+          "badge": "०३",
+          "kicker": "MAP PIN",
+          "title_ne": "मन परेको पिन छान्नुहोस्",
+          "subtitle_en": "Tap a pin to open the details panel",
+          "appear_at": 0.82,
+          "start": 4.76,
+          "end": 7.03
+        },
+        {
+          "badge": "०४",
+          "kicker": "GO INSIDE STAY PAGE",
+          "title_ne": "बसाइँको पेज खोल्नुहोस्",
+          "subtitle_en": "Open the stay and check its location",
+          "appear_at": 1.03,
+          "start": 7.08,
+          "end": 9.53
+        }
+      ]
+    },
+    {
+      "id": "04-booking",
+      "type": "ken_burns",
+      "duration": 5.8,
+      "transition_in": 0.4,
+      "transition_kind": "crossfade",
+      "image": "assets/scenes/stays-and-rest-stops-v001/scene-03-cozy-himalayan-stay.jpg",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.07,
+        "pan_x_start": 0.09,
+        "pan_x_end": -0.08,
+        "pan_y_start": 0.0,
+        "pan_y_end": -0.05
+      },
+      "top_scrim": true,
+      "bottom_scrim": false,
+      "headline_y": 213,
+      "headline_size": 62,
+      "headline_lines_ne": [
+        "बुकिङ विकल्प भए जाँच्नुहोस्"
+      ],
+      "subtitle_en": "Check the options shown on that listing",
+      "cards_start_y": 374,
+      "cards": [
+        {
+          "badge": "०१",
+          "title_ne": "मिति र पाहुना संख्या छान्नुहोस्",
+          "subtitle_en": "Dates and guests",
+          "appear_at": 0.33
+        },
+        {
+          "badge": "०२",
+          "title_ne": "देखिएको बुकिङ विकल्प हेर्नुहोस्",
+          "subtitle_en": "Check the available booking options",
+          "appear_at": 1.74
+        },
+        {
+          "badge": "०३",
+          "title_ne": "सम्पर्क दिइए सोधपुछ गर्नुहोस्",
+          "subtitle_en": "Ask about the stay if a contact is listed",
+          "appear_at": 3.1
+        }
+      ]
+    },
+    {
+      "id": "05-cta",
+      "type": "end_card",
+      "duration": 3.8,
+      "transition_in": 0.42,
+      "transition_kind": "crossfade",
+      "headline_ne": "आफ्नो बाटो र बसाइँ छानौँ",
+      "subtitle_en": "Plan your trail and stay with NepTrails",
+      "cta_url": "neptrails.com",
+      "footer_ne": "पहिले नक्सा हेर्नुहोस्"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-c60fbdbd877d2f40d3eaa743",
+  "release_digest": "c60fbdbd877d2f40d3eaa743810977af98ff68466f0341b87e2bdc5660785fef",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "a4de1cd24cbaf0d18a0b0c8f0931fcfcad349f8d7c1b0cb6d6f872b1ac000b67",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "सिग्नल हराउनुअघि नक्सा जाँचौँ। 🗺️\n\nट्रेलमा जानुअघि मोबाइल डेटा बन्द गरेर NepTrails को अफलाइन ट्रेल नक्सा खोलेर हेर्नुहोस्। आफ्नो बाटो चिन्न चाहिने जानकारी देखिन्छ कि जाँच्नुहोस्।\n\n#NepTrails #OfflineMap #HikingNepal",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-01T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261227/68ca2203f29a7fc36a8ceb77b0ebcff57c99ac7e30155b4a96b66d9450c69952.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "03b68e819c72eb260adadc5d6b9058ba9b5b0bd30bc5e6af471693465c67c084",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "सिग्नल हराउनुअघि नक्सा जाँचौँ। 🗺️\n\nट्रेलमा जानुअघि मोबाइल डेटा बन्द गरेर NepTrails को अफलाइन ट्रेल नक्सा खोलेर हेर्नुहोस्। आफ्नो बाटो चिन्न चाहिने जानकारी देखिन्छ कि जाँच्नुहोस्।\n\n#NepTrails #OfflineMap #HikingNepal",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-01T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261227/68ca2203f29a7fc36a8ceb77b0ebcff57c99ac7e30155b4a96b66d9450c69952.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "b4ef5a5f83ddedbe7da8d42e9c361938733b5e4316dba764676b914e56e2ea8d",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "सिग्नल हराउनुअघि नक्सा जाँचौँ। 🗺️\n\nट्रेलमा जानुअघि मोबाइल डेटा बन्द गरेर NepTrails को अफलाइन ट्रेल नक्सा खोलेर हेर्नुहोस्। आफ्नो बाटो चिन्न चाहिने जानकारी देखिन्छ कि जाँच्नुहोस्।\n\n#NepTrails #OfflineMap #HikingNepal",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2027-01-01T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261227/68ca2203f29a7fc36a8ceb77b0ebcff57c99ac7e30155b4a96b66d9450c69952.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "सिग्नल हराउनुअघि नक्सा जाँचौँ"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "theme": "feed",
+  "review": "Exact fonts verified from every drawn glyph run; the original illustration, headline wording and supplied logo are preserved.",
+  "generator": "CoreText and CoreGraphics typography rebuild from the original illustration",
+  "prompt_sha256": "eee8c16b14eb886ece00de85cc159803b4b7c3c810659a4b0af7db0f2bb234a4",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "input_sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e",
+  "illustration_sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e",
+  "illustration_file_id": "exec-1446ef81-920b-4c03-9bba-30969941333a",
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "approved Nepte master attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "supplied Nepti appearance reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "joint composition reference attached to ImageGen",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "official logo attached to ImageGen and placed unchanged",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "layout-theme",
+      "role": "composition reference attached to ImageGen",
+      "path": "Content/Photo Development/themes/references/04-whats-in-the-pack.jpg",
+      "sha256": "da726f6d3f5bbe3844ee27b9da57c441a0feb4b70d4ef9af5cc5ae8a5bf7862f"
+    },
+    {
+      "name": "shared-illustration",
+      "role": "one new illustration for both formats",
+      "path": "hero.png",
+      "sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e"
+    },
+    {
+      "name": "original-illustration",
+      "role": "original v001 hero reused byte for byte",
+      "path": "Content/Photo Development/outputs/december-trial-20261213_v001/hero.png",
+      "sha256": "e65139bd7fbd6f976029d77bcd4b7c712b2ff8160aa534b1fd8f5c7572a18d6e"
+    },
+    {
+      "name": "poppins-bold",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "cabin",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    }
+  ],
+  "exports": {
+    "photo.png": "d0a02e3ceed5979e8e2725de0a4dd15868bd9606958f9009c0b3e6ac4ae1210b",
+    "photo.jpg": "2b91f929d357911212a377bfe02894b0e6359de1c89858758025861ea21bb985"
+  },
+  "font_evidence": [
+    {
+      "ink_box_xywh": [
+        141.06999999999994,
+        885,
+        797.8600000000001,
+        114.554
+      ],
+      "role": "Poppins-Bold",
+      "runs": [
+        {
+          "family": "Poppins",
+          "font": "Poppins-Bold",
+          "glyph_count": 20
+        }
+      ],
+      "text": "मिति, पाहुना र कोठा —"
+    },
+    {
+      "ink_box_xywh": [
+        300.929,
+        997,
+        478.14200000000005,
+        90.61000000000001
+      ],
+      "role": "Poppins-Bold",
+      "runs": [
+        {
+          "family": "Poppins",
+          "font": "Poppins-Bold",
+          "glyph_count": 10
+        }
+      ],
+      "text": "एकै सन्देशमा"
+    },
+    {
+      "ink_box_xywh": [
+        431.307,
+        1236,
+        217.38599999999994,
+        38.688
+      ],
+      "role": "Cabin",
+      "runs": [
+        {
+          "family": "Cabin",
+          "font": "Cabin-Regular",
+          "glyph_count": 13
+        }
+      ],
+      "text": "neptrails.com"
+    }
+  ]
+}

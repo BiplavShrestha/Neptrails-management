@@ -1,0 +1,37 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261219--photo--story--december-trial-20261219_v001",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "story",
+      "caption": "",
+      "action": "schedule",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261219/282005c3a4ca13098f79d2c19fcc3805697f1a27380cc4cb2d77a594b9c16525.png",
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261219--photo--story--december-trial-20261219_v001",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "story",
+      "caption": "",
+      "action": "schedule",
+      "publish_at": "2026-12-23T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261219/282005c3a4ca13098f79d2c19fcc3805697f1a27380cc4cb2d77a594b9c16525.png",
+      "metadata": {
+        "facebook": {
+          "type": "story"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

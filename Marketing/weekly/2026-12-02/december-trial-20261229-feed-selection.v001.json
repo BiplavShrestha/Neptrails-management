@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261229--photo--feed--december-trial-20261229_v001",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2027-01-04T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261229/7e1e184805d26c595f7a9967aa9dba69208ca6c82ada8442789e6357f29b1b86.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261229--photo--feed--december-trial-20261229_v001",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2027-01-04T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261229/7e1e184805d26c595f7a9967aa9dba69208ca6c82ada8442789e6357f29b1b86.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261229--photo--feed--december-trial-20261229_v001",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "बुकिङ पक्का भएपछि पाहुनालाई छोटो पुष्टि सन्देश पठाउनुहोस्।\n\nआउने र जाने मिति, पाहुनाको संख्या र चेक–इन समय लेख्नुहोस्। पाहुनालाई विवरण मिलेको छ कि एकपटक हेर्न भन्नुहोस्।\n\n#NepTrails #NepalTourism",
+      "action": "schedule",
+      "publish_at": "2027-01-04T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261229/7e1e184805d26c595f7a9967aa9dba69208ca6c82ada8442789e6357f29b1b86.png",
+      "metadata": {
+        "tiktok": {
+          "title": "बुकिङ पक्का गर्दा के लेख्ने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "publication_action": "social_post",
+  "rationale": "User accepted the December alternate-day topic plan. The caption and artwork require the user’s review before scheduling.",
+  "call_to_action": "Explore neptrails.com",
+  "measurement_window": "seven days after publication",
+  "claims": [
+    {
+      "claim": "NepTrails has an offline trail map. User supplied this product fact on December 2, 2026.",
+      "verified": true,
+      "source": "NepTrails user feature clarification in the Director chat on 2026-12-02"
+    }
+  ]
+}

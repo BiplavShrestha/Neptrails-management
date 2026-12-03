@@ -1,0 +1,53 @@
+{
+  "targets": [
+    {
+      "asset_id": "december-trial-20261231--photo--feed--december-trial-20261231_v001",
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "platform": "instagram",
+      "post_format": "feed",
+      "caption": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+      "action": "schedule",
+      "publish_at": "2027-01-06T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png",
+      "metadata": {
+        "instagram": {
+          "type": "post",
+          "shouldShareToFeed": true
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261231--photo--feed--december-trial-20261231_v001",
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "platform": "facebook",
+      "post_format": "feed",
+      "caption": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+      "action": "schedule",
+      "publish_at": "2027-01-06T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png",
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      },
+      "ai_assisted": true
+    },
+    {
+      "asset_id": "december-trial-20261231--photo--feed--december-trial-20261231_v001",
+      "channel_id": "6b03ca728541f09ecb708058",
+      "platform": "tiktok",
+      "post_format": "feed",
+      "caption": "तपाईंको अर्को हाइक कुनतिर? 🏔️\n\nतपाईं जान चाहेको ट्रेल वा घुम्न सोच्नुभएको क्षेत्र कमेन्टमा लेख्नुहोस्। अर्को पोस्टका लागि तपाईंको सुझाव सुन्न चाहन्छौँ।\n\n#NepTrails #HikingNepal #ExploreNepal",
+      "action": "schedule",
+      "publish_at": "2027-01-06T10:00:00+05:45",
+      "media_url": "https://media.neptrails.com/campaigns/december-trial-20261231/9d3585bf2a62b987bf971140360dc6ebd3e733cc2b19f5930383edf7cffc7f89.png",
+      "metadata": {
+        "tiktok": {
+          "title": "अर्को हाइकका लागि कुन ट्रेल हेर्ने?"
+        }
+      },
+      "ai_assisted": true
+    }
+  ]
+}

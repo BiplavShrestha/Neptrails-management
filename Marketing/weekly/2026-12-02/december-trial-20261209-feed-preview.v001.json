@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-31eb2cd11b6ff2eecdcafefa",
+  "release_digest": "31eb2cd11b6ff2eecdcafefa826fb80e7e35055742e2814643a6ebb316d6f85c",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "87e5cbd42c4a4ed11359f36ba04106ad8cc4a97788402814bc5521d4e7877d9f",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-11T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261209/fcd4d56c53735cc215656ba3de7ebe1999e1053538263d692810c0865c6eb757.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "2b682d439399f92bf5c821979d619d501e15817f29d4c9e9416fe6fa8779594d",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-11T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261209/fcd4d56c53735cc215656ba3de7ebe1999e1053538263d692810c0865c6eb757.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "171dd64277021e45889064ee3390f29fddb3913a2a4264e8245c3ddf995528e5",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "बुकिङको पहिलो जवाफ छोटो र स्पष्ट राख्नुहोस्।\n\n“नमस्ते! कुन मितिमा आउनुहुन्छ र कति जना हुनुहुन्छ?”\n\nअर्को WhatsApp सोधपुछमा यो जवाफ प्रयोग गरेर हेर्नुहोस्।\n\n#NepTrails #NepalTourism",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-11T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-trial-20261209/fcd4d56c53735cc215656ba3de7ebe1999e1053538263d692810c0865c6eb757.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "बुकिङको पहिलो जवाफमा के लेख्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

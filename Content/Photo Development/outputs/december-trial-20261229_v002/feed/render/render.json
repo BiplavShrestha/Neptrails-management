@@ -1,0 +1,126 @@
+{
+  "theme": "feed",
+  "review": "Exact fonts verified from every drawn glyph run; the original illustration, headline wording and supplied logo are preserved.",
+  "generator": "CoreText and CoreGraphics typography rebuild from the original illustration",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "Approved Nepte master attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "Supplied Nepti reference attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "Supporting joint character reference attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "Official transparent logo attached to ImageGen and composited directly.",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "theme-reference",
+      "role": "Layout and scene framing reference attached to ImageGen.",
+      "path": "Content/Photo Development/themes/references/b-phone-hero.jpg",
+      "sha256": "c26da40a2a5c7cda294bcf0a832098465a592c83b39ba164de6c50bef63b7764"
+    },
+    {
+      "name": "generated-illustration",
+      "role": "Shared illustrative artwork used in both formats.",
+      "path": "hero.png",
+      "sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86"
+    },
+    {
+      "name": "original-illustration",
+      "role": "original v001 hero reused byte for byte",
+      "path": "Content/Photo Development/outputs/december-trial-20261229_v001/hero.png",
+      "sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86"
+    },
+    {
+      "name": "poppins-bold",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Poppins-Bold.ttf",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+    },
+    {
+      "name": "cabin",
+      "role": "exact font file used by CoreText",
+      "path": "Content/Photo Development/assets/fonts/december-typography-v001/Cabin.ttf",
+      "sha256": "a16576e6cec01cf994c46838ed1c17ffdb62cf6da8430edfbcb011f57dd62457"
+    }
+  ],
+  "input_sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86",
+  "prompt_sha256": "f14df97562d3c2a1ffbd7e02c8a7afe4a7cb998583ccda2c6028f6018355bc2b",
+  "illustration_file_id": "exec-87757ce6-7a28-4db2-9914-e97f729686c4",
+  "illustration_sha256": "5d0f5f8318ccea011d44a18db237821f5074d28044afd6c990fbc4a2edd3cd86",
+  "exports": {
+    "photo.png": "a9a8344b01c242b3de4ebcfefaab5acf7d51ad60c3c77e979e3476c83cba3a87",
+    "photo.jpg": "bc4c5a3f6ee5de21b2832fe40b1a226f46c8b696269d2b7452b7b824bd30070e"
+  },
+  "font_evidence": [
+    {
+      "ink_box_xywh": [
+        201.81600000000003,
+        174,
+        676.3679999999999,
+        120.824
+      ],
+      "role": "Poppins-Bold",
+      "runs": [
+        {
+          "family": "Poppins",
+          "font": "Poppins-Bold",
+          "glyph_count": 14
+        }
+      ],
+      "text": "बुकिङ पक्का गर्दा"
+    },
+    {
+      "ink_box_xywh": [
+        358.896,
+        297,
+        362.20799999999997,
+        88.704
+      ],
+      "role": "Poppins-Bold",
+      "runs": [
+        {
+          "family": "Poppins",
+          "font": "Poppins-Bold",
+          "glyph_count": 8
+        }
+      ],
+      "text": "के लेख्ने?"
+    },
+    {
+      "ink_box_xywh": [
+        409.01099999999997,
+        1231,
+        261.978,
+        46.624
+      ],
+      "role": "Cabin",
+      "runs": [
+        {
+          "family": "Cabin",
+          "font": "Cabin-Regular",
+          "glyph_count": 13
+        }
+      ],
+      "text": "neptrails.com"
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "recorded_at": "2026-12-02T20:15:13+05:45",
+  "duration_seconds": 60,
+  "audio_sample_rate_hz": 48000,
+  "fps": 30,
+  "samples_per_channel": 2880000,
+  "mix_channels": 2,
+  "voice_only_channels": 1,
+  "dialogue_method": "Local macOS speech synthesis from the supplied English narration plan",
+  "music_effects": "Light original plucked motif, wind and existing procedural shorts sound effects",
+  "subtitle_method": "Local faster-whisper base.en word timing, corrected to the narration plan",
+  "max_mix_sample_dbfs": -1.35,
+  "max_dialogue_sample_dbfs": -1.36,
+  "shots": [
+    {
+      "shot": 0,
+      "speaker": "NEPTI",
+      "voice": "Karen",
+      "recorded_en": "Nep Tay, where are we trekking, and where will we sleep?",
+      "approved_caption": "Nepte, where are we trekking, and where will we sleep?",
+      "start_seconds": 0.32,
+      "end_seconds": 3.64,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.36,
+      "rms": 0.103,
+      "caption_start_frame": 8,
+      "caption_end_exclusive_frame": 112,
+      "whisper_recognized": "Niptay, where are we tricking, and where will we sleep?",
+      "whisper_expected_normalized_similarity": 0.8941,
+      "word_timing_corrected": [
+        {
+          "text": "Nepte,",
+          "start_seconds": 0.355,
+          "end_seconds": 0.8
+        },
+        {
+          "text": "where",
+          "start_seconds": 1.12,
+          "end_seconds": 1.36
+        },
+        {
+          "text": "are",
+          "start_seconds": 1.36,
+          "end_seconds": 1.54
+        },
+        {
+          "text": "we",
+          "start_seconds": 1.54,
+          "end_seconds": 1.64
+        },
+        {
+          "text": "trekking,",
+          "start_seconds": 1.64,
+          "end_seconds": 2.18
+        },
+        {
+          "text": "and",
+          "start_seconds": 2.46,
+          "end_seconds": 2.58
+        },
+        {
+          "text": "where",
+          "start_seconds": 2.58,
+          "end_seconds": 2.76
+        },
+        {
+          "text": "will",
+          "start_seconds": 2.76,
+          "end_seconds": 2.96
+        },
+        {
+          "text": "we",
+          "start_seconds": 2.96,
+          "end_seconds": 3.08
+        },
+        {
+          "text": "sleep?",
+          "start_seconds": 3.08,
+          "end_seconds": 3.36
+        }
+      ]
+    },
+    {
+      "shot": 1,
+      "speaker": "NEPTE",
+      "voice": "Daniel",
+      "recorded_en": "Let’s plan it on Nep Trails before we leave.",
+      "approved_caption": "Let’s plan it on NepTrails before we leave.",
+      "start_seconds": 5.32,
+      "end_seconds": 7.72,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 2.28,
+      "rms": 0.103,
+      "caption_start_frame": 158,
+      "caption_end_exclusive_frame": 236,
+      "whisper_recognized": "Let's plan it on net trails before we leave.",
+      "whisper_expected_normalized_similarity": 0.9706,
+      "word_timing_corrected": [
+        {
+          "text": "Let’s",
+          "start_seconds": 5.34,
+          "end_seconds": 5.62
+        },
+        {
+          "text": "plan",
+          "start_seconds": 5.62,
+          "end_seconds": 5.84
+        },
+        {
+          "text": "it",
+          "start_seconds": 5.84,
+          "end_seconds": 5.98
+        },
+        {
+          "text": "on",
+          "start_seconds": 5.98,
+          "end_seconds": 6.12
+        },
+        {
+          "text": "NepTrails",
+          "start_seconds": 6.12,
+          "end_seconds": 6.62
+        },
+        {
+          "text": "before",
+          "start_seconds": 6.62,
+          "end_seconds": 7.08
+        },
+        {
+          "text": "we",
+          "start_seconds": 7.08,
+          "end_seconds": 7.3
+        },
+        {
+          "text": "leave.",
+          "start_seconds": 7.3,
+          "end_seconds": 7.48
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "speaker": "NARRATOR",
+      "voice": "Samantha",
+      "recorded_en": "Open Trails and compare distance, difficulty, and elevation.",
+      "approved_caption": "Open Trails and compare distance, difficulty, and elevation.",
+      "start_seconds": 10.32,
+      "end_seconds": 14.34,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 0.66,
+      "rms": 0.103,
+      "caption_start_frame": 308,
+      "caption_end_exclusive_frame": 426,
+      "whisper_recognized": "Open trails and compare distance, difficulty, and elevation.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "Open",
+          "start_seconds": 10.34,
+          "end_seconds": 10.58
+        },
+        {
+          "text": "Trails",
+          "start_seconds": 10.58,
+          "end_seconds": 10.84
+        },
+        {
+          "text": "and",
+          "start_seconds": 10.84,
+          "end_seconds": 11.12
+        },
+        {
+          "text": "compare",
+          "start_seconds": 11.12,
+          "end_seconds": 11.42
+        },
+        {
+          "text": "distance,",
+          "start_seconds": 11.42,
+          "end_seconds": 11.9
+        },
+        {
+          "text": "difficulty,",
+          "start_seconds": 12.36,
+          "end_seconds": 12.88
+        },
+        {
+          "text": "and",
+          "start_seconds": 13.34,
+          "end_seconds": 13.52
+        },
+        {
+          "text": "elevation.",
+          "start_seconds": 13.52,
+          "end_seconds": 13.82
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "speaker": "NEPTI",
+      "voice": "Karen",
+      "recorded_en": "This map shows where the trail starts and ends.",
+      "approved_caption": "This map shows where the trail starts and ends.",
+      "start_seconds": 15.32,
+      "end_seconds": 17.76,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 2.24,
+      "rms": 0.103,
+      "caption_start_frame": 458,
+      "caption_end_exclusive_frame": 536,
+      "whisper_recognized": "This map shows where the trail starts and ends.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "This",
+          "start_seconds": 15.34,
+          "end_seconds": 15.44
+        },
+        {
+          "text": "map",
+          "start_seconds": 15.44,
+          "end_seconds": 15.64
+        },
+        {
+          "text": "shows",
+          "start_seconds": 15.64,
+          "end_seconds": 15.94
+        },
+        {
+          "text": "where",
+          "start_seconds": 15.94,
+          "end_seconds": 16.26
+        },
+        {
+          "text": "the",
+          "start_seconds": 16.26,
+          "end_seconds": 16.4
+        },
+        {
+          "text": "trail",
+          "start_seconds": 16.4,
+          "end_seconds": 16.6
+        },
+        {
+          "text": "starts",
+          "start_seconds": 16.6,
+          "end_seconds": 17.06
+        },
+        {
+          "text": "and",
+          "start_seconds": 17.06,
+          "end_seconds": 17.28
+        },
+        {
+          "text": "ends.",
+          "start_seconds": 17.28,
+          "end_seconds": 17.46
+        }
+      ]
+    },
+    {
+      "shot": 4,
+      "speaker": "NEPTE",
+      "voice": "Daniel",
+      "recorded_en": "Let’s get the offline trail map ready while we’re connected.",
+      "approved_caption": "Let’s get the offline trail map ready while we’re connected.",
+      "start_seconds": 20.32,
+      "end_seconds": 23.47,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.53,
+      "rms": 0.103,
+      "caption_start_frame": 608,
+      "caption_end_exclusive_frame": 706,
+      "whisper_recognized": "Let's get the offline trail map ready while we're connected.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "Let’s",
+          "start_seconds": 20.34,
+          "end_seconds": 20.62
+        },
+        {
+          "text": "get",
+          "start_seconds": 20.62,
+          "end_seconds": 20.8
+        },
+        {
+          "text": "the",
+          "start_seconds": 20.8,
+          "end_seconds": 20.98
+        },
+        {
+          "text": "offline",
+          "start_seconds": 20.98,
+          "end_seconds": 21.16
+        },
+        {
+          "text": "trail",
+          "start_seconds": 21.16,
+          "end_seconds": 21.64
+        },
+        {
+          "text": "map",
+          "start_seconds": 21.64,
+          "end_seconds": 21.94
+        },
+        {
+          "text": "ready",
+          "start_seconds": 21.94,
+          "end_seconds": 22.24
+        },
+        {
+          "text": "while",
+          "start_seconds": 22.24,
+          "end_seconds": 22.52
+        },
+        {
+          "text": "we’re",
+          "start_seconds": 22.52,
+          "end_seconds": 22.82
+        },
+        {
+          "text": "connected.",
+          "start_seconds": 22.82,
+          "end_seconds": 23.14
+        }
+      ]
+    },
+    {
+      "shot": 5,
+      "speaker": "NEPTI",
+      "voice": "Karen",
+      "recorded_en": "No signal? We can still check our saved map.",
+      "approved_caption": "No signal? We can still check our saved map.",
+      "start_seconds": 25.32,
+      "end_seconds": 28.06,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.94,
+      "rms": 0.103,
+      "caption_start_frame": 758,
+      "caption_end_exclusive_frame": 846,
+      "whisper_recognized": "No signal, we can still check our saved map.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "No",
+          "start_seconds": 25.34,
+          "end_seconds": 25.48
+        },
+        {
+          "text": "signal?",
+          "start_seconds": 25.48,
+          "end_seconds": 25.8
+        },
+        {
+          "text": "We",
+          "start_seconds": 26.22,
+          "end_seconds": 26.4
+        },
+        {
+          "text": "can",
+          "start_seconds": 26.4,
+          "end_seconds": 26.56
+        },
+        {
+          "text": "still",
+          "start_seconds": 26.56,
+          "end_seconds": 26.82
+        },
+        {
+          "text": "check",
+          "start_seconds": 26.82,
+          "end_seconds": 27.1
+        },
+        {
+          "text": "our",
+          "start_seconds": 27.1,
+          "end_seconds": 27.3
+        },
+        {
+          "text": "saved",
+          "start_seconds": 27.3,
+          "end_seconds": 27.56
+        },
+        {
+          "text": "map.",
+          "start_seconds": 27.56,
+          "end_seconds": 27.8
+        }
+      ]
+    },
+    {
+      "shot": 6,
+      "speaker": "NEPTE",
+      "voice": "Daniel",
+      "recorded_en": "Under Stays, look for pins near the route.",
+      "approved_caption": "Under Stays, look for pins near the route.",
+      "start_seconds": 30.32,
+      "end_seconds": 32.94,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 2.06,
+      "rms": 0.103,
+      "caption_start_frame": 908,
+      "caption_end_exclusive_frame": 993,
+      "whisper_recognized": "Understays, look for pins near the route.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "Under",
+          "start_seconds": 30.355,
+          "end_seconds": 30.658
+        },
+        {
+          "text": "Stays,",
+          "start_seconds": 30.658,
+          "end_seconds": 30.96
+        },
+        {
+          "text": "look",
+          "start_seconds": 31.32,
+          "end_seconds": 31.58
+        },
+        {
+          "text": "for",
+          "start_seconds": 31.58,
+          "end_seconds": 31.8
+        },
+        {
+          "text": "pins",
+          "start_seconds": 31.8,
+          "end_seconds": 32.04
+        },
+        {
+          "text": "near",
+          "start_seconds": 32.04,
+          "end_seconds": 32.36
+        },
+        {
+          "text": "the",
+          "start_seconds": 32.36,
+          "end_seconds": 32.5
+        },
+        {
+          "text": "route.",
+          "start_seconds": 32.5,
+          "end_seconds": 32.72
+        }
+      ]
+    },
+    {
+      "shot": 7,
+      "speaker": "NARRATOR",
+      "voice": "Samantha",
+      "recorded_en": "Compare a hotel, a campsite, or a camp stay.",
+      "approved_caption": "Compare a hotel, a campsite, or a camp stay.",
+      "start_seconds": 35.32,
+      "end_seconds": 38.54,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.46,
+      "rms": 0.103,
+      "caption_start_frame": 1058,
+      "caption_end_exclusive_frame": 1158,
+      "whisper_recognized": "Compare a hotel, a campsite, or a campsite.",
+      "whisper_expected_normalized_similarity": 0.9394,
+      "word_timing_corrected": [
+        {
+          "text": "Compare",
+          "start_seconds": 35.34,
+          "end_seconds": 35.58
+        },
+        {
+          "text": "a",
+          "start_seconds": 35.58,
+          "end_seconds": 35.8
+        },
+        {
+          "text": "hotel,",
+          "start_seconds": 35.8,
+          "end_seconds": 36.1
+        },
+        {
+          "text": "a",
+          "start_seconds": 36.56,
+          "end_seconds": 36.6
+        },
+        {
+          "text": "campsite,",
+          "start_seconds": 36.6,
+          "end_seconds": 37.16
+        },
+        {
+          "text": "or",
+          "start_seconds": 37.52,
+          "end_seconds": 37.6
+        },
+        {
+          "text": "a",
+          "start_seconds": 37.6,
+          "end_seconds": 37.72
+        },
+        {
+          "text": "camp",
+          "start_seconds": 37.72,
+          "end_seconds": 37.97
+        },
+        {
+          "text": "stay.",
+          "start_seconds": 37.97,
+          "end_seconds": 38.22
+        }
+      ]
+    },
+    {
+      "shot": 8,
+      "speaker": "NEPTI",
+      "voice": "Karen",
+      "recorded_en": "That one fits where we want to stop.",
+      "approved_caption": "That one fits where we want to stop.",
+      "start_seconds": 40.32,
+      "end_seconds": 42.2,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 2.8,
+      "rms": 0.103,
+      "caption_start_frame": 1208,
+      "caption_end_exclusive_frame": 1272,
+      "whisper_recognized": "that one fits where we want to stop.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "That",
+          "start_seconds": 40.34,
+          "end_seconds": 40.46
+        },
+        {
+          "text": "one",
+          "start_seconds": 40.46,
+          "end_seconds": 40.62
+        },
+        {
+          "text": "fits",
+          "start_seconds": 40.62,
+          "end_seconds": 40.88
+        },
+        {
+          "text": "where",
+          "start_seconds": 40.88,
+          "end_seconds": 41.16
+        },
+        {
+          "text": "we",
+          "start_seconds": 41.16,
+          "end_seconds": 41.34
+        },
+        {
+          "text": "want",
+          "start_seconds": 41.34,
+          "end_seconds": 41.54
+        },
+        {
+          "text": "to",
+          "start_seconds": 41.54,
+          "end_seconds": 41.74
+        },
+        {
+          "text": "stop.",
+          "start_seconds": 41.74,
+          "end_seconds": 42.0
+        }
+      ]
+    },
+    {
+      "shot": 9,
+      "speaker": "NEPTE",
+      "voice": "Daniel",
+      "recorded_en": "Open the listing. Choose your dates and guest count.",
+      "approved_caption": "Open the listing. Choose your dates and guest count.",
+      "start_seconds": 45.32,
+      "end_seconds": 48.36,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.64,
+      "rms": 0.103,
+      "caption_start_frame": 1358,
+      "caption_end_exclusive_frame": 1450,
+      "whisper_recognized": "Open the listing, choose your dates and guest count.",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "Open",
+          "start_seconds": 45.34,
+          "end_seconds": 45.54
+        },
+        {
+          "text": "the",
+          "start_seconds": 45.54,
+          "end_seconds": 45.72
+        },
+        {
+          "text": "listing.",
+          "start_seconds": 45.72,
+          "end_seconds": 46.04
+        },
+        {
+          "text": "Choose",
+          "start_seconds": 46.54,
+          "end_seconds": 46.7
+        },
+        {
+          "text": "your",
+          "start_seconds": 46.7,
+          "end_seconds": 46.9
+        },
+        {
+          "text": "dates",
+          "start_seconds": 46.9,
+          "end_seconds": 47.14
+        },
+        {
+          "text": "and",
+          "start_seconds": 47.14,
+          "end_seconds": 47.36
+        },
+        {
+          "text": "guest",
+          "start_seconds": 47.36,
+          "end_seconds": 47.58
+        },
+        {
+          "text": "count.",
+          "start_seconds": 47.58,
+          "end_seconds": 47.94
+        }
+      ]
+    },
+    {
+      "shot": 10,
+      "speaker": "NARRATOR",
+      "voice": "Samantha",
+      "recorded_en": "Check booking options, or use the listing’s contact.",
+      "approved_caption": "Check booking options, or use the listing’s contact.",
+      "start_seconds": 50.32,
+      "end_seconds": 53.28,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.72,
+      "rms": 0.103,
+      "caption_start_frame": 1508,
+      "caption_end_exclusive_frame": 1600,
+      "whisper_recognized": "Check booking options, or use the listings contact",
+      "whisper_expected_normalized_similarity": 1.0,
+      "word_timing_corrected": [
+        {
+          "text": "Check",
+          "start_seconds": 50.34,
+          "end_seconds": 50.52
+        },
+        {
+          "text": "booking",
+          "start_seconds": 50.52,
+          "end_seconds": 50.72
+        },
+        {
+          "text": "options,",
+          "start_seconds": 50.72,
+          "end_seconds": 51.24
+        },
+        {
+          "text": "or",
+          "start_seconds": 51.58,
+          "end_seconds": 51.76
+        },
+        {
+          "text": "use",
+          "start_seconds": 51.76,
+          "end_seconds": 51.94
+        },
+        {
+          "text": "the",
+          "start_seconds": 51.94,
+          "end_seconds": 52.16
+        },
+        {
+          "text": "listing’s",
+          "start_seconds": 52.16,
+          "end_seconds": 52.4
+        },
+        {
+          "text": "contact.",
+          "start_seconds": 52.4,
+          "end_seconds": 52.94
+        }
+      ]
+    },
+    {
+      "shot": 11,
+      "speaker": "NARRATOR",
+      "voice": "Samantha",
+      "recorded_en": "Find your trail and your stay at Nep Trails dot com.",
+      "approved_caption": "Find your trail and your stay at NepTrails.com.",
+      "start_seconds": 55.32,
+      "end_seconds": 58.15,
+      "time_stretch": 1.0,
+      "margin_to_cut_seconds": 1.85,
+      "rms": 0.103,
+      "caption_start_frame": 1658,
+      "caption_end_exclusive_frame": 1749,
+      "whisper_recognized": "Find your trail and your stay at neptrails .com",
+      "whisper_expected_normalized_similarity": 0.962,
+      "word_timing_corrected": [
+        {
+          "text": "Find",
+          "start_seconds": 55.34,
+          "end_seconds": 55.54
+        },
+        {
+          "text": "your",
+          "start_seconds": 55.54,
+          "end_seconds": 55.7
+        },
+        {
+          "text": "trail",
+          "start_seconds": 55.7,
+          "end_seconds": 55.96
+        },
+        {
+          "text": "and",
+          "start_seconds": 55.96,
+          "end_seconds": 56.2
+        },
+        {
+          "text": "your",
+          "start_seconds": 56.2,
+          "end_seconds": 56.3
+        },
+        {
+          "text": "stay",
+          "start_seconds": 56.3,
+          "end_seconds": 56.56
+        },
+        {
+          "text": "at",
+          "start_seconds": 56.56,
+          "end_seconds": 56.74
+        },
+        {
+          "text": "NepTrails.com.",
+          "start_seconds": 56.74,
+          "end_seconds": 57.9
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "narration_plan_sha256": "0962d5591bc839719115f309394853191542d3f52b381436c113cc0dabeee9f7"
+  },
+  "file_sha256": {
+    "mix.wav": "3965ff0db93d56c18cd83a374e3b9810ff4fdd6aaaee44d02eef2a9bfdb76d27",
+    "voice-only.wav": "9c0075447385f0228d62956ef1b4b74d50ec5b9c0b18f88f2c54cef77acd77bb",
+    "activity.json": "6cd8f62eb7e7adf068ccd8f324ddfb1be5e88f306597c93628cc3fdd7cc97a5f",
+    "captions.json": "3548a8322149a1da8c8497179bbf65f2f8a14dee995b087db0e51e29b7cbd9cd"
+  }
+}

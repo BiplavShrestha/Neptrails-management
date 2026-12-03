@@ -1,0 +1,102 @@
+{
+  "release_id": "rel-00604b918803f33ca2f68ffe",
+  "release_digest": "00604b918803f33ca2f68ffe633c8828be336aa085b9110d7fec1a78d07723af",
+  "approved": false,
+  "mode": "preview",
+  "targets": [
+    {
+      "channel_id": "6afd430bece6dfde5f0674d7",
+      "target_id": "c5a063873061fdf361cd497e5fcc9de4ef86b200202b7202251ae80984f384eb",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+            "channelId": "6afd430bece6dfde5f0674d7",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-03T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png"
+                }
+              }
+            ],
+            "metadata": {
+              "instagram": {
+                "type": "post",
+                "shouldShareToFeed": true
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03b7688541f09ecb6f9c7f",
+      "target_id": "3f6443acdf5e172a4b9e13c7258fdde4a3a2ff2e5a89027c49e6b8c7b13d46f6",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+            "channelId": "6b03b7688541f09ecb6f9c7f",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-03T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png"
+                }
+              }
+            ],
+            "metadata": {
+              "facebook": {
+                "type": "post"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    },
+    {
+      "channel_id": "6b03ca728541f09ecb708058",
+      "target_id": "942942de7a84df1f73b9b7a864adf2ac152571090a6d5ab8e28618614081379c",
+      "state": "ready",
+      "request": {
+        "query": "mutation CreatePost($input: CreatePostInput!) {\n  createPost(input: $input) {\n    __typename\n    ... on PostActionSuccess { post { id status dueAt } }\n    ... on MutationError { message }\n  }\n}",
+        "variables": {
+          "input": {
+            "text": "हाइकमा सिग्नल हरायो भने? 🗺️\n\nइन्टरनेट नहुँदा पनि NepTrails को अफलाइन ट्रेल नक्सा हेर्न सक्नुहुन्छ। हाइकमा निस्कनुअघि आफू जाने ट्रेलको नक्सा तयार राख्नुहोस्।\n\nआफ्नो अर्को ट्रेल खोज्नुहोस्: https://www.neptrails.com/\n\n#NepTrails #HikingNepal #TrailMap",
+            "channelId": "6b03ca728541f09ecb708058",
+            "schedulingType": "automatic",
+            "mode": "customScheduled",
+            "needsApproval": false,
+            "dueAt": "2026-12-03T04:15:00.000Z",
+            "assets": [
+              {
+                "image": {
+                  "url": "https://media.neptrails.com/campaigns/december-20261203-offline-trail-map/80f823e8e3d0a9615d99b62e431f0815bfb421f4ef5f10b7579d4c1127ffe923.png"
+                }
+              }
+            ],
+            "metadata": {
+              "tiktok": {
+                "title": "इन्टरनेट नहुँदा ट्रेलको नक्सा कसरी हेर्ने?"
+              }
+            },
+            "aiAssisted": true
+          }
+        }
+      }
+    }
+  ]
+}

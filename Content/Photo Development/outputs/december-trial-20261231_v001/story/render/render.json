@@ -1,0 +1,55 @@
+{
+  "theme": "story",
+  "review": "The two mascots looking over an illustrative misty landscape invite people to suggest a route for future coverage. Visually verified that the vertical frame keeps the same illustration, characters, headline, official logo and footer visible with room above and below.",
+  "generator": "Codex ImageGen (shared illustration) and Swift CoreGraphics/CoreText (layout)",
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "references": [
+    {
+      "name": "nepte-master-v1",
+      "role": "Approved Nepte master attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/647FF704-E4C4-43B2-B793-CF3B889F80B0.jpeg",
+      "sha256": "0fbe753ca0d71905f748e469786caf820804fc8e42050c1d3f490c35e7b53ce9"
+    },
+    {
+      "name": "nepti-sample",
+      "role": "Supplied Nepti reference attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/Meet Nepti, your NepTrails hiking guide.png",
+      "sha256": "3e07ed76381034a56c9159644f146109aa6086b389f46790be07056e189e4534"
+    },
+    {
+      "name": "nepte-nepti-sample",
+      "role": "Supporting joint character reference attached to ImageGen.",
+      "path": "Content/Video Development/assets/characters/Meet Nepte and Nepti, Your Trail Guides.png",
+      "sha256": "1ddfa3d9fd32a785f6267fa36aef879367cfcb931bef797faf19b0f1bfcee1b1"
+    },
+    {
+      "name": "brand-horizontal",
+      "role": "Official transparent logo attached to ImageGen and composited directly.",
+      "path": "Content/Photo Development/assets/brand/neptrails_logo.png",
+      "sha256": "df15cde350dbf494388796548b6d73114dbd60fcb3f29e2acdefee78c65602b1"
+    },
+    {
+      "name": "theme-reference",
+      "role": "Layout and scene framing reference attached to ImageGen.",
+      "path": "Content/Photo Development/themes/references/j-misty-minimalist.jpg",
+      "sha256": "3a944e91d7488614ba611e7851abe0c58b07ef96c53d55d41ed385423464cb78"
+    },
+    {
+      "name": "generated-illustration",
+      "role": "Shared illustrative artwork used in both formats.",
+      "path": "hero.png",
+      "sha256": "73dc576c01c18e745cf38c2711b1193c2eb770ca6dd37fc4ccdbb881e945eb4e"
+    }
+  ],
+  "input_sha256": "97ca0bb74d42c00a03e4b18efa87e62c0bb9a390d8b4901eb929fadbddb11e95",
+  "prompt_sha256": "7f0b4d372eef5b3c5c83b4b8ac15a403e6b88d15a7920821fe7e14b128e7e4a4",
+  "illustration_file_id": "exec-f33e5c14-38a6-4432-8578-a180abde92bb",
+  "illustration_sha256": "73dc576c01c18e745cf38c2711b1193c2eb770ca6dd37fc4ccdbb881e945eb4e",
+  "exports": {
+    "photo.png": "97ca0bb74d42c00a03e4b18efa87e62c0bb9a390d8b4901eb929fadbddb11e95",
+    "photo.jpg": "7d06c085e19733a845bfbce358d68d4cdbdfa002af59652b735f7669504defc2"
+  }
+}

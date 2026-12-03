@@ -1,0 +1,11 @@
+# पाहुनाले बुकिङअघि कुन फोटो हेर्न चाहन्छन्?
+
+Finished artwork for the December photo trial. Both placements use the same illustration and exact Nepali headline.
+
+The two mascots and an illustrative lodge photo scene show the kind of property images a guest might ask to see.
+
+- [Feed PNG](feed/render/photo.png) · [Feed JPEG](feed/render/photo.jpg) · [Render metadata](feed/render/render.json)
+- [Story PNG](story/render/photo.png) · [Story JPEG](story/render/photo.jpg) · [Render metadata](story/render/render.json)
+- [Content attachment index](run.json) · [Brief](brief.json) · [Illustration prompt](source/illustration-prompt.txt)
+
+Artwork is ready for Director and user review.

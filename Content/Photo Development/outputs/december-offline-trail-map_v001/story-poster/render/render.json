@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "generator": "ImageGen artwork prepared by the Content agent",
+  "dimensions": [
+    1122,
+    1402
+  ],
+  "exports": {
+    "photo.png": "7c1ff864ce80a13c75af2d23ee3773365dae456306bfc890d20e56b6ef5311ba",
+    "photo.jpg": "afcd457f23beac98b1c0bc45a7a2379858de68b915ae97d8bbe3898613c1c232"
+  },
+  "references": [],
+  "review": "Visually inspected new branded illustration with Nepte and Nepti. The map and trail represent a generic scene. The published feature wording comes from the user briefing."
+}
