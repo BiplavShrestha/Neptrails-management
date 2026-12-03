@@ -1,0 +1,276 @@
+{
+  "type": "FeatureCollection",
+  "name": "Nagarjun video capture positions and reference waypoints",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "NG-W01",
+      "properties": {
+        "record_id": "NG-W01",
+        "role": "survey_waypoint",
+        "location_name": "Sitapaila Chowk",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 1,
+        "waypoint_utc": "2026-05-19T05:40:59Z",
+        "elevation_m": 1318.462,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.710371672021534,
+        "longitude": 85.28268935101784,
+        "match_note": "Original GeoPackage point. Poster v005 uses a different Sitapaila Chowk Ring Road landmark about 296 m south."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.28268935101784,
+          27.710371672021534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-W02",
+      "properties": {
+        "record_id": "NG-W02",
+        "role": "survey_waypoint",
+        "location_name": "Tergar Osel Ling Monastery",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 2,
+        "waypoint_utc": "2026-06-22T01:31:07Z",
+        "elevation_m": 1500.501,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.718290008038554,
+        "longitude": 85.27687562472771,
+        "match_note": "GeoPackage survey reference only. No video camera position has been assigned here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.27687562472771,
+          27.718290008038554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-W03",
+      "properties": {
+        "record_id": "NG-W03",
+        "role": "survey_waypoint",
+        "location_name": "NepTrails",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 3,
+        "waypoint_utc": "2026-06-08T23:15:50Z",
+        "elevation_m": 1329.756,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.70999438456292,
+        "longitude": 85.27982479636121,
+        "match_note": "GeoPackage survey reference only. No video camera position has been assigned here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.27982479636121,
+          27.70999438456292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-W04",
+      "properties": {
+        "record_id": "NG-W04",
+        "role": "survey_waypoint",
+        "location_name": "Batase Dada",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 4,
+        "waypoint_utc": "2026-06-09T00:34:12Z",
+        "elevation_m": 1611.187,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.72906499895068,
+        "longitude": 85.2543430339227,
+        "match_note": "GeoPackage survey reference only. No video camera position has been assigned here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.2543430339227,
+          27.72906499895068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-W05",
+      "properties": {
+        "record_id": "NG-W05",
+        "role": "survey_waypoint",
+        "location_name": "White Gumba View Spot",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 5,
+        "waypoint_utc": "2026-06-23T00:50:34Z",
+        "elevation_m": 1570.152,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.727097302809593,
+        "longitude": 85.25972674794026,
+        "match_note": "GeoPackage survey reference only. No video camera position has been assigned here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.25972674794026,
+          27.727097302809593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-W06",
+      "properties": {
+        "record_id": "NG-W06",
+        "role": "survey_waypoint",
+        "location_name": "Monkey Trail",
+        "coordinate_provenance": "Trip_week2.gpkg waypoint geometry",
+        "source_file": "../Trip_week2.gpkg",
+        "source_layer": "waypoints_nagarjun__waypoints",
+        "source_fid": 6,
+        "waypoint_utc": "2026-06-15T00:16:48Z",
+        "elevation_m": 1404.191,
+        "capture_time_npt": null,
+        "media_id": null,
+        "latitude": 27.7193469789201,
+        "longitude": 85.26795024182853,
+        "match_note": "GeoPackage survey reference only. No video camera position has been assigned here."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.26795024182853,
+          27.7193469789201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-M01",
+      "properties": {
+        "record_id": "NG-M01",
+        "media_id": "NG-M01",
+        "role": "video_capture",
+        "location_name": "Monastery exterior, Tergar Osel Ling",
+        "coordinate_provenance": "embedded Apple QuickTime ISO 6709",
+        "source_file": "../TergarOselLing.mov",
+        "iso6709_raw": "+27.7177+085.2770+1507.970/",
+        "elevation_m": 1507.97,
+        "horizontal_accuracy_m": 14.0,
+        "capture_time_npt": "2026-11-27T11:37:14+05:45",
+        "container_time_utc": "2026-12-01T04:24:56.000000Z",
+        "duration_s": 4.418333,
+        "matched_waypoint": "NG-W02",
+        "distance_to_waypoint_m": 66.7,
+        "nearest_track_fid": 4,
+        "distance_to_recorded_line_m": 87.7,
+        "select_seconds": "0.6–3.9",
+        "shot_description": "Portrait exterior and colonnade; pan across building and lawn.",
+        "sha256": "838d8c2514201058c5fd49564e7b472ffccacb64fdfb34e4366e1ecb9d87cd63",
+        "latitude": 27.7177,
+        "longitude": 85.277,
+        "reference_name": "Tergar Osel Ling Monastery",
+        "match_note": "Camera near named monastery; named waypoint and camera remain separate."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.277,
+          27.7177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-M02",
+      "properties": {
+        "record_id": "NG-M02",
+        "media_id": "NG-M02",
+        "role": "video_capture",
+        "location_name": "Hazy ridge near Batase Dada",
+        "coordinate_provenance": "embedded Apple QuickTime ISO 6709",
+        "source_file": "../BataseDada.MOV",
+        "iso6709_raw": "+27.7287+085.2553+1594.247/",
+        "elevation_m": 1594.247,
+        "horizontal_accuracy_m": 4.436636,
+        "capture_time_npt": "2026-11-18T07:36:02+05:45",
+        "container_time_utc": "2026-12-01T14:20:43.000000Z",
+        "duration_s": 14.208333,
+        "matched_waypoint": "NG-W04",
+        "distance_to_waypoint_m": 102.6,
+        "nearest_track_fid": 5,
+        "distance_to_recorded_line_m": 10.5,
+        "select_seconds": "0.4–6.0",
+        "shot_description": "Landscape; sun, mist, ridge and foreground roofs; later zoom loses context.",
+        "sha256": "1ed4de31543197404f6d6a1fb2ce86cff774eef70d0251f6baab27e5c7489007",
+        "latitude": 27.7287,
+        "longitude": 85.2553,
+        "reference_name": "Batase Dada",
+        "match_note": "Nearby ridge camera; capture predates November 27. The named summit has a different elevation."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.2553,
+          27.7287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NG-M03",
+      "properties": {
+        "record_id": "NG-M03",
+        "media_id": "NG-M03",
+        "role": "video_capture",
+        "location_name": "Nagarjun hillside panorama",
+        "coordinate_provenance": "embedded Apple QuickTime ISO 6709",
+        "source_file": "../Whitegumba Viewspot.mov",
+        "iso6709_raw": "+27.7241+085.2663+1540.365/",
+        "elevation_m": 1540.365,
+        "horizontal_accuracy_m": 4.748652,
+        "capture_time_npt": "2026-11-27T15:49:36+05:45",
+        "container_time_utc": "2026-12-01T04:34:46.000000Z",
+        "duration_s": 3.361667,
+        "matched_waypoint": "NG-W05",
+        "distance_to_waypoint_m": 727.8,
+        "nearest_track_fid": 5,
+        "distance_to_recorded_line_m": 50.9,
+        "select_seconds": "0.2–2.8",
+        "shot_description": "Portrait ridge and valley panorama; lower half contains hillside and buildings.",
+        "sha256": "52feff2856ac89e7f7445984a30bc8b77a0ae11e0a52df1214de0240ffe707d3",
+        "latitude": 27.7241,
+        "longitude": 85.2663,
+        "reference_name": "White Gumba View Spot",
+        "match_note": "Camera is about 728 m from the named viewpoint. Filename associates this clip with White Gumba. Exact viewpoint and subject are unconfirmed."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.2663,
+          27.7241
+        ]
+      }
+    }
+  ]
+}

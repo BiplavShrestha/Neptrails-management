@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-01",
+  "title": "From trail to terraces",
+  "photo_stops": [
+    {
+      "file": "Photos/2026-10-01/nord/Image005.jpg",
+      "title": "Steps before sunrise",
+      "caption": "A lamp lights the climb",
+      "timestamp": "2026-10-01T05:28:33",
+      "coordinate": [
+        85.26932525,
+        27.72020147222222
+      ]
+    },
+    {
+      "file": "Photos/2026-10-01/nord/Image040.jpg",
+      "title": "A yellow doorway",
+      "caption": "Colour among the trees",
+      "timestamp": "2026-10-01T06:56:44",
+      "coordinate": [
+        85.24883269444445,
+        27.728908527777776
+      ]
+    },
+    {
+      "file": "Photos/2026-10-01/nord/Image051.jpg",
+      "title": "Light through the trees",
+      "caption": "Sun filters into the woods",
+      "timestamp": "2026-10-01T07:05:58",
+      "coordinate": [
+        85.24858855555556,
+        27.728826499999997
+      ]
+    },
+    {
+      "file": "Photos/2026-10-01/nord/Image086.jpg",
+      "title": "At the field edge",
+      "caption": "Rows of green stretch to the hillside",
+      "timestamp": "2026-10-01T07:38:52",
+      "coordinate": [
+        85.24507902777778,
+        27.727470388888886
+      ]
+    },
+    {
+      "file": "Photos/2026-10-01/nord/Image134.jpg",
+      "title": "A red temple tower",
+      "caption": "A bright tower against the sky",
+      "timestamp": "2026-10-01T08:35:44",
+      "coordinate": [
+        85.23519133333333,
+        27.721885666666665
+      ]
+    }
+  ],
+  "map": "Independent EXIF photo positions in capture order. No connecting route.",
+  "video_seconds": 21.2,
+  "video_frames": 636
+}

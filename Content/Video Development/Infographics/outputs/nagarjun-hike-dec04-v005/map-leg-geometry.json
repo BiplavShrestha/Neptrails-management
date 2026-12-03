@@ -1,0 +1,98 @@
+[
+  {
+    "from": "Sitapaila Chowk",
+    "to": "NepTrails office",
+    "input_fid_first_last_vertex": [
+      [
+        4,
+        1,
+        2
+      ]
+    ],
+    "recorded_sections_m": [
+      378.9
+    ]
+  },
+  {
+    "from": "NepTrails office",
+    "to": "Tergar",
+    "input_fid_first_last_vertex": [
+      [
+        4,
+        2,
+        170
+      ]
+    ],
+    "recorded_sections_m": [
+      1785.5
+    ]
+  },
+  {
+    "from": "Tergar",
+    "to": "White Gumba View Spot",
+    "input_fid_first_last_vertex": [
+      [
+        4,
+        170,
+        264
+      ],
+      [
+        5,
+        81,
+        17
+      ]
+    ],
+    "recorded_sections_m": [
+      1577.8,
+      882.2
+    ]
+  },
+  {
+    "from": "White Gumba View Spot",
+    "to": "Batase Dada",
+    "input_fid_first_last_vertex": [
+      [
+        5,
+        17,
+        0
+      ]
+    ],
+    "recorded_sections_m": [
+      616.2
+    ]
+  },
+  {
+    "from": "Batase Dada",
+    "to": "Monkey Trail",
+    "input_fid_first_last_vertex": [
+      [
+        5,
+        0,
+        81
+      ],
+      [
+        2,
+        0,
+        84
+      ]
+    ],
+    "recorded_sections_m": [
+      1498.4,
+      928.2
+    ]
+  },
+  {
+    "from": "Monkey Trail",
+    "to": "NepTrails office",
+    "input_fid_first_last_vertex": [
+      [
+        2,
+        84,
+        225
+      ]
+    ],
+    "recorded_sections_m": [
+      1552.0
+    ]
+  }
+]

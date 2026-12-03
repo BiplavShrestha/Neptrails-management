@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-30",
+  "title": "From steps to forest",
+  "photo_stops": [
+    {
+      "file": "Photos/2026-09-30/nord/Image029.jpg",
+      "title": "A painted entrance",
+      "caption": "A patterned gate in early light",
+      "timestamp": "2026-09-30T05:29:59",
+      "coordinate": [
+        85.28144836111112,
+        27.717197416666664
+      ]
+    },
+    {
+      "file": "Photos/2026-09-30/nord/Image051.jpg",
+      "title": "The hillside opens",
+      "caption": "Cloud hangs over the rooftops",
+      "timestamp": "2026-09-30T05:57:30",
+      "coordinate": [
+        85.27592466666667,
+        27.715764999999998
+      ]
+    },
+    {
+      "file": "Photos/2026-09-30/nord/Image069.jpg",
+      "title": "Up the steps",
+      "caption": "Yellow rails lead into the trees",
+      "timestamp": "2026-09-30T06:11:05",
+      "coordinate": [
+        85.27310180555556,
+        27.71829986111111
+      ]
+    },
+    {
+      "file": "Photos/2026-09-30/nord/Image075.jpg",
+      "title": "A path in the woods",
+      "caption": "The trail bends between tall trunks",
+      "timestamp": "2026-09-30T06:15:11",
+      "coordinate": [
+        85.27284238888889,
+        27.719276416666666
+      ]
+    },
+    {
+      "file": "Photos/2026-09-30/nord/Image104.jpg",
+      "title": "Stone steps again",
+      "caption": "Green banks frame the climb",
+      "timestamp": "2026-09-30T06:58:47",
+      "coordinate": [
+        85.26775358333333,
+        27.72052572222222
+      ]
+    }
+  ],
+  "map": "Independent EXIF photo positions in capture order. No connecting route.",
+  "video_seconds": 21.2,
+  "video_frames": 636
+}

@@ -1,6 +1,6 @@
 # Project ownership
 
-Updated: November 26, 2026 (Asia/Kathmandu).
+Updated: December 2, 2026 (Asia/Kathmandu).
 
 This is the Director's project overview. The state describes project work, not a
 background process. The Director is its single writer; departments return updates
@@ -17,7 +17,19 @@ campaign, software feature, video, deadline, or budget is assigned by creating
 these roles. Changes to this overview should link to the relevant brief or output
 when one exists.
 
+## December 4 Nagarjun hike
+
+Content prepared the December 4 Nagarjun hike reel for user review. The user confirmed the November 27 route, the 10 a.m. meetup at NepTrails in Sitapaila, free participation and a 10-person limit. The edit combines landmark photographs, local route footage, the week-two GPS map and excerpts from the user's Nepali narration. See the [revised video package](<../Content/Video Development/Infographics/outputs/nagarjun-hike-dec04-v002/>).
+
+The user requested a media inventory before the next edit. Content cataloged 50 images from the adjacent Drive share and geolocated three local videos against the six waypoints in `Trip_week2.gpkg`. The inventory flags the White Gumba caption and the route order to revise. See the [Nagarjun media and GIS reference](../Content/Poster/Nagarjun/NAGARJUN-MEDIA-ANALYSIS.md).
+
+The [remade December 4 reel](<../Content/Video Development/Infographics/outputs/nagarjun-hike-dec04-v003/>) uses three photos from the inventory, all three local clips, a credited Kathmandu Valley aerial and a map that follows the latest poster’s route order. Content corrected the hillside caption and timed the organizer’s Nepali voice to the new edit. The package is ready for review.
+
+The [satellite edition](<../Content/Video Development/Infographics/outputs/nagarjun-hike-dec04-v005/REVIEW.md>) alternates full-screen trail imagery with six animated GPS legs over Copernicus Sentinel-2. All fourteen scenes and the final video and audio streams were checked.
+
 ## Existing project entry points
+
+Content added [Daily Trail Video Development](<../Content/Video Development/Daily Trail Video Development/README.md>) beside Infographics. The September 28 Nagarjun pilot uses the recorded GPS route, four waypoint-linked photos, and a GPS stats card. The 29-second reel is ready for user review.
 
 - Discovery: `Neptrails-Discovery-and-Sales-Management-System/README.md` and
   `AGENTS.md` inside that directory.

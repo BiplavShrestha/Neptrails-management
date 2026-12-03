@@ -1,0 +1,26 @@
+{
+  "crs": "EPSG:32645",
+  "bounds": [
+    326250,
+    3064200,
+    332750,
+    3070700
+  ],
+  "bounds_order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "bounds_type": "outer pixel edges",
+  "width": 2400,
+  "height": 2400,
+  "elevation_source": "Copernicus DEM GLO-30",
+  "elevation_range_metres": [
+    1273.3,
+    2105.9
+  ],
+  "contour_interval_metres": 50,
+  "source_resolution": "nominal 30 m",
+  "display_note": "Resampling controls display resolution. Source elevation detail remains nominal 30 m."
+}

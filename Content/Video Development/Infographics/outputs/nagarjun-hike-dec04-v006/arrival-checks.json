@@ -1,0 +1,102 @@
+[
+  {
+    "destination": "Sitapaila  /  NepTrails office",
+    "finish_frame_in_shot": 122,
+    "settled_frames": 15,
+    "settled_seconds": 0.5,
+    "final_view_width_metres": 950,
+    "last_recorded_vertex_to_waypoint_metres": 8.5,
+    "source_fid_first_last_vertex": [
+      [
+        4,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "destination": "Tergar Osel Ling",
+    "finish_frame_in_shot": 93,
+    "settled_frames": 16,
+    "settled_seconds": 0.533,
+    "final_view_width_metres": 940,
+    "last_recorded_vertex_to_waypoint_metres": 126.8,
+    "source_fid_first_last_vertex": [
+      [
+        4,
+        2,
+        170
+      ]
+    ]
+  },
+  {
+    "destination": "White Gumba View Spot",
+    "finish_frame_in_shot": 105,
+    "settled_frames": 17,
+    "settled_seconds": 0.567,
+    "final_view_width_metres": 1000,
+    "last_recorded_vertex_to_waypoint_metres": 0.8,
+    "source_fid_first_last_vertex": [
+      [
+        4,
+        170,
+        264
+      ],
+      [
+        5,
+        81,
+        17
+      ]
+    ]
+  },
+  {
+    "destination": "Batase Dada",
+    "finish_frame_in_shot": 84,
+    "settled_frames": 14,
+    "settled_seconds": 0.467,
+    "final_view_width_metres": 900,
+    "last_recorded_vertex_to_waypoint_metres": 34.6,
+    "source_fid_first_last_vertex": [
+      [
+        5,
+        17,
+        0
+      ]
+    ]
+  },
+  {
+    "destination": "Monkey Trail Junction",
+    "finish_frame_in_shot": 96,
+    "settled_frames": 16,
+    "settled_seconds": 0.533,
+    "final_view_width_metres": 990,
+    "last_recorded_vertex_to_waypoint_metres": 5.7,
+    "source_fid_first_last_vertex": [
+      [
+        5,
+        0,
+        81
+      ],
+      [
+        2,
+        0,
+        84
+      ]
+    ]
+  },
+  {
+    "destination": "Finish  /  NepTrails office",
+    "finish_frame_in_shot": 98,
+    "settled_frames": 16,
+    "settled_seconds": 0.533,
+    "final_view_width_metres": 1080,
+    "last_recorded_vertex_to_waypoint_metres": 203.2,
+    "source_fid_first_last_vertex": [
+      [
+        2,
+        84,
+        225
+      ]
+    ]
+  }
+]
